@@ -1,21 +1,14 @@
 ---
 id: extremum-local
-titre: Extremum local et point critique
-type: notion
+titre: "Extremum local et point critique"
 domaine: analyse
-programmes: [licence, lycee]
+programmes: [licence, specifique-bac5, lycee]
 profils: [capes-ext-bac3-2027, capes-ext-bac5-2027]
 prerequis: ["[[derivabilite]]"]
-ouvre_sur: ["[[theoreme-de-rolle]]", "[[convexite]]"]
+ouvre_sur: ["[[theoreme-de-rolle]]", "[[points-critiques-deux-variables]]"]
+voir_aussi: []
 origine: lemme
 relecture: a-relire
-source: "Fiche d'exemple rédigée pour Lemme — à faire relire"
-session: null
-page: null
-url: null
-licence: "À définir"
-relu_par: null
-relu_le: null
 ---
 
 # Extremum local et point critique
