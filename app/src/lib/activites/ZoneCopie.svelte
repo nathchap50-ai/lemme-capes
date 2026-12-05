@@ -149,9 +149,9 @@
       </span>
     {/if}
   </figcaption>
-  {#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
-  <input bind:this={selecteur} type="file" accept="image/*" multiple hidden onchange={depuisSelecteur} />
 </figure>
+{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
+<input bind:this={selecteur} type="file" accept="image/*" multiple hidden onchange={depuisSelecteur} />
 
 {#if agrandie && urls[agrandie.id]}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->

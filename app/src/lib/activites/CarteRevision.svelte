@@ -48,7 +48,7 @@
 
   function touche(e: KeyboardEvent) {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-    const cible = e.target as HTMLElement | null;
+    const cible = e.target instanceof Element ? e.target : null;
     if (cible?.closest('input, textarea, select, [contenteditable="true"]')) return;
     if ((e.key === ' ' || e.key === 'Enter') && !retournee) {
       if (cible?.closest('button, a')) return;
