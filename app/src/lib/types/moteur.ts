@@ -48,6 +48,10 @@ export interface EtapeSeance {
   minutes: number;
   activites: string[];
   typeActivite?: TypeActivite;
+  /** Notion visée par cette étape, quand elle diffère de la notion principale (révision, reprise). */
+  notion?: string;
+  /** Étape de remédiation après deux échecs (docs/04 § 4.6) : autre explication, exemple simple, prérequis. */
+  remediation?: 'autre-explication' | 'exemple-simple' | 'prerequis';
 }
 
 /** La séance proposée pour un jour donné. */
@@ -63,6 +67,16 @@ export interface SeancePrevue {
   /** Raison courte et lisible, produite par des règles (docs/04 § 4.7). */
   raison: string;
   statut: 'prevue' | 'en-cours' | 'faite' | 'sautee';
+  /** Nature de la séance (même vocabulaire que le chemin). */
+  type?: PointChemin['type'];
+  /** Phase du plan à laquelle appartient la séance. */
+  phase?: IdPhase;
+  /** Budget du jour en minutes (après allègement, reprise progressive ou rattrapage). */
+  budget?: number;
+  /** Notions nouvelles introduites en plus de la principale quand le temps manque (fiches seulement). */
+  notionsSecondaires?: string[];
+  /** Ce qu'un ajustement a retiré de la séance : reporté aux jours suivants. */
+  reporte?: EtapeSeance[];
 }
 
 export interface Plan {
@@ -72,6 +86,14 @@ export interface Plan {
   etapes: EtapePlanifiee[];
   /** Séances par jour travaillé. */
   seances: Record<Jour, SeancePrevue>;
+  /** Plan trop serré : notions vues en survol (pas de séance dédiée), avec l'explication à afficher. */
+  survol?: { notions: string[]; message: string };
+  /** Profil « indécis » : rappel de choisir sa voie avant la date limite. */
+  rappelChoix?: { avant: Jour; joursRestants: number; message: string };
+  /** Retour après une absence : séance de reprise puis montée progressive du temps. */
+  retour?: { absenceJours: number; jourReprise: Jour; paliers: { jour: Jour; facteur: number }[] };
+  /** Rétention visée par la répétition espacée (abaissée si la charge dépasse le budget). */
+  retention?: number;
 }
 
 /** Ajustements demandés par le candidat sur la séance du jour. */
@@ -109,6 +131,16 @@ export interface Progression {
   confusionsDepassees: { confusion: string; depuis: Jour }[];
   /** Justification d'un niveau : la tentative qui le fonde. */
   preuves: Record<string, string>;
+  /** « Pourquoi ce niveau ? » : même clés que `preuves`, avec une phrase lisible. */
+  justifications?: Record<string, JustificationNiveau>;
+}
+
+export interface JustificationNiveau {
+  tentative: string;
+  jour: Jour;
+  niveau: NiveauMaitrise;
+  /** Ex. « Réussi seul, exercice inédit, 5 jours après le cours (lun. 12 janv.). » */
+  texte: string;
 }
 
 /** Régularité : une case par jour (grille de petits carreaux). */
