@@ -36,6 +36,11 @@ const FONCTIONS: Record<string, (x: number) => number> = {
   tanh: Math.tanh
 };
 
+const GRECQUES = ['alpha', 'beta', 'theta', 'lambda', 'mu', 'omega', 'varphi', 'phi', 'sigma', 'tau'];
+
+/** Commandes LaTeX comprises, les plus longues d'abord. */
+const COMMANDES = [...Object.keys(FONCTIONS), 'frac', 'pi', ...GRECQUES].sort((a, b) => b.length - a.length);
+
 /** Met la saisie sous une forme régulière avant la lecture. */
 export function normaliser(source: string): string {
   let s = source.trim();
@@ -81,8 +86,10 @@ function decouper(s: string): Jeton[] | null {
     } else if (c === '\\') {
       const m = /^\\([a-zA-Z]+)/.exec(s.slice(i));
       if (!m) return null;
-      res.push({ t: 'nom', v: m[1] });
-      i += m[0].length;
+      // Les espaces ont été retirés : `\ln x` est devenu `\lnx`. On garde la plus longue commande connue.
+      const nom = COMMANDES.includes(m[1]) ? m[1] : COMMANDES.find((c) => m[1].startsWith(c)) ?? m[1];
+      res.push({ t: 'nom', v: nom });
+      i += nom.length + 1;
     } else if (/[a-zA-Z]/.test(c)) {
       // Noms de fonction écrits sans barre oblique (`sqrt`, `ln`, `pi`…), sinon une lettre = une variable.
       const mot = /^[a-zA-Z]+/.exec(s.slice(i))![0];
@@ -273,7 +280,7 @@ class Lecteur {
       const a = this.argument();
       return ex ? (e) => Math.pow(f(a(e)), ex!(e)) : (e) => f(a(e));
     }
-    if (/^[a-zA-Z]$/.test(nom) || ['alpha', 'beta', 'theta', 'lambda', 'mu', 'omega', 'varphi', 'phi', 'sigma', 'tau'].includes(nom)) {
+    if (/^[a-zA-Z]$/.test(nom) || GRECQUES.includes(nom)) {
       this.variables.add(nom);
       // Dérivées écrites `f'` : non gérées.
       if (this.estOp("'")) throw new Error('prime');
