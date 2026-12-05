@@ -100,7 +100,7 @@
       <div class="tete">
         <h1 class="monte" style:--d="1.3s">Séance terminée.</h1>
         <p class="monte" style:--d="1.45s">
-          {resume.libelleChemin}{#if resume.prochain} · prochain point : <strong>{nomCourt(resume.prochain.titre)}, {quand(resume.prochain.jour)}</strong>{/if}
+          {resume.libelleChemin}{#if resume.prochain}{' · '}prochain point : <strong>{nomCourt(resume.prochain.titre)}, {quand(resume.prochain.jour)}</strong>{/if}
         </p>
       </div>
 

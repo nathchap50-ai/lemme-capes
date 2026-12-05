@@ -99,6 +99,15 @@ describe('bilan de fin de séance', () => {
     expect(r.retour).toBe('2026-12-16');
   });
 
+  it("prolonge le chemin jusqu'au point suivant après la dernière séance de l'étape", () => {
+    const r = resumeFin(entree({ seance: seance('2026-12-10') }));
+    expect(r.points).toHaveLength(4);
+    const p2: Plan = { ...plan, seances: { ...plan.seances, '2026-12-14': seance('2026-12-14') } };
+    const r2 = resumeFin(entree({ seance: seance('2026-12-10'), plan: p2 }));
+    expect(r2.points.at(-1)!.jour).toBe('2026-12-14');
+    expect(r2.index).toBe(3);
+  });
+
   it('remplit les cases de la semaine', () => {
     const r = resumeFin(entree());
     expect(r.semaine.filter((c) => c.faite).map((c) => c.jour)).toEqual(['2026-12-08', '2026-12-09']);

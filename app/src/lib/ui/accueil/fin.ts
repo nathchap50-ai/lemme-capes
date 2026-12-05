@@ -70,6 +70,11 @@ export function resumeFin(e: EntreeFin): ResumeFin {
     .sort()
     .find((j) => j > e.seance.jour);
   const prochain = suivantId ? { titre: e.plan.seances[suivantId].titre, jour: suivantId } : undefined;
+  // Dernière séance de l'étape : le chemin avance quand même jusqu'au point suivant.
+  if (index >= 0 && index === points.length - 1 && suivantId) {
+    const s = e.plan.seances[suivantId];
+    points = [...points, { jour: suivantId, titre: s.titre, type: 'nouveaute', statut: 'a-venir', seanceId: s.id }];
+  }
 
   const notions = [...new Set(ts.flatMap((t) => t.notions))];
   const acquis = notions.filter((n) => e.niveaux[n] === 'acquis').map((n) => e.titreNotion(n) ?? n);
