@@ -1,37 +1,18 @@
-<!-- Lecteur de séance (plein écran). Construit par la session « Séance et activités ». -->
+<!-- Lecteur de séance (plein écran). À la fin, l'écran de fin de séance prend le relais. -->
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
+  import LecteurSeance from '$lib/activites/LecteurSeance.svelte';
   import { app } from '$lib/etat/app.svelte';
-  import Icone from '$lib/ui/Icone.svelte';
 
-  const seance = $derived(Object.values(app.plan.seances).find((s) => s.id === page.params.id));
+  const id = $derived(page.params.id ?? '');
+  // La séance prévue est lue une fois : le plan est recalculé à chaque tentative, l'avancement fige les étapes.
+  const seance = $derived(Object.values(app.plan.seances).find((s) => s.id === id));
+  const titre = $derived(app.avancements[id]?.titre ?? seance?.titre ?? 'Séance');
 </script>
 
-<svelte:head><title>{seance?.titre ?? 'Séance'} · Lemme</title></svelte:head>
+<svelte:head><title>{titre} · Lemme</title></svelte:head>
 
-<header class="barre">
-  <a href="/" class="retour"><Icone nom="retour" taille={18} />Aujourd'hui</a>
-</header>
-<main class="quadrille">
-  <h1>{seance?.titre ?? 'Séance introuvable'}</h1>
-  <p class="discret">Le lecteur de séance arrive.</p>
-</main>
-
-<style>
-  .barre {
-    padding: 16px var(--marge-page);
-    border-bottom: 1px solid var(--ligne);
-    background: var(--papier-fonce);
-  }
-  .retour {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    min-height: var(--cible-min);
-  }
-  main {
-    min-height: calc(100vh - 77px);
-    padding: 28px var(--marge-page);
-  }
-</style>
+{#key id}
+  <LecteurSeance {id} {seance} onfin={(x) => goto(`/seance/${x}/fin`)} />
+{/key}

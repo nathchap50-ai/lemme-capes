@@ -17,7 +17,7 @@ import {
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { BaseContenus, ErreurCarnet, EtatMemoire, Jour, Reglages, Tentative } from '$lib/types';
+import type { AvancementSeance, BaseContenus, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, Tentative } from '$lib/types';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
 import { identifiant } from '$lib/outils/id';
 
@@ -39,6 +39,8 @@ export class EtatApp {
   tentatives = $state.raw<Tentative[]>([]);
   memoire = $state.raw<Record<string, EtatMemoire>>({});
   erreurs = $state.raw<ErreurCarnet[]>([]);
+  /** Séances commencées (collection `seances`), par id de séance : pause, reprise, fin. */
+  avancements = $state.raw<Record<string, AvancementSeance>>({});
   /** Dernière ouverture avant celle-ci : sert aux animations « une fois par jour » et au retour d'absence. */
   ouverturePrecedente = $state<Jour | undefined>(undefined);
 
@@ -56,8 +58,16 @@ export class EtatApp {
   progression = $derived(calculerProgression(this.entree));
   suggestions = $derived(suggestionsLibres(this.entree));
   joursAvantEcrits = $derived(this.profil ? ecartJours(this.aujourdhui, this.profil.dateEcrits) : 0);
-  /** La séance du jour a-t-elle été terminée ? */
-  seanceFaite = $derived(!!this.seance && this.tentatives.some((t) => t.seanceId === this.seance!.id));
+  /**
+   * La séance du jour a-t-elle été terminée ? Si un avancement existe, il fait foi
+   * (une séance commencée puis mise en pause n'est pas faite) ; sinon, une tentative suffit.
+   */
+  seanceFaite = $derived.by(() => {
+    if (!this.seance) return false;
+    const a = this.avancements[this.seance.id];
+    if (a) return a.statut === 'terminee';
+    return this.tentatives.some((t) => t.seanceId === this.seance!.id);
+  });
 
   regularite(semaines = 12) {
     return regularite(this.entree, semaines);
@@ -72,6 +82,7 @@ export class EtatApp {
       this.tentatives = (await this.depot.tous<Tentative>('tentatives')).sort((a, b) => a.instant.localeCompare(b.instant));
       this.memoire = Object.fromEntries((await this.depot.tous<EtatMemoire>('memoire')).map((m) => [m.id, m]));
       this.erreurs = await this.depot.tous<ErreurCarnet>('erreurs');
+      this.avancements = Object.fromEntries((await this.depot.tous<AvancementSeance>('seances')).map((a) => [a.id, a]));
       this.ouverturePrecedente = this.reglages.derniereOuverture;
       if (this.reglages.derniereOuverture !== this.aujourdhui) await this.majReglages({ derniereOuverture: this.aujourdhui });
       this.surveillerMinuit();
@@ -96,8 +107,15 @@ export class EtatApp {
     await this.depot?.ecrire('reglages', 'courant', $state.snapshot(this.reglages));
   }
 
-  /** Enregistre une tentative et met à jour la mémoire de la notion principale. */
-  async enregistrerTentative(t: Omit<Tentative, 'id' | 'instant' | 'jour' | 'delaiJours'> & Partial<Pick<Tentative, 'id'>>) {
+  /**
+   * Enregistre une tentative et met à jour la mémoire de la notion principale.
+   * `reviserNotion: false` pour une flashcard : la carte a sa propre mémoire (`reviserElement`),
+   * et réviser la notion à chaque carte la compterait plusieurs fois le même jour.
+   */
+  async enregistrerTentative(
+    t: Omit<Tentative, 'id' | 'instant' | 'jour' | 'delaiJours'> & Partial<Pick<Tentative, 'id'>>,
+    options: { reviserNotion?: boolean } = {}
+  ) {
     const derniere = this.tentatives.filter((x) => x.notions.some((n) => t.notions.includes(n))).at(-1);
     const complete: Tentative = {
       ...t,
@@ -108,7 +126,7 @@ export class EtatApp {
     };
     this.tentatives = [...this.tentatives, complete];
     await this.depot?.ecrire('tentatives', complete.id, complete);
-    if (complete.notions[0] && t.contexte !== 'sujet-chrono') {
+    if (complete.notions[0] && t.contexte !== 'sujet-chrono' && options.reviserNotion !== false) {
       await this.reviserElement(`notion:${complete.notions[0]}`, noteDepuisTentative(complete));
     }
     return complete;
@@ -143,6 +161,29 @@ export class EtatApp {
     const maj = { ...e, ...modifs };
     this.erreurs = this.erreurs.map((x) => (x.id === id ? maj : x));
     await this.depot?.ecrire('erreurs', id, maj);
+  }
+
+  /** Enregistre l'avancement d'une séance (pause, reprise, fin). */
+  async enregistrerAvancement(a: AvancementSeance) {
+    const copie = $state.snapshot(a) as AvancementSeance;
+    this.avancements = { ...this.avancements, [a.id]: copie };
+    await this.depot?.ecrire('seances', a.id, copie);
+  }
+
+  /** Enregistre (ou met à jour) des photos de copie. Les fichiers sont déjà copiés dans le dossier de l'app. */
+  async enregistrerPhotos(photos: PhotoCopie[]) {
+    if (!photos.length) return;
+    await this.depot?.ecrireLot('photos', photos.map((p) => ({ id: p.id, valeur: p })));
+  }
+
+  async lirePhotos(ids: string[]): Promise<PhotoCopie[]> {
+    if (!this.depot) return [];
+    const res = await Promise.all(ids.map((id) => this.depot!.lire<PhotoCopie>('photos', id)));
+    return res.filter((p): p is PhotoCopie => !!p).sort((a, b) => a.ordre - b.ordre);
+  }
+
+  async supprimerPhoto(id: string) {
+    await this.depot?.supprimer('photos', id);
   }
 
   titreNotion = (id: string): string | undefined => this.base.notions.get(id)?.titre;

@@ -4,6 +4,7 @@
  */
 import type { Geste, Jour, JourSemaine, Origine } from './base';
 import type { IdProfil } from './contenus';
+import type { EtapeSeance } from './moteur';
 
 export interface Reglages {
   /** Profil préparé ; `indecis` = socle commun en attendant le choix. */
@@ -59,7 +60,8 @@ export interface Tentative {
   /** Jours écoulés depuis la dernière exposition à la notion principale (null = première fois). */
   delaiJours: number | null;
   confusions: string[];
-  reponse?: { texte?: string; photos?: string[]; choix?: number[]; precisions?: string[] };
+  /** `expression` : résultat saisi au clavier mathématique (calcul, contre-exemple), en LaTeX. */
+  reponse?: { texte?: string; photos?: string[]; choix?: number[]; precisions?: string[]; expression?: string };
   correctionOrigine?: Origine;
   dureeSecondes?: number;
 }
@@ -119,4 +121,42 @@ export interface DocumentUtilisateur {
   type: 'pdf' | 'image' | 'note';
   notions: string[];
   ajouteLe: Jour;
+}
+
+/** Réponse en cours sur une activité, conservée pour reprendre une séance interrompue. */
+export interface BrouillonReponse {
+  texte?: string;
+  /** ids de `PhotoCopie` */
+  photos?: string[];
+  choix?: number[];
+  /** Plus haut niveau d'aide ouvert avant de répondre (0 = aucun, 1 = indice, 2 = étape fragile, 3 = corrigé). */
+  aide?: number;
+  /** Nombre d'indices déjà dévoilés. */
+  indices?: number;
+  /** Expression saisie (calcul, contre-exemple). */
+  expression?: string;
+}
+
+/**
+ * Avancement d'une séance (collection `seances`, id = `SeancePrevue.id`) : permet la pause et la reprise.
+ * Les étapes sont figées au démarrage, car le plan est recalculé à chaque tentative.
+ */
+export interface AvancementSeance {
+  id: string;
+  jour: Jour;
+  titre: string;
+  notionPrincipale: string;
+  etapes: EtapeSeance[];
+  /** Index de l'étape en cours. */
+  etape: number;
+  /** Index de l'activité en cours dans l'étape. */
+  position: number;
+  /** Tentatives enregistrées pendant la séance, dans l'ordre. */
+  tentatives: string[];
+  /** Temps de travail effectif (pauses exclues). */
+  secondes: number;
+  commenceeLe: string;
+  termineeLe?: string;
+  statut: 'en-cours' | 'terminee';
+  brouillons?: Record<string, BrouillonReponse>;
 }
