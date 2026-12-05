@@ -1,0 +1,7 @@
+# Ordre des étapes du chemin (squelette provisoire, complété par la session « Contenus »).
+profil: capes-ext-bac3-2027
+etapes:
+  - id: derivation
+    titre: Dérivation
+    domaine: analyse
+    notions: [derivabilite, extremum-local, theoreme-de-rolle, convexite]

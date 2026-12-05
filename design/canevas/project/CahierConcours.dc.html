@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cahier — Choix du concours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA}
+a{color:#1D2B3A}a:hover{color:#B4361F}
+button{font:inherit;cursor:pointer;color:inherit;text-align:left}
+</style>
+</helmet>
+<div style="min-height:820px;font-family:'Source Sans 3',system-ui,sans-serif;color:#1D2B3A;font-size:15px;line-height:1.45;background:#F6F3EA;padding:40px clamp(20px,5vw,72px);box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+
+  <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+    <div style="font-family:Newsreader,Georgia,serif;font-size:26px;font-weight:600">Lemme<span style="color:#B4361F">.</span></div>
+    <ol aria-label="Étapes de la mise en route" style="list-style:none;margin:0;padding:0;display:flex;gap:18px;font-size:14px;color:#5B6470">
+      <li style="color:#1D2B3A;font-weight:600">1 · Ton concours</li><li>2 · Tes jours</li><li>3 · Tes pauses</li><li>4 · Ton niveau</li>
+    </ol>
+  </header>
+
+  <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+    <section aria-labelledby="q" style="flex:3 1 480px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <h1 id="q" style="margin:0 0 6px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:36px;line-height:1.15">Quel concours prépares-tu&#8239;?</h1>
+
+      <button type="button" aria-pressed="{{ p3 }}" onClick="{{ pick3 }}" style="display:flex;gap:16px;align-items:flex-start;background:#FFFDF8;border:{{ border3 }};border-radius:14px;padding:18px 20px">
+        <span style="flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #1D2B3A;display:flex;align-items:center;justify-content:center;margin-top:3px"><span style="width:10px;height:10px;border-radius:50%;background:{{ dot3 }}"></span></span>
+        <span style="display:flex;flex-direction:column;gap:4px">
+          <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><strong style="font-size:18px">CAPES externe — fin de licence</strong><span style="font-size:13px;color:#5B6470">bac+3</span></span>
+          <span style="color:#3C4654">Ouvert dès la L3. Deux écrits de 4 h, puis un oral sur un exercice et la notion qu'il met en jeu, et un entretien.</span>
+        </span>
+      </button>
+
+      <button type="button" aria-pressed="{{ p5 }}" onClick="{{ pick5 }}" style="display:flex;gap:16px;align-items:flex-start;background:#FFFDF8;border:{{ border5 }};border-radius:14px;padding:18px 20px">
+        <span style="flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #1D2B3A;display:flex;align-items:center;justify-content:center;margin-top:3px"><span style="width:10px;height:10px;border-radius:50%;background:{{ dot5 }}"></span></span>
+        <span style="display:flex;flex-direction:column;gap:4px">
+          <span style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><strong style="font-size:18px">CAPES externe — master</strong><span style="font-size:13px;color:#5B6470">bac+5 · dernière session en 2027</span></span>
+          <span style="color:#3C4654">Pour les étudiants de M2 et les titulaires d'un master. Deux écrits de 5 h, dont un sur dossier, puis une leçon et un entretien avec mises en situation.</span>
+        </span>
+      </button>
+
+      <button type="button" aria-pressed="{{ p0 }}" onClick="{{ pick0 }}" style="display:flex;gap:16px;align-items:flex-start;background:#FFFDF8;border:{{ border0 }};border-radius:14px;padding:18px 20px">
+        <span style="flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #1D2B3A;display:flex;align-items:center;justify-content:center;margin-top:3px"><span style="width:10px;height:10px;border-radius:50%;background:{{ dot0 }}"></span></span>
+        <span style="display:flex;flex-direction:column;gap:4px">
+          <strong style="font-size:18px">Je n'ai pas encore décidé</strong>
+          <span style="color:#3C4654">On commence par le socle commun aux deux. Tu choisiras plus tard : rien de ce que tu as travaillé ne sera perdu.</span>
+        </span>
+      </button>
+
+      <label style="display:flex;gap:12px;align-items:center;padding:6px 4px;min-height:44px">
+        <input type="checkbox" style="width:20px;height:20px;accent-color:#1D2B3A">
+        <span>Je m'inscris au CAFEP (enseignement privé sous contrat) <span style="color:#5B6470">— mêmes épreuves, même préparation.</span></span>
+      </label>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+        <a href="Main.dc.html" style="background:#1D2B3A;color:#FFFDF8;text-decoration:none;padding:12px 26px;border-radius:10px;font-weight:600;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Continuer</a>
+        <span style="font-size:14px;color:#5B6470">Modifiable à tout moment dans les réglages.</span>
+      </div>
+    </section>
+
+    <aside aria-labelledby="diff" style="flex:2 1 340px;min-width:0;background:#FFFDF8;border:1px solid #D9D2C1;border-radius:14px;padding:24px">
+      <h2 id="diff" style="margin:0 0 4px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:22px">Ce qui change dans ta préparation</h2>
+      <p style="margin:0 0 14px;color:#5B6470;font-size:14px">{{ asideIntro }}</p>
+      <dl style="margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0;font-size:14px">
+        <dt style="padding:10px 0;border-top:1px solid #E6E0D0;font-weight:600">Écrits</dt><dd style="margin:0;padding:10px 0;border-top:1px solid #E6E0D0">{{ ecrits }}</dd>
+        <dt style="padding:10px 0;border-top:1px solid #E6E0D0;font-weight:600">Oral 1</dt><dd style="margin:0;padding:10px 0;border-top:1px solid #E6E0D0">{{ oral1 }}</dd>
+        <dt style="padding:10px 0;border-top:1px solid #E6E0D0;font-weight:600">Oral 2</dt><dd style="margin:0;padding:10px 0;border-top:1px solid #E6E0D0">{{ oral2 }}</dd>
+        <dt style="padding:10px 0;border-top:1px solid #E6E0D0;border-bottom:1px solid #E6E0D0;font-weight:600">Commun</dt><dd style="margin:0;padding:10px 0;border-top:1px solid #E6E0D0;border-bottom:1px solid #E6E0D0">Les notions, les fiches, les flashcards, le carnet d'erreurs.</dd>
+      </dl>
+      <p style="margin:16px 0 0;font-size:13px;color:#5B6470">Les écrits des deux voies tombent les 16 et 17 mars 2027 : on ne compose qu'à l'une des deux.</p>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: 3 }; }
+  renderVals() {
+    const v = this.state.v;
+    const sel = (n) => v === n;
+    const b = (n) => sel(n) ? '2px solid #1D2B3A' : '1px solid #D9D2C1';
+    const d = (n) => sel(n) ? '#1D2B3A' : 'transparent';
+    const info = {
+      3: { asideIntro: 'Voie fin de licence (bac+3).', ecrits: '2 × 4 h : problèmes de niveau licence, puis une épreuve sur documents à analyser et compléter.', oral1: 'Exercice au choix, présentation de la notion (lycée, maths expertes). 20 min d’exposé, 40 min d’échange.', oral2: 'Entretien de 35 min : motivation, métier, valeurs de la République.' },
+      5: { asideIntro: 'Voie master (bac+5).', ecrits: '2 × 5 h : un problème disciplinaire, puis un dossier (productions d’élèves, conception de séquence).', oral1: 'Leçon : plan détaillé, développement choisi par le jury, entretien.', oral2: 'Entretien de 35 min : parcours, puis deux mises en situation professionnelle.' },
+      0: { asideIntro: 'Les deux voies partagent l’essentiel.', ecrits: 'Les deux exigent rédaction et démonstration ; la voie master ajoute l’analyse de productions d’élèves.', oral1: 'Exercice et notion (bac+3) ou leçon (bac+5).', oral2: 'Entretien sur le métier dans les deux cas.' }
+    }[v];
+    return {
+      ...info,
+      p3: sel(3) ? 'true' : 'false', p5: sel(5) ? 'true' : 'false', p0: sel(0) ? 'true' : 'false',
+      border3: b(3), border5: b(5), border0: b(0), dot3: d(3), dot5: d(5), dot0: d(0),
+      pick3: () => this.setState({ v: 3 }), pick5: () => this.setState({ v: 5 }), pick0: () => this.setState({ v: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

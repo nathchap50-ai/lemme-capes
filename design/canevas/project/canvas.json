@@ -1,0 +1,265 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-05T17:30:00Z"
+  },
+  "title": "CAPES Maths — pistes de design",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 880,
+      "title": "A · Cahier — Aujourd'hui",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CahierSeance.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "A · Cahier — Séance et correction",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CahierConcours.dc.html": {
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "A · Cahier — Choix du concours",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CahierProgression.dc.html": {
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 820,
+      "title": "A · Cahier — Progression",
+      "expand": "fill"
+    },
+    "SentierAccueil.dc.html": {
+      "x": 0,
+      "y": 1240,
+      "w": 1280,
+      "h": 900,
+      "title": "B · Sentier — Aujourd'hui",
+      "expand": "fill"
+    },
+    "SentierFin.dc.html": {
+      "x": 1360,
+      "y": 1240,
+      "w": 1280,
+      "h": 820,
+      "title": "B · Sentier — Fin de séance",
+      "expand": "fill"
+    },
+    "AtelierAccueil.dc.html": {
+      "x": 0,
+      "y": 2560,
+      "w": 1280,
+      "h": 820,
+      "title": "C · Atelier — Aujourd'hui",
+      "expand": "fill"
+    },
+    "CarteAccueil.dc.html": {
+      "x": 0,
+      "y": 4000,
+      "w": 1280,
+      "h": 820,
+      "title": "D · Carte — Notions",
+      "expand": "fill"
+    },
+    "CahierChemin.dc.html": {
+      "x": 0,
+      "y": -1560,
+      "w": 1280,
+      "h": 940,
+      "title": "A+B · Cahier et chemin — Aujourd'hui",
+      "expand": "fill"
+    },
+    "CahierFin.dc.html": {
+      "x": 1360,
+      "y": -1560,
+      "w": 1280,
+      "h": 820,
+      "title": "A+B · Cahier et chemin — Fin de séance",
+      "expand": "fill"
+    },
+    "CheminSeance.dc.html": {
+      "x": 2720,
+      "y": -1560,
+      "w": 1280,
+      "h": 820,
+      "title": "A+B · Cahier et chemin — Séance",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CheminConcours.dc.html": {
+      "x": 4080,
+      "y": -1560,
+      "w": 1280,
+      "h": 820,
+      "title": "A+B · Cahier et chemin — Choix du concours",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CheminProgression.dc.html": {
+      "x": 5440,
+      "y": -1560,
+      "w": 1280,
+      "h": 960,
+      "title": "A+B · Cahier et chemin — Progression",
+      "expand": "fill"
+    },
+    "AnimTrace.dc.html": {
+      "x": 0,
+      "y": -3160,
+      "w": 1280,
+      "h": 940,
+      "title": "Animation 1 · Le tracé vivant (dans l'accueil)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AnimRoute.dc.html": {
+      "x": 1360,
+      "y": -3160,
+      "w": 1280,
+      "h": 860,
+      "title": "Animation 2 · La route sur la feuille (3D, onglet Mon chemin)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AnimPile.dc.html": {
+      "x": 2720,
+      "y": -3160,
+      "w": 1280,
+      "h": 860,
+      "title": "Animation 3 · La pile de feuilles (3D, onglet Mon chemin)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AnimFin.dc.html": {
+      "x": 4080,
+      "y": -3160,
+      "w": 1280,
+      "h": 860,
+      "title": "Animation 4 · Fin de séance animée",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "AnimTrace.dc.html",
+    "AnimRoute.dc.html",
+    "AnimPile.dc.html",
+    "AnimFin.dc.html",
+    "CahierChemin.dc.html",
+    "CahierFin.dc.html",
+    "CheminSeance.dc.html",
+    "CheminConcours.dc.html",
+    "CheminProgression.dc.html",
+    "Main.dc.html",
+    "CahierSeance.dc.html",
+    "CahierConcours.dc.html",
+    "CahierProgression.dc.html",
+    "SentierAccueil.dc.html",
+    "SentierFin.dc.html",
+    "AtelierAccueil.dc.html",
+    "CarteAccueil.dc.html"
+  ],
+  "notes": {
+    "tA": {
+      "x": 0,
+      "y": -280,
+      "text": "A · Cahier — calme, papier, encre rouge (recommandée)",
+      "kind": "title1",
+      "maxW": 5360
+    },
+    "tB": {
+      "x": 0,
+      "y": 960,
+      "text": "B · Sentier — le parcours comme un chemin",
+      "kind": "title1",
+      "maxW": 2640
+    },
+    "tC": {
+      "x": 0,
+      "y": 2280,
+      "text": "C · Atelier — outil de travail précis",
+      "kind": "title1",
+      "maxW": 1280
+    },
+    "tD": {
+      "x": 0,
+      "y": 3720,
+      "text": "D · Carte — les notions reliées",
+      "kind": "title1",
+      "maxW": 1280
+    },
+    "nA": {
+      "x": 5440,
+      "y": 0,
+      "w": 340,
+      "fill": "orange",
+      "text": "Cahier. Fond papier, titres en serif, rouge de correcteur. Une séance par jour, un tampon par semaine tenue. Pensée pour quelqu'un qui travaille sur papier : sobre, rassurant, jamais criard. Le côté jeu tient dans les tampons de la semaine et le carnet qui se remplit."
+    },
+    "nB": {
+      "x": 2720,
+      "y": 1240,
+      "w": 340,
+      "fill": "green",
+      "text": "Sentier. Le parcours jusqu'au concours est un chemin d'étapes à franchir, à la manière des applis de langues. Plus ludique et plus engageant au quotidien. Risque : paraître enfantin si on pousse trop loin (pas de mascotte, pas de points à collectionner)."
+    },
+    "nC": {
+      "x": 1360,
+      "y": 2560,
+      "w": 340,
+      "fill": "blue",
+      "text": "Atelier. Interface dense et nette, façon outil pro (agenda, matrice de compétences). Idéale pour quelqu'un d'organisé qui veut tout voir. Moins chaleureuse, demande plus d'effort au premier contact."
+    },
+    "nD": {
+      "x": 1360,
+      "y": 4000,
+      "w": 340,
+      "fill": "purple",
+      "text": "Carte. L'esprit Obsidian : les notions forment une carte, la séance du jour s'y allume. Très parlante pour approfondir. Mieux comme vue secondaire (Cours et notions) que comme accueil, pour garder la simplicité."
+    },
+    "tE": {
+      "x": 0,
+      "y": -1840,
+      "text": "A+B · Le cahier, avec le chemin",
+      "kind": "title1",
+      "maxW": 6720
+    },
+    "nE": {
+      "x": 6800,
+      "y": -1560,
+      "w": 360,
+      "fill": "orange",
+      "text": "Version mixte, révisée. L'univers du Cahier (papier, serif, encre bleu nuit, rouge de correcteur) avec le chemin de B : une frise jusqu'au concours, et le chemin de l'étape en colonne, net et aligné (fait = point plein, aujourd'hui = point cerclé, à venir = cercle au crayon). Plus de tampons : la régularité se lit dans une grille de petits carreaux qui se remplissent, une case par séance. Le même vocabulaire de points sert partout : étapes de la séance, mise en route, progression par domaine."
+    },
+    "tF": {
+      "x": 0,
+      "y": -3440,
+      "text": "Animer le chemin — propositions",
+      "kind": "title1",
+      "maxW": 5360
+    },
+    "nF": {
+      "x": 5440,
+      "y": -3160,
+      "w": 380,
+      "fill": "orange",
+      "text": "Animer le chemin. Appuyez sur Lecture (le triangle) de chaque écran pour voir l'animation ; « Revoir l'animation » la relance.\n\n1 · Le tracé vivant : dans l'accueil. L'encre trace le chemin de l'étape point par point, la frise se remplit jusqu'à « tu es ici », le point du jour respire.\n2 · La route sur la feuille : un onglet « Mon chemin » en 3D. La carte s'encre à plat, puis bascule en perspective ; les panneaux se dressent, le repère du jour flotte, le drapeau des écrits attend au loin.\n3 · La pile de feuilles : un escalier de piles de copies, une feuille par séance. Les marches montent une à une jusqu'au drapeau.\n4 · Fin de séance : le point du jour se remplit d'encre, la coche se trace, la case de la semaine se colore.\n\nToutes respectent le réglage « réduire les animations » du système."
+    }
+  },
+  "designSystems": []
+}

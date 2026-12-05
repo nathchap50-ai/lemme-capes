@@ -1,0 +1,177 @@
+/**
+ * Contenus livrés avec l'app (dossier `contenus/` à la racine du dépôt).
+ * Le format des fichiers source est décrit dans `contenus/README.md` ;
+ * le chargement et la validation sont dans `src/lib/contenus/`.
+ */
+import type { Difficulte, Domaine, Geste, Jour, Provenance } from './base';
+
+export type IdProfil = string; // ex. 'capes-ext-bac5-2027'
+
+export interface Epreuve {
+  id: string;
+  nom: string;
+  type: 'ecrit' | 'oral';
+  dureeMinutes: number;
+  preparationMinutes?: number;
+  coefficient: number;
+  description: string;
+  date?: Jour;
+}
+
+/** Un concours préparé : dates, épreuves, périmètre. Une session = un fichier `contenus/profils/<id>.yaml`. */
+export interface ProfilEpreuves {
+  id: IdProfil;
+  nom: string;
+  nomCourt: string;
+  voie: 'bac3' | 'bac5' | 'troisieme';
+  session: number;
+  dateEcrits: Jour;
+  dateFinEcrits: Jour;
+  epreuves: Epreuve[];
+  /** Périmètres de programme couverts (filtre sur `Notion.programmes`). */
+  programmes: string[];
+  /** Types d'activités propres à ce profil (en plus des activités communes). */
+  activitesPropres: TypeActivite[];
+  /** Poids relatifs des domaines pour la planification (1 par défaut). */
+  poidsDomaines: Partial<Record<Domaine, number>>;
+  sources: { titre: string; url: string }[];
+}
+
+/** Une étape du chemin : un groupe cohérent de notions travaillées ensemble (ex. « Dérivation »). */
+export interface EtapeParcours {
+  id: string;
+  titre: string;
+  domaine: Domaine;
+  notions: string[];
+}
+
+/** L'ordre des étapes pour un profil. Fichier `contenus/parcours/<idProfil>.yaml`. */
+export interface Parcours {
+  profil: IdProfil;
+  etapes: EtapeParcours[];
+}
+
+export interface Notion extends Provenance {
+  id: string;
+  titre: string;
+  domaine: Domaine;
+  programmes: string[];
+  profils: IdProfil[];
+  prerequis: string[];
+  ouvreSur: string[];
+  voirAussi: string[];
+  /** Fiche de cours, en Markdown avec formules `$…$` et liens `[[id]]`. */
+  corps: string;
+  chemin: string;
+}
+
+export type TypeActivite =
+  | 'flashcard'
+  | 'qcm'
+  | 'calcul'
+  | 'vrai-faux'
+  | 'contre-exemple'
+  | 'critique'
+  | 'demonstration'
+  | 'annale-question'
+  | 'oral-lecon'
+  | 'oral-exercice'
+  | 'entretien'
+  | 'analyse-production';
+
+export const LIBELLES_ACTIVITES: Record<TypeActivite, string> = {
+  flashcard: 'Flashcard',
+  qcm: 'QCM',
+  calcul: 'Calcul',
+  'vrai-faux': 'Vrai ou faux, à justifier',
+  'contre-exemple': 'Contre-exemple à trouver',
+  critique: 'Raisonnement à critiquer',
+  demonstration: 'Démonstration à rédiger',
+  'annale-question': "Question d'annale",
+  'oral-lecon': 'Leçon',
+  'oral-exercice': 'Exercice et notion (oral)',
+  entretien: 'Entretien',
+  'analyse-production': "Analyse de production d'élève"
+};
+
+interface ActiviteCommune extends Provenance {
+  id: string;
+  notions: string[];
+  geste: Geste;
+  difficulte: Difficulte;
+  dureeMinutes: number;
+  /** Profils concernés ; vide = tous. */
+  profils: IdProfil[];
+  /** Confusions que cette activité met à l'épreuve (ids de `Confusion`). */
+  confusions: string[];
+  chemin: string;
+}
+
+/** Une carte de révision. Plusieurs cartes par fichier `contenus/cartes/<domaine>/<notion>.md`. */
+export interface Carte extends ActiviteCommune {
+  type: 'flashcard';
+  recto: string;
+  verso: string;
+}
+
+export interface ChoixQcm {
+  texte: string;
+  correct: boolean;
+  explication: string;
+}
+
+export interface Qcm extends ActiviteCommune {
+  type: 'qcm';
+  question: string;
+  choix: ChoixQcm[];
+}
+
+/**
+ * Exercice à réponse rédigée ou courte : calcul, vrai/faux, contre-exemple, critique, démonstration,
+ * analyse de production. Fichier `contenus/exercices/<domaine>/<id>.md`.
+ */
+export interface Exercice extends ActiviteCommune {
+  type: Exclude<TypeActivite, 'flashcard' | 'qcm'>;
+  titre: string;
+  enonce: string;
+  /** Indices gradués, du plus léger au plus fort. */
+  indices: string[];
+  /** L'étape où les candidats butent le plus souvent (« étape fragile »). */
+  etapeCle?: string;
+  corrige: string;
+  bareme?: string;
+  erreursFrequentes?: string;
+  /** Vrai/faux : la bonne réponse. */
+  reponseVraiFaux?: boolean;
+  /** Calcul : réponse attendue (expression LaTeX) pour vérification. */
+  reponseAttendue?: string;
+  /** Critique : numéro (à partir de 1) de la ligne fautive du raisonnement. */
+  ligneFautive?: number;
+  /** Critique : lignes du raisonnement à examiner. */
+  raisonnement?: string[];
+}
+
+export type Activite = Carte | Qcm | Exercice;
+
+/** Une confusion classique, réutilisable comme étiquette dans le carnet d'erreurs. */
+export interface Confusion {
+  id: string;
+  libelle: string;
+  notions: string[];
+  explication?: string;
+}
+
+/** L'ensemble des contenus chargés et indexés. */
+export interface BaseContenus {
+  profils: Map<IdProfil, ProfilEpreuves>;
+  parcours: Map<IdProfil, Parcours>;
+  notions: Map<string, Notion>;
+  activites: Map<string, Activite>;
+  confusions: Map<string, Confusion>;
+  /** notion → activités qui la mobilisent */
+  activitesParNotion: Map<string, string[]>;
+  /** notion → notions qui la citent (rétroliens) */
+  retroliens: Map<string, string[]>;
+  /** Problèmes détectés au chargement (liens cassés, champs manquants). */
+  avertissements: string[];
+}

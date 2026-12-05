@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cahier — Séance et correction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600&amp;family=Kalam:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA}
+a{color:#1D2B3A}a:hover{color:#B4361F}
+button{font:inherit;cursor:pointer}
+.lined{background-color:#FFFEFA;background-image:linear-gradient(transparent 31px,#C9D6E8 32px);background-size:100% 32px}
+</style>
+</helmet>
+<div style="min-height:820px;font-family:'Source Sans 3',system-ui,sans-serif;color:#1D2B3A;font-size:15px;line-height:1.45;display:flex;flex-direction:column">
+
+  <header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px clamp(20px,4vw,48px);border-bottom:1px solid #D9D2C1;background:#EFEADC">
+    <a href="Main.dc.html" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;min-height:44px">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>Aujourd'hui</a>
+    <div style="flex:1 1 300px;display:flex;align-items:center;gap:12px">
+      <span style="font-size:14px;color:#5B6470;white-space:nowrap">Étape 2 sur 3</span>
+      <div role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3" aria-label="Avancement de la séance" style="flex:1;height:6px;background:#DDD5C3;border-radius:3px;display:flex;gap:3px">
+        <span style="flex:1;background:#1D2B3A;border-radius:3px"></span><span style="flex:1;background:#1D2B3A;border-radius:3px"></span><span style="flex:1"></span>
+      </div>
+    </div>
+    <span style="font-family:Newsreader,serif;font-size:18px">14 min</span>
+  </header>
+
+  <div style="flex:1;display:flex;flex-wrap:wrap;gap:32px;padding:28px clamp(20px,4vw,48px);box-sizing:border-box">
+
+    <section aria-labelledby="enonce" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5B6470">Vrai ou faux, à justifier</p>
+      <h1 id="enonce" style="margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px;line-height:1.35">Soit <em>f</em> une fonction dérivable sur ℝ et <em>a</em> un réel. Si <em>f′(a)</em> = 0, alors <em>f</em> admet un extremum local en <em>a</em>.</h1>
+
+      <figure style="margin:0;border:1px solid #D9D2C1;border-radius:12px;overflow:hidden;background:#FFFEFA">
+        <div class="lined" style="padding:14px 28px 18px 64px;font-family:Kalam,cursive;font-size:21px;line-height:32px;color:#1E3A78;position:relative">
+          <div>Faux.</div>
+          <div>Contre-exemple : f(x) = x³ ; f′(x) = 3x², donc f′(0) = 0.</div>
+          <div><span style="background:#F7D9A8;border-radius:3px;padding:0 3px">Or f′(x) ≥ 0, donc f est croissante,</span><span style="font-family:'Source Sans 3',sans-serif;font-size:12px;font-weight:700;color:#FFFDF8;background:#B4361F;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;margin-left:6px;vertical-align:middle">1</span></div>
+          <div>donc f n'a pas d'extremum en 0.</div>
+        </div>
+        <figcaption style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid #E6E0D0;font-size:13px;color:#5B6470;background:#FBF8F0">
+          <span>Photo 1 sur 1 · envoyée à l'assistant à 18 h 42</span>
+          <span style="display:flex;gap:6px">
+            <button type="button" style="border:1px solid #C9C0AC;background:#FFFDF8;border-radius:8px;padding:8px 12px;min-height:40px;display:inline-flex;gap:6px;align-items:center"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h3l2-2h4l2 2h3v10H3z"/><circle cx="10" cy="11" r="3"/></svg>Ajouter une photo</button>
+            <button type="button" style="border:1px solid #C9C0AC;background:#FFFDF8;border-radius:8px;padding:8px 12px;min-height:40px">Rédiger au clavier</button>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div style="background:#FFFDF8;border:1px solid #D9D2C1;border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span style="flex:1 1 260px">Ligne 2, je lis <strong style="font-family:Newsreader,serif">f′(x) = 3x²</strong>. Est-ce bien ce que tu as écrit ?</span>
+        <button type="button" style="border:1px solid #C9C0AC;background:#F6F3EA;border-radius:8px;padding:8px 14px;min-height:40px">Oui</button>
+        <button type="button" style="border:1px solid #C9C0AC;background:#F6F3EA;border-radius:8px;padding:8px 14px;min-height:40px">Non, je précise</button>
+      </div>
+    </section>
+
+    <aside aria-labelledby="retour" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div style="background:#FFFDF8;border:1px solid #D9D2C1;border-radius:14px;padding:22px">
+        <h2 id="retour" style="margin:0 0 6px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px">Bonne réponse, une étape à consolider</h2>
+        <p style="margin:0;color:#3C4654">Le contre-exemple est le bon. Le passage <strong style="color:#B4361F">1</strong> ne suffit pas encore à conclure.</p>
+        <p style="margin:14px 0 0;font-size:13px;color:#5B6470">Une démarche différente du corrigé peut être valide : la correction juge ton raisonnement, pas sa ressemblance.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <p style="margin:0;font-size:14px;color:#5B6470">De quoi as-tu besoin ?</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" onClick="{{ showHint }}" style="border:1px solid {{ b1 }};background:{{ bg1 }};border-radius:999px;padding:9px 16px;min-height:44px">Un petit indice</button>
+          <button type="button" onClick="{{ showStep }}" style="border:1px solid {{ b2 }};background:{{ bg2 }};border-radius:999px;padding:9px 16px;min-height:44px">L'étape fragile</button>
+          <button type="button" onClick="{{ showFull }}" style="border:1px solid {{ b3 }};background:{{ bg3 }};border-radius:999px;padding:9px 16px;min-height:44px">Le corrigé complet</button>
+        </div>
+      </div>
+
+      <sc-if value="{{ lvlHint }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFDF8;border:1px solid #D9D2C1;border-radius:12px;padding:16px">
+          <p style="margin:0 0 8px"><span style="font-size:12px;font-weight:600;color:#5B6470;border:1px solid #C9C0AC;border-radius:4px;padding:2px 6px">Commentaire de l'IA</span></p>
+          Une fonction constante est-elle croissante ? Admet-elle un extremum ?
+        </div>
+      </sc-if>
+      <sc-if value="{{ lvlStep }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFDF8;border:1px solid #D9D2C1;border-radius:12px;padding:16px">
+          <p style="margin:0 0 8px"><span style="font-size:12px;font-weight:600;color:#5B6470;border:1px solid #C9C0AC;border-radius:4px;padding:2px 6px">Commentaire de l'IA</span></p>
+          <p style="margin:0"><strong style="color:#B4361F">Passage 1.</strong> « Croissante » ne suffit pas : une fonction constante est croissante et atteint un extremum en chaque point. Il faut la <em>stricte</em> croissance, ou comparer directement : <span style="font-family:Newsreader,serif">x³ &lt; 0 = f(0) &lt; y³</span> pour <span style="font-family:Newsreader,serif">x &lt; 0 &lt; y</span>.</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ lvlFull }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFDF8;border:1px solid #D9D2C1;border-radius:12px;padding:16px">
+          <p style="margin:0 0 8px"><span style="font-size:12px;font-weight:600;color:#2F5E3F;border:1px solid #9CBFA6;border-radius:4px;padding:2px 6px">Corrigé pédagogique relu</span></p>
+          <p style="margin:0">Faux. Avec <span style="font-family:Newsreader,serif">f(x) = x³</span> : <span style="font-family:Newsreader,serif">f′(0) = 0</span>, et pour tout <span style="font-family:Newsreader,serif">x &lt; 0 &lt; y</span>, <span style="font-family:Newsreader,serif">f(x) &lt; f(0) &lt; f(y)</span>. Tout voisinage de 0 contient des valeurs plus petites et plus grandes que <span style="font-family:Newsreader,serif">f(0)</span> : pas d'extremum local en 0.</p>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
+        <a href="Main.dc.html" style="background:#1D2B3A;color:#FFFDF8;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:600;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Étape suivante</a>
+        <button type="button" style="border:1px solid #C9C0AC;background:transparent;border-radius:10px;padding:11px 16px;min-height:44px">Garder dans le carnet d'erreurs</button>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { lvl: 2 }; }
+  renderVals() {
+    const l = this.state.lvl;
+    const on = (n) => l === n;
+    return {
+      lvlHint: on(1), lvlStep: on(2), lvlFull: on(3),
+      b1: on(1) ? '#1D2B3A' : '#C9C0AC', bg1: on(1) ? '#EFEADC' : '#FFFDF8',
+      b2: on(2) ? '#1D2B3A' : '#C9C0AC', bg2: on(2) ? '#EFEADC' : '#FFFDF8',
+      b3: on(3) ? '#1D2B3A' : '#C9C0AC', bg3: on(3) ? '#EFEADC' : '#FFFDF8',
+      showHint: () => this.setState({ lvl: 1 }),
+      showStep: () => this.setState({ lvl: 2 }),
+      showFull: () => this.setState({ lvl: 3 })
+    };
+  }
+}
+</script>
+</body>
+</html>

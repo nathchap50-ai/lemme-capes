@@ -1,0 +1,53 @@
+# Profil d'épreuves : CAPES externe de mathématiques, voie bac+5 (master), session 2027.
+# Sources : calendrier officiel et arrêté du 25 janvier 2021 modifié. À revérifier sur les textes.
+id: capes-ext-bac5-2027
+nom: CAPES externe de mathématiques — voie master (bac+5)
+nom_court: CAPES bac+5
+voie: bac5
+session: 2027
+date_ecrits: 2027-03-16
+date_fin_ecrits: 2027-03-17
+epreuves:
+  - id: ecrit-disciplinaire
+    nom: Épreuve écrite disciplinaire
+    type: ecrit
+    duree_minutes: 300
+    coefficient: 2
+    date: 2027-03-16
+    description: Un ou plusieurs problèmes sur le programme spécifique du concours.
+  - id: ecrit-applique
+    nom: Épreuve écrite disciplinaire appliquée
+    type: ecrit
+    duree_minutes: 300
+    coefficient: 2
+    date: 2027-03-17
+    description: Étude d'un dossier (productions d'élèves, extraits de programmes, conception de séquence).
+  - id: lecon
+    nom: Leçon
+    type: oral
+    duree_minutes: 60
+    preparation_minutes: 150
+    coefficient: 5
+    description: Plan détaillé sur un sujet tiré au sort, développement choisi par le jury, puis entretien.
+  - id: entretien
+    nom: Entretien
+    type: oral
+    duree_minutes: 35
+    coefficient: 3
+    description: Motivation (15 min), puis deux mises en situation professionnelle (20 min).
+programmes: [specifique-bac5, lycee, college]
+activites_propres: [analyse-production, oral-lecon, entretien]
+poids_domaines:
+  analyse: 1.2
+  algebre-lineaire: 1
+  probabilites-statistiques: 1
+  arithmetique-algebre: 0.8
+  nombres-ensembles: 0.6
+  geometrie: 0.8
+  algorithmique: 0.5
+  didactique: 1
+sources:
+  - titre: Calendrier officiel de la session 2027
+    url: https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-d-enseignants-du-second-degre-de-la-session-2027-1562
+  - titre: Programme du concours (PDF)
+    url: https://www.devenirenseignant.gouv.fr/media/20635/download

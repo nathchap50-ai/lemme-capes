@@ -1,0 +1,51 @@
+# Profil d'épreuves : CAPES externe de mathématiques, voie licence (bac+3), session 2027.
+# Sources : calendrier officiel et arrêté du 17 avril 2025. À revérifier sur les textes.
+id: capes-ext-bac3-2027
+nom: CAPES externe de mathématiques — voie licence (bac+3)
+nom_court: CAPES bac+3
+voie: bac3
+session: 2027
+date_ecrits: 2027-03-16
+date_fin_ecrits: 2027-03-17
+epreuves:
+  - id: ecrit-1
+    nom: Première épreuve écrite
+    type: ecrit
+    duree_minutes: 240
+    coefficient: 3
+    date: 2027-03-16
+    description: Exercices et problèmes (connaissances, raisonnement, démonstration, rédaction).
+  - id: ecrit-2
+    nom: Seconde épreuve écrite
+    type: ecrit
+    duree_minutes: 240
+    coefficient: 2
+    date: 2027-03-17
+    description: Documents à analyser, critiquer ou compléter, puis exercices.
+  - id: oral-exercice
+    nom: Exercice et notion
+    type: oral
+    duree_minutes: 60
+    preparation_minutes: 150
+    coefficient: 5
+    description: Un exercice choisi parmi deux, puis présentation de la notion mise en jeu (20 min d'exposé, 40 min d'échange).
+  - id: entretien
+    nom: Entretien
+    type: oral
+    duree_minutes: 35
+    coefficient: 3
+    description: Parcours et motivation, métier, valeurs de la République, mise en situation.
+programmes: [licence, lycee]
+activites_propres: [oral-exercice, entretien]
+poids_domaines:
+  analyse: 1.2
+  algebre-lineaire: 1.1
+  probabilites-statistiques: 1
+  arithmetique-algebre: 1
+  nombres-ensembles: 0.7
+  geometrie: 0.7
+  algorithmique: 0.5
+  didactique: 0.3
+sources:
+  - titre: Calendrier officiel de la session 2027
+    url: https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-d-enseignants-du-second-degre-de-la-session-2027-1562

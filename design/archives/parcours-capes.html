@@ -1,0 +1,63 @@
+<div id="capes-demo" lang="fr" aria-label="Exemple de parcours CAPES sur ordinateur">
+<style>
+#capes-demo{color-scheme:light dark;--paper:light-dark(#faf8f2,#222723);--ink:light-dark(#193529,#e3ede5);--line:light-dark(#ccd6cc,#46554d);--tint:light-dark(#e6eee6,#2a3930);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;font:15px/1.45 system-ui;overflow:hidden}
+#capes-demo header,#capes-demo main{padding:18px clamp(16px,4vw,36px)}
+#capes-demo header{background:var(--tint);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#capes-demo header strong,#capes-demo h2{font-family:Georgia,serif}
+#capes-demo header strong{font-size:22px}
+#capes-demo h2{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:5px 0 14px}
+#capes-demo h3{font-size:17px;margin:2px 0 8px}
+#capes-demo p{margin:6px 0}#capes-demo small{font-size:13px}
+#capes-demo main{display:grid;grid-template-columns:1.35fr 1fr;gap:26px}
+#capes-demo aside{border-left:1px solid var(--line);padding-left:22px}
+#capes-demo select,#capes-demo button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--paper);color:var(--ink)}
+#capes-demo button{background:var(--ink);color:var(--paper);margin-top:8px}
+#capes-demo ul{padding-left:21px;margin:13px 0}#capes-demo li{margin:5px 0}
+#capes-demo summary{padding:10px 0;font-weight:600}
+#capes-demo details{border-bottom:1px solid var(--line)}
+#capes-demo blockquote{border-left:3px solid var(--line);margin:12px 0;padding:0 12px}
+@media(max-width:560px){#capes-demo main{grid-template-columns:1fr;gap:18px}#capes-demo aside{padding:15px 0 0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<header><strong>Mon CAPES</strong><span>Mathématiques · Écrits les 16 et 17 mars</span></header>
+<main><section>
+<small>Lundi 18 janvier 2027 · Semaine 1 sur 8</small>
+<h2>Dérivée et extremum</h2>
+<label>Ma séance <select aria-label="Durée de ma séance"><option value="25">25 minutes</option><option value="10">10 minutes</option></select></label>
+<div aria-live="polite"><ul data-tasks><li>5 min · Rappeler les conditions d’un extremum</li><li>15 min · Justifier un vrai/faux sur papier</li><li>5 min · Reprendre la correction</li></ul><p data-adjust></p></div>
+<button type="button">Commencer la séance</button>
+<div data-exercise hidden><blockquote>Une fonction dérivable vérifie f′(0) = 0. A-t-elle forcément un extremum en 0 ? Justifie ta réponse.</blockquote><details><summary>Voir un indice</summary><p>Observe la fonction cube de part et d’autre de zéro.</p></details></div>
+</section><aside><h3>Mon parcours</h3>
+<details open><summary>Cette semaine</summary><p>Lun · Dérivation et extrema<br>Mar · Probabilités conditionnelles<br>Mer · Reprise des erreurs<br>Jeu · Algèbre linéaire<br>Ven · Extrait d’annale</p><small>Samedi et dimanche libres</small></details>
+<details><summary>Jusqu’aux écrits</summary><p>18 janv. – 12 févr. · Parcourir les notions<br>15 – 26 févr. · Croiser les chapitres<br>1ᵉʳ – 12 mars · Annales et reprises<br>15 mars · Marge avant les écrits</p></details>
+<details><summary>Carnet d’erreurs</summary><p>Les erreurs confirmées pendant tes séances apparaîtront ici avec ta réponse et un exercice pour les retravailler.</p></details>
+</aside></main></div>
+<script>
+(() => {
+ const root = document.getElementById('capes-demo');
+ const select = root.querySelector('select');
+ const tasks = root.querySelector('[data-tasks]');
+ const adjust = root.querySelector('[data-adjust]');
+ const button = root.querySelector('button');
+ const exercise = root.querySelector('[data-exercise]');
+ const longTasks = tasks.innerHTML;
+ function render(value) {
+   const short = value === '10';
+   select.value = short ? '10' : '25';
+   tasks.innerHTML = short ? '<li>2 min · Rappeler les conditions d’un extremum</li><li>8 min · Chercher un contre-exemple</li>' : longTasks;
+   adjust.textContent = short ? 'La rédaction longue passe à mercredi, pendant la reprise.' : '';
+ }
+ render(window.openai?.widgetState?.modelContent?.minutes);
+ window.addEventListener('openai:set_globals', event => {
+   const state = event.detail?.globals?.widgetState;
+   if (state) render(state.modelContent?.minutes);
+ });
+ select.addEventListener('change', () => {
+   render(select.value);
+   window.openai?.setWidgetState?.({modelContent:{minutes:select.value}})?.catch(()=>{});
+ });
+ button.addEventListener('click', () => {
+   exercise.hidden = !exercise.hidden;
+   button.textContent = exercise.hidden ? 'Commencer la séance' : 'Revenir au programme';
+ });
+})();
+</script>

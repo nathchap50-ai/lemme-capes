@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Animation 3 — La pile de feuilles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EA}
+a{color:#1D2B3A;text-decoration:none}a:hover{color:#B4361F}
+button{font:inherit;cursor:pointer;color:inherit}
+.sheet{animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rise{from{transform:translateZ(0);opacity:0}}
+.drop{animation:drop .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes drop{from{transform:translateY(-70px);opacity:0}}
+.bob{animation:bob 2.4s ease-in-out infinite 3.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.turn{animation:turn 18s ease-in-out infinite alternate 3s}
+@keyframes turn{from{transform:rotateZ(0deg)}to{transform:rotateZ(8deg)}}
+.fade{animation:fade .6s ease-out both}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="min-height:860px;display:flex;flex-wrap:wrap;font-family:'Source Sans 3',system-ui,sans-serif;color:#1D2B3A;font-size:15px;line-height:1.45">
+  <nav aria-label="Navigation principale" style="flex:1 1 232px;max-width:260px;background:#EFEADC;border-right:1px solid #D9D2C1;padding:28px 18px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+    <div style="font-family:Newsreader,Georgia,serif;font-size:28px;font-weight:600;padding:0 10px 22px">Lemme<span style="color:#B4361F">.</span></div>
+    <a href="#" aria-current="page" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;background:#F6F3EA;font-weight:600;border:1px solid #D9D2C1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 17c0-4 4-4 6-7s1-6 6-7"/><circle cx="4" cy="17" r="1.6"/><circle cx="16" cy="3" r="1.6"/></svg>Mon chemin</a>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg>Entraînement libre</a>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M8 11h5M8 14h5"/></svg>Sujets du CAPES</a>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4 10a6 6 0 0 0 12 0M10 16v2"/></svg>Préparer l'oral</a>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4h5a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H3zM17 4h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z"/></svg>Cours et notions</a>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 3l4 4-9 9H4v-4z"/></svg>Carnet d'erreurs<span style="margin-left:auto;font-size:13px;font-weight:700;color:#B4361F">2</span></a>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 17h14M6 14V9M10 14V5M14 14v-3"/></svg>Progression</a>
+    <div style="margin-top:auto;padding:14px 10px 0;border-top:1px solid #D9D2C1;font-size:13px;color:#5B6470;display:flex;flex-direction:column;gap:6px">
+      <span><strong style="color:#1D2B3A">CAPES externe · bac+3</strong><br>Écrits les 16 et 17 mars 2027</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#2F7A4F" aria-hidden="true"></span>Assistant : ChatGPT connecté</span>
+    </div>
+  </nav>
+  <main style="flex:999 1 560px;min-width:0;padding:30px clamp(20px,4vw,52px);box-sizing:border-box;display:flex;flex-direction:column;gap:18px;background:#F6F3EA">
+    <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div>
+        <p style="margin:0;font-size:14px;color:#5B6470;text-transform:uppercase;letter-spacing:.08em">Mon chemin</p>
+        <h1 style="margin:4px 0 0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:38px;line-height:1.1">Chaque séance, une feuille de plus</h1>
+      </div>
+      <button type="button" onClick="{{ replay }}" style="background:transparent;border:1px solid #C9C0AC;border-radius:10px;padding:9px 14px;min-height:44px">Revoir l'animation</button>
+    </header>
+    <section aria-label="Vue en relief : neuf étapes en escalier, faites de piles de feuilles de plus en plus hautes. Deux étapes faites, l'étape 3 en cours, le drapeau des écrits au sommet." style="position:relative;height:620px;border-radius:16px;overflow:hidden;background:#E4DCCB;border:1px solid #D9D2C1">
+      <sc-if value="{{ run }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:calc(50% - 450px);top:250px;width:900px;height:300px;transform-origin:450px 150px;transform:perspective(1500px) rotateX(56deg) rotateZ(-32deg);transform-style:preserve-3d">
+          <div class="turn" style="position:absolute;inset:0;transform-origin:450px 150px;transform-style:preserve-3d">
+            <div style="position:absolute;left:-40px;top:20px;width:980px;height:260px;border-radius:12px;background-color:#FBF8F0;background-image:linear-gradient(#E6DFCE 1px,transparent 1px),linear-gradient(90deg,#E6DFCE 1px,transparent 1px);background-size:30px 30px;box-shadow:0 20px 50px rgba(60,50,30,.18)"></div>
+            <sc-for list="{{ steps }}" as="st" hint-placeholder-count="9">
+              <sc-for list="{{ st.sheets }}" as="sh" hint-placeholder-count="4">
+                <div class="sheet" style="position:absolute;left:{{ sh.x }}px;top:70px;width:96px;height:160px;box-sizing:border-box;transform:translateZ({{ sh.z }}px);background:{{ sh.bg }};border:1px {{ sh.bs }} {{ sh.bc }};animation-delay:{{ sh.d }}s"></div>
+              </sc-for>
+              <div class="sheet" style="position:absolute;left:{{ st.x }}px;top:70px;width:96px;height:160px;box-sizing:border-box;transform:translateZ({{ st.top }}px);display:flex;align-items:center;justify-content:center;font-family:Newsreader,Georgia,serif;font-size:54px;font-weight:600;color:{{ st.numColor }};animation-delay:{{ st.d }}s">{{ st.n }}</div>
+            </sc-for>
+            <div style="position:absolute;left:{{ todayX }}px;top:150px;width:0;height:0;transform:translateZ({{ todayTop }}px) rotateZ(32deg) rotateX(-56deg);transform-style:preserve-3d">
+              <div class="drop" style="position:absolute;bottom:0;left:-110px;width:220px;display:flex;flex-direction:column;align-items:center;animation-delay:2.1s">
+                <div class="bob" style="display:flex;flex-direction:column;align-items:center">
+                  <div style="background:#FFFDF8;border:1px solid #CFC6B2;border-radius:8px;padding:6px 12px;text-align:center;box-shadow:0 2px 0 #CFC6B2;margin-bottom:8px"><div style="font-family:Newsreader,Georgia,serif;font-size:19px">Aujourd'hui · Extremum</div><div style="font-size:12px;color:#5B6470">étape 3 · Dérivation, 3 sur 6</div></div>
+                  <div style="width:44px;height:44px;border-radius:50%;background:#1D2B3A;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #FFFDF8"><div style="width:15px;height:15px;border-radius:50%;background:#B4361F"></div></div>
+                  <div style="width:3px;height:34px;background:#1D2B3A"></div>
+                </div>
+              </div>
+            </div>
+            <div style="position:absolute;left:{{ flagX }}px;top:150px;width:0;height:0;transform:translateZ({{ flagTop }}px) rotateZ(32deg) rotateX(-56deg);transform-style:preserve-3d">
+              <div class="drop" style="position:absolute;bottom:0;left:-90px;width:180px;display:flex;flex-direction:column;align-items:center;animation-delay:2.4s">
+                <div style="background:#FFFDF8;border:1px solid #CFC6B2;border-radius:8px;padding:5px 10px;text-align:center;margin-bottom:6px"><div style="font-family:Newsreader,Georgia,serif;font-size:17px">Écrits</div><div style="font-size:12px;color:#5B6470">16 et 17 mars</div></div>
+                <svg width="60" height="90" viewBox="0 0 60 90" aria-hidden="true"><rect x="27" y="0" width="4" height="90" fill="#1D2B3A"/><path d="M31 3h26l-8 12 8 12H31z" fill="#B4361F"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+      <div class="fade" style="position:absolute;left:20px;top:20px;max-width:300px;background:#FFFDF8;border:1px solid #D9D2C1;border-radius:12px;padding:14px 16px;font-size:14px;color:#3C4654;animation-delay:2.6s">
+        <p style="margin:0 0 4px;font-family:Newsreader,Georgia,serif;font-size:19px;color:#1D2B3A">L'ascension</p>
+        Chaque séance tenue ajoute une feuille à la pile de son étape. Les marches pleines sont derrière toi ; les marches en pointillé t'attendent.
+      </div>
+      <div class="fade" style="position:absolute;right:20px;bottom:20px;animation-delay:2.8s">
+        <a href="AnimTrace.dc.html" style="background:#1D2B3A;color:#FFFDF8;font-weight:600;border-radius:10px;padding:12px 22px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Ajouter la feuille du jour · 35 min</a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { run: true }; }
+  renderVals() {
+    const GAP = 6, today = 2;
+    const steps = [];
+    for (let i = 0; i < 9; i++) {
+      const n = 2 + 2 * i;
+      const done = i < today, cur = i === today;
+      const sheets = [];
+      for (let k = 1; k <= n; k++) {
+        sheets.push({
+          x: i * 100, z: k * GAP,
+          bg: done || cur ? '#FFFDF8' : 'rgba(255,253,248,.55)',
+          bs: done || cur ? 'solid' : 'dashed',
+          bc: done ? '#1D2B3A' : (cur ? (k === n ? '#B4361F' : '#1D2B3A') : '#B8AF9B'),
+          d: (0.2 + i * 0.13 + k * 0.012).toFixed(3)
+        });
+      }
+      steps.push({
+        sheets, x: i * 100, top: n * GAP + 1, n: String(i + 1),
+        numColor: done ? '#1D2B3A' : (cur ? '#B4361F' : '#A39A86'),
+        d: (0.25 + i * 0.13 + n * 0.012).toFixed(3)
+      });
+    }
+    return {
+      steps,
+      todayX: today * 100 + 48, todayTop: (2 + 2 * today) * GAP + 2,
+      flagX: 8 * 100 + 48, flagTop: (2 + 2 * 8) * GAP + 2,
+      run: this.state.run,
+      replay: () => { this.setState({ run: false }); setTimeout(() => this.setState({ run: true }), 40); }
+    };
+  }
+}
+</script>
+</body>
+</html>

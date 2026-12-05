@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+
+# Documents officiels téléchargés : gardés en local, jamais publiés (droits non vérifiés)
+/sources-officielles/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/

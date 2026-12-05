@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte — Notions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#10161F}
+a{color:#E8EDF3;text-decoration:none}a:hover{color:#F2B263}
+button{font:inherit;cursor:pointer;color:inherit}
+</style>
+</helmet>
+<div style="min-height:820px;display:flex;flex-wrap:wrap;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#E8EDF3;font-size:14px;line-height:1.5;background:#10161F">
+
+  <nav aria-label="Navigation principale" style="flex:1 1 200px;max-width:220px;padding:24px 14px;box-sizing:border-box;border-right:1px solid #2A3646;display:flex;flex-direction:column;gap:2px">
+    <div style="font-family:Spectral,serif;font-size:24px;font-weight:600;padding:0 10px 18px">Lemme</div>
+    <a href="#" style="padding:9px 10px;border-radius:8px">Aujourd'hui</a>
+    <a href="#" style="padding:9px 10px;border-radius:8px">Entraînement libre</a>
+    <a href="#" style="padding:9px 10px;border-radius:8px">Sujets du CAPES</a>
+    <a href="#" style="padding:9px 10px;border-radius:8px">Oral</a>
+    <a href="#" aria-current="page" style="padding:9px 10px;border-radius:8px;background:#18212D;border:1px solid #2A3646;font-weight:600">Cours et notions</a>
+    <a href="#" style="padding:9px 10px;border-radius:8px">Carnet d'erreurs</a>
+    <a href="#" style="padding:9px 10px;border-radius:8px">Progression</a>
+  </nav>
+
+  <main style="flex:999 1 560px;min-width:0;display:flex;flex-wrap:wrap;gap:0">
+    <section aria-labelledby="carte" style="flex:3 1 480px;min-width:0;padding:24px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+      <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
+        <h1 id="carte" style="margin:0;font-family:Spectral,serif;font-weight:500;font-size:30px">Analyse réelle</h1>
+        <div role="group" aria-label="Domaine" style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" aria-pressed="true" style="background:#243042;border:1px solid #3A4A60;border-radius:999px;padding:6px 14px;min-height:36px">Analyse</button>
+          <button type="button" aria-pressed="false" style="background:transparent;border:1px solid #2A3646;border-radius:999px;padding:6px 14px;min-height:36px;color:#9AA7B8">Algèbre</button>
+          <button type="button" aria-pressed="false" style="background:transparent;border:1px solid #2A3646;border-radius:999px;padding:6px 14px;min-height:36px;color:#9AA7B8">Probabilités</button>
+          <button type="button" aria-pressed="false" style="background:transparent;border:1px solid #2A3646;border-radius:999px;padding:6px 14px;min-height:36px;color:#9AA7B8">Tout</button>
+        </div>
+      </header>
+
+      <div style="position:relative;height:540px;border:1px solid #2A3646;border-radius:16px;background-color:#121A25;background-image:radial-gradient(#223044 1px,transparent 1px);background-size:22px 22px;overflow:hidden">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+          <g stroke="#3A4A60" stroke-width="1.2" vector-effect="non-scaling-stroke" fill="none">
+            <line x1="16" y1="46" x2="30" y2="28" vector-effect="non-scaling-stroke"/>
+            <line x1="22" y1="74" x2="16" y2="46" vector-effect="non-scaling-stroke"/>
+            <line x1="62" y1="26" x2="78" y2="38" vector-effect="non-scaling-stroke"/>
+            <line x1="48" y1="46" x2="40" y2="72" vector-effect="non-scaling-stroke"/>
+            <line x1="78" y1="38" x2="85" y2="62" vector-effect="non-scaling-stroke"/>
+            <line x1="22" y1="74" x2="66" y2="70" vector-effect="non-scaling-stroke"/>
+            <line x1="78" y1="38" x2="66" y2="70" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g stroke="#F2B263" stroke-width="2" fill="none">
+            <line x1="30" y1="28" x2="48" y2="46" vector-effect="non-scaling-stroke"/>
+            <line x1="48" y1="46" x2="62" y2="26" vector-effect="non-scaling-stroke" stroke-dasharray="4 4"/>
+          </g>
+        </svg>
+        <a href="#" style="position:absolute;left:30%;top:28%;transform:translate(-50%,-50%);background:#18212D;border:1px solid #7FB3E8;border-radius:999px;padding:6px 14px;white-space:nowrap">Dérivabilité</a>
+        <a href="#" style="position:absolute;left:16%;top:46%;transform:translate(-50%,-50%);background:#18212D;border:1px solid #7FB3E8;border-radius:999px;padding:6px 14px;white-space:nowrap">Continuité</a>
+        <a href="#" style="position:absolute;left:22%;top:74%;transform:translate(-50%,-50%);background:#18212D;border:1px solid #7FB3E8;border-radius:999px;padding:6px 14px;white-space:nowrap">Limites</a>
+        <a href="#" aria-current="true" style="position:absolute;left:48%;top:46%;transform:translate(-50%,-50%);background:#F2B263;color:#1A1206;font-weight:600;border-radius:999px;padding:10px 20px;white-space:nowrap;box-shadow:0 0 0 6px rgba(242,178,99,.18)">Extremum · aujourd'hui</a>
+        <a href="#" style="position:absolute;left:62%;top:26%;transform:translate(-50%,-50%);background:#18212D;border:1px dashed #5A6B82;color:#B7C2D0;border-radius:999px;padding:6px 14px;white-space:nowrap">Théorème de Rolle</a>
+        <a href="#" style="position:absolute;left:78%;top:38%;transform:translate(-50%,-50%);background:#18212D;border:1px dashed #5A6B82;color:#B7C2D0;border-radius:999px;padding:6px 14px;white-space:nowrap">Accroissements finis</a>
+        <a href="#" style="position:absolute;left:40%;top:72%;transform:translate(-50%,-50%);background:#18212D;border:1px dashed #5A6B82;color:#B7C2D0;border-radius:999px;padding:6px 14px;white-space:nowrap">Convexité</a>
+        <a href="#" style="position:absolute;left:66%;top:70%;transform:translate(-50%,-50%);background:#18212D;border:1px dashed #5A6B82;color:#B7C2D0;border-radius:999px;padding:6px 14px;white-space:nowrap">Suites récurrentes</a>
+        <a href="#" style="position:absolute;left:85%;top:62%;transform:translate(-50%,-50%);background:#18212D;border:1px dashed #5A6B82;color:#B7C2D0;border-radius:999px;padding:6px 14px;white-space:nowrap">Taylor</a>
+        <p style="position:absolute;left:16px;bottom:12px;margin:0;font-size:12px;color:#9AA7B8;display:flex;gap:16px;flex-wrap:wrap"><span>Trait plein : notion travaillée</span><span>Pointillé : à venir</span><span style="color:#F2B263">Orange : séance du jour et son prolongement</span></p>
+      </div>
+    </section>
+
+    <aside aria-labelledby="fiche" style="flex:1 1 300px;min-width:0;border-left:1px solid #2A3646;background:#141C27;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+      <div>
+        <p style="margin:0;font-size:12px;color:#9AA7B8;text-transform:uppercase;letter-spacing:.08em">Notion</p>
+        <h2 id="fiche" style="margin:4px 0 6px;font-family:Spectral,serif;font-weight:500;font-size:24px">Extremum et point critique</h2>
+        <p style="margin:0;color:#B7C2D0">Prérequis : dérivabilité. Ouvre sur : Rolle, convexité.</p>
+      </div>
+      <a href="#" style="background:#F2B263;color:#1A1206;font-weight:600;border-radius:10px;padding:11px 16px;text-align:center;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center">Lancer la séance du jour</a>
+      <div>
+        <p style="margin:0 0 8px;font-weight:600">Sources reliées</p>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+          <li style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #2A3646;border-radius:10px"><span>Programme du concours</span><span style="font-size:12px;color:#9AA7B8">Officiel · session 2027 · p. [n]</span></li>
+          <li style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #2A3646;border-radius:10px"><span>Rapport du jury</span><span style="font-size:12px;color:#9AA7B8">Publié par le jury · session [année] · p. [n]</span></li>
+          <li style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #2A3646;border-radius:10px"><span>Fiche de cours</span><span style="font-size:12px;color:#9AA7B8">Corrigé pédagogique relu</span></li>
+          <li style="display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #2A3646;border-radius:10px"><span>TD Analyse L3 — exercice 4</span><span style="font-size:12px;color:#9AA7B8">Mon document</span></li>
+        </ul>
+      </div>
+      <p style="margin:auto 0 0;font-size:13px;color:#9AA7B8">5 exercices · 8 cartes · 1 erreur dans ton carnet</p>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

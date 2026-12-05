@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sentier — Fin de séance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F2}
+a{color:#17231C;text-decoration:none}a:hover{color:#1E6B45}
+</style>
+</helmet>
+<div style="min-height:820px;font-family:Figtree,system-ui,sans-serif;color:#17231C;font-size:15px;line-height:1.45;display:flex;align-items:center;justify-content:center;padding:40px 20px;box-sizing:border-box">
+  <main style="width:100%;max-width:720px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">
+
+    <span aria-hidden="true" style="width:112px;height:112px;border-radius:50%;background:#1E6B45;box-shadow:0 0 0 12px #D3EADB,0 8px 0 12px #B9DBC4;display:flex;align-items:center;justify-content:center"><svg width="52" height="52" viewBox="0 0 20 20" fill="none" stroke="#FFFFFF" stroke-width="2.4" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span>
+
+    <div>
+      <h1 style="margin:10px 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:40px;line-height:1.1">Séance terminée</h1>
+      <p style="margin:0;color:#56635A;font-size:17px">Extremum et point critique · lundi 7 décembre</p>
+    </div>
+
+    <dl style="margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%">
+      <div style="background:#FFFFFF;border:2px solid #E1E6DD;border-radius:16px;padding:16px"><dt style="font-size:13px;color:#56635A;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Temps</dt><dd style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700">34 min</dd></div>
+      <div style="background:#FFFFFF;border:2px solid #E1E6DD;border-radius:16px;padding:16px"><dt style="font-size:13px;color:#56635A;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Réussi seul</dt><dd style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700">7 sur 9</dd></div>
+      <div style="background:#FFFFFF;border:2px solid #E1E6DD;border-radius:16px;padding:16px"><dt style="font-size:13px;color:#56635A;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Série</dt><dd style="margin:4px 0 0;font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700;color:#1E6B45">13 jours</dd></div>
+    </dl>
+
+    <section aria-labelledby="acquis" style="width:100%;background:#FFFFFF;border:2px solid #E1E6DD;border-radius:16px;padding:20px 22px;text-align:left;box-sizing:border-box">
+      <h2 id="acquis" style="margin:0 0 12px;font-size:17px;font-weight:700">Ce que cette séance a changé</h2>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 auto;background:#E4F1E8;color:#1E6B45;font-weight:700;border-radius:8px;padding:2px 8px;font-size:13px">Acquis</span><span>Tu <strong>rappelles</strong> les conditions d'un extremum sans aide.</span></li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 auto;background:#FFF4DF;color:#7A4E0E;font-weight:700;border-radius:8px;padding:2px 8px;font-size:13px">À revoir</span><span>Conclure à l'absence d'extremum : « croissante » ne suffit pas. Gardé dans ton carnet d'erreurs.</span></li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 auto;background:#EEF1EC;color:#3F4B43;font-weight:700;border-radius:8px;padding:2px 8px;font-size:13px">Retour</span><span>Cette notion revient le <strong>16 décembre</strong>, puis vers mi-janvier si tout va bien.</span></li>
+      </ul>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+      <a href="SentierAccueil.dc.html" style="background:#1E6B45;color:#FFFFFF;font-weight:700;border-radius:14px;padding:12px 30px;box-shadow:0 4px 0 #154D31;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">Terminer pour aujourd'hui</a>
+      <a href="#" style="background:#FFFFFF;border:2px solid #E1E6DD;font-weight:700;border-radius:14px;padding:12px 22px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">Encore 8 min de cartes</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
