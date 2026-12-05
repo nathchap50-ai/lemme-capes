@@ -116,3 +116,16 @@ export interface CaseRegularite {
   jour: Jour;
   etat: 'faite' | 'libre' | 'manquee' | 'repos' | 'a-venir' | 'aujourdhui';
 }
+
+/**
+ * Ajustements choisis sur l'accueil pour la séance d'un jour (« Raccourcir », « Changer de thème »).
+ * Stockés dans la collection `seances` (id = id de la séance) ; ils ne valent que pour ce jour-là.
+ */
+export interface AjustementsSeance {
+  seanceId: string;
+  jour: Jour;
+  /** Notion choisie à la place de la notion prévue. */
+  theme?: string;
+  /** Durée choisie, en minutes (plus courte que la séance prévue). */
+  minutes?: number;
+}

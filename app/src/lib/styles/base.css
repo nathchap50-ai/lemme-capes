@@ -118,3 +118,26 @@ button {
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+/*
+ * Mouvement réduit : réglage système ou réglage « Réduire les animations ».
+ * Les animations sautent directement à leur état final (elles sont toutes écrites avec `both` ou `forwards`).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+:root[data-animations='reduites'] *,
+:root[data-animations='reduites'] *::before,
+:root[data-animations='reduites'] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}

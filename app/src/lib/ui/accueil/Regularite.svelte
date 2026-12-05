@@ -3,7 +3,7 @@
   import type { CaseRegularite } from '$lib/types';
   import { formatLong } from '$lib/outils/dates';
 
-  let { cases }: { cases: CaseRegularite[] } = $props();
+  let { cases, aujourdhui, anime = false }: { cases: CaseRegularite[]; aujourdhui?: string; anime?: boolean } = $props();
 
   const semaines = $derived(Array.from({ length: Math.ceil(cases.length / 7) }, (_, i) => cases.slice(i * 7, i * 7 + 7)));
   /** Semaines « tenues » d'affilée : aucune case manquée, en remontant depuis la semaine dernière. */
@@ -16,6 +16,10 @@
     }
     return n;
   });
+  const resume = $derived.by(() => {
+    const faites = cases.filter((c) => c.etat === 'faite').length;
+    return `Grille des ${semaines.length} dernières semaines : ${faites} séance${faites > 1 ? 's' : ''} faite${faites > 1 ? 's' : ''}.`;
+  });
   const LIBELLES = { faite: 'séance faite', libre: 'travail libre', manquee: 'pas de séance', repos: 'jour libre', 'a-venir': 'à venir', aujourdhui: "aujourd'hui" };
 </script>
 
@@ -23,17 +27,17 @@
   <div class="texte">
     <h2 id="titre-regularite">Ma régularité</h2>
     <p class="discret">
-      {#if tenues > 0}<strong>{tenues} semaine{tenues > 1 ? 's' : ''} tenue{tenues > 1 ? 's' : ''}</strong> d'affilée.{:else}Chaque séance remplit une case.{/if}
-      Les jours libres restent hachurés et ne comptent pas contre toi.
+      {#if tenues > 0}<strong>{tenues} semaine{tenues > 1 ? 's' : ''} tenue{tenues > 1 ? 's' : ''}</strong> d'affilée.{/if}
+      Une case se remplit à chaque séance ; les jours libres restent hachurés et ne comptent pas contre toi.
     </p>
   </div>
-  <div class="grille" role="img" aria-label="Grille des {semaines.length} dernières semaines">
+  <div class="grille" role="img" aria-label={resume}>
     <span></span>
     {#each ['L', 'M', 'M', 'J', 'V', 'S', 'D'] as j, i (i)}<span class="jour">{j}</span>{/each}
     {#each semaines as s, i (i)}
       <span class="num" class:courante={i === semaines.length - 1}>S{i + 1}</span>
       {#each s as c (c.jour)}
-        <span class="case {c.etat}" title="{formatLong(c.jour)} : {LIBELLES[c.etat]}"></span>
+        <span class="case {c.etat}" class:du-jour={c.jour === aujourdhui} class:respire={anime && c.jour === aujourdhui} title="{formatLong(c.jour)} : {LIBELLES[c.etat]}"></span>
       {/each}
     {/each}
   </div>
@@ -95,7 +99,24 @@
     border: 0;
     background: repeating-linear-gradient(45deg, var(--ligne) 0 2px, var(--carte) 2px 5px);
   }
-  .aujourdhui {
+  .aujourdhui,
+  .du-jour {
     border: 2px solid var(--rouge);
+  }
+  .faite.du-jour {
+    box-shadow: 0 0 0 2px var(--carte), 0 0 0 3px var(--rouge);
+    border-color: var(--encre);
+  }
+  .respire {
+    animation: respire 2.6s ease-in-out 3 3s;
+  }
+  @keyframes respire {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--halo-rouge);
+    }
+    60% {
+      box-shadow: 0 0 0 8px var(--halo-rouge-nul);
+    }
   }
 </style>
