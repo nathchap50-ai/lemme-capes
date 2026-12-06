@@ -89,3 +89,53 @@
   libelle: "Passer à l'inverse dans une inégalité sans vérifier les signes"
   notions: [corps-des-reels]
   explication: "0 < x ≤ y donne 1/y ≤ 1/x. Si x et y sont de signes contraires, c'est faux : −1 ≤ 1 mais 1/(−1) < 1/1."
+
+- id: dense-signifie-infini
+  libelle: "« Dense dans R » compris comme « infini » ou « non dénombrable »"
+  notions: [densite-dans-r, ensembles-denombrables]
+  explication: "Z est infini et non dense ; Q est dense et dénombrable. Dense signifie : rencontrer tout intervalle ouvert non vide."
+
+- id: moyenne-rationnelle
+  libelle: "« La moyenne de deux réels est rationnelle » (ou irrationnelle)"
+  notions: [densite-dans-r, nombres-irrationnels]
+  explication: "(a + b)/2 n'a pas de raison d'être rationnelle si a et b sont réels quelconques : 0 et √2 ont pour moyenne √2/2. Pour trouver un rationnel entre a et b, on utilise la propriété d'Archimède."
+
+- id: q-non-denombrable
+  libelle: "« Q (ou N², ou Z) est plus gros que N, donc non dénombrable »"
+  notions: [ensembles-denombrables]
+  explication: "Z, N × N et Q sont dénombrables : on construit des bijections explicites avec N, par exemple (p, q) ↦ 2^p (2q + 1) − 1 de N² sur N."
+
+- id: appartenance-inclusion
+  libelle: "Confondre appartenance (∈) et inclusion (⊂)"
+  notions: [ensembles-operations]
+  explication: "On écrit 1 ∈ {1, 2} et {1} ⊂ {1, 2}, mais ni {1} ∈ {1, 2} ni « 1 ⊂ {1, 2} ». Un élément n'est pas une partie. Le jury sanctionne systématiquement cette confusion."
+
+- id: egalite-une-seule-inclusion
+  libelle: "Démontrer une égalité d'ensembles par une seule inclusion"
+  notions: [ensembles-operations, image-directe-reciproque]
+  explication: "A = B demande A ⊂ B et B ⊂ A, sauf si l'on raisonne par une chaîne d'équivalences « x ∈ A ⇔ … ⇔ x ∈ B » dont chaque étape est justifiée."
+
+- id: de-morgan-sans-echange
+  libelle: "Nier « P et Q » en « non P et non Q » (ou le complémentaire sans échanger ∩ et ∪)"
+  notions: [ensembles-operations, logique-connecteurs, negation-contraposee, quantificateurs]
+  explication: "non(P et Q) ⇔ (non P) ou (non Q), et le complémentaire de A ∩ B est Ā ∪ B̄. La négation échange « et » et « ou »."
+
+- id: bon-ordre-hors-de-n
+  libelle: "Appliquer le bon ordre hors de N (dans Z, Q₊ ou R₊)"
+  notions: [entiers-naturels]
+  explication: "Toute partie non vide de N a un plus petit élément, mais ]0, 1] ⊂ R₊ ou {1/n} ⊂ Q₊ n'en ont pas. Dans Z, il faut une partie minorée."
+
+- id: partie-vide-oubliee
+  libelle: "Invoquer un plus petit élément ou une borne sans vérifier que la partie est non vide"
+  notions: [entiers-naturels, borne-superieure]
+  explication: "Le bon ordre et l'axiome de la borne supérieure supposent une partie non vide. Il faut exhiber un élément (souvent 0 ou n lui-même)."
+
+- id: egalite-exp-sans-modulo
+  libelle: "« e^{ia} = e^{ib}, donc a = b »"
+  notions: [exponentielle-complexe, complexes-argument, racines-n-iemes-unite]
+  explication: "Pour a, b réels, e^{ia} = e^{ib} équivaut à a ≡ b (mod 2π). Par exemple e^{2iθ} = 1 a pour solutions tous les θ ∈ πZ, pas seulement 0."
+
+- id: euler-sinus-sans-2i
+  libelle: "Oublier le facteur 2i dans la formule d'Euler du sinus"
+  notions: [exponentielle-complexe, trigonometrie-par-les-complexes]
+  explication: "sin θ = (e^{iθ} − e^{−iθ})/(2i). Avec 2 au dénominateur, on obtient i sin θ, ce qui fausse les signes dans les linéarisations."
