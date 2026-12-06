@@ -10,3 +10,12 @@ export {
   analyserParcours,
   analyserConfusions
 } from './analyse';
+export {
+  analyserAnnale,
+  analyserRapport,
+  annaleDeQuestion,
+  extraireQuestionsJury,
+  lireExercices,
+  memeUrl,
+  questionsDeLExercice
+} from './annales';

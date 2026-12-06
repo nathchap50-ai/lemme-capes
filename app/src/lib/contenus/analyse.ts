@@ -22,6 +22,7 @@ import {
   type Qcm,
   type TypeActivite
 } from '$lib/types';
+import { extraireQuestionsJury } from './annales';
 import { clesCamel, elementsListe, enJour, lireFichier, listeIds, sections, trouverSection } from './source';
 
 export interface Analyse<T> {
@@ -213,6 +214,11 @@ export function analyserExercice(chemin: string, source: string): Analyse<Exerci
     raisonnement,
     ...lireCommun(e, chemin, av, GESTE_PAR_TYPE[type] ?? 'appliquer')
   };
+  if (type === 'oral-lecon' || type === 'oral-exercice' || type === 'entretien') {
+    const questions = extraireQuestionsJury(trouverSection(s, 'Questions du jury', 'Questions probables du jury', 'Relances', 'Relances du jury')?.contenu, corrige);
+    if (questions.length) ex.questionsJury = questions;
+  }
+  if (texte(e.annale)) ex.annale = texte(e.annale);
 
   if (type === 'vrai-faux') {
     const r = e.reponse;
