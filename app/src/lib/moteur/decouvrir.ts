@@ -8,9 +8,10 @@
  *
  * Chaque jour, on retire ce qui est déjà fait et on ajuste au temps qui reste, dans cet ordre :
  * 1. on retire des jours de révision ;
- * 2. on allonge Découvrir (jusqu'à garder le minimum de Croiser et de Sujets) ;
- * 3. on introduit deux, puis trois notions par séance (la première reste la notion principale) ;
- * 4. en dernier recours, certaines notions sont vues en survol, et on dit lesquelles.
+ * 2. on introduit deux, puis trois notions par séance (la première reste la notion principale) ;
+ * 3. on allonge Découvrir (jusqu'à garder le minimum de Croiser et de Sujets) ;
+ * 4. en dernier recours, certaines notions sont vues en survol, et on dit lesquelles : chaque étape
+ *    garde au moins un jour, son bilan cède d'abord sa place, puis ses notions les moins importantes.
  */
 import type { EtapeParcours } from '$lib/types';
 
@@ -60,9 +61,10 @@ export function repartir(total: number, poids: number[]): number[] {
   return res;
 }
 
-/** Nombre de jours d'une Découvrir sans révision, à une notion par séance. */
-export function besoinMinimal(etapes: EtapeParcours[]): number {
-  return etapes.reduce((s, et) => s + et.notions.length + 1, 0);
+/** Nombre de jours d'une Découvrir sans révision, à `parSeance` notions par séance (un bilan par étape). */
+export function besoinMinimal(etapes: EtapeParcours[], parSeance = 1): number {
+  const k = Math.max(1, parSeance);
+  return etapes.reduce((s, et) => s + Math.ceil(et.notions.length / k) + 1, 0);
 }
 
 /** Créneaux du plan idéal pour `jours` jours de Découvrir. */
@@ -161,43 +163,105 @@ export function planifierDecouvrir(
   joursIdeal: number,
   joursMax: number,
   parSeanceMax: number,
-  importance: (notion: string) => number
+  importance: (notion: string) => number,
+  /** Poids d'une notion de chaque étape (domaine, faiblesses), pour partager les jours en survol. */
+  poidsParNotion: number[] = [],
+  /** Au-delà de `joursMax`, jusqu'où Découvrir peut s'allonger pour garder un jour à chaque étape restante. */
+  joursLimite = joursMax
 ): ResultatDecouvrir {
   let r = restants(creneaux, etat, new Set());
   if (r.length <= joursIdeal) return { groupes: grouper(r, 1), survol: [], parSeance: 1 };
   r = retirerRevisions(r, r.length - joursIdeal);
   if (r.length <= joursIdeal) return { groupes: grouper(r, 1), survol: [], parSeance: 1 };
   r = r.filter((c) => c.type !== 'revision');
-  for (let k = 1; k <= parSeanceMax; k++) {
-    if (besoin(r, k) <= joursMax) return { groupes: grouper(r, k), survol: [], parSeance: k };
+  // Regrouper avant d'allonger : Croiser et Sujets gardent leur part tant que c'est possible.
+  const kMax = Math.max(1, parSeanceMax);
+  for (let k = 1; k <= kMax; k++) {
+    if (besoin(r, k) <= joursIdeal) return { groupes: grouper(r, k), survol: [], parSeance: k };
   }
+  if (besoin(r, kMax) <= joursMax) return { groupes: grouper(r, kMax), survol: [], parSeance: kMax };
 
-  // Survol : on retire les notions les moins importantes jusqu'à ce que tout tienne.
-  const k = Math.max(1, parSeanceMax);
-  const intros = new Map<number, number>();
-  for (const c of r) if (c.type === 'nouveaute') intros.set(c.etape, (intros.get(c.etape) ?? 0) + 1);
-  const bilans = new Set(r.filter((c) => c.type === 'bilan').map((c) => c.etape));
-  const commencee = (et: number) => creneaux.some((c) => c.type === 'nouveaute' && c.etape === et && etat.introduites.has(c.notion));
-  const total = () => [...intros.values()].reduce((s, v) => s + Math.ceil(v / k), 0) + bilans.size;
-  const candidates = r
-    .flatMap((c, i) => (c.type === 'nouveaute' ? [{ c, i, imp: importance(c.notion) }] : []))
-    .sort((a, b) => a.imp - b.imp || b.i - a.i);
-  const survol = new Set<string>();
-  for (const { c } of candidates) {
-    if (total() <= joursMax) break;
-    if (c.type !== 'nouveaute') continue;
-    survol.add(c.notion);
-    const reste = intros.get(c.etape)! - 1;
-    intros.set(c.etape, reste);
-    if (reste === 0 && !commencee(c.etape)) bilans.delete(c.etape);
+  // Survol : chaque étape garde au moins un jour, le reste est partagé selon le besoin et le poids.
+  // Étapes commencées : au moins une notion déjà introduite (ou leur bilan seul reste à faire).
+  const commencees = new Set<number>();
+  for (const c of creneaux) if (c.type === 'nouveaute' && etat.introduites.has(c.notion)) commencees.add(c.etape);
+  const aGarantir = new Set(r.filter((c) => !commencees.has(c.etape)).map((c) => c.etape)).size;
+  const jours = Math.min(Math.max(joursMax, aGarantir), Math.max(joursMax, joursLimite));
+  const final = survolerEquitablement(r, commencees, jours, kMax, importance, poidsParNotion);
+  const gardees = new Set(final.flatMap((c) => (c.type === 'nouveaute' ? [c.notion] : [])));
+  const survol = r.flatMap((c) => (c.type === 'nouveaute' && !gardees.has(c.notion) ? [c.notion] : []));
+  return { groupes: grouper(final, kMax), survol, parSeance: kMax };
+}
+
+/**
+ * Jours accordés à chaque étape quand tout ne tient pas : un jour d'abord à chaque étape `garantie`
+ * (pas encore commencée), puis le reste au prorata du besoin restant × poids, sans dépasser le besoin.
+ * Une étape commencée a déjà eu ses jours : ce qu'il en reste ne prend que sur ce partage.
+ * S'il y a moins de jours que d'étapes garanties, les plus lourdes passent (à poids égal, la première).
+ */
+export function allouerJours(jours: number, besoins: number[], poids: number[], garanties: boolean[] = besoins.map(() => true)): number[] {
+  const a = besoins.map(() => 0);
+  const avecBesoin = besoins.map((_, i) => i).filter((i) => besoins[i] > 0);
+  const aGarantir = avecBesoin.filter((i) => garanties[i]);
+  if (aGarantir.length >= jours) {
+    aGarantir.sort((x, y) => besoins[y] * poids[y] - besoins[x] * poids[x] || x - y);
+    for (const i of aGarantir.slice(0, Math.max(0, jours))) a[i] = 1;
+    return a;
   }
-  // Plus aucun jour : les bilans en attente tombent aussi, du dernier au premier.
-  for (const et of [...bilans].sort((a, b) => b - a)) {
-    if (total() <= joursMax) break;
-    bilans.delete(et);
+  for (const i of aGarantir) a[i] = 1;
+  let reste = jours - aGarantir.length;
+  while (reste > 0) {
+    const actifs = avecBesoin.filter((i) => a[i] < besoins[i]);
+    if (!actifs.length) break;
+    const parts = repartir(reste, actifs.map((i) => (besoins[i] - a[i]) * poids[i]));
+    let donne = 0;
+    actifs.forEach((i, x) => {
+      const d = Math.min(parts[x], besoins[i] - a[i]);
+      a[i] += d;
+      donne += d;
+    });
+    if (donne === 0) break;
+    reste -= donne;
   }
-  const final = r.filter((c) => (c.type === 'nouveaute' ? !survol.has(c.notion) : c.type !== 'bilan' || bilans.has(c.etape)));
-  return { groupes: grouper(final, k), survol: [...survol], parSeance: k };
+  return a;
+}
+
+function survolerEquitablement(
+  r: Creneau[],
+  commencees: Set<number>,
+  jours: number,
+  k: number,
+  importance: (notion: string) => number,
+  poidsParNotion: number[]
+): Creneau[] {
+  const nbEtapes = Math.max(0, ...r.map((c) => c.etape + 1));
+  const intros: string[][] = Array.from({ length: nbEtapes }, () => []);
+  const bilan = Array.from({ length: nbEtapes }, () => false);
+  for (const c of r) {
+    if (c.type === 'nouveaute') intros[c.etape].push(c.notion);
+    else if (c.type === 'bilan') bilan[c.etape] = true;
+  }
+  const besoins = intros.map((l, e) => Math.ceil(l.length / k) + (bilan[e] ? 1 : 0));
+  const poids = intros.map((_, e) => poidsParNotion[e] ?? 1);
+  const accordes = allouerJours(jours, besoins, poids, intros.map((_, e) => !commencees.has(e)));
+  const gardees = new Set<string>();
+  const bilansGardes = new Set<number>();
+  accordes.forEach((a, e) => {
+    if (a >= besoins[e]) {
+      intros[e].forEach((n) => gardees.add(n));
+      if (bilan[e]) bilansGardes.add(e);
+      return;
+    }
+    // Pas assez de jours : le bilan cède sa place, puis les notions les moins importantes.
+    const places = a * k;
+    intros[e]
+      .map((notion, i) => ({ notion, i, imp: importance(notion) }))
+      .sort((x, y) => y.imp - x.imp || x.i - y.i)
+      .slice(0, places)
+      .forEach((x) => gardees.add(x.notion));
+    if (a > 0 && intros[e].length === 0 && bilan[e]) bilansGardes.add(e);
+  });
+  return r.filter((c) => (c.type === 'nouveaute' ? gardees.has(c.notion) : c.type === 'bilan' && bilansGardes.has(c.etape)));
 }
 
 /** Notions nouvelles au plus par séance, selon le temps du jour (une fiche ≈ 10 à 15 min). */
