@@ -34,6 +34,10 @@
       "icons/icon.ico"
     ],
     "category": "Education",
+    "macOS": {
+      "signingIdentity": "-",
+      "entitlements": "./Entitlements.plist"
+    },
     "shortDescription": "Préparer le CAPES de mathématiques"
   }
 }
