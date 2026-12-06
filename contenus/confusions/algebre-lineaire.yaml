@@ -1,0 +1,69 @@
+# Confusions classiques en algèbre linéaire (étiquettes du carnet d'erreurs).
+
+# --- espaces et sous-espaces
+- id: scalaire-nul-vecteur-nul
+  libelle: "Confondre le scalaire 0 et le vecteur nul 0_E"
+  notions: [espaces-vectoriels]
+  explication: "Le scalaire 0 est un élément du corps, le vecteur nul un élément de E. Dans R+* muni de x ⊕ y = xy et λ·x = x^λ, le vecteur nul est le réel 1. Et λx = λy n'entraîne x = y que si λ ≠ 0."
+
+- id: corps-de-base-oublie
+  libelle: "Oublier de préciser le corps de base"
+  notions: [espaces-vectoriels, familles-libres, bases-dimension, elements-propres, diagonalisation]
+  explication: "La famille (1, i) est libre sur R et liée sur C ; C est de dimension 2 sur R et 1 sur C ; la matrice de rotation d'angle π/2 n'a aucune valeur propre réelle mais deux valeurs propres complexes."
+
+- id: sev-sans-vecteur-nul
+  libelle: "Oublier de vérifier que le vecteur nul appartient à la partie"
+  notions: [sous-espaces-vectoriels, systemes-lineaires]
+  explication: "Une partie définie par une équation non homogène, comme x + y = 1 ou u_{n+1} = 2u_n + 1, ne contient pas 0 : ce n'est pas un sous-espace, même si les calculs de stabilité semblent marcher."
+
+- id: reunion-sous-espaces
+  libelle: "« La réunion de deux sous-espaces est un sous-espace »"
+  notions: [sous-espaces-vectoriels, somme-directe]
+  explication: "La réunion des deux axes de R² n'est pas stable par addition : (1, 0) + (0, 1) = (1, 1). F ∪ G n'est un sous-espace que si F ⊂ G ou G ⊂ F ; le plus petit sous-espace contenant F et G est F + G."
+
+# --- familles, bases, dimension
+- id: appartenance-donc-generatrice
+  libelle: "« Les vecteurs sont dans E, donc ils engendrent E »"
+  notions: [familles-generatrices]
+  explication: "Montrer que x_1, …, x_n appartiennent à E prouve seulement Vect(x_1, …, x_n) ⊂ E. Pour l'égalité, il faut écrire tout vecteur de E comme combinaison des x_k, ou utiliser un argument de dimension."
+
+- id: generatrice-libre-confondues
+  libelle: "Confondre famille génératrice et famille libre"
+  notions: [familles-generatrices, familles-libres]
+  explication: "Génératrice : tout vecteur s'écrit comme combinaison (existence). Libre : au plus une écriture (unicité). La famille ((1, 0), (0, 1), (1, 1)) engendre R² sans être libre ; ((1, 0)) est libre sans engendrer R²."
+
+- id: deux-a-deux-non-colineaires-donc-libre
+  libelle: "« Deux à deux non colinéaires, donc libre »"
+  notions: [familles-libres, bases-dimension]
+  explication: "Le critère « non colinéaires » ne vaut que pour deux vecteurs. Les vecteurs (1, 0), (0, 1), (1, 1) sont deux à deux non colinéaires et (1, 1) = (1, 0) + (0, 1)."
+
+- id: n-vecteurs-donc-base
+  libelle: "« n vecteurs libres, donc une base » sans connaître la dimension"
+  notions: [bases-dimension]
+  explication: "L'argument « libre et de cardinal égal à la dimension » exige de connaître dim E. Deux vecteurs libres de R³ ne forment pas une base ; et dim K_n[X] vaut n + 1, pas n."
+
+- id: completer-sans-verifier
+  libelle: "Compléter une famille libre sans vérifier que chaque ajout la laisse libre"
+  notions: [base-incomplete]
+  explication: "Le théorème assure qu'on peut choisir les vecteurs ajoutés parmi une famille génératrice, pas que n'importe lesquels conviennent. La famille ((1, 1, 0), (1, 0, 0), (0, 1, 0)) n'est pas une base de R³."
+
+# --- somme directe, Grassmann
+- id: supplementaire-unique
+  libelle: "« Le » supplémentaire d'un sous-espace"
+  notions: [somme-directe, base-incomplete]
+  explication: "Un sous-espace F avec {0} ≠ F ≠ E a une infinité de supplémentaires : dans R², toute droite distincte de Vect((1, 0)) en est un supplémentaire. Si E = F ⊕ G et E = F ⊕ H, on ne peut pas conclure G = H."
+
+- id: supplementaire-complementaire
+  libelle: "Confondre supplémentaire et complémentaire ensembliste"
+  notions: [somme-directe]
+  explication: "E \\ F ne contient pas le vecteur nul : ce n'est jamais un sous-espace. Un supplémentaire G vérifie F ∩ G = {0} et F + G = E."
+
+- id: intersections-deux-a-deux-donc-directe
+  libelle: "« Intersections deux à deux nulles, donc somme directe »"
+  notions: [somme-directe, formule-grassmann]
+  explication: "Le critère F ∩ G = {0} ne vaut que pour deux sous-espaces. Trois droites distinctes de R² se coupent deux à deux en {0}, mais leur somme R² est de dimension 2 et non 3."
+
+- id: grassmann-trois-sous-espaces
+  libelle: "Appliquer une formule d'inclusion-exclusion à trois sous-espaces"
+  notions: [formule-grassmann]
+  explication: "La formule dim(F + G + H) = Σ dim − Σ dim des intersections deux à deux + dim(F ∩ G ∩ H) est fausse : pour trois droites distinctes de R², elle donne 3 au lieu de 2."
