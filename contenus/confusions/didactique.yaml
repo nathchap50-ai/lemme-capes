@@ -38,3 +38,43 @@
   libelle: "Répondre à une mise en situation seul, par une sanction immédiate"
   notions: [mises-en-situation, valeurs-republique]
   explication: "Le jury attend que l'on qualifie la situation et les valeurs en jeu, que l'on protège et écoute, puis que l'on s'appuie sur l'équipe (professeur principal, CPE, chef d'établissement) et sur le règlement intérieur, avec une suite éducative."
+
+- id: inattention-par-defaut
+  libelle: "Classer une erreur en « inattention » sans preuve"
+  notions: [erreurs-et-obstacles, analyser-production-eleve]
+  explication: "Une erreur d'inattention est ponctuelle et ne se retrouve pas ailleurs dans la copie. Tout y ranger est souvent faux et ne débouche sur aucune remédiation : on cherche d'abord une règle cohérente que l'élève aurait appliquée."
+
+- id: obstacle-ou-lacune
+  libelle: "Confondre obstacle et lacune"
+  notions: [erreurs-et-obstacles]
+  explication: "Une lacune se comble par un apport. Un obstacle vient d'une connaissance ancienne qui marchait dans un domaine plus restreint (par exemple « multiplier agrandit » pour les entiers) : il faut la déconstruire, souvent par un conflit que l'élève constate lui-même."
+
+- id: aide-qui-fait-la-tache
+  libelle: "Une aide qui fait la tâche à la place de l'élève"
+  notions: [remediation-differenciation, epreuve-ecrite-appliquee]
+  explication: "Une aide ou un coup de pouce relance l'élève sans dénaturer la tâche. Si l'objectif est de trouver une régularité, donner la régularité supprime l'activité."
+
+- id: evaluation-formative-notee
+  libelle: "Confondre évaluation formative et sommative"
+  notions: [evaluation]
+  explication: "L'évaluation formative accompagne l'apprentissage et s'accompagne d'un retour ; la sommative fait le bilan en fin de séquence. Noter chaque exercice d'entraînement décourage l'essai et l'erreur."
+
+- id: conjecture-numerique-preuve
+  libelle: "Prendre une observation numérique pour une preuve"
+  notions: [outils-numeriques, trace-ecrite]
+  explication: "GeoGebra, le tableur ou un pliage permettent de conjecturer ou d'illustrer, pas de démontrer. Le sujet d'écrit 2 de 2025 partait d'une figure qui semblait montrer un alignement inexact."
+
+- id: neutralite-eleves-professeur
+  libelle: "Confondre la neutralité du professeur et celle des élèves"
+  notions: [valeurs-republique]
+  explication: "Le professeur, agent public, est soumis à un devoir de stricte neutralité. Les élèves n'y sont pas soumis de la même façon : ils relèvent de la loi de 2004 sur les signes religieux ostensibles et du règlement intérieur."
+
+- id: implique-comme-donc
+  libelle: "Utiliser le symbole ⇒ comme abréviation de « donc »"
+  notions: [rediger-copie]
+  explication: "« A ⇒ B » affirme une implication, pas que A est vrai. Le rapport bac+5 2026 rappelle que ⇒ n'est pas une abréviation de « donc » ; on rédige « donc » en toutes lettres."
+
+- id: lecon-plan-trop-ou-pas-assez
+  libelle: "Un plan de leçon tout rédigé, ou avec un seul développement"
+  notions: [lecon-plan, lecon-developpement]
+  explication: "Le jury choisit l'élément à développer. Un plan qui rédige toutes les preuves ne laisse rien à développer ; un plan qui n'en propose qu'un est perçu comme un signe de faible maîtrise. On propose plusieurs développements préparés."

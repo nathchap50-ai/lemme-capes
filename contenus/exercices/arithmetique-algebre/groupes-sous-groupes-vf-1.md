@@ -1,0 +1,32 @@
+---
+id: groupes-sous-groupes-vf-1
+type: vrai-faux
+titre: "Tous les éléments sont leur propre inverse"
+notions: [groupes-sous-groupes]
+geste: verifier-hypotheses
+difficulte: 2
+duree: 8
+profils: []
+confusions: [inverse-produit-ordre]
+reponse: vrai
+origine: lemme
+relecture: a-relire
+---
+
+## Énoncé
+Soit $G$ un groupe de neutre $e$ tel que $x^2 = e$ pour tout $x \in G$. Vrai ou faux : $G$ est abélien.
+
+## Indices
+1. Que vaut $x^{-1}$ pour tout $x$ ?
+2. Applique-le à $x$, à $y$ et à $xy$.
+3. Rappelle-toi que $(xy)^{-1} = y^{-1}x^{-1}$.
+
+## Étape clé
+Écrire $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$.
+
+## Corrigé
+**Vrai.** Pour tout $x \in G$, $x^2 = e$ signifie $x^{-1} = x$. Soit $x, y \in G$. Alors
+$$
+xy = (xy)^{-1} = y^{-1}x^{-1} = yx.
+$$
+Exemple : $(\mathbb{Z}/2\mathbb{Z})^2$, ou $(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar 1, \bar 3, \bar 5, \bar 7\}$.
