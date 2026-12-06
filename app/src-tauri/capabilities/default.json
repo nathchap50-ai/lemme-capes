@@ -21,6 +21,8 @@
     "fs:allow-mkdir",
     "fs:allow-exists",
     "fs:allow-copy-file",
-    "fs:allow-remove"
+    "fs:allow-remove",
+    "fs:allow-write-text-file",
+    "fs:allow-read-text-file"
   ]
 }
