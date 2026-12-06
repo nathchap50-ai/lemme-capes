@@ -327,12 +327,14 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     }
   } else {
     // Révision (Découvrir, reprise, prérequis).
-    const n = ajouterExercices([c.notion], c.type === 'reprise' ? 1 : 2, undefined, undefined, c.remediation?.niveau === 3 ? 'prerequis' : undefined);
-    if (n === 0 && reste >= 5) {
-      const m = Math.min(reste, minutesFiche(budget));
-      etapes.push({ type: 'revision', titre: 'Relecture', detail: `Fiche : ${notion.titre}`, minutes: m, activites: [`notion:${c.notion}`], notion: c.notion });
-      reste -= m;
-    }
+    ajouterExercices([c.notion], c.type === 'reprise' ? 1 : 2, undefined, undefined, c.remediation?.niveau === 3 ? 'prerequis' : undefined);
+  }
+  // Rien sur la notion principale (contenus encore minces) : on relit sa fiche.
+  const surPrincipale = etapes.some((x) => x.type === 'nouveaute' || x.type === 'bilan' || x.activites.some((id) => ctx.e.base.activites.get(id)?.notions.includes(c.notion)));
+  if (!surPrincipale && reste >= 5) {
+    const m = Math.min(reste, minutesFiche(budget));
+    etapes.push({ type: 'revision', titre: 'Relecture', detail: `Fiche : ${notion.titre}`, minutes: m, activites: [`notion:${c.notion}`], notion: c.notion });
+    reste -= m;
   }
 
   // 4. Geste (rédaction, oral) si la semaine en manque.

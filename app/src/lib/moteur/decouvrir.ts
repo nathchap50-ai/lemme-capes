@@ -3,7 +3,8 @@
  *
  * Le plan idéal est une suite de créneaux : chaque notion de l'étape est introduite une fois, dans
  * l'ordre des prérequis ; les jours en plus deviennent des révisions intercalées (réparties entre
- * étapes selon le poids du domaine et les faiblesses mesurées) ; l'étape se termine par un bilan.
+ * étapes selon le poids du domaine et les faiblesses mesurées, et dans l'étape d'autant plus
+ * nombreuses que des notions sont déjà introduites) ; l'étape se termine par un bilan.
  *
  * Chaque jour, on retire ce qui est déjà fait et on ajuste au temps qui reste, dans cet ordre :
  * 1. on retire des jours de révision ;
@@ -74,7 +75,9 @@ export function creneauxIdeaux(etapes: EtapeParcours[], jours: number, poidsEtap
     let rang = 0;
     et.notions.forEach((notion, j) => {
       res.push({ type: 'nouveaute', etape: i, notion });
-      const apres = Math.floor(((j + 1) * v) / n) - Math.floor((j * v) / n);
+      // Plus de révisions vers la fin de l'étape, quand davantage de notions peuvent tourner.
+      const cumul = (k: number) => Math.floor((v * k * (k + 1)) / (n * (n + 1)));
+      const apres = cumul(j + 1) - cumul(j);
       for (let r = 0; r < apres; r++) res.push({ type: 'revision', etape: i, rang: rang++ });
     });
     res.push({ type: 'bilan', etape: i });
