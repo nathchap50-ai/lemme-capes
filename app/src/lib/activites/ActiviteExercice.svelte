@@ -5,12 +5,14 @@
 -->
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { assistantPour, type RetourCorrection } from '$lib/assistant/contrat';
+  import ActionsAssistant from '$lib/assistant/ActionsAssistant.svelte';
+  import { assistantPour, type ReponseLecture, type RetourCorrection } from '$lib/assistant/contrat';
+  import VerificationLecture from '$lib/assistant/VerificationLecture.svelte';
   import { app } from '$lib/etat/app.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
-  import { LIBELLES_ACTIVITES, type BrouillonReponse, type ErreurCarnet, type Exercice, type Resultat, type Tentative } from '$lib/types';
+  import { LIBELLES_ACTIVITES, type BrouillonReponse, type ErreurCarnet, type Exercice, type PhotoCopie, type Resultat, type Tentative } from '$lib/types';
   import ClavierMath from '$lib/clavier/ClavierMath.svelte';
   import Conclusion from './Conclusion.svelte';
   import type { IssueActivite } from './enregistrer';
@@ -46,6 +48,8 @@
   let choix = $state<number[]>(depart.choix ?? []);
   let saisie = $state(depart.expression ?? '');
   let retourAssistant = $state<RetourCorrection>();
+  /** Photo lue par l'assistant, à faire confirmer ligne par ligne. */
+  let lecture = $state<{ lecture: ReponseLecture; photos: PhotoCopie[] }>();
   let titreVerdict = $state<HTMLElement>();
   let titre = $state<HTMLElement>();
 
@@ -200,6 +204,10 @@
     {/if}
 
     <ZoneCopie id="copie-{activite.id}" bind:texte bind:photos verrouille={phase === 'correction'} facultatif={type === 'calcul'} />
+
+    {#if lecture}
+      <VerificationLecture lecture={lecture.lecture} photos={lecture.photos} fermer={() => (lecture = undefined)} />
+    {/if}
   </section>
 
   <aside class="aide" aria-labelledby="retour-{activite.id}">
@@ -234,6 +242,21 @@
         <Bouton variante="pastille" actif={ouvert === 3} onclick={() => ouvrir(3)}>{LIBELLES_AIDES[3]}</Bouton>
       </div>
     </div>
+
+    <ActionsAssistant
+      {activite}
+      {phase}
+      {texte}
+      {photos}
+      {choix}
+      expression={saisie}
+      indicesVus={activite.indices.slice(0, indicesVus)}
+      onaide={(n) => {
+        if (phase === 'travail' && n > aide) aide = n;
+      }}
+      oncorrection={(r) => (retourAssistant = r)}
+      onlecture={(l, p) => (lecture = { lecture: l, photos: p })}
+    />
 
     {#if ouvert === 1}
       <div class="carte panneau-aide">
