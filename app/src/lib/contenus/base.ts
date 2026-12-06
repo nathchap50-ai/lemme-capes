@@ -12,6 +12,7 @@ import {
   analyserProfil,
   analyserQcm
 } from './analyse';
+import { analyserAnnale, analyserRapport, indexerAnnales } from './annales';
 import { liensDuTexte } from './source';
 
 /** Fichiers ignorés : documentation du dossier, brouillons. */
@@ -29,7 +30,9 @@ export function construireBase(fichiers: Record<string, string>): BaseContenus {
     confusions: new Map(),
     activitesParNotion: new Map(),
     retroliens: new Map(),
-    avertissements: []
+    avertissements: [],
+    annales: new Map(),
+    rapports: new Map()
   };
   const av = base.avertissements;
 
@@ -93,14 +96,30 @@ export function construireBase(fichiers: Record<string, string>): BaseContenus {
         r.valeur?.forEach((c) => ajouterConfusion(c, chemin));
         break;
       }
+      case 'annales': {
+        const r = analyserAnnale(chemin, source);
+        av.push(...r.avertissements);
+        if (r.valeur) {
+          if (base.annales!.has(r.valeur.id)) av.push(`${chemin} : sujet en double « ${r.valeur.id} ».`);
+          base.annales!.set(r.valeur.id, r.valeur);
+        }
+        break;
+      }
+      case 'rapports-jury': {
+        const r = analyserRapport(chemin, source);
+        av.push(...r.avertissements);
+        if (r.valeur) base.rapports!.set(r.valeur.id, r.valeur);
+        break;
+      }
       default:
-        // annales, programme, rapports… : documents de référence lus ailleurs.
+        // programme, sujets zéro… : documents de référence lus ailleurs.
         break;
     }
   }
 
   indexer(base);
   verifier(base);
+  indexerAnnales(base);
   return base;
 }
 
