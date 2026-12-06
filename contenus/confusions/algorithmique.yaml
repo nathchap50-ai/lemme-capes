@@ -1,0 +1,37 @@
+# Confusions fréquentes en algorithmique et programmation.
+# Rédigé pour Lemme (origine: lemme), à relire.
+
+- id: affectations-simultanees
+  libelle: "Croire que des affectations successives utilisent toutes les anciennes valeurs"
+  notions: [variables-affectation, algorithmes-suites]
+  explication: "Les lignes s'exécutent l'une après l'autre : après a = b, l'ancienne valeur de a est perdue. Pour mettre à jour deux variables liées, on utilise une variable auxiliaire ou l'affectation simultanée a, b = b, a + b."
+
+- id: egalite-flottants
+  libelle: "Tester l'égalité de deux flottants avec =="
+  notions: [variables-affectation, boucles]
+  explication: "Les flottants sont des valeurs approchées : 0.1 + 0.2 == 0.3 vaut False. On teste plutôt abs(x - y) < 1e-9, et on préfère < ou > à != dans une condition de boucle."
+
+- id: cas-particulier-apres-general
+  libelle: "Placer un cas particulier après un cas plus général dans if … elif"
+  notions: [instructions-conditionnelles]
+  explication: "Seul le premier bloc dont la condition est vraie s'exécute. Si « divisible par 4 » est testé avant « divisible par 100 », 1900 est déclarée bissextile."
+
+- id: indentation-bloc
+  libelle: "Se tromper sur le bloc auquel appartient une instruction"
+  notions: [instructions-conditionnelles, boucles]
+  explication: "En Python, l'indentation délimite les blocs : une ligne alignée sur le if n'en dépend pas ; une ligne alignée sur le for n'est exécutée qu'une fois, après la boucle."
+
+- id: range-decalage
+  libelle: "Se décaler d'une unité avec range"
+  notions: [boucles, listes-python]
+  explication: "range(n) parcourt 0, 1, …, n − 1 (n valeurs) et range(a, b) parcourt a, …, b − 1 (b − a valeurs) : la borne de droite est exclue."
+
+- id: condition-arret-au-lieu-de-negation
+  libelle: "Écrire la condition d'arrêt dans le while au lieu de sa négation"
+  notions: [boucles, algorithmes-suites]
+  explication: "while condition répète tant que la condition est vraie. Pour s'arrêter au premier n tel que u_n > S, on écrit while u <= S."
+
+- id: accumulateur-dans-boucle
+  libelle: "Initialiser l'accumulateur à l'intérieur de la boucle"
+  notions: [boucles, algorithmes-suites]
+  explication: "s = 0 placé dans le for remet la somme à zéro à chaque passage : à la sortie, s ne contient que le dernier terme ajouté."
