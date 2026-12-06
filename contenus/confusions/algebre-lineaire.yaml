@@ -267,3 +267,38 @@
   libelle: "« (PDP⁻¹)^k = P^k D^k P^{−k} »"
   notions: [puissances-matrices]
   explication: "Dans le produit (PDP⁻¹)(PDP⁻¹)…, les facteurs P⁻¹P se simplifient : (PDP⁻¹)^k = PD^kP⁻¹."
+
+- id: chemins-sans-repetition
+  libelle: "Croire que (M^k)_ij compte les chemins sans sommet répété"
+  notions: [graphes-et-matrices]
+  explication: "Le coefficient (M^k)_ij compte toutes les suites de k arêtes consécutives de i à j, allers-retours compris. Dans le graphe 1 – 2, (M²)_11 = 1 compte le chemin 1 → 2 → 1."
+
+- id: adjacence-transition
+  libelle: "Confondre matrice d'adjacence et matrice de transition"
+  notions: [graphes-et-matrices]
+  explication: "La matrice d'adjacence compte des arêtes (coefficients entiers) ; la matrice de transition d'un graphe probabiliste porte des probabilités, avec des lignes de somme 1. Leurs puissances ne s'interprètent pas de la même façon."
+
+- id: trace-permutation-quelconque
+  libelle: "« tr(ABC) = tr(ACB) »"
+  notions: [trace]
+  explication: "Seules les permutations circulaires conservent la trace : tr(ABC) = tr(BCA) = tr(CAB). Avec A = E11, B = E12, C = E21, on a tr(ABC) = 1 et tr(ACB) = 0."
+
+- id: trace-multiplicative
+  libelle: "« tr(AB) = tr A × tr B »"
+  notions: [trace]
+  explication: "La trace est linéaire, pas multiplicative : tr(I2 × I2) = 2 alors que tr I2 × tr I2 = 4."
+
+- id: hyperplan-plan
+  libelle: "Confondre hyperplan et plan"
+  notions: [formes-lineaires-hyperplans]
+  explication: "Un hyperplan d'un espace de dimension n est de dimension n − 1. Ce n'est un plan que si n = 3 ; dans ℝ⁴, un hyperplan est de dimension 3."
+
+- id: forme-injective
+  libelle: "Croire qu'une forme linéaire non nulle est injective"
+  notions: [formes-lineaires-hyperplans]
+  explication: "Une forme linéaire non nulle sur un espace de dimension n a un noyau de dimension n − 1 : elle n'est injective que si n = 1."
+
+- id: base-duale-locale
+  libelle: "Croire que e_i* ne dépend que du vecteur e_i"
+  notions: [formes-lineaires-hyperplans]
+  explication: "La forme e_i* donne la i-ème coordonnée dans la base entière : changer les autres vecteurs change e_i*. Dans ℝ², la première forme duale vaut x pour la base canonique et x − 2y pour la base ((1, 0), (2, 1))."
