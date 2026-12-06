@@ -35,3 +35,28 @@
   libelle: "Initialiser l'accumulateur à l'intérieur de la boucle"
   notions: [boucles, algorithmes-suites]
   explication: "s = 0 placé dans le for remet la somme à zéro à chaque passage : à la sortie, s ne contient que le dernier terme ajouté."
+
+- id: print-au-lieu-de-return
+  libelle: "Confondre afficher (print) et renvoyer (return)"
+  notions: [fonctions-python]
+  explication: "print montre une valeur à l'écran ; return la transmet au programme qui appelle la fonction. Une fonction sans return renvoie None : carre(3) + 1 provoque alors une erreur."
+
+- id: return-dans-boucle
+  libelle: "Placer return dans la boucle"
+  notions: [fonctions-python, boucles]
+  explication: "return arrête la fonction immédiatement : placé dans le bloc d'un for, il renvoie le résultat dès le premier passage."
+
+- id: alias-liste
+  libelle: "Croire que M = L copie la liste"
+  notions: [listes-python]
+  explication: "Après M = L, les deux noms désignent la même liste : modifier M modifie L. Pour une copie indépendante, on écrit M = list(L)."
+
+- id: dernier-indice
+  libelle: "Utiliser l'indice len(L), ou numéroter à partir de 1"
+  notions: [listes-python]
+  explication: "Les indices d'une liste vont de 0 à len(L) − 1 : L[len(L)] provoque une erreur, et le k-ième élément est L[k − 1]."
+
+- id: borne-stricte-primalite
+  libelle: "Tester les diviseurs d tels que d² < n au lieu de d² ≤ n"
+  notions: [algorithmes-arithmetiques]
+  explication: "Avec la borne stricte, le diviseur d = p de n = p² n'est jamais testé : 4, 9, 25, 49… sont déclarés premiers."
