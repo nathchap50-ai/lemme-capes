@@ -64,3 +64,71 @@
   libelle: "Mélanger les relations métriques dans le triangle rectangle"
   notions: [constructions-geometriques, relations-metriques-triangle, theoreme-pythagore]
   explication: "Si [MH] est la hauteur issue de l'angle droit M du triangle AMB, alors HM² = HA × HB, AM² = AH × AB et BM² = BH × BA. Les confondre fausse les constructions de moyennes géométriques."
+- id: longueurs-egales-vecteurs-egaux
+  libelle: "Déduire l'égalité de deux vecteurs de l'égalité de leurs longueurs"
+  notions: [vecteurs-plan]
+  explication: "AB = CD ne dit rien de la direction ni du sens. Deux vecteurs sont égaux s'ils ont même direction, même sens et même norme, c'est-à-dire si ABDC est un parallélogramme (éventuellement aplati)."
+- id: parallelogramme-ordre-sommets
+  libelle: "Lire ABCD au lieu de ABDC dans l'égalité de vecteurs AB = CD"
+  notions: [vecteurs-plan]
+  explication: "L'égalité vectorielle AB = CD signifie que ABDC est un parallélogramme : [AD] et [BC] ont même milieu. Le quadrilatère ABCD, lui, est croisé."
+- id: chasles-sans-enchainement
+  libelle: "Appliquer la relation de Chasles à des vecteurs qui ne s'enchaînent pas"
+  notions: [vecteurs-plan]
+  explication: "AB + BC = AC exige que l'extrémité du premier vecteur soit l'origine du second. AB + CD n'est pas AD en général."
+- id: colinearite-par-quotients
+  libelle: "Tester la colinéarité par des quotients de coordonnées"
+  notions: [vecteurs-plan, alignement-intersection]
+  explication: "Comparer x'/x et y'/y échoue dès qu'une coordonnée est nulle. Le critère du déterminant xy' - x'y = 0 marche dans tous les cas."
+- id: vecteur-normal-pris-pour-directeur
+  libelle: "Prendre (a, b) comme vecteur directeur de la droite ax + by + c = 0"
+  notions: [equations-droites]
+  explication: "Un vecteur directeur de ax + by + c = 0 est (-b, a). Le vecteur (a, b) est normal à la droite, en repère orthonormé."
+- id: droite-verticale-oubliee
+  libelle: "Oublier les droites parallèles à l'axe des ordonnées"
+  notions: [equations-droites, alignement-intersection]
+  explication: "Une droite d'équation x = k n'a pas de coefficient directeur ni d'équation réduite y = mx + p. Les méthodes fondées sur le coefficient directeur doivent traiter ce cas à part ; l'équation cartésienne l'englobe."
+- id: formule-orthonormee-hors-repere-orthonorme
+  libelle: "Utiliser une formule de distance ou d'orthogonalité dans un repère non orthonormé"
+  notions: [reperage, equations-droites, produit-scalaire-plan, cercle-equation]
+  explication: "Les formules sqrt((x'-x)² + (y'-y)²), xx' + yy', mm' = -1 et l'équation (x-a)² + (y-b)² = r² supposent un repère orthonormé. Le milieu et la colinéarité, eux, se calculent dans tout repère."
+- id: coordonnees-vecteur-inversees
+  libelle: "Calculer les coordonnées de AB comme celles de A moins celles de B"
+  notions: [reperage]
+  explication: "Le vecteur AB a pour coordonnées (x_B - x_A, y_B - y_A) : extrémité moins origine."
+- id: parallele-terrestre-grand-cercle
+  libelle: "Croire que les parallèles terrestres sont des grands cercles"
+  notions: [reperage, solides-espace]
+  explication: "Seul l'équateur est un grand cercle parmi les parallèles. Le parallèle de latitude λ a pour rayon R cos λ ; les méridiens, eux, sont des demi-grands cercles."
+- id: non-paralleles-donc-secantes-espace
+  libelle: "Croire que deux droites de l'espace non parallèles sont sécantes"
+  notions: [alignement-intersection, droites-plans-espace]
+  explication: "Dans l'espace, deux droites peuvent être non coplanaires : ni parallèles, ni sécantes. Dans un cube ABCDEFGH, (AB) et (CG) en sont un exemple."
+- id: alignement-constate-sur-figure
+  libelle: "Conclure à un alignement d'après la figure"
+  notions: [alignement-intersection]
+  explication: "Une figure ou des valeurs approchées ne prouvent ni un alignement ni un parallélisme. Il faut un argument exact : colinéarité, déterminant nul, transformation, théorème."
+- id: simplification-produit-scalaire
+  libelle: "Simplifier par un vecteur dans une égalité de produits scalaires"
+  notions: [produit-scalaire-plan, produit-scalaire-abstrait]
+  explication: "u·v = u·w avec u non nul donne seulement u·(v - w) = 0, c'est-à-dire v - w orthogonal à u, et non v = w."
+- id: projection-signe-oublie
+  libelle: "Oublier le signe dans le calcul d'un produit scalaire par projection"
+  notions: [produit-scalaire-plan]
+  explication: "AB·AC = AB × AH si AB et AH sont de même sens, et -AB × AH sinon (angle obtus). Le produit scalaire peut être négatif."
+- id: cercle-centre-rayon-mal-lus
+  libelle: "Mal lire le centre ou le rayon dans (x - a)² + (y - b)² = r²"
+  notions: [cercle-equation]
+  explication: "Le centre est (a, b), donc (x - 2)² + (y + 3)² = 16 a pour centre (2, -3) et non (-2, 3), et pour rayon 4, la racine du second membre."
+- id: equation-toujours-cercle
+  libelle: "Croire que x² + y² + αx + βy + γ = 0 définit toujours un cercle"
+  notions: [cercle-equation]
+  explication: "Après mise sous forme canonique, (x - a)² + (y - b)² = k : cercle si k > 0, point si k = 0, ensemble vide si k < 0."
+- id: al-kashi-signe
+  libelle: "Se tromper de signe dans la formule d'Al-Kashi"
+  notions: [relations-metriques-triangle, theoreme-pythagore]
+  explication: "a² = b² + c² - 2bc cos A. Pour un angle obtus, cos A < 0 et le terme -2bc cos A est positif : a² > b² + c²."
+- id: sinus-donne-angle-unique
+  libelle: "Déduire un angle unique de la valeur de son sinus"
+  notions: [relations-metriques-triangle]
+  explication: "Deux angles supplémentaires ont le même sinus. Avec la loi des sinus, sin B = s donne B ou 180° - B ; il faut vérifier si les deux sont compatibles avec la somme des angles."
