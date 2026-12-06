@@ -58,7 +58,7 @@ etapes:
   - id: fonctions-usuelles
     titre: "Fonctions usuelles"
     domaine: analyse
-    notions: [fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
+    notions: [fonctions-affines-lineaires, fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
   - id: probabilites-finies
     titre: "Probabilités sur un univers fini"
     domaine: probabilites-statistiques
@@ -86,7 +86,7 @@ etapes:
   - id: applications-lineaires
     titre: "Applications linéaires"
     domaine: algebre-lineaire
-    notions: [somme-directe, formule-grassmann, applications-lineaires, noyau-image, theoreme-du-rang, homotheties-projections-symetries]
+    notions: [somme-directe, formule-grassmann, applications-lineaires, noyau-image, theoreme-du-rang, homotheties-projections-symetries, formes-lineaires-hyperplans]
   - id: groupes
     titre: "Groupes et anneaux"
     domaine: arithmetique-algebre

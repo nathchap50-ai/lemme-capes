@@ -14,7 +14,7 @@ etapes:
   - id: calcul-numerique
     titre: "Calcul : fractions, puissances, proportionnalité"
     domaine: nombres-ensembles
-    notions: [fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, valeur-absolue-intervalles]
+    notions: [nombres-relatifs, fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, valeur-absolue-intervalles]
   - id: nombres-reels
     titre: "Des entiers aux réels"
     domaine: nombres-ensembles
@@ -42,7 +42,7 @@ etapes:
   - id: geometrie-college
     titre: "Géométrie du collège"
     domaine: geometrie
-    notions: [theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, droites-remarquables-triangle, angle-inscrit-angle-au-centre, perimetres-aires-volumes, solides-espace]
+    notions: [angles-paralleles-triangle, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, droites-remarquables-triangle, angle-inscrit-angle-au-centre, perimetres-aires-volumes, solides-espace]
   - id: derivation
     titre: "Dérivation"
     domaine: analyse
@@ -62,7 +62,7 @@ etapes:
   - id: fonctions-usuelles
     titre: "Fonctions usuelles"
     domaine: analyse
-    notions: [fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
+    notions: [fonctions-affines-lineaires, fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
   - id: probabilites-finies
     titre: "Probabilités sur un univers fini"
     domaine: probabilites-statistiques

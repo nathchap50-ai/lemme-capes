@@ -56,7 +56,7 @@ Soit $A$ une primitive de $a$ sur $I$ (elle existe car $a$ est continue).
 - **Refroidissement (lycée).** $y' = -0{,}5\,y + 10$ : les solutions sont $t \mapsto Ce^{-0{,}5t} + 20$ ; avec $y(0) = 80$, $C = 60$ et la température tend vers $20$.
 - **Coefficient variable.** $y' + 2xy = x$ sur $\mathbb{R}$ : $A(x) = x^2$, la fonction constante $\frac12$ est solution particulière, donc $y(x) = \frac12 + \lambda e^{-x^2}$.
 - **Variation de la constante.** $y' - \frac{y}{x} = x\ln x$ sur $]0,+\infty[$ : $A(x) = -\ln x$, $y_H = \lambda x$ ; $C'(x) = \ln x$ donne $C(x) = x\ln x - x$ et $y(x) = x^2\ln x - x^2 + \lambda x$.
-- **Raccord qui réussit partiellement.** $(1-x)y' + y = 0$ sur $\mathbb{R}$ : sur $]-\infty,1[$ et sur $]1,+\infty[$, les solutions sont des multiples de $x \mapsto x - 1$ ; la dérivabilité en $1$ impose la même constante. Les solutions sur $\mathbb{R}$ sont les $x \mapsto \lambda(x-1)$ ; elles valent toutes $0$ en $1$.
+- **Raccord qui impose une constante commune.** $(1-x)y' + y = 0$ sur $\mathbb{R}$ : sur $]-\infty,1[$ et sur $]1,+\infty[$, les solutions sont des multiples de $x \mapsto x - 1$ ; la dérivabilité en $1$ impose la même constante. Les solutions sur $\mathbb{R}$ sont les $x \mapsto \lambda(x-1)$ ; elles valent toutes $0$ en $1$.
 - **Raccord impossible.** $xy' + y = 1$ sur $\mathbb{R}$ : sur chaque demi-droite, $y(x) = 1 + \frac{\lambda}{x}$. Une solution sur $\mathbb{R}$ doit être bornée près de $0$, donc $\lambda = 0$ des deux côtés : seule la constante $1$ convient.
 
 ## Erreurs classiques

@@ -38,3 +38,8 @@
   libelle: « Valeurs propres λ₁ et λ₂, donc x = c₁ e^{λ₁ t} et y = c₂ e^{λ₂ t} »
   notions: [systemes-differentiels-lineaires]
   explication: Cela n'est vrai que si A est diagonale. Si A = P D P⁻¹, on pose Y = P⁻¹ X et X(t) = c₁ e^{λ₁ t} V₁ + c₂ e^{λ₂ t} V₂, avec V₁, V₂ vecteurs propres. Si A n'est pas diagonalisable (lignes (1, 1) et (0, 1)), des termes t e^t apparaissent.
+
+- id: une-constante-sur-reunion-intervalles
+  libelle: « Sur une réunion d'intervalles, les primitives sont F + c, avec une seule constante »
+  notions: [primitives-fractions-rationnelles, fonction-logarithme, fonctions-trigonometriques-reciproques]
+  explication: Sur une réunion d'intervalles disjoints, on peut ajouter une constante différente sur chaque intervalle. Pour 2/(x² - 1) sur R privé de -1 et 1, il y a trois constantes indépendantes ; pour ln|x| sur R*, deux.

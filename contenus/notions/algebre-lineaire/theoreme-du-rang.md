@@ -5,7 +5,7 @@ domaine: algebre-lineaire
 programmes: [licence, specifique-bac5]
 profils: [capes-ext-bac3-2027, capes-ext-bac5-2027]
 prerequis: ["[[noyau-image]]", "[[bases-dimension]]"]
-ouvre_sur: ["[[rang-matrice]]"]
+ouvre_sur: ["[[formes-lineaires-hyperplans]]", "[[rang-matrice]]"]
 voir_aussi: ["[[base-incomplete]]", "[[interpolation-lagrange]]"]
 origine: lemme
 relecture: a-relire
