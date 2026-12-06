@@ -204,3 +204,58 @@
   libelle: "« La somme (ou le produit) de deux irrationnels est irrationnelle »"
   notions: [nombres-irrationnels]
   explication: "√2 + (1 − √2) = 1 et √2 × √2 = 2. Seuls les cas « rationnel + irrationnel » et « rationnel non nul × irrationnel » donnent à coup sûr un irrationnel."
+
+- id: regle-signes-addition
+  libelle: "Appliquer la règle des signes du produit à une somme"
+  notions: [nombres-relatifs]
+  explication: "« Moins par moins donne plus » vaut pour le produit : (−3) × (−5) = 15. Pour la somme, (−3) + (−5) = −8."
+
+- id: comparer-negatifs-distance
+  libelle: "Comparer deux négatifs par leur distance à zéro"
+  notions: [nombres-relatifs]
+  explication: "−5 < −3 : entre deux négatifs, le plus petit est le plus éloigné de zéro. Comparer les distances à zéro donne l'ordre inverse."
+
+- id: additionner-pourcentages
+  libelle: "Additionner les taux d'évolutions successives"
+  notions: [pourcentages-taux-evolution]
+  explication: "Les évolutions se composent en multipliant les coefficients : +10 % puis −10 % donne 1,1 × 0,9 = 0,99, soit −1 %."
+
+- id: taux-moyen-divise
+  libelle: "Obtenir un taux moyen en divisant le taux global par le nombre de périodes"
+  notions: [pourcentages-taux-evolution]
+  explication: "Le taux moyen vérifie (1 + t_m)^n = 1 + T. Pour +35 % en 10 ans, t_m ≈ 3,05 % et non 3,5 %."
+
+- id: reciproque-meme-taux
+  libelle: "« Une hausse de t % s'annule par une baisse de t % »"
+  notions: [pourcentages-taux-evolution]
+  explication: "L'évolution réciproque a pour coefficient 1/(1 + t). Après +20 %, il faut −16,7 % environ pour revenir au départ."
+
+- id: modele-additif
+  libelle: "Raisonner de façon additive dans une situation de proportionnalité"
+  notions: [proportionnalite]
+  explication: "Si 4 personnes demandent 6 œufs, 2 personnes de plus ne demandent pas 2 œufs de plus : c'est le rapport (1,5 œuf par personne) qui se conserve."
+
+- id: partie-entiere-additive
+  libelle: "« ⌊x + y⌋ = ⌊x⌋ + ⌊y⌋ » ou « ⌊kx⌋ = k⌊x⌋ »"
+  notions: [propriete-archimede-partie-entiere]
+  explication: "Pour x = y = 0,5 : ⌊x + y⌋ = 1 alors que ⌊x⌋ + ⌊y⌋ = 0. On a seulement ⌊x⌋ + ⌊y⌋ ≤ ⌊x + y⌋ ≤ ⌊x⌋ + ⌊y⌋ + 1, et ⌊x + k⌋ = ⌊x⌋ + k pour k entier."
+
+- id: racine-somme
+  libelle: "« √(a + b) = √a + √b »"
+  notions: [puissances-racines-carrees]
+  explication: "√(9 + 16) = 5 et √9 + √16 = 7. Pour a, b ≥ 0, on a seulement √(a + b) ≤ √a + √b."
+
+- id: racine-du-carre-sans-valeur-absolue
+  libelle: "« √(x²) = x » pour tout réel x"
+  notions: [puissances-racines-carrees, valeur-absolue-intervalles]
+  explication: "√(x²) = |x| : pour x = −3, √9 = 3. De même, x² = 4 a deux solutions, 2 et −2."
+
+- id: inversion-quantificateurs
+  libelle: "Échanger ∀ et ∃ (un objet qui dépend d'une variable traité comme constant)"
+  notions: [quantificateurs, types-de-raisonnement]
+  explication: "∀x ∃y P(x, y) n'implique pas ∃y ∀x P(x, y) : dans le premier énoncé, y peut dépendre de x. C'est la différence entre continuité et continuité uniforme, ou entre « borné terme à terme » et « borné »."
+
+- id: negation-inegalite-large
+  libelle: "Nier une inégalité large en inégalité large"
+  notions: [quantificateurs]
+  explication: "La négation de u_n ≤ M est u_n > M, et celle de |u_n − ℓ| ≤ ε est |u_n − ℓ| > ε."
