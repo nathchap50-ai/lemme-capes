@@ -19,7 +19,7 @@ import {
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { AjustementsSeance, AvancementSeance, BaseContenus, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, Tentative } from '$lib/types';
+import type { AjustementsSeance, AvancementSeance, BaseContenus, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SujetChrono, Tentative } from '$lib/types';
 import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
 import { identifiant } from '$lib/outils/id';
@@ -46,6 +46,8 @@ export class EtatApp {
   avancements = $state.raw<Record<string, AvancementSeance>>({});
   /** Ajustements de séance choisis sur l'accueil, par id de séance (collection `seances-ajustees`). */
   ajustements = $state.raw<Record<string, AjustementsSeance>>({});
+  /** Sujets officiels traités en conditions réelles (collection `sujets`), par id. */
+  sujets = $state.raw<Record<string, SujetChrono>>({});
   /** Dernière ouverture avant celle-ci : sert aux animations « une fois par jour » et au retour d'absence. */
   ouverturePrecedente = $state<Jour | undefined>(undefined);
 
@@ -109,6 +111,7 @@ export class EtatApp {
     this.erreurs = await this.depot.tous<ErreurCarnet>('erreurs');
     this.ajustements = Object.fromEntries((await this.depot.tous<AjustementsSeance>('seances-ajustees')).map((a) => [a.seanceId, a]));
     this.avancements = Object.fromEntries((await this.depot.tous<AvancementSeance>('seances')).map((a) => [a.id, a]));
+    this.sujets = Object.fromEntries((await this.depot.tous<SujetChrono>('sujets')).map((s) => [s.id, s]));
   }
 
   /** Passe au jour suivant si l'app reste ouverte après minuit. */
@@ -202,6 +205,28 @@ export class EtatApp {
 
   async supprimerPhoto(id: string) {
     await this.depot?.supprimer('photos', id);
+  }
+
+  /** Sujets commencés en conditions réelles et pas encore terminés, du plus récent au plus ancien. */
+  get sujetsEnSuspens(): SujetChrono[] {
+    return Object.values(this.sujets)
+      .filter((s) => s.etape !== 'terminee')
+      .sort((a, b) => (b.vuLe ?? b.commenceLe).localeCompare(a.vuLe ?? a.commenceLe));
+  }
+
+  /** Enregistre l'état d'un sujet en conditions réelles (début, pause, reprise, copie, bilan). */
+  async enregistrerSujet(s: SujetChrono) {
+    const copie = $state.snapshot(s) as SujetChrono;
+    this.sujets = { ...this.sujets, [s.id]: copie };
+    await this.depot?.ecrire('sujets', s.id, copie);
+  }
+
+  /** Abandonne un sujet en suspens (rien n'est enregistré dans la progression). */
+  async supprimerSujet(id: string) {
+    const suite = { ...this.sujets };
+    delete suite[id];
+    this.sujets = suite;
+    await this.depot?.supprimer('sujets', id);
   }
 
   /** Applique à une séance prévue les ajustements enregistrés pour elle (thème, puis durée). */

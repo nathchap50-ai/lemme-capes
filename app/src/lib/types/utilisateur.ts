@@ -160,3 +160,38 @@ export interface AvancementSeance {
   statut: 'en-cours' | 'terminee';
   brouillons?: Record<string, BrouillonReponse>;
 }
+
+/** Auto-évaluation d'un exercice après un sujet en conditions réelles. */
+export type BilanExercice = Resultat | 'non-aborde';
+
+/**
+ * Un sujet officiel traité en conditions réelles (collection `sujets`) : minuteur de la durée réelle,
+ * travail sur papier, puis photos de la copie et auto-évaluation par exercice.
+ * Tant que `etape` n'est pas `terminee`, le sujet est « en suspens ».
+ */
+export interface SujetChrono {
+  id: string;
+  /** id du sujet officiel (`Annale.id`) */
+  annale: string;
+  jour: Jour;
+  commenceLe: string;
+  dureeMinutes: number;
+  /** Secondes de composition accumulées jusqu'à la dernière pause. */
+  secondes: number;
+  /** Instant de la dernière reprise du minuteur ; absent quand il est arrêté (pause, fin). */
+  reprisLe?: string;
+  /** Dernier signe de vie du minuteur : permet de reprendre juste après une fermeture de l'app. */
+  vuLe?: string;
+  /** Nombre de pauses prises (« pause possible mais signalée »). */
+  pauses: number;
+  etape: 'composition' | 'copie' | 'bilan' | 'terminee';
+  /** ids de `PhotoCopie` */
+  photos: string[];
+  /** Copie rédigée au clavier, si le candidat a préféré. */
+  texte?: string;
+  /** id d'exercice (`ExerciceAnnale.id`) → auto-évaluation */
+  bilans: Record<string, BilanExercice>;
+  /** Tentatives enregistrées à la fin (contexte `sujet-chrono`). */
+  tentatives: string[];
+  termineLe?: string;
+}
