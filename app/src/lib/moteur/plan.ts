@@ -8,13 +8,13 @@
  *    en supposant chaque séance faite comme prévu, avec la projection des révisions espacées.
  * Tant que le candidat suit le plan, le calcul donne la même chose d'un jour à l'autre.
  */
-import type { Domaine, EtapePlanifiee, EtatMemoire, ErreurCarnet, IdPhase, Jour, Phase, Plan, PointChemin, SeancePrevue } from '$lib/types';
+import type { Domaine, EtapePlanifiee, EtatMemoire, ErreurCarnet, IdPhase, Jour, Phase, Plan, PointChemin, SeancePrevue, Tentative } from '$lib/types';
 import { lundiDe } from '$lib/outils/dates';
 import type { EntreeMoteur } from './contrat';
 import { arrondi5, decouperPhases, dernierJourPlanifie, joursDeSeance, minutesDuJour, TITRES_PHASES, type DecoupagePhases } from './calendrier';
 import { ecart, GESTES_ECRITS_ORAUX, preparerContexte, type Contexte } from './contexte';
 import { besoinMinimal, creneauxIdeaux, nouveautesMaxParSeance, planifierDecouvrir, type Creneau, type EtatDecouvrir, type Groupe } from './decouvrir';
-import { seanceFaite } from './historique';
+import { seanceCommencee, seanceFaite } from './historique';
 import { comparerDus, estNotion, idNotion, MINUTES_REVISION_NOTION, PART_REVISIONS, retentionSelonCharge, type OptionsRevision } from './memoire';
 import { rappelChoix } from './perimetre';
 import { raisons } from './raisons';
@@ -116,9 +116,9 @@ function etatInitial(c: Cadre): Etat {
 }
 
 /** Intègre les tentatives d'un jour à l'état. */
-function absorber(c: Cadre, etat: Etat, jour: Jour) {
-  const ts = c.ctx.h.parJour.get(jour);
-  if (!ts) return;
+function absorber(c: Cadre, etat: Etat, jour: Jour, garder: (t: Tentative) => boolean = () => true) {
+  const ts = c.ctx.h.parJour.get(jour)?.filter(garder);
+  if (!ts?.length) return;
   const enSujets = (c.index.get(jour) ?? -1) >= debutSujets(c, etat.finDecouvrir) && etat.finDecouvrir >= 0;
   for (const t of ts) {
     // Un échec hors séance (diagnostic, entraînement) ne vaut pas introduction de la notion.
@@ -133,6 +133,8 @@ function absorber(c: Cadre, etat: Etat, jour: Jour) {
     if (GESTES_ECRITS_ORAUX.includes(t.geste)) etat.semainesGeste.add(lundiDe(jour));
   }
 }
+
+const horsSeance = (t: Tentative) => t.contexte !== 'seance' && !t.seanceId;
 
 function vueIlYa(c: Cadre, etat: Etat, notion: string, jour: Jour): number | undefined {
   const v = etat.derniereVue.get(notion);
@@ -448,6 +450,10 @@ export function calculerPlan(e: EntreeMoteur): Plan {
   // 2. La suite, à partir du premier jour à faire.
   let survol: string[] = [];
   if (premier) {
+    // Aujourd'hui, avant la séance : le travail hors séance déjà fait (diagnostic, entraînement
+    // libre) compte tout de suite. Une fois la séance commencée, elle ne bouge plus : ce travail
+    // ne sera pris en compte qu'à partir du lendemain.
+    if (premier === aujourdhui && !seanceCommencee(h, aujourdhui)) absorber(c, etat, aujourdhui, horsSeance);
     for (const m of Object.values(e.memoire)) {
       if (!estNotion(m.id) || !m.derniereRevision || m.derniereRevision >= premier) continue;
       const n = idNotion(m.id);

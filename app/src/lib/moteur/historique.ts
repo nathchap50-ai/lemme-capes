@@ -47,6 +47,13 @@ export function seanceFaite(h: Historique, jour: Jour): boolean {
   return h.parJour.get(jour)?.some((t) => t.contexte === 'seance' && !t.seanceId) ?? false;
 }
 
+/** La séance de ce jour a-t-elle commencé (statut connu, ou une tentative rattachée à la séance) ? */
+export function seanceCommencee(h: Historique, jour: Jour): boolean {
+  if (h.statuts?.[idSeance(jour)]) return true;
+  if (h.seances.has(idSeance(jour))) return true;
+  return h.parJour.get(jour)?.some((t) => t.contexte === 'seance') ?? false;
+}
+
 /** Tentatives strictement avant `jour` (la liste source est triée par jour). */
 export function avant(ts: Tentative[] | undefined, jour: Jour): Tentative[] {
   if (!ts) return [];
