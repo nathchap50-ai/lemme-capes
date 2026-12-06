@@ -1,0 +1,321 @@
+# Confusions classiques en arithmétique et algèbre (étiquettes du carnet d'erreurs).
+
+# --- Divisibilité, nombres premiers, PGCD
+- id: reste-negatif
+  libelle: "Un reste négatif dans une division euclidienne"
+  notions: [divisibilite-division-euclidienne]
+  explication: "Dans a = bq + r avec b ≥ 1, le reste vérifie 0 ≤ r < b, même si a est négatif. Pour −17 = 5q + r, on a q = −4 et r = 3, pas q = −3 et r = −2."
+
+- id: divise-produit-donc-un-facteur
+  libelle: "« b divise ac, donc b divise a ou b divise c »"
+  notions: [divisibilite-division-euclidienne, nombres-premiers, lemme-de-gauss]
+  explication: "C'est vrai si b est premier (lemme d'Euclide), faux en général : 6 divise 4 × 3 sans diviser ni 4 ni 3."
+
+- id: gauss-sans-premiers-entre-eux
+  libelle: "Appliquer le lemme de Gauss sans vérifier pgcd(a, b) = 1"
+  notions: [lemme-de-gauss, equations-diophantiennes]
+  explication: "De a | bc on ne déduit a | c que si a et b sont premiers entre eux. 4 divise 2 × 6 mais pas 6."
+
+- id: un-est-premier
+  libelle: "« 1 est un nombre premier »"
+  notions: [nombres-premiers, decomposition-facteurs-premiers]
+  explication: "Un nombre premier a exactement deux diviseurs positifs ; 1 n'en a qu'un. L'exclure rend l'unicité de la décomposition en facteurs premiers possible."
+
+- id: euclide-produit-plus-un-premier
+  libelle: "« p₁p₂…p_k + 1 est premier »"
+  notions: [nombres-premiers]
+  explication: "La preuve d'Euclide montre seulement que les facteurs premiers de ce nombre sont nouveaux. 2 × 3 × 5 × 7 × 11 × 13 + 1 = 30 031 = 59 × 509."
+
+- id: premiers-entre-eux-donc-premiers
+  libelle: "« Premiers entre eux, donc premiers »"
+  notions: [pgcd-ppcm, nombres-premiers]
+  explication: "4 et 9 sont premiers entre eux (pgcd 1) sans être premiers. La notion porte sur le couple, pas sur chaque nombre."
+
+- id: pgcd-exposants-max
+  libelle: "Calculer un PGCD avec les plus grands exposants"
+  notions: [decomposition-facteurs-premiers, pgcd-ppcm]
+  explication: "Le PGCD prend pour chaque premier le plus petit exposant, le PPCM le plus grand. pgcd(2³ × 3, 2 × 3²) = 2 × 3 = 6."
+
+- id: nombre-diviseurs-produit-exposants
+  libelle: "Compter les diviseurs par le produit des exposants"
+  notions: [decomposition-facteurs-premiers]
+  explication: "Si n = ∏ p_i^{α_i}, n a ∏ (α_i + 1) diviseurs positifs, car l'exposant de p_i dans un diviseur va de 0 à α_i. 8 = 2³ a 4 diviseurs, pas 3."
+
+- id: dernier-reste-nul
+  libelle: "Prendre le dernier reste (nul) pour le PGCD"
+  notions: [algorithme-euclide]
+  explication: "L'algorithme s'arrête quand le reste vaut 0 ; le PGCD est le dernier reste non nul."
+
+- id: bezout-reciproque-d
+  libelle: "« au + bv = d, donc d = pgcd(a, b) »"
+  notions: [theoreme-bezout, equations-diophantiennes]
+  explication: "On en déduit seulement que pgcd(a, b) divise d. 2 × 2 + 1 × 2 = 6, et pgcd(2, 2) = 2. L'équivalence n'existe que pour d = 1."
+
+- id: coefficients-bezout-uniques
+  libelle: "« Les coefficients de Bézout sont uniques »"
+  notions: [theoreme-bezout, equations-diophantiennes]
+  explication: "Si au + bv = d, alors a(u + kb') + b(v − ka') = d pour tout k ∈ Z, où a = da', b = db'. Par exemple 3 × 2 − 1 × 5 = 1 et −2 × 2 + 1 × 5 = 1."
+
+- id: diophantienne-sans-diviser-par-d
+  libelle: "Écrire les solutions de ax + by = c sans diviser par d"
+  notions: [equations-diophantiennes]
+  explication: "Les solutions sont (x₀ + kb', y₀ − ka') avec b' = b/d et a' = a/d. Avec (x₀ + kb, y₀ − ka), on perd des solutions dès que d > 1."
+
+- id: diophantienne-une-inclusion
+  libelle: "Ne montrer qu'une inclusion dans une résolution"
+  notions: [equations-diophantiennes, equations-inequations]
+  explication: "Montrer que toute solution est de la forme annoncée ne suffit pas : il faut vérifier que tous les couples de cette forme sont solutions (ou raisonner par équivalences)."
+
+# --- Congruences, Z/nZ, Fermat, Euler
+- id: exposant-reduit-modulo-n
+  libelle: "Réduire l'exposant modulo n"
+  notions: [congruences, petit-theoreme-fermat]
+  explication: "a ≡ b (mod n) donne a^k ≡ b^k, mais on ne peut pas remplacer k par son reste modulo n : 2^7 = 128 ≡ 3 (mod 5) alors que 2^2 = 4. On réduit l'exposant modulo l'ordre de a (ou modulo p − 1 avec Fermat)."
+
+- id: simplifier-congruence
+  libelle: "Simplifier une congruence par un facteur non premier avec le module"
+  notions: [congruences, lemme-de-gauss, anneaux-z-nz]
+  explication: "ka ≡ kb (mod n) entraîne a ≡ b (mod n) si pgcd(k, n) = 1. Sinon c'est faux : 2 × 1 ≡ 2 × 4 (mod 6) mais 1 ≢ 4 (mod 6)."
+
+- id: somme-chiffres-egale-reste
+  libelle: "« La somme des chiffres est le reste modulo 9 »"
+  notions: [criteres-divisibilite]
+  explication: "La somme des chiffres est seulement congrue au nombre modulo 9. Pour 58, elle vaut 13, le reste est 4."
+
+- id: critere-produit-non-premiers
+  libelle: "Combiner deux critères de divisibilité dont les diviseurs ne sont pas premiers entre eux"
+  notions: [criteres-divisibilite, lemme-de-gauss]
+  explication: "Si a | n, b | n et pgcd(a, b) = 1, alors ab | n. Sans l'hypothèse, c'est faux : 4 et 6 divisent 12, mais 24 ne divise pas 12."
+
+- id: fermat-sans-hypothese
+  libelle: "Appliquer a^{p−1} ≡ 1 sans vérifier que p est premier et ne divise pas a"
+  notions: [petit-theoreme-fermat, indicatrice-euler]
+  explication: "7^6 ≡ 0 (mod 7) ; 2^3 ≡ 0 (mod 4). La forme a^p ≡ a vaut pour tout a, mais exige p premier."
+
+- id: reciproque-fermat
+  libelle: "« a^{n−1} ≡ 1 (mod n), donc n est premier »"
+  notions: [petit-theoreme-fermat]
+  explication: "La réciproque du petit théorème de Fermat est fausse : 2^340 ≡ 1 (mod 341) et 341 = 11 × 31."
+
+- id: exposant-donne-ordre
+  libelle: "« x^k = e, donc x est d'ordre k »"
+  notions: [ordre-element-lagrange, petit-theoreme-fermat, indicatrice-euler]
+  explication: "x^k = e entraîne seulement que l'ordre de x divise k. Par Fermat 2^6 ≡ 1 (mod 7), mais 2 est d'ordre 3 modulo 7."
+
+- id: phi-puissance-premier
+  libelle: "« φ(p^α) = (p − 1)^α »"
+  notions: [indicatrice-euler]
+  explication: "φ(p^α) = p^α − p^{α−1} = p^{α−1}(p − 1). Par exemple φ(8) = 4, et non 1."
+
+- id: phi-multiplicative-sans-hypothese
+  libelle: "Utiliser φ(mn) = φ(m)φ(n) sans pgcd(m, n) = 1"
+  notions: [indicatrice-euler, theoreme-chinois]
+  explication: "φ(4) = 2 alors que φ(2)² = 1. La multiplicativité vient du théorème chinois, qui exige des modules premiers entre eux."
+
+- id: chinois-modules-non-premiers
+  libelle: "Appliquer le théorème chinois à des modules non premiers entre eux"
+  notions: [theoreme-chinois]
+  explication: "x ≡ 0 (mod 2) et x ≡ 1 (mod 4) n'a pas de solution ; Z/4Z n'est pas isomorphe à (Z/2Z)². Il faut vérifier la compatibilité ou se ramener à des modules premiers entre eux."
+
+- id: znz-corps-si-impair
+  libelle: "« Z/nZ est un corps dès que n est impair »"
+  notions: [anneaux-z-nz, anneaux-corps]
+  explication: "Z/nZ est un corps si et seulement si n est premier. Dans Z/9Z, 3̄ × 3̄ = 0̄."
+
+- id: additif-multiplicatif-znz
+  libelle: "Confondre (Z/nZ, +) et le groupe des inversibles (Z/nZ)^×"
+  notions: [anneaux-z-nz, groupes-cycliques]
+  explication: "(Z/nZ, +) a n éléments et est toujours cyclique ; (Z/nZ)^× a φ(n) éléments et n'est pas toujours cyclique : (Z/8Z)^× = {1̄, 3̄, 5̄, 7̄} n'a que des éléments d'ordre 1 ou 2."
+
+- id: simplifier-anneau-non-integre
+  libelle: "Simplifier ab = ac en b = c dans un anneau quelconque"
+  notions: [anneaux-corps, anneaux-z-nz]
+  explication: "La simplification exige a ≠ 0 et un anneau intègre (ou a inversible). Dans Z/6Z, 2̄ × 3̄ = 2̄ × 0̄ alors que 3̄ ≠ 0̄."
+
+- id: binome-sans-commutation
+  libelle: "Appliquer la formule du binôme à deux éléments qui ne commutent pas"
+  notions: [anneaux-corps]
+  explication: "(A + B)² = A² + AB + BA + B² ; on ne peut écrire 2AB que si AB = BA, ce qui est faux pour des matrices en général."
+
+# --- Groupes
+- id: sous-groupe-stabilite-seule
+  libelle: "Vérifier la stabilité par la loi et oublier le symétrique"
+  notions: [groupes-sous-groupes, sous-groupes-de-z]
+  explication: "N est non vide et stable par + dans Z, mais n'est pas un sous-groupe : −1 ∉ N. La caractérisation pratique est : H non vide et x y^{−1} ∈ H pour tous x, y ∈ H."
+
+- id: inverse-produit-ordre
+  libelle: "« (xy)^{−1} = x^{−1}y^{−1} »"
+  notions: [groupes-sous-groupes]
+  explication: "Dans un groupe quelconque, (xy)^{−1} = y^{−1}x^{−1} : on défait les opérations dans l'ordre inverse. L'autre écriture n'est juste que si x et y commutent."
+
+- id: reunion-sous-groupes
+  libelle: "« Une réunion de sous-groupes est un sous-groupe »"
+  notions: [groupes-sous-groupes, sous-groupes-de-z]
+  explication: "2Z ∪ 3Z contient 2 et 3 mais pas 5. Une réunion de deux sous-groupes n'est un sous-groupe que si l'un contient l'autre ; l'intersection, elle, en est toujours un."
+
+- id: plus-petit-element-sous-groupe
+  libelle: "Prendre le plus petit élément d'un sous-groupe de Z"
+  notions: [sous-groupes-de-z]
+  explication: "Un sous-groupe non nul de Z n'a pas de plus petit élément (il contient n et −n pour tout n). On prend le plus petit élément strictement positif."
+
+- id: noyau-sans-morphisme
+  libelle: "Utiliser le critère du noyau pour une application qui n'est pas un morphisme"
+  notions: [morphismes-groupes]
+  explication: "« Injectif si et seulement si le noyau est trivial » ne vaut que pour un morphisme. x ↦ x² sur R ne s'annule qu'en 0 et n'est pas injective."
+
+- id: reciproque-lagrange
+  libelle: "« Pour tout diviseur d de |G|, G a un élément (ou un sous-groupe) d'ordre d »"
+  notions: [ordre-element-lagrange, groupes-cycliques]
+  explication: "C'est vrai dans un groupe cyclique, faux en général : S₃ (cardinal 6) n'a pas d'élément d'ordre 6, et A₄ (cardinal 12) n'a pas de sous-groupe de cardinal 6."
+
+- id: monogene-cyclique
+  libelle: "Confondre monogène et cyclique"
+  notions: [groupes-cycliques]
+  explication: "Un groupe cyclique est un groupe monogène fini. (Z, +) est monogène, engendré par 1, mais il est infini : il n'est pas cyclique."
+
+- id: abelien-donc-cyclique
+  libelle: "« Abélien fini, donc cyclique »"
+  notions: [groupes-cycliques]
+  explication: "(Z/2Z)² est abélien à 4 éléments, mais tous ses éléments non nuls sont d'ordre 2 : aucun ne l'engendre."
+
+- id: racine-unite-donc-primitive
+  libelle: "« Toute racine n-ième de l'unité autre que 1 est primitive »"
+  notions: [groupe-racines-unite, groupes-cycliques]
+  explication: "ω^k est primitive si et seulement si pgcd(k, n) = 1. −1 est racine 4-ième de l'unité mais n'engendre que U₂."
+
+- id: compter-n-plus-un-racines
+  libelle: "Compter n + 1 racines n-ièmes de l'unité"
+  notions: [groupe-racines-unite]
+  explication: "e^{2ikπ/n} pour k ∈ ⟦0, n − 1⟧ : il y en a n. k = 0 et k = n donnent la même racine, 1."
+
+- id: composition-gauche-droite
+  libelle: "Composer des permutations de gauche à droite"
+  notions: [groupe-symetrique]
+  explication: "στ = σ ∘ τ : on applique d'abord τ. (1 2)(2 3) envoie 3 sur 2 puis 2 sur 1 : c'est (1 2 3), et (2 3)(1 2) = (1 3 2)."
+
+- id: signature-cycle
+  libelle: "« Un p-cycle a pour signature (−1)^p »"
+  notions: [groupe-symetrique]
+  explication: "Un p-cycle est produit de p − 1 transpositions, sa signature est (−1)^{p−1}. Une transposition (p = 2) a bien la signature −1."
+
+- id: ppcm-cycles-non-disjoints
+  libelle: "Ordre d'un produit de cycles non disjoints = PPCM des longueurs"
+  notions: [groupe-symetrique, ordre-element-lagrange]
+  explication: "La règle du PPCM vaut pour des cycles à supports disjoints. (1 2)(2 3) = (1 2 3) est d'ordre 3, pas 2."
+
+- id: orbite-stabilisateur-confondus
+  libelle: "Confondre orbite et stabilisateur"
+  notions: [actions-de-groupes]
+  explication: "L'orbite de x est une partie de l'ensemble E (les points où l'on peut envoyer x) ; le stabilisateur est un sous-groupe de G (les éléments qui fixent x). |G·x| × |G_x| = |G| pour G fini."
+
+# --- Polynômes
+- id: degre-somme-max
+  libelle: "« deg(P + Q) = max(deg P, deg Q) »"
+  notions: [polynomes-generalites]
+  explication: "On a seulement deg(P + Q) ≤ max(deg P, deg Q), avec égalité si deg P ≠ deg Q. (X² + 1) + (−X²) = 1 est de degré 0."
+
+- id: polynome-egal-fonction
+  libelle: "Identifier polynôme et fonction polynomiale sur tout corps"
+  notions: [polynomes-generalites, racines-multiplicite]
+  explication: "L'identification utilise un corps infini (R ou C). Sur Z/2Z, X² + X est non nul et sa fonction polynomiale est nulle."
+
+- id: reste-degre-mal-borne
+  libelle: "Mal borner le degré du reste dans une division de polynômes"
+  notions: [division-euclidienne-polynomes]
+  explication: "Le reste vérifie deg R < deg B : pour B de degré 2, R = aX + b avec deux inconnues, pas une constante."
+
+- id: racine-double-une-equation
+  libelle: "N'écrire qu'une équation pour une racine double du diviseur"
+  notions: [division-euclidienne-polynomes, racines-multiplicite]
+  explication: "Si B = (X − a)², évaluer A = BQ + R en a ne donne qu'une équation pour deux inconnues ; on dérive A = BQ + R et on évalue aussi en a : A'(a) = R'(a)."
+
+- id: derivee-nulle-multiplicite-exacte
+  libelle: "« P(a) = P'(a) = 0, donc a est racine double »"
+  notions: [racines-multiplicite]
+  explication: "On sait seulement que la multiplicité est au moins 2. Pour X³, 0 annule P et P' mais est racine triple. Il faut P''(a) ≠ 0 pour une racine exactement double."
+
+- id: degre-n-donc-n-racines
+  libelle: "« Un polynôme de degré n a n racines »"
+  notions: [racines-multiplicite, theoreme-dalembert-gauss]
+  explication: "Il a au plus n racines. Il en a exactement n, comptées avec multiplicité, quand il est scindé, ce qui est toujours le cas dans C[X]. X² + 1 n'a aucune racine réelle."
+
+- id: pgcd-polynome-non-unitaire
+  libelle: "Donner un PGCD de polynômes non unitaire"
+  notions: [arithmetique-polynomes]
+  explication: "Le PGCD est par convention le polynôme unitaire qui engendre A K[X] + B K[X]. Le dernier reste non nul de l'algorithme d'Euclide doit être divisé par son coefficient dominant."
+
+- id: sans-racine-donc-irreductible
+  libelle: "« Sans racine réelle, donc irréductible dans R[X] »"
+  notions: [arithmetique-polynomes, factorisation-r-c]
+  explication: "C'est vrai en degré 2 ou 3, faux au-delà : X⁴ + 1 = (X² + √2X + 1)(X² − √2X + 1) n'a pas de racine réelle."
+
+- id: racines-communes-sur-r
+  libelle: "Tester « premiers entre eux » par les racines réelles communes"
+  notions: [arithmetique-polynomes]
+  explication: "Le critère par les racines communes vaut avec les racines complexes. X² + 1 et X(X² + 1) n'ont pas de racine réelle commune et ont pour PGCD X² + 1."
+
+- id: conjuguee-coefficients-complexes
+  libelle: "Utiliser les racines conjuguées pour un polynôme à coefficients non réels"
+  notions: [factorisation-r-c, theoreme-dalembert-gauss]
+  explication: "Si P est à coefficients réels, z̄ est racine dès que z l'est. Sinon c'est faux : X − i a la racine i, pas −i."
+
+- id: dalembert-mal-enonce
+  libelle: "« Tout polynôme a une racine »"
+  notions: [theoreme-dalembert-gauss]
+  explication: "Il faut un polynôme non constant et des racines cherchées dans C. Le polynôme constant 1 n'a pas de racine ; X² + 1 n'a pas de racine réelle."
+
+- id: signe-relations-coefficients
+  libelle: "Oublier le signe ou le coefficient dominant dans les relations coefficients-racines"
+  notions: [relations-coefficients-racines, trinome-second-degre]
+  explication: "σ_k = (−1)^k a_{n−k}/a_n. Pour 2X² − 6X + 4, la somme des racines vaut 3 et leur produit 2."
+
+- id: interpolation-degre-exact
+  libelle: "Chercher un polynôme d'interpolation de degré exactement n"
+  notions: [interpolation-lagrange]
+  explication: "Pour n + 1 points, le polynôme d'interpolation est de degré au plus n. Trois points alignés donnent un polynôme de degré au plus 1."
+
+- id: interpolation-unicite-sans-degre
+  libelle: "Affirmer l'unicité du polynôme d'interpolation sans contrainte de degré"
+  notions: [interpolation-lagrange]
+  explication: "L'unicité vaut dans K_n[X]. Sans contrainte de degré, P + Q(X − x₀)…(X − x_n) convient aussi pour tout Q."
+
+- id: elements-simples-pole-multiple
+  libelle: "Pour un pôle d'ordre m, n'écrire que le terme en 1/(X − a)^m"
+  notions: [decomposition-elements-simples]
+  explication: "Un pôle d'ordre m donne m termes c₁/(X − a) + … + c_m/(X − a)^m. Ainsi X/(X − 1)² = 1/(X − 1) + 1/(X − 1)²."
+
+- id: elements-simples-partie-entiere
+  libelle: "Oublier la partie entière d'une fraction rationnelle"
+  notions: [decomposition-elements-simples]
+  explication: "Si deg A ≥ deg B, la division euclidienne A = BE + R donne une partie entière E non nulle, à ajouter aux éléments simples."
+
+- id: constante-sur-trinome-irreductible
+  libelle: "Mettre une constante seule au-dessus d'un trinôme irréductible"
+  notions: [decomposition-elements-simples]
+  explication: "Dans R(X), l'élément simple associé à X² + pX + q (p² − 4q < 0) est (αX + β)/(X² + pX + q)^j. Par exemple 1/(X(X² + 1)) = 1/X − X/(X² + 1)."
+
+# --- Équations, second degré
+- id: trinome-a-nul
+  libelle: "Utiliser le discriminant sans vérifier a ≠ 0"
+  notions: [trinome-second-degre, equations-inequations]
+  explication: "Si le coefficient de x² dépend d'un paramètre, le cas où il s'annule se traite à part : l'équation devient du premier degré."
+
+- id: signe-entre-racines
+  libelle: "Se tromper de signe du trinôme entre les racines"
+  notions: [trinome-second-degre]
+  explication: "Quand Δ > 0, ax² + bx + c est du signe de −a strictement entre les racines et du signe de a à l'extérieur. Pour −x² + 1, c'est positif sur ]−1, 1[."
+
+- id: multiplier-inequation-signe-inconnu
+  libelle: "Multiplier une inéquation par une expression de signe inconnu"
+  notions: [equations-inequations]
+  explication: "Multiplier par un nombre négatif change le sens de l'inégalité. Pour 1/x ≤ 1, on étudie le signe de (x − 1)/x au lieu de multiplier par x."
+
+- id: carre-pas-equivalence
+  libelle: "Élever au carré en gardant une équivalence"
+  notions: [equations-inequations]
+  explication: "A = B entraîne A² = B², mais la réciproque exige A et B de même signe. √(x + 2) = x donne x² − x − 2 = 0, dont la solution −1 ne convient pas."
+
+- id: diviser-par-inconnue
+  libelle: "Diviser par une expression qui peut être nulle"
+  notions: [equations-inequations, anneaux-corps]
+  explication: "De x² = 3x on ne déduit pas x = 3 : on perd 0. On factorise, x(x − 3) = 0, puis on utilise le produit nul."
