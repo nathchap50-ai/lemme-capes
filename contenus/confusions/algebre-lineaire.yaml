@@ -211,3 +211,59 @@
   libelle: "Parler du déterminant d'une famille de vecteurs sans préciser la base"
   notions: [determinant-endomorphisme]
   explication: "det_B(x_1, …, x_n) dépend de la base B : det_B' = det_B'(B) · det_B. Seule sa nullité (la famille est liée) ne dépend pas de la base. Le déterminant d'un endomorphisme, lui, ne dépend pas de la base."
+
+# --- réduction
+- id: vecteur-propre-nul
+  libelle: "Accepter le vecteur nul comme vecteur propre, ou refuser 0 comme valeur propre"
+  notions: [elements-propres]
+  explication: "Un vecteur propre est non nul par définition (sinon tout scalaire serait valeur propre). En revanche 0 peut être valeur propre : c'est le cas exactement quand f n'est pas injective."
+
+- id: racine-annulateur-donc-vp
+  libelle: "« Toute racine d'un polynôme annulateur est valeur propre »"
+  notions: [elements-propres, polynomes-endomorphisme]
+  explication: "Seule l'inclusion inverse est vraie : toute valeur propre est racine d'un polynôme annulateur. L'identité annule X(X − 1), et 0 n'est pas valeur propre de l'identité."
+
+- id: vp-somme-produit
+  libelle: "« Les valeurs propres de A + B sont les sommes de celles de A et de B »"
+  notions: [elements-propres]
+  explication: "C'est faux en général : diag(1, 0) et diag(0, 1) ont chacune la valeur propre 1, mais leur somme I_2 n'a pas 2 pour valeur propre. Même problème pour le produit."
+
+- id: multiplicite-dimension
+  libelle: "Confondre multiplicité d'une valeur propre et dimension du sous-espace propre"
+  notions: [polynome-caracteristique, diagonalisation]
+  explication: "On a seulement 1 ≤ dim E_λ ≤ m(λ). Pour [[1, 1], [0, 1]], la valeur propre 1 est de multiplicité 2, mais son sous-espace propre est une droite."
+
+- id: convention-chi-signe
+  libelle: "Mélanger det(XI_n − A) et det(A − XI_n)"
+  notions: [polynome-caracteristique]
+  explication: "Les deux conventions diffèrent du facteur (−1)ⁿ. Elles ont les mêmes racines, mais mélanger les deux dans un calcul fausse les signes des coefficients (trace, déterminant)."
+
+- id: scinde-donc-diagonalisable
+  libelle: "« Le polynôme caractéristique est scindé, donc la matrice est diagonalisable »"
+  notions: [diagonalisation, trigonalisation]
+  explication: "« Scindé » donne seulement la trigonalisabilité. Il faut en plus dim E_λ = m(λ) pour chaque valeur propre. La matrice [[1, 1], [0, 1]] a un polynôme caractéristique scindé et n'est pas diagonalisable."
+
+- id: vp-distinctes-necessaire
+  libelle: "« Diagonalisable, donc n valeurs propres distinctes »"
+  notions: [diagonalisation]
+  explication: "Avoir n valeurs propres distinctes est une condition suffisante, pas nécessaire : I_n est diagonale avec une seule valeur propre."
+
+- id: diagonalisable-inversible
+  libelle: "Confondre diagonalisable et inversible"
+  notions: [diagonalisation]
+  explication: "Ces deux propriétés sont indépendantes : [[1, 1], [0, 1]] est inversible et non diagonalisable ; diag(0, 1) est diagonalisable et non inversible."
+
+- id: reelle-donc-trigonalisable
+  libelle: "« Toute matrice réelle est trigonalisable sur R »"
+  notions: [trigonalisation]
+  explication: "Il faut que le polynôme caractéristique soit scindé sur R. La rotation d'angle π/2, de polynôme caractéristique X² + 1, n'a aucune valeur propre réelle : elle n'est pas trigonalisable sur R (elle l'est sur C)."
+
+- id: puissance-coefficients
+  libelle: "Élever chaque coefficient à la puissance k pour calculer A^k"
+  notions: [puissances-matrices]
+  explication: "Cela ne vaut que pour une matrice diagonale. Pour [[1, 1], [0, 1]], on a A² = [[1, 2], [0, 1]], et non A."
+
+- id: pdp-puissance
+  libelle: "« (PDP⁻¹)^k = P^k D^k P^{−k} »"
+  notions: [puissances-matrices]
+  explication: "Dans le produit (PDP⁻¹)(PDP⁻¹)…, les facteurs P⁻¹P se simplifient : (PDP⁻¹)^k = PD^kP⁻¹."
