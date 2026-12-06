@@ -13,6 +13,12 @@ export interface EntreeMoteur {
   memoire: Record<string, EtatMemoire>;
   erreurs: ErreurCarnet[];
   aujourdhui: Jour;
+  /**
+   * Statut des séances suivies dans le lecteur (id `seance-AAAA-MM-JJ`), s'il est connu.
+   * Il fait foi : une séance mise en pause (« en-cours ») n'est pas faite. Sans statut,
+   * une tentative rattachée à la séance suffit.
+   */
+  statutsSeances?: Record<string, 'en-cours' | 'terminee'>;
 }
 
 /** Note de révision, sur l'échelle FSRS. */

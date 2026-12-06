@@ -14,11 +14,13 @@ export interface Historique {
   parActivite: Map<string, Tentative[]>;
   /** Identifiants de séances référencées par au moins une tentative. */
   seances: Set<string>;
+  /** Statuts connus des séances (voir `EntreeMoteur.statutsSeances`). */
+  statuts?: Record<string, 'en-cours' | 'terminee'>;
 }
 
 export const idSeance = (jour: Jour): string => `seance-${jour}`;
 
-export function indexerHistorique(tentatives: Tentative[]): Historique {
+export function indexerHistorique(tentatives: Tentative[], statuts?: Historique['statuts']): Historique {
   const tri = [...tentatives].sort((a, b) => a.jour.localeCompare(b.jour) || a.instant.localeCompare(b.instant));
   const parJour = new Map<Jour, Tentative[]>();
   const parNotion = new Map<string, Tentative[]>();
@@ -34,11 +36,13 @@ export function indexerHistorique(tentatives: Tentative[]): Historique {
     for (const n of new Set(t.notions)) pousser(parNotion, n, t);
   }
   const seances = new Set(tri.filter((t) => t.seanceId).map((t) => t.seanceId!));
-  return { tentatives: tri, parJour, joursActifs: [...parJour.keys()], parNotion, parActivite, seances };
+  return { tentatives: tri, parJour, joursActifs: [...parJour.keys()], parNotion, parActivite, seances, statuts };
 }
 
-/** La séance de ce jour a-t-elle été faite (au moins commencée) ? */
+/** La séance de ce jour a-t-elle été faite ? Le statut fourni par le lecteur fait foi ; sans lui, une tentative suffit. */
 export function seanceFaite(h: Historique, jour: Jour): boolean {
+  const statut = h.statuts?.[idSeance(jour)];
+  if (statut) return statut === 'terminee';
   if (h.seances.has(idSeance(jour))) return true;
   return h.parJour.get(jour)?.some((t) => t.contexte === 'seance' && !t.seanceId) ?? false;
 }

@@ -222,6 +222,21 @@ describe('micro : la séance du jour', () => {
     expect(apres.notionPrincipale).toBe(avant.notionPrincipale);
     expect(apres.etapes.map((x) => x.activites)).toEqual(avant.etapes.map((x) => x.activites));
   });
+
+  it('une séance mise en pause n’est pas faite quand le lecteur fournit son statut', () => {
+    const avant = seanceDuJour(calculerPlan(entree(base)), DEBUT)!;
+    const id = avant.etapes.flatMap((x) => x.activites).find((a) => base.activites.has(a))!;
+    const tentatives = [tentative({ activiteId: id, jour: DEBUT }, base)];
+    expect(seanceDuJour(calculerPlan(entree(base, { tentatives })), DEBUT)!.statut).toBe('faite');
+    const enPause = calculerPlan(entree(base, { tentatives, statutsSeances: { [avant.id]: 'en-cours' } }));
+    expect(seanceDuJour(enPause, DEBUT)!.statut).not.toBe('faite');
+    expect(seanceDuJour(enPause, DEBUT)!.notionPrincipale).toBe(avant.notionPrincipale);
+    // Le lendemain, une séance commencée mais jamais terminée compte comme manquée.
+    const lendemain = calculerPlan(entree(base, { aujourdhui: ajouterJours(DEBUT, 1), tentatives, statutsSeances: { [avant.id]: 'en-cours' } }));
+    expect(lendemain.seances[DEBUT].statut).toBe('sautee');
+    const terminee = calculerPlan(entree(base, { tentatives, statutsSeances: { [avant.id]: 'terminee' } }));
+    expect(seanceDuJour(terminee, DEBUT)!.statut).toBe('faite');
+  });
 });
 
 describe('réorganisation', () => {

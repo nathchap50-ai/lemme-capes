@@ -48,7 +48,7 @@ export function preparerContexte(e: EntreeMoteur, jourReference: Jour = e.aujour
   const ordre: string[] = [];
   etapes.forEach((et, i) => et.notions.forEach((n) => (etapeDe.set(n, i), ordre.push(n))));
   const rang = new Map(ordre.map((n, i) => [n, i]));
-  const h = indexerHistorique(e.tentatives);
+  const h = indexerHistorique(e.tentatives, e.statutsSeances);
 
   const prerequisUtiles = new Set<string>();
   for (const id of ordre) for (const p of e.base.notions.get(id)?.prerequis ?? []) prerequisUtiles.add(p);

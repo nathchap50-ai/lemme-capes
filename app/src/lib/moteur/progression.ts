@@ -120,7 +120,7 @@ function justifier(d: Detail): JustificationNiveau | undefined {
 
 
 export function calculerProgression(e: EntreeMoteur): Progression {
-  const h = indexerHistorique(e.tentatives);
+  const h = indexerHistorique(e.tentatives, e.statutsSeances);
   const dansPerimetre = filtrePerimetre(e.base, e.reglages);
   const notions: Record<string, NiveauMaitrise> = {};
   const preuves: Record<string, string> = {};
@@ -253,7 +253,7 @@ function confusionsDepassees(e: EntreeMoteur, tri: Tentative[]): Progression['co
  * `repos` : pas de séance prévue ; `a-venir` : séance prévue plus tard.
  */
 export function regularite(e: EntreeMoteur, semaines = 12): CaseRegularite[] {
-  const h = indexerHistorique(e.tentatives);
+  const h = indexerHistorique(e.tentatives, e.statutsSeances);
   const debut = ajouterJours(lundiDe(e.aujourdhui), -7 * (semaines - 1));
   const res: CaseRegularite[] = [];
   for (let i = 0; i < semaines * 7; i++) {
