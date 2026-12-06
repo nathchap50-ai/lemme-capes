@@ -7,6 +7,8 @@
  * l'interface demande alors au candidat de comparer lui-même avec le corrigé.
  */
 
+import { versLatex } from '$lib/clavier/naturel';
+
 export type Verdict = 'juste' | 'faux' | 'indetermine';
 
 type Env = Record<string, number>;
@@ -87,7 +89,7 @@ function decouper(s: string): Jeton[] | null {
       const m = /^\\([a-zA-Z]+)/.exec(s.slice(i));
       if (!m) return null;
       // Les espaces ont été retirés : `\ln x` est devenu `\lnx`. On garde la plus longue commande connue.
-      const nom = COMMANDES.includes(m[1]) ? m[1] : COMMANDES.find((c) => m[1].startsWith(c)) ?? m[1];
+      const nom = COMMANDES.includes(m[1]) ? m[1] : (COMMANDES.find((c) => m[1].startsWith(c)) ?? m[1]);
       res.push({ t: 'nom', v: nom });
       i += nom.length + 1;
     } else if (/[a-zA-Z]/.test(c)) {
@@ -104,7 +106,7 @@ function decouper(s: string): Jeton[] | null {
         res.push({ t: 'nom', v: c });
         i += 1;
       }
-    } else if ('+-*/^()[]{}!\''.includes(c)) {
+    } else if ("+-*/^()[]{}!'".includes(c)) {
       res.push({ t: 'op', v: c });
       i += 1;
     } else {
@@ -344,4 +346,13 @@ export function comparerExpressions(saisie: string, attendue: string): Verdict {
   }
   if (vars.length === 0) return valides === 1 ? 'juste' : 'indetermine';
   return valides >= 3 ? 'juste' : 'indetermine';
+}
+
+/**
+ * Compare une saisie du clavier mathématique (texte naturel, LaTeX inséré, ou un mélange des deux)
+ * à la réponse attendue : on lit la saisie telle quelle, puis sa traduction en LaTeX si elle n'est pas lisible.
+ */
+export function comparerSaisie(saisie: string, attendue: string): Verdict {
+  const brut = comparerExpressions(saisie, attendue);
+  return brut === 'indetermine' ? comparerExpressions(versLatex(saisie), attendue) : brut;
 }
