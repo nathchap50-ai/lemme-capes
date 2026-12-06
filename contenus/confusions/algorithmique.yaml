@@ -90,3 +90,38 @@
   libelle: "Dans la méthode d'Euler, évaluer F à l'instant t_(k+1)"
   notions: [methode-euler]
   explication: "Le schéma est y_(k+1) = y_k + h F(t_k, y_k). Dans un programme, y doit être mis à jour avant t, sinon on calcule h F(t_(k+1), y_k)."
+
+- id: degres-somme-paire-suffit
+  libelle: "Croire qu'une liste de degrés de somme paire est toujours réalisable"
+  notions: [graphes-parcours]
+  explication: "La somme des degrés paire est nécessaire, pas suffisante : dans un graphe simple à 3 sommets, aucun sommet ne peut être de degré 4, bien que 4 + 1 + 1 soit pair."
+
+- id: euler-sans-connexite
+  libelle: "Appliquer le théorème d'Euler à un graphe non connexe"
+  notions: [graphes-parcours]
+  explication: "Deux triangles disjoints ont tous leurs sommets de degré 2, mais aucune chaîne ne passe par les arêtes des deux triangles. Le théorème suppose le graphe connexe."
+
+- id: randint-borne-exclue
+  libelle: "Croire que randint(a, b) exclut b, comme range"
+  notions: [simulation-aleatoire]
+  explication: "randint(1, 6) renvoie un entier de 1 à 6, bornes comprises ; range(1, 6) s'arrête à 5."
+
+- id: tirage-unique-pour-somme
+  libelle: "Simuler une somme de tirages par un seul tirage"
+  notions: [simulation-aleatoire]
+  explication: "randint(2, 12) est uniforme : P(7) = 1/11, alors que pour deux dés P(7) = 1/6. De même, d + d avec un seul tirage d ne donne que des nombres pairs."
+
+- id: frequence-egale-probabilite
+  libelle: "Identifier une fréquence observée à la probabilité"
+  notions: [simulation-aleatoire]
+  explication: "Une fréquence fluctue d'une simulation à l'autre ; la loi des grands nombres dit seulement qu'elle s'approche de la probabilité quand le nombre d'essais grandit."
+
+- id: dollar-oublie
+  libelle: "Oublier le $ devant la référence d'un paramètre au tableur"
+  notions: [tableur]
+  explication: "=B2*E1 recopiée vers le bas devient =B3*E2 : la référence au paramètre se décale vers une cellule vide. Il faut écrire =B2*$E$1."
+
+- id: angle-interieur-scratch
+  libelle: "Faire tourner le lutin de l'angle intérieur d'un polygone"
+  notions: [scratch-college]
+  explication: "Pour tracer un polygone régulier à n côtés, le lutin tourne de l'angle extérieur, 360/n degrés : 120° pour un triangle équilatéral, pas 60°."
