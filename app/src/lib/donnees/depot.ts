@@ -18,7 +18,9 @@ export type Collection =
   | 'seances'
   /** Ajustements du jour (thème changé, séance raccourcie), par id de séance. */
   | 'seances-ajustees'
-  | 'brouillons';
+  | 'brouillons'
+  /** Demandes à l'assistant mises en attente (hors ligne), et leurs réponses arrivées depuis. */
+  | 'assistant-attente';
 
 export interface Depot {
   lire<T>(collection: Collection, id: string): Promise<T | undefined>;
