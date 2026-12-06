@@ -41,4 +41,4 @@ Soit $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$ et $A, B \in \mathbb{K}[X]$ non t
 
 ## À l'oral
 
-Bac+3 et bac+5 : au programme (« Arithmétique des polynômes à coefficients réels ou complexes »). Le parallèle entre $\mathbb{Z}$ et $\mathbb{K}[X]$ (division euclidienne, Euclide, Bézout, Gauss, décomposition) est un fil attendu à l'oral bac+3.
+Bac+3 et bac+5 : au programme (« Arithmétique des polynômes à coefficients réels ou complexes »). Le parallèle entre $\mathbb{Z}$ et $\mathbb{K}[X]$ (division euclidienne, Euclide, Bézout, Gauss, décomposition) donne un bon fil conducteur pour une notion mise en jeu à l'oral bac+3.

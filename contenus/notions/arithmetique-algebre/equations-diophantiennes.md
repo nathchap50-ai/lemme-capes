@@ -15,13 +15,14 @@ relecture: a-relire
 
 Soit $a, b \in \mathbb{Z}$ non tous deux nuls, $c \in \mathbb{Z}$ et $d = \operatorname{pgcd}(a, b)$. On cherche les couples $(x, y) \in \mathbb{Z}^2$ tels que $ax + by = c$.
 
-1. **Existence.** L'équation a des solutions si et seulement si $d \mid c$ (sens direct : $d$ divise $ax + by$ ; réciproque : [[theoreme-bezout]]).
-2. **Solutions.** Si $d \mid c$, on écrit $a = da'$, $b = db'$, $c = dc'$ avec $\operatorname{pgcd}(a', b') = 1$. Si $(x_0, y_0)$ est une solution particulière, l'ensemble des solutions est
+**Existence.** L'équation a des solutions si et seulement si $d \mid c$ (sens direct : $d$ divise $ax + by$ ; réciproque : [[theoreme-bezout]]).
+
+**Solutions.** Si $d \mid c$, on écrit $a = da'$, $b = db'$, $c = dc'$ avec $\operatorname{pgcd}(a', b') = 1$. Si $(x_0, y_0)$ est une solution particulière, l'ensemble des solutions est
 $$
 \{(x_0 + kb',\ y_0 - ka'),\ k \in \mathbb{Z}\}.
 $$
 
-**Preuve de 2.** Si $(x, y)$ est solution, $a'(x - x_0) = -b'(y - y_0)$ ; comme $b' \mid a'(x - x_0)$ et $\operatorname{pgcd}(a', b') = 1$, le [[lemme-de-gauss]] donne $x - x_0 = kb'$, puis $y - y_0 = -ka'$ (si $b' \neq 0$ ; le cas $b = 0$ se traite directement). Réciproquement, ces couples sont solutions.
+**Preuve de la forme des solutions.** Si $(x, y)$ est solution, $a'(x - x_0) = -b'(y - y_0)$ ; comme $b' \mid a'(x - x_0)$ et $\operatorname{pgcd}(a', b') = 1$, le [[lemme-de-gauss]] donne $x - x_0 = kb'$, puis $y - y_0 = -ka'$ (si $b' \neq 0$ ; le cas $b = 0$ se traite directement). Réciproquement, ces couples sont solutions.
 
 ## Exemples et contre-exemples
 
