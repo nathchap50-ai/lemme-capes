@@ -7,8 +7,8 @@ import { completerReglages, ouvrirDepot, reglagesParDefaut, type Depot } from '$
 import {
   calculerPlan,
   calculerProgression,
-  dernierJourPlanifie,
   noteDepuisTentative,
+  optionsRevision,
   profilActif,
   regularite,
   reviser,
@@ -134,8 +134,8 @@ export class EtatApp {
 
   /** Révision d'une carte ou d'une notion (FSRS). */
   async reviserElement(id: string, note: NoteRevision) {
-    const max = this.profil ? ajouterJours(dernierJourPlanifie(this.profil), 0) : undefined;
-    const m = reviser(this.memoire[id], id, note, this.aujourdhui, { echeanceMax: max });
+    // Rétention selon la charge, et aucune échéance après le dernier jour planifié (retour en phase Sujets).
+    const m = reviser(this.memoire[id], id, note, this.aujourdhui, optionsRevision(this.entree));
     this.memoire = { ...this.memoire, [id]: m };
     await this.depot?.ecrire('memoire', id, m);
     return m;

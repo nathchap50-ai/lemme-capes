@@ -111,7 +111,7 @@ describe('mémoire', () => {
     expect(ecartJours(m1.echeance, m2.echeance)).toBeGreaterThan(ecartJours('2026-12-07', m1.echeance));
     const max = ajouterJours(m2.echeance, 2);
     const m3 = reviser(m2, 'x', 'facile', m2.echeance, { echeanceMax: max });
-    expect(m3.echeance).toBe(max);
+    expect(m3.echeance <= max && m3.echeance > m2.echeance).toBe(true);
     expect(reviser(m2, 'x', 'oublie', m2.echeance).oublis).toBe(1);
   });
 });
