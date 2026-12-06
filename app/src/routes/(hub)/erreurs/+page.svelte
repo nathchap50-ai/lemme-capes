@@ -7,6 +7,7 @@
   import { grouperErreurs, trierErreurs } from '$lib/activites/logique';
   import { app } from '$lib/etat/app.svelte';
   import { formatCourt } from '$lib/outils/dates';
+  import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import EnTetePage from '$lib/ui/EnTetePage.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
@@ -97,7 +98,10 @@
                 {#if e.aRetenter && e.aRetenter !== e.activiteId} · sur « {titreActivite(e.aRetenter)} »{/if}
               </p>
             </div>
-            <Bouton variante={aRetenterAujourdhui(e) ? 'principal' : 'secondaire'} href="/entrainement?cible={encodeURIComponent(e.id)}">Retenter</Bouton>
+            <div class="boutons">
+              <BoutonDemander demande={() => ({ objet: { type: 'erreur', id: e.id }, phase: 'apres' })} libelle="Comprendre cette erreur" />
+              <Bouton variante={aRetenterAujourdhui(e) ? 'principal' : 'secondaire'} href="/entrainement?cible={encodeURIComponent(e.id)}">Retenter</Bouton>
+            </div>
           </li>
         {/each}
       </ul>
@@ -170,6 +174,12 @@
     flex-wrap: wrap;
     gap: 14px;
     align-items: center;
+  }
+  .boutons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
   }
   .erreur.due {
     border-left: 3px solid var(--rouge);

@@ -110,6 +110,21 @@ export class ServiceAssistant {
     return this.envoyer(fournisseur, requete, ctx.activite, ctx);
   }
 
+  /**
+   * Un message du panneau « Demander ». La requête est construite par `construireRequeteConversation`.
+   * `nouvelles` : pièces pas encore acceptées dans ce fil ; s'il y en a (ou au premier envoi vers ce
+   * fournisseur), le service renvoie `confirmation` avec la liste complète de ce qui part.
+   */
+  async converser(requete: RequeteIA, nouvelles: ElementEnvoye[], options: { confirme?: boolean } = {}): Promise<IssueDemande> {
+    const fournisseur = fournisseurChoisi(this.d.reglages());
+    if (!fournisseur) return this.indisponible('non-connecte', false);
+    if (!options.confirme) {
+      const motif = motifConfirmation(requete, this.d.reglages(), fournisseur, this.envois) ?? (nouvelles.length ? 'conversation' : undefined);
+      if (motif) return { statut: 'confirmation', motif, fournisseur, elements: requete.elements };
+    }
+    return this.envoyer(fournisseur, requete);
+  }
+
   /** Une demande d'essai, sans donnée personnelle, pour vérifier une connexion. */
   async essayer(fournisseur: FournisseurActif): Promise<IssueDemande> {
     return this.envoyer(fournisseur, requeteEssai(), undefined, undefined, 'essai');

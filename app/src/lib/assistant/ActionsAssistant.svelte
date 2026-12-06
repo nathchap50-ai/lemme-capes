@@ -27,6 +27,7 @@
   import type { MotifConfirmation } from './garde-fous';
   import { ACTIONS, actionsDisponibles } from './prompts';
   import ReponseAssistantVue from './ReponseAssistant.svelte';
+  import { demande } from './demander.svelte';
 
   let {
     activite,
@@ -73,6 +74,16 @@
   onMount(() => {
     void assistant.demarrer();
   });
+
+  /** La réponse du moment, en texte, que le candidat peut joindre à une question libre (photos exclues). */
+  function reponseJointe(): string | undefined {
+    const morceaux: string[] = [];
+    if (activite.type === 'vrai-faux' && choix.length) morceaux.push(`Réponse choisie : ${choix[0] === 1 ? 'vrai' : 'faux'}.`);
+    if (activite.type === 'critique' && choix.length) morceaux.push(`Ligne désignée comme fausse : ligne ${choix[0] + 1}.`);
+    if (expression.trim()) morceaux.push(`Résultat saisi : $${expression.trim()}$`);
+    if (texte.trim()) morceaux.push(texte.trim());
+    return morceaux.join('\n\n') || undefined;
+  }
 
   const fournisseur = $derived(assistant.fournisseur);
   const nom = $derived(fournisseur ? NOMS_FOURNISSEURS[fournisseur] : 'L’assistant');
@@ -158,6 +169,14 @@
     {#if visible}
       <p class="discret" id="ia-{activite.id}">Demander à {nom}</p>
       <div class="pastilles" role="group" aria-labelledby="ia-{activite.id}">
+        <Bouton
+          variante="pastille"
+          disabled={enCours !== null}
+          title="Une question libre sur cet exercice, avec la suite de l'échange"
+          onclick={() => demande.ouvrir({ objet: { type: 'activite', id: activite.id }, phase: phase === 'travail' ? 'travail' : 'apres', reponse: reponseJointe() })}
+        >
+          Poser une question
+        </Bouton>
         {#each actions as a (a)}
           <Bouton
             variante="pastille"

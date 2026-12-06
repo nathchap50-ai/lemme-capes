@@ -25,6 +25,8 @@ export type Collection =
   | 'series'
   /** Enregistrements audio de l'oral gardés à la demande (`EnregistrementOral`). */
   | 'enregistrements'
+  /** Conversations avec l'assistant, rattachées à une notion, une activité ou une erreur (`Conversation`). */
+  | 'conversations'
   /** Demandes à l'assistant mises en attente (hors ligne), et leurs réponses arrivées depuis. */
   | 'assistant-attente';
 

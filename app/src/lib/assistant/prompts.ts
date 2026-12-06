@@ -34,7 +34,8 @@ export const ACTIONS: Record<ActionAssistant, DefinitionAction> = {
   'exemple-simple': { id: 'exemple-simple', libelle: 'Un exemple plus simple', description: 'Un exemple guidé sur la même idée, plus accessible.' },
   'question-jury': { id: 'question-jury', libelle: 'Pose-moi une question de jury', description: 'Une question de relance, comme à l’oral.' },
   entretien: { id: 'entretien', libelle: "Simule l'entretien", description: 'Une question du jury, puis un retour sur ta réponse.' },
-  'lire-photo': { id: 'lire-photo', libelle: 'Lis ma photo', description: 'La transcription de ta copie ; les passages douteux te sont soumis.' }
+  'lire-photo': { id: 'lire-photo', libelle: 'Lis ma photo', description: 'La transcription de ta copie ; les passages douteux te sont soumis.' },
+  conversation: { id: 'conversation', libelle: 'Question libre', description: 'Une question sur ce que tu as sous les yeux, avec la suite de l’échange.' }
 };
 
 /** Types d'activité qui relèvent de l'oral. */
@@ -102,6 +103,23 @@ const objet = (proprietes: Record<string, unknown>, requis: string[]) => ({
   required: requis,
   additionalProperties: false
 });
+
+/* Panneau « Demander » (conversation suivie) : la requête est construite dans `conversation.ts`. */
+export const CONSIGNE_CONVERSATION = `Action : répondre à une question du candidat, dans une conversation suivie.
+- Appuie-toi sur le contexte transmis (fiche, énoncé, corrigé) et sur les échanges précédents ; si la question sort de ce contexte, réponds quand même si elle relève du programme du CAPES.
+- Réponse claire et courte : quelques paragraphes au plus, en Markdown sobre (listes si utile), formules en LaTeX entre $…$ ou $$…$$.
+- Si tu proposes un exemple ou un contre-exemple, vérifie-le. Si tu n'es pas sûr, dis-le.
+- "relances" : zéro à trois questions courtes que le candidat pourrait poser ensuite, formulées à la première personne (par exemple « Et si la fonction n'est pas continue ? »).`;
+
+export const CONSIGNE_TRAVAIL = `Le candidat cherche encore cet exercice : guide-le sans donner la solution. Ni le résultat, ni la réponse vrai/faux, ni le contre-exemple attendu, ni l'étape décisive rédigée. Préfère une question qui oriente ou un rappel de cours.`;
+
+export const FORMAT_CONVERSATION = '{"texte": "…", "relances": ["…"]}';
+export const SCHEMA_CONVERSATION = {
+  type: 'object',
+  properties: { texte: { type: 'string' }, relances: { type: 'array', items: { type: 'string' } } },
+  required: ['texte', 'relances'],
+  additionalProperties: false
+};
 
 const PROMPTS: Record<ActionAssistant, DefinitionPrompt> = {
   indice: {
@@ -197,7 +215,8 @@ const PROMPTS: Record<ActionAssistant, DefinitionPrompt> = {
       },
       ['lignes']
     )
-  }
+  },
+  conversation: { consigne: CONSIGNE_CONVERSATION, format: FORMAT_CONVERSATION, schema: SCHEMA_CONVERSATION }
 };
 
 /* ------------------------------------------------------------------ */
@@ -214,7 +233,9 @@ const PIECES: Record<ActionAssistant, Piece[]> = {
   'exemple-simple': ['enonce', 'notions', 'confusions'],
   'question-jury': ['enonce', 'notions', 'copie'],
   entretien: ['enonce', 'entretien'],
-  'lire-photo': ['photos']
+  'lire-photo': ['photos'],
+  // La conversation construit sa requête elle-même (`conversation.ts`).
+  conversation: []
 };
 
 /** Les pièces que transmet chaque action (exposé pour les tests et l'écran de confirmation). */

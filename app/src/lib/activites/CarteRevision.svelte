@@ -8,6 +8,7 @@
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
   import type { Carte } from '$lib/types';
+  import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
   import { delaiLisible, NOTES } from './logique';
 
   let {
@@ -49,7 +50,7 @@
   function touche(e: KeyboardEvent) {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     const cible = e.target instanceof Element ? e.target : null;
-    if (cible?.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (cible?.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
     if ((e.key === ' ' || e.key === 'Enter') && !retournee) {
       if (cible?.closest('button, a')) return;
       e.preventDefault();
@@ -83,6 +84,7 @@
     <div class="face verso" tabindex="-1" bind:this={verso} aria-live="polite">
       <p class="surtitre">Réponse</p>
       <Contenu source={carte.verso} />
+      <div class="demander"><BoutonDemander demande={() => ({ objet: { type: 'activite', id: carte.id }, phase: 'apres' })} /></div>
     </div>
   {/if}
 
@@ -106,6 +108,9 @@
 </article>
 
 <style>
+  .demander:not(:empty) {
+    margin-top: 10px;
+  }
   .carte {
     max-width: 720px;
     width: 100%;

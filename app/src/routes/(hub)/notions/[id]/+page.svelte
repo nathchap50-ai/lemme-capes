@@ -8,6 +8,7 @@
   import { app } from '$lib/etat/app.svelte';
   import { formatCourt } from '$lib/outils/dates';
   import { LIBELLES_ACTIVITES, LIBELLES_DOMAINES } from '$lib/types';
+  import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
@@ -49,6 +50,7 @@
       {#if aSerie}
         <Bouton href="/entrainement?notion={notion.id}" icone="entrainement">Lancer une série</Bouton>
       {/if}
+      <BoutonDemander demande={() => ({ objet: { type: 'notion', id: notion.id }, phase: 'apres' })} libelle="Poser une question sur cette notion" />
     </div>
   </header>
 

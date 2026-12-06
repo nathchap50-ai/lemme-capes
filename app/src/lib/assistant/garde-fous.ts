@@ -22,7 +22,8 @@ export function plafondAtteint(envois: EnvoiAssistant[], jour: Jour, plafond: nu
   return envoisDuJour(envois, jour) >= Math.max(0, Math.floor(plafond));
 }
 
-export type MotifConfirmation = 'premier-envoi' | 'photo';
+/** `conversation` : nouvelles pièces dans un fil du panneau « Demander ». */
+export type MotifConfirmation = 'premier-envoi' | 'photo' | 'conversation';
 
 /**
  * Faut-il demander confirmation avant d'envoyer ?

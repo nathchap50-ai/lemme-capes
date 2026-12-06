@@ -215,6 +215,39 @@ export interface SerieLibre {
   brouillons?: Record<string, BrouillonReponse>;
 }
 
+/** Ce dont parle une conversation avec l'assistant : une fiche de notion, une activité, une erreur du carnet. */
+export interface ObjetConversation {
+  type: 'notion' | 'activite' | 'erreur';
+  id: string;
+}
+
+export interface MessageConversation {
+  role: 'candidat' | 'assistant';
+  /** Markdown avec formules `$…$`. */
+  texte: string;
+  instant: string;
+  /** Réponse de l'assistant : questions de relance proposées. */
+  relances?: string[];
+  /** Réponse masquée parce qu'elle donnait la solution d'un exercice pas encore rendu. */
+  masquee?: boolean;
+}
+
+/**
+ * Une conversation avec l'assistant (collection `conversations`), rattachée à ce que le candidat regardait.
+ * Lemme garde tout l'échange ; le fournisseur ne garde rien (chaque envoi reprend le fil).
+ */
+export interface Conversation {
+  id: string;
+  objet: ObjetConversation;
+  /** Titre lisible de l'objet (« Suites récurrentes », titre de l'exercice…). */
+  titre: string;
+  messages: MessageConversation[];
+  /** Pièces déjà montrées et acceptées dans ce fil (libellés) : on ne redemande pas pour elles. */
+  piecesAcceptees: string[];
+  creeLe: string;
+  majLe: string;
+}
+
 /** Enregistrement audio d'un passage d'oral, gardé à la demande (collection `enregistrements`, fichier dans `oral/`). */
 export interface EnregistrementOral {
   id: string;

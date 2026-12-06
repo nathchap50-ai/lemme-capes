@@ -5,6 +5,7 @@
   import { page } from '$app/state';
   import { app } from '$lib/etat/app.svelte';
   import { onMount } from 'svelte';
+  import PanneauDemander from '$lib/assistant/PanneauDemander.svelte';
 
   let { children } = $props();
 
@@ -36,6 +37,7 @@
   </main>
 {:else if afficher}
   {@render children()}
+  <PanneauDemander />
 {:else}
   <main class="attente quadrille" aria-busy="true">
     <p class="serif logo">Lemme<span>.</span></p>

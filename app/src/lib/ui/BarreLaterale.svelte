@@ -16,6 +16,8 @@
     { href: '/progression', libelle: 'Progression', icone: 'progression' }
   ];
 
+  /** « Mes échanges » n'apparaît qu'avec un assistant choisi, ou s'il reste des conversations. */
+  const echanges = $derived(app.reglages.assistant.fournisseur !== 'aucun' || Object.keys(app.conversations).length > 0);
   const actif = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href));
   const erreursActives = $derived(app.erreurs.filter((e) => e.statut === 'active').length);
   const fournisseurs = { aucun: 'aucun', chatgpt: 'ChatGPT', claude: 'Claude', antigravity: 'Gemini' } as const;
@@ -30,6 +32,12 @@
       {#if l.href === '/erreurs' && erreursActives > 0}<span class="compteur">{erreursActives}</span>{/if}
     </a>
   {/each}
+  {#if echanges}
+    <a href="/echanges" class="lien" aria-current={actif('/echanges') ? 'page' : undefined}>
+      <Icone nom="assistant" />
+      Mes échanges
+    </a>
+  {/if}
   <div class="pied">
     {#if app.profil}
       <span><strong>{app.profil.nomCourt}{app.reglages.cafep ? ' · CAFEP' : ''}</strong><br />Écrits le {formatJourMois(app.profil.dateEcrits)}</span>

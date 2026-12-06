@@ -84,7 +84,9 @@ export type ActionAssistant =
   | 'exemple-simple'
   | 'question-jury'
   | 'entretien'
-  | 'lire-photo';
+  | 'lire-photo'
+  /** Panneau « Demander » : question libre dans une conversation suivie (`conversation.ts`). */
+  | 'conversation';
 
 /**
  * Tout ce qu'une action peut utiliser. Le constructeur de requête ne prend que ce dont
@@ -190,6 +192,12 @@ export interface ReponseLecture {
   remarque?: string;
 }
 
+export interface ReponseConversation {
+  action: 'conversation';
+  texte: string;
+  relances: string[];
+}
+
 export type ReponseAssistant =
   | ReponseIndice
   | ReponseEtapeFragile
@@ -198,7 +206,8 @@ export type ReponseAssistant =
   | ReponseExemple
   | ReponseQuestionJury
   | ReponseEntretien
-  | ReponseLecture;
+  | ReponseLecture
+  | ReponseConversation;
 
 /* ------------------------------------------------------------------ */
 /* Transport                                                           */

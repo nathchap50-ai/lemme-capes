@@ -150,6 +150,18 @@ La documentation officielle a été relue le 6 décembre 2026 (pages *Sign in*, 
 
 Personne n'a encore terminé une connexion réelle : les tests couvrent tout jusqu'à l'ouverture du navigateur, et l'envoi avec des fournisseurs simulés. À la première connexion réelle, vérifier : le `client_id` rendu au retour, le scope accordé, le catalogue de modèles, la lecture d'une photo, et, pour Claude, la forme exacte de la sortie JSON de la version installée.
 
+### Panneau « Demander » : conversation suivie (6 décembre 2026)
+
+Un bouton « Poser une question » (fiche de notion, exercice, QCM après validation, carte retournée, erreur du carnet) ouvre un panneau latéral : une conversation sur ce que le candidat regarde. Il n'apparaît que si un assistant est choisi dans les réglages.
+
+- **Qui garde le fil** : Lemme, dans la collection `conversations` (`Conversation` : objet, messages, pièces acceptées). Les fournisseurs restent sans mémoire (`store: false`, `--no-session-persistence`) : chaque message renvoie le contexte et la suite de l'échange. Le natif n'a pas changé : l'échange est mis en forme dans le message.
+- **Ce qui part** (`assistant/conversation.ts`) : le contenu de l'objet (fiche ; énoncé, et corrigé seulement si l'activité est rendue ; explication d'une erreur du carnet), les 10 derniers messages en entier et les questions plus anciennes en bref, la question. **Réponse en cours** et **historique** (résultats récents, erreurs actives sur la notion) : seulement si le candidat coche la case, décision du 6 décembre 2026.
+- **Confirmation** : au premier envoi vers un fournisseur (comme les actions), puis seulement quand de nouvelles pièces s'ajoutent au fil (motif `conversation`).
+- **Pendant un exercice non rendu** : consigne de guider sans donner la solution ; une réponse que le filtre des indices juge trop révélatrice est masquée (« L'afficher quand même »).
+- **Réponse** : JSON `{texte, relances}` ; le texte s'affiche avec le rendu des contenus (KaTeX), étiqueté « Commentaire de l'IA » ; les relances deviennent des boutons. Chaque message compte dans le plafond quotidien et le journal.
+- **Mes échanges** (`/echanges`) : toutes les conversations, recherche, reprise, suppression.
+- Pas encore fait : garder une réponse dans ses notes, en faire une carte, générer un exercice de plus ; une question hors ligne n'est pas mise en file d'attente (elle reste dans le champ).
+
 ## 6.9 Connecteur Lemme pour l'application Claude (MCP) : conception
 
 *Non implémenté. C'est la voie conforme si la connexion Claude Code doit être retirée (§ 6.4).*

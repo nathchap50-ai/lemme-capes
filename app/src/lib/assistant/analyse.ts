@@ -266,6 +266,11 @@ export function analyserReponse(action: ActionAssistant, brut: string, activite?
     }
     case 'lire-photo':
       return analyserLecture(v);
+    case 'conversation': {
+      const texte = chaine(v.texte, 8000);
+      if (!texte) return { ok: false, raison: 'réponse vide' };
+      return { ok: true, valeur: { action, texte, relances: chaines(v.relances, 3).map((r) => r.slice(0, 200)) } };
+    }
   }
   return { ok: false, raison: 'action inconnue' };
 }
