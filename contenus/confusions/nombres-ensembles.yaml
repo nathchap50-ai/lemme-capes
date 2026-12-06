@@ -1,0 +1,91 @@
+# Confusions classiques du domaine « nombres et ensembles » (étiquettes du carnet d'erreurs).
+
+- id: injectivite-a-l-envers
+  libelle: "Injectivité écrite à l'envers : « x = x' ⇒ f(x) = f(x') »"
+  notions: [applications-injections-surjections]
+  explication: "Cette implication est vraie pour toute application. L'injectivité est la réciproque : f(x) = f(x') ⇒ x = x'."
+
+- id: injective-donc-surjective-infini
+  libelle: "« Injective de E dans E, donc bijective », sans finitude"
+  notions: [applications-injections-surjections, ensembles-denombrables]
+  explication: "L'équivalence injective ⇔ surjective ne vaut que pour des ensembles finis de même cardinal. n ↦ n + 1 est injective de N dans N sans être surjective."
+
+- id: nature-sans-ensembles-depart-arrivee
+  libelle: "Juger injectivité ou surjectivité sans regarder les ensembles de départ et d'arrivée"
+  notions: [applications-injections-surjections]
+  explication: "x ↦ x² n'est ni injective ni surjective de R dans R, mais elle est bijective de [0, +∞[ dans [0, +∞[. La nature d'une application dépend de ses ensembles."
+
+- id: sup-egal-max
+  libelle: "« La borne supérieure appartient à la partie » (confusion sup / max)"
+  notions: [borne-superieure, relations-ordre]
+  explication: "sup [0, 1[ = 1, et 1 n'appartient pas à [0, 1[. Une partie a un plus grand élément seulement si sa borne supérieure lui appartient."
+
+- id: inegalite-stricte-passee-au-sup
+  libelle: "« a < M pour tout a de A, donc sup A < M »"
+  notions: [borne-superieure]
+  explication: "On obtient seulement sup A ≤ M, car M est un majorant. Pour A = [0, 1[ et M = 1, sup A = M."
+
+- id: carre-somme-somme-carres
+  libelle: "« (a + b)² = a² + b² »"
+  notions: [calcul-litteral, puissances-racines-carrees]
+  explication: "Il manque le double produit : (a + b)² = a² + 2ab + b². Contre-exemple : a = b = 1 donne 4 et non 2."
+
+- id: simplifier-par-expression-nulle
+  libelle: "Diviser les deux membres par une expression qui peut s'annuler"
+  notions: [calcul-litteral]
+  explication: "De x² = 3x, diviser par x fait perdre la solution 0. On factorise : x(x − 3) = 0."
+
+- id: exemples-prouvent-identite
+  libelle: "« Vérifié sur plusieurs exemples, donc toujours vrai »"
+  notions: [calcul-litteral, types-de-raisonnement, quantificateurs]
+  explication: "Des exemples ne prouvent pas un énoncé universel ; un seul contre-exemple suffit en revanche à le réfuter."
+
+- id: arctan-pour-argument
+  libelle: "« Un argument de a + ib est arctan(b/a) »"
+  notions: [complexes-argument]
+  explication: "C'est vrai seulement si a > 0. Pour −1 − i, arctan(1) = π/4, alors qu'un argument est −3π/4. Il faut utiliser cos θ = a/|z| et sin θ = b/|z|."
+
+- id: module-negatif-forme-trigo
+  libelle: "Accepter un facteur négatif dans une forme trigonométrique"
+  notions: [complexes-argument, exponentielle-complexe]
+  explication: "Dans r(cos θ + i sin θ) ou r e^{iθ}, il faut r > 0. −2 e^{iπ/3} vaut 2 e^{i4π/3} : son module est 2 et un argument est 4π/3."
+
+- id: partie-imaginaire-avec-i
+  libelle: "« La partie imaginaire de a + ib est ib »"
+  notions: [complexes-forme-algebrique]
+  explication: "La partie imaginaire est le réel b. Im(3 − 4i) = −4, et non −4i."
+
+- id: racine-produit-negatifs
+  libelle: "Appliquer √a √b = √(ab) à des nombres négatifs ou complexes"
+  notions: [complexes-forme-algebrique, puissances-racines-carrees, second-degre-complexe]
+  explication: "La règle n'est valable que pour a, b ≥ 0. Sinon on « démontre » −1 = √(−1) √(−1) = √1 = 1. Dans C, on parle d'une racine carrée, pas de √."
+
+- id: module-somme
+  libelle: "« |z + z'| = |z| + |z'| »"
+  notions: [complexes-module-conjugue, valeur-absolue-intervalles]
+  explication: "On a seulement l'inégalité triangulaire |z + z'| ≤ |z| + |z'|. Pour z = 1 et z' = −1, on obtient 0 ≤ 2."
+
+- id: module-carre-egal-carre
+  libelle: "« |z|² = z² »"
+  notions: [complexes-module-conjugue]
+  explication: "|z|² = z z̄, qui est réel positif. Pour z = i, |z|² = 1 alors que z² = −1. L'égalité n'a lieu que pour z réel."
+
+- id: ordre-sur-les-complexes
+  libelle: "Écrire des inégalités entre complexes non réels"
+  notions: [complexes-module-conjugue, complexes-forme-algebrique, corps-des-reels]
+  explication: "C n'a pas d'ordre total compatible avec ses opérations : on aurait i² ≥ 0 et 1 > 0, donc 0 = i² + 1 > 0. On compare des modules ou des parties réelles, qui sont des réels."
+
+- id: representant-non-verifie
+  libelle: "Définir une opération sur des classes sans vérifier l'indépendance du représentant"
+  notions: [construction-z-q, relations-equivalence]
+  explication: "Sur un ensemble quotient, une définition par représentants n'a de sens que si deux représentants d'une même classe donnent des résultats équivalents. Sur Q, « p/q ≥ 0 ⇔ p ≥ 0 » n'est pas bien défini (1/2 = (−1)/(−2))."
+
+- id: multiplier-inegalite-signe-inconnu
+  libelle: "Multiplier une inégalité par un nombre de signe inconnu"
+  notions: [corps-des-reels, valeur-absolue-intervalles]
+  explication: "x ≤ y donne xz ≤ yz si z ≥ 0, mais xz ≥ yz si z ≤ 0. De même, on ne multiplie membre à membre deux inégalités que si les nombres sont positifs."
+
+- id: inverse-inegalite-sans-signe
+  libelle: "Passer à l'inverse dans une inégalité sans vérifier les signes"
+  notions: [corps-des-reels]
+  explication: "0 < x ≤ y donne 1/y ≤ 1/x. Si x et y sont de signes contraires, c'est faux : −1 ≤ 1 mais 1/(−1) < 1/1."
