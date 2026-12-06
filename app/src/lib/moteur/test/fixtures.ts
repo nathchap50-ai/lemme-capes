@@ -148,7 +148,7 @@ export function baseRealiste(o: OptionsBase = {}): BaseContenus {
 }
 
 /** Entrée du moteur : préparation qui commence le lundi 7 décembre 2026, 45 min en semaine. */
-export function entree(base: BaseContenus, modifs: Partial<EntreeMoteur> & { reglages?: Partial<Reglages> } = {}): EntreeMoteur {
+export function entree(base: BaseContenus, modifs: Omit<Partial<EntreeMoteur>, 'reglages'> & { reglages?: Partial<Reglages> } = {}): EntreeMoteur {
   const { reglages, ...reste } = modifs;
   return {
     base,
