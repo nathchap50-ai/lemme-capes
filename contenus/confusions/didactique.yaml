@@ -1,0 +1,40 @@
+# Confusions classiques en didactique : écrit 2 bac+5, leçon, oral 1 bac+3, entretien.
+- id: resoudre-au-lieu-d-analyser
+  libelle: "Refaire l'exercice au lieu d'analyser la production de l'élève"
+  notions: [analyser-production-eleve, epreuve-ecrite-appliquee]
+  explication: "Les rapports bac+5 2025 et 2026 relèvent des candidats qui traitent l'exercice pour eux-mêmes, en position d'élève. On attend la posture d'enseignant : décrire la procédure de l'élève, ce qu'elle révèle, ce qu'il faut faire ensuite."
+
+- id: constat-sans-analyse
+  libelle: "Lister les erreurs sans en chercher l'origine"
+  notions: [analyser-production-eleve, erreurs-et-obstacles]
+  explication: "Dire « l'élève s'est trompé de signe » est un constat. L'analyse formule une hypothèse sur la règle appliquée (par exemple « −x est toujours négatif »), la vérifie sur le reste de la production et la classe : connaissance, procédure, lecture, conception."
+
+- id: application-vs-activite-introduction
+  libelle: "Confondre activité d'introduction et exercice d'application"
+  notions: [activites-et-problemes, concevoir-sequence]
+  explication: "Une activité d'introduction précède le cours et rend la notion nécessaire : les connaissances anciennes ne suffisent pas. Un exercice d'application suit le cours et fait utiliser une notion déjà institutionnalisée."
+
+- id: question-flash-trop-longue
+  libelle: "Une question flash, c'est un petit exercice ou une question de cours"
+  notions: [automatismes]
+  explication: "Une question flash porte sur une seule connaissance et se traite en quelques secondes, sans rédaction. Le rapport bac+5 2026 relève des propositions qui enchaînent plusieurs tâches ou demandent de réciter le cours."
+
+- id: reciter-cours-au-lieu-de-plan
+  libelle: "Réciter un cours ou un sommaire au lieu d'un plan de leçon"
+  notions: [lecon-plan]
+  explication: "Le plan de la leçon n'est ni une leçon complète ni une liste de titres : c'est une synthèse hiérarchisée, avec énoncés de définitions et de théorèmes, exemples et exercices, dont on sait justifier l'organisation."
+
+- id: definition-vs-propriete
+  libelle: "Confondre définition et propriété"
+  notions: [lecon-plan, trace-ecrite, rediger-copie]
+  explication: "Une définition nomme un objet ; une propriété affirme un fait qui se démontre ou s'admet. « Un rectangle est un quadrilatère qui a quatre angles droits » est une définition ; « les diagonales d'un rectangle ont la même longueur » est une propriété. Les deux jurys relèvent cette confusion chaque année."
+
+- id: propriete-non-demontrable
+  libelle: "Énoncer une propriété que l'on ne sait pas démontrer"
+  notions: [lecon-developpement, lecon-echange, oral-exercice-notion]
+  explication: "Toute propriété énoncée dans le plan peut être choisie pour le développement ou interrogée pendant l'échange, même si elle est admise au niveau de la classe. Le jury bac+3 fait la même remarque pour les objets cités sans être maîtrisés."
+
+- id: agir-seul-en-situation
+  libelle: "Répondre à une mise en situation seul, par une sanction immédiate"
+  notions: [mises-en-situation, valeurs-republique]
+  explication: "Le jury attend que l'on qualifie la situation et les valeurs en jeu, que l'on protège et écoute, puis que l'on s'appuie sur l'équipe (professeur principal, CPE, chef d'établissement) et sur le règlement intérieur, avec une suite éducative."

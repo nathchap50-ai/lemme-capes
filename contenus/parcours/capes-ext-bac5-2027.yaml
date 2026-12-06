@@ -1,7 +1,165 @@
-# Ordre des étapes du chemin (squelette provisoire, complété par la session « Contenus »).
+# Ordre des étapes du chemin, CAPES externe de mathématiques voie master (bac+5), session 2027.
+# Préparation de décembre à mars : prérequis d'abord, domaines alternés.
+# Fichier généré depuis la liste maîtresse des notions ; une notion n'apparaît que dans une étape.
 profil: capes-ext-bac5-2027
 etapes:
-  - id: derivation
-    titre: Dérivation
+  - id: logique-raisonnement
+    titre: "Logique, raisonnement, relations"
+    domaine: nombres-ensembles
+    notions: [logique-connecteurs, quantificateurs, negation-contraposee, types-de-raisonnement, raisonnement-par-recurrence, ensembles-operations, relations-equivalence, relations-ordre]
+  - id: concours-attendus
+    titre: "Le concours : épreuves et attentes"
+    domaine: didactique
+    notions: [rediger-copie, programmes-et-cycles, competences-mathematiques, entretien-parcours, valeurs-republique, mises-en-situation]
+  - id: calcul-numerique
+    titre: "Calcul : fractions, puissances, proportionnalité"
+    domaine: nombres-ensembles
+    notions: [nombres-relatifs, fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, valeur-absolue-intervalles]
+  - id: nombres-reels
+    titre: "Des entiers aux réels"
+    domaine: nombres-ensembles
+    notions: [entiers-naturels, construction-z-q, corps-des-reels, borne-superieure, propriete-archimede-partie-entiere, densite-dans-r, nombres-decimaux-approximations, nombres-irrationnels]
+  - id: suites-limites
+    titre: "Suites et limites"
     domaine: analyse
-    notions: [derivabilite, extremum-local, theoreme-de-rolle, convexite]
+    notions: [suites-generalites, suites-arithmetiques-geometriques, limite-suite, operations-limites-suites, comparaison-gendarmes, limite-monotone-suites, suites-adjacentes, suites-extraites]
+  - id: equations-divisibilite
+    titre: "Équations, divisibilité, nombres premiers"
+    domaine: arithmetique-algebre
+    notions: [equations-inequations, trinome-second-degre, divisibilite-division-euclidienne, criteres-divisibilite, nombres-premiers, decomposition-facteurs-premiers]
+  - id: applications-denombrement
+    titre: "Applications et dénombrement"
+    domaine: nombres-ensembles
+    notions: [applications-injections-surjections, image-directe-reciproque, cardinal-ensemble-fini, listes-arrangements, combinaisons, formule-du-binome]
+  - id: continuite
+    titre: "Limites de fonctions et continuité"
+    domaine: analyse
+    notions: [fonctions-generalites, limite-fonction, caracterisation-sequentielle, continuite, theoreme-valeurs-intermediaires, bornes-atteintes, theoreme-bijection]
+  - id: systemes-matrices
+    titre: "Systèmes linéaires et calcul matriciel"
+    domaine: algebre-lineaire
+    notions: [systemes-lineaires, pivot-de-gauss, calcul-matriciel, matrices-inversibles, transposition, graphes-et-matrices]
+  - id: geometrie-college
+    titre: "Géométrie du collège"
+    domaine: geometrie
+    notions: [angles-paralleles-triangle, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, droites-remarquables-triangle, angle-inscrit-angle-au-centre, perimetres-aires-volumes, solides-espace]
+  - id: derivation
+    titre: "Dérivation"
+    domaine: analyse
+    notions: [derivabilite, tangente-approximation-affine, operations-derivees, derivee-reciproque, extremum-local, theoreme-de-rolle, accroissements-finis, sens-de-variation-derivee]
+  - id: pgcd-bezout
+    titre: "PGCD, Bézout, Gauss"
+    domaine: arithmetique-algebre
+    notions: [pgcd-ppcm, algorithme-euclide, theoreme-bezout, lemme-de-gauss, equations-diophantiennes]
+  - id: eleves-sequence
+    titre: "Erreurs d'élèves, activités, séquence"
+    domaine: didactique
+    notions: [erreurs-et-obstacles, analyser-production-eleve, remediation-differenciation, activites-et-problemes, trace-ecrite, evaluation, concevoir-sequence, epreuve-ecrite-appliquee]
+  - id: complexes
+    titre: "Nombres complexes"
+    domaine: nombres-ensembles
+    notions: [complexes-forme-algebrique, complexes-module-conjugue, complexes-argument, exponentielle-complexe, trigonometrie-par-les-complexes, racines-n-iemes-unite, second-degre-complexe]
+  - id: fonctions-usuelles
+    titre: "Fonctions usuelles"
+    domaine: analyse
+    notions: [fonctions-affines-lineaires, fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
+  - id: probabilites-finies
+    titre: "Probabilités sur un univers fini"
+    domaine: probabilites-statistiques
+    notions: [experience-aleatoire, espaces-probabilises-finis, equiprobabilite, probabilites-conditionnelles, arbres-ponderes, probabilites-totales, formule-de-bayes, independance-evenements]
+  - id: espaces-vectoriels
+    titre: "Espaces vectoriels"
+    domaine: algebre-lineaire
+    notions: [espaces-vectoriels, sous-espaces-vectoriels, familles-generatrices, familles-libres, bases-dimension, base-incomplete]
+  - id: geometrie-reperee
+    titre: "Géométrie repérée du plan"
+    domaine: geometrie
+    notions: [vecteurs-plan, reperage, equations-droites, alignement-intersection, produit-scalaire-plan, cercle-equation, relations-metriques-triangle]
+  - id: derivees-convexite
+    titre: "Dérivées successives, convexité, courbes"
+    domaine: analyse
+    notions: [limite-de-la-derivee, derivees-successives, fonctions-valeurs-complexes, convexite, inegalites-convexite, courbes-parametrees]
+  - id: algorithmique-bases
+    titre: "Algorithmique : les bases"
+    domaine: algorithmique
+    notions: [variables-affectation, instructions-conditionnelles, boucles, fonctions-python, listes-python, scratch-college, tableur]
+  - id: integration
+    titre: "Intégration sur un segment"
+    domaine: analyse
+    notions: [integrale-segment, sommes-de-riemann, theoreme-fondamental-analyse, primitives-usuelles, integration-par-parties, changement-de-variable, inegalites-integrales-valeur-moyenne, methodes-approchees-integrales]
+  - id: applications-lineaires
+    titre: "Applications linéaires"
+    domaine: algebre-lineaire
+    notions: [somme-directe, formule-grassmann, applications-lineaires, noyau-image, theoreme-du-rang, homotheties-projections-symetries]
+  - id: groupes
+    titre: "Groupes et anneaux"
+    domaine: arithmetique-algebre
+    notions: [groupes-sous-groupes, morphismes-groupes, ordre-element-lagrange, groupe-symetrique, actions-de-groupes, anneaux-corps]
+  - id: recurrences-edo
+    titre: "Suites récurrentes et équations différentielles"
+    domaine: analyse
+    notions: [suites-arithmetico-geometriques, suites-recurrentes, suites-recurrentes-lineaires-ordre-2, suites-complexes, edo-lineaire-ordre-1, edo-variables-separables, edo-ordre-2-coefficients-constants]
+  - id: variables-aleatoires
+    titre: "Variables aléatoires"
+    domaine: probabilites-statistiques
+    notions: [variables-aleatoires-finies, esperance, variance-ecart-type, loi-uniforme-discrete, loi-binomiale, variables-independantes]
+  - id: lecon
+    titre: "La leçon"
+    domaine: didactique
+    notions: [lecon-plan, lecon-developpement, lecon-echange, automatismes, histoire-des-mathematiques, outils-numeriques, liens-autres-disciplines]
+  - id: analyse-asymptotique
+    titre: "Analyse asymptotique et Taylor"
+    domaine: analyse
+    notions: [relations-comparaison, equivalents-usuels, formule-taylor-young, developpements-limites, dl-usuels, applications-dl, taylor-reste-integral]
+  - id: matrices-determinants
+    titre: "Matrices, changements de base, déterminants"
+    domaine: algebre-lineaire
+    notions: [matrice-application-lineaire, changement-de-base, rang-matrice, matrices-equivalentes-semblables, determinant, calcul-determinants, determinant-endomorphisme, elements-propres]
+  - id: congruences
+    titre: "Congruences et Z/nZ"
+    domaine: arithmetique-algebre
+    notions: [congruences, petit-theoreme-fermat, sous-groupes-de-z, anneaux-z-nz, theoreme-chinois, groupes-cycliques, indicatrice-euler, groupe-racines-unite]
+  - id: geometrie-espace
+    titre: "Géométrie dans l'espace et transformations"
+    domaine: geometrie
+    notions: [droites-plans-espace, representations-parametriques-espace, produit-scalaire-espace, transformations-du-plan, frises-pavages, constructions-geometriques, complexes-geometrie]
+  - id: statistiques
+    titre: "Statistique descriptive et échantillonnage"
+    domaine: probabilites-statistiques
+    notions: [statistique-position, statistique-dispersion, representations-donnees, series-deux-variables, moindres-carres, echantillonnage]
+  - id: polynomes
+    titre: "Polynômes"
+    domaine: arithmetique-algebre
+    notions: [polynomes-generalites, division-euclidienne-polynomes, arithmetique-polynomes, racines-multiplicite, relations-coefficients-racines, theoreme-dalembert-gauss, factorisation-r-c, interpolation-lagrange]
+  - id: series-numeriques
+    titre: "Séries numériques"
+    domaine: analyse
+    notions: [series-numeriques, series-reference, series-termes-positifs, comparaison-serie-integrale, series-absolument-convergentes, regle-de-dalembert]
+  - id: integrales-generalisees
+    titre: "Fractions rationnelles et intégrales généralisées"
+    domaine: analyse
+    notions: [decomposition-elements-simples, primitives-fractions-rationnelles, integrales-generalisees, integrales-generalisees-positives, integrales-absolument-convergentes]
+  - id: reduction
+    titre: "Réduction des endomorphismes"
+    domaine: algebre-lineaire
+    notions: [polynome-caracteristique, diagonalisation, trigonalisation, puissances-matrices, chaines-de-markov]
+  - id: algorithmes-numeriques
+    titre: "Algorithmes numériques et simulation"
+    domaine: algorithmique
+    notions: [algorithmes-suites, dichotomie, methode-de-newton, methode-euler, algorithmes-arithmetiques, simulation-aleatoire, graphes-parcours]
+  - id: lois-discretes-densite
+    titre: "Lois discrètes, lois à densité, grands nombres"
+    domaine: probabilites-statistiques
+    notions: [variables-discretes, loi-geometrique, loi-de-poisson, inegalite-bienayme-tchebychev, loi-grands-nombres, variables-a-densite, loi-uniforme-continue, loi-exponentielle]
+  - id: suites-series-fonctions
+    titre: "Suites et séries de fonctions"
+    domaine: analyse
+    notions: [convergence-simple-uniforme, regularite-limite-uniforme, derivation-suites-fonctions, series-de-fonctions, series-entieres-rayon, series-entieres-regularite, developpements-serie-entiere]
+  - id: euclidien
+    titre: "Espaces euclidiens"
+    domaine: geometrie
+    notions: [produit-scalaire-abstrait, cauchy-schwarz, bases-orthonormees, projections-orthogonales, orientation-produit-vectoriel]
+  - id: isometries
+    titre: "Isométries, similitudes, géométrie affine"
+    domaine: geometrie
+    notions: [isometries-vectorielles, isometries-plan, isometries-espace, isometries-affines-plan, similitudes, groupes-isometries-figures]

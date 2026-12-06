@@ -1,5 +1,16 @@
 # Profil d'épreuves : CAPES externe de mathématiques, voie licence (bac+3), session 2027.
-# Sources : calendrier officiel et arrêté du 17 avril 2025. À revérifier sur les textes.
+#
+# Sources vérifiées le 5 décembre 2026 :
+# - Page « Les épreuves du CAPES externe bac+3, section mathématiques » (mise à jour septembre 2025),
+#   qui reprend l'arrêté du 17 avril 2025 : 2 écrits (coefficients 3 et 2, note ≤ 5 éliminatoire),
+#   2 oraux (coefficients 5 et 3, note 0 éliminatoire).
+# - Rapport du jury, CAPES externe bac+3 de mathématiques, session 2026, § 3.2 p. 21-22 (programme 2027)
+#   et § 5.3 p. 66-67 (déroulé de l'oral 1) : https://www.devenirenseignant.gouv.fr/media/21133/download
+# - Calendrier officiel de la session 2027 : écrits les 16 et 17 mars 2027.
+#
+# Point à surveiller : la page ministérielle annonce 4 h pour l'écrit 1, mais le sujet de la session 2026
+# (épreuve d'admissibilité 1, bac+3) portait la mention « Durée : 5 heures ». On retient 5 h, la valeur
+# effectivement appliquée en 2026 ; à confirmer sur la convocation.
 id: capes-ext-bac3-2027
 nom: CAPES externe de mathématiques — voie licence (bac+3)
 nom_court: CAPES bac+3
@@ -9,32 +20,32 @@ date_ecrits: 2027-03-16
 date_fin_ecrits: 2027-03-17
 epreuves:
   - id: ecrit-1
-    nom: Première épreuve écrite
+    nom: Première épreuve d'admissibilité
     type: ecrit
-    duree_minutes: 240
+    duree_minutes: 300
     coefficient: 3
     date: 2027-03-16
-    description: Exercices et problèmes (connaissances, raisonnement, démonstration, rédaction).
+    description: Plusieurs exercices ou problèmes sur le tronc commun des licences de mathématiques (souvent un vrai-faux justifié en ouverture). Connaissances, raisonnement, démonstration, rédaction. Une note inférieure ou égale à 5 sur 20 est éliminatoire.
   - id: ecrit-2
-    nom: Seconde épreuve écrite
+    nom: Seconde épreuve d'admissibilité
     type: ecrit
     duree_minutes: 240
     coefficient: 2
     date: 2027-03-17
-    description: Documents à analyser, critiquer ou compléter, puis exercices.
+    description: Une épreuve appuyée sur des documents à analyser, critiquer ou compléter, puis des exercices. Elle évalue les compétences disciplinaires. Une note inférieure ou égale à 5 sur 20 est éliminatoire.
   - id: oral-exercice
     nom: Exercice et notion
     type: oral
     duree_minutes: 60
     preparation_minutes: 150
     coefficient: 5
-    description: Un exercice choisi parmi deux, puis présentation de la notion mise en jeu (20 min d'exposé, 40 min d'échange).
+    description: Deux sujets au choix, chacun formé d'un exercice et d'une « notion mise en jeu » assortie d'attendus. 20 min d'exposé (exercice et notion), puis 40 min d'échange. Programme du cycle terminal, de l'option mathématiques expertes et des écrits.
   - id: entretien
     nom: Entretien
     type: oral
     duree_minutes: 35
     coefficient: 3
-    description: Parcours et motivation, métier, valeurs de la République, mise en situation.
+    description: Présentation du parcours et de la motivation (5 min au plus) suivie d'un échange, puis 20 min sur les valeurs de la République, la laïcité et le métier, avec mise en situation.
 programmes: [licence, lycee]
 activites_propres: [oral-exercice, entretien]
 poids_domaines:
@@ -42,10 +53,14 @@ poids_domaines:
   algebre-lineaire: 1.1
   probabilites-statistiques: 1
   arithmetique-algebre: 1
-  nombres-ensembles: 0.7
-  geometrie: 0.7
-  algorithmique: 0.5
+  nombres-ensembles: 0.8
+  geometrie: 0.8
+  algorithmique: 0.4
   didactique: 0.3
 sources:
   - titre: Calendrier officiel de la session 2027
     url: https://www.devenirenseignant.gouv.fr/le-calendrier-des-concours-de-recrutement-d-enseignants-du-second-degre-de-la-session-2027-1562
+  - titre: Les épreuves du CAPES externe bac+3, section mathématiques
+    url: https://www.devenirenseignant.gouv.fr/les-epreuves-du-capes-externe-bac3-section-mathematiques-1457
+  - titre: Rapport du jury, CAPES externe de mathématiques bac+3, session 2026 (PDF, programme 2027 p. 21-22)
+    url: https://www.devenirenseignant.gouv.fr/media/21133/download

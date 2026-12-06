@@ -142,6 +142,9 @@ relecture: a-relire
 ## Barème                ← facultatif
 …
 
+## Questions du jury     ← oral-lecon, oral-exercice, entretien : liste numérotée, une question par élément
+1. …
+
 ## Erreurs fréquentes    ← facultatif
 …
 ```
