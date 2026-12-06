@@ -22,9 +22,9 @@ $$
 
 1. Si $P(B)>0$, l'application $P_B:A\mapsto P_B(A)$ est une probabilité sur $\Omega$ ; elle vérifie toutes les règles de calcul d'une probabilité, par exemple $P_B(\overline{A})=1-P_B(A)$.
 2. **Formule des probabilités composées.** Si $P(B)>0$, $P(A\cap B)=P(B)P_B(A)$ ; si de plus $P(A)>0$, c'est aussi $P(A)P_A(B)$. Plus généralement, si $P(A_1\cap\dots\cap A_{n-1})>0$,
-$$
-P(A_1\cap\dots\cap A_n)=P(A_1)\,P_{A_1}(A_2)\,P_{A_1\cap A_2}(A_3)\cdots P_{A_1\cap\dots\cap A_{n-1}}(A_n).
-$$
+   $$
+   P(A_1\cap\dots\cap A_n)=P(A_1)\,P_{A_1}(A_2)\,P_{A_1\cap A_2}(A_3)\cdots P_{A_1\cap\dots\cap A_{n-1}}(A_n).
+   $$
 
 Ces deux résultats fondent les règles de calcul sur un arbre (voir [[arbres-ponderes]]) et la [[probabilites-totales|formule des probabilités totales]].
 

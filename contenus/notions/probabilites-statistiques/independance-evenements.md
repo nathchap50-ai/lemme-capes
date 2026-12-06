@@ -18,9 +18,9 @@ Soit $(\Omega,P)$ un espace probabilisé.
 - Deux événements $A$ et $B$ sont **indépendants** si $P(A\cap B)=P(A)P(B)$. Si $P(B)>0$, cela équivaut à $P_B(A)=P(A)$.
 - Des événements $A_1,\dots,A_n$ sont **deux à deux indépendants** si $P(A_i\cap A_j)=P(A_i)P(A_j)$ pour tous $i\neq j$.
 - Ils sont **mutuellement indépendants** (ou simplement indépendants) si, pour **toute** partie $I\subset\llbracket 1,n\rrbracket$ non vide,
-$$
-P\Big(\bigcap_{i\in I}A_i\Big)=\prod_{i\in I}P(A_i).
-$$
+  $$
+  P\Big(\bigcap_{i\in I}A_i\Big)=\prod_{i\in I}P(A_i).
+  $$
 
 ## Énoncé
 

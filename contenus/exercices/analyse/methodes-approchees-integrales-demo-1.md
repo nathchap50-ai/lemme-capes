@@ -16,9 +16,9 @@ relecture: a-relire
 Soit $f$ de classe $C^2$ sur $[a,b]$, $a<b$, et $M_2=\max_{[a,b]}|f''|$.
 
 1. Soit $[\alpha,\beta]\subset[a,b]$, $h=\beta-\alpha>0$, et $\psi(t)=\frac{(t-\alpha)(t-\beta)}2$. Montre que
-$$
-\int_\alpha^\beta\psi(t)f''(t)\,\mathrm{d}t=\int_\alpha^\beta f(t)\,\mathrm{d}t-h\,\frac{f(\alpha)+f(\beta)}2 .
-$$
+   $$
+   \int_\alpha^\beta\psi(t)f''(t)\,\mathrm{d}t=\int_\alpha^\beta f(t)\,\mathrm{d}t-h\,\frac{f(\alpha)+f(\beta)}2 .
+   $$
 2. En déduire que $\left|\int_\alpha^\beta f-h\frac{f(\alpha)+f(\beta)}2\right|\leq\frac{M_2h^3}{12}$.
 3. En déduire la majoration $\left|\int_a^bf-T_n\right|\leq\frac{(b-a)^3M_2}{12n^2}$.
 4. Montre que la constante $\frac1{12}$ ne peut pas être améliorée.

@@ -26,10 +26,10 @@ relecture: a-relire
 - **Dérivées** (variable en radians) : $\sin' = \cos$, $\cos' = -\sin$, et sur $D$ : $\tan' = 1 + \tan^2 = \dfrac{1}{\cos^2}$.
 - **Limite fondamentale** : $\displaystyle \lim_{x \to 0} \frac{\sin x}{x} = 1$ ; et $\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2} = \frac12$.
 - **Équations** : pour $a, b$ réels,
-$$
-\cos a = \cos b \iff a \equiv b \ [2\pi] \text{ ou } a \equiv -b \ [2\pi], \qquad \sin a = \sin b \iff a \equiv b \ [2\pi] \text{ ou } a \equiv \pi - b \ [2\pi],
-$$
-et, pour $a, b \in D$, $\tan a = \tan b \iff a \equiv b \ [\pi]$.
+  $$
+  \cos a = \cos b \iff a \equiv b \ [2\pi] \text{ ou } a \equiv -b \ [2\pi], \qquad \sin a = \sin b \iff a \equiv b \ [2\pi] \text{ ou } a \equiv \pi - b \ [2\pi],
+  $$
+  et, pour $a, b \in D$, $\tan a = \tan b \iff a \equiv b \ [\pi]$.
 
 ## Hypothèses à vérifier
 

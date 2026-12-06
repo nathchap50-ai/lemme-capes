@@ -45,9 +45,9 @@ L'inégalité reste vraie pour une fonction à valeurs complexes, alors que l'é
 
 - **Le point $c$ dépend de $a$ et $b$.** Pour $f(x) = x^2$, $f(b) - f(a) = (b+a)(b-a)$, donc $c = \frac{a+b}{2}$. Pour $f(x) = x^3$ sur $[0,1]$, $3c^2 = 1$ donne $c = \frac{1}{\sqrt 3}$. En général, on ne connaît pas $c$ : on sait seulement qu'il existe dans $]a,b[$.
 - **Inégalités classiques.** $|\sin x - \sin y| \leq |x - y|$ pour tous réels $x, y$ (car $|\cos| \leq 1$). Pour $x > 0$, l'EAF appliquée à $t \mapsto \ln(1+t)$ sur $[0,x]$ donne $\ln(1+x) = \frac{x}{1+c}$ avec $0 < c < x$, d'où
-$$
-\frac{x}{1+x} < \ln(1+x) < x .
-$$
+  $$
+  \frac{x}{1+x} < \ln(1+x) < x .
+  $$
 - **Suites récurrentes.** Si $f$ envoie un intervalle fermé $I$ dans lui-même, est dérivable avec $|f'| \leq k < 1$ sur $I$, et admet un point fixe $\ell \in I$, alors la suite définie par $u_0 \in I$ et $u_{n+1} = f(u_n)$ vérifie $|u_{n+1} - \ell| = |f(u_n) - f(\ell)| \leq k\,|u_n - \ell|$, donc $|u_n - \ell| \leq k^n |u_0 - \ell|$ et $u_n \to \ell$ ([[suites-recurrentes]]).
 - **Fonction à dérivée nulle.** Si $f' = 0$ sur un intervalle $I$, $f$ est constante sur $I$ (IAF avec $k = 0$). Le contre-exemple sur $\mathbb{R}^*$ ci-dessus montre que « intervalle » est indispensable.
 

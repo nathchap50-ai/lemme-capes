@@ -16,9 +16,9 @@ relecture: a-relire
 Soit $I$ un intervalle non réduit à un point et $f : I \to \mathbb{R}$ continue et strictement monotone. Notons $J = f(I)$ et $f^{-1} : J \to I$ la bijection réciproque ([[theoreme-bijection]]). Soit $b \in J$ et $a = f^{-1}(b)$.
 
 - Si $f$ est dérivable en $a$ et $f'(a) \neq 0$, alors $f^{-1}$ est dérivable en $b$ et
-$$
-(f^{-1})'(b) = \frac{1}{f'(a)} = \frac{1}{f'\big(f^{-1}(b)\big)}.
-$$
+  $$
+  (f^{-1})'(b) = \frac{1}{f'(a)} = \frac{1}{f'\big(f^{-1}(b)\big)}.
+  $$
 - Si $f$ est dérivable en $a$ et $f'(a) = 0$, alors $f^{-1}$ n'est pas dérivable en $b$ : sa courbe y a une tangente verticale.
 
 **Corollaire.** Si $f$ est dérivable sur $I$ et si $f'$ ne s'annule pas sur $I$, alors $f^{-1}$ est dérivable sur $J$ et $(f^{-1})' = \dfrac{1}{f' \circ f^{-1}}$.

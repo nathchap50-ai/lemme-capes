@@ -29,10 +29,10 @@ Vérifier que la fonction proposée est bien dérivable **en $0$** (taux d'accro
 
 - *Minimum strict en $0$.* Comme $\sin\frac1x \geq -1$, $f(x) \geq x^2 > 0 = f(0)$ pour tout $x \neq 0$.
 - *Dérivabilité.* Sur $\mathbb{R}^*$, $f$ est dérivable comme produit et composée, et
-$$
-f'(x) = 2x\left(2 + \sin\frac1x\right) - \cos\frac1x .
-$$
-En $0$ : $\left|\frac{f(x) - f(0)}{x}\right| = |x|\left(2 + \sin\frac1x\right) \leq 3|x| \to 0$, donc $f'(0) = 0$. Ainsi $f$ est dérivable sur $\mathbb{R}$.
+  $$
+  f'(x) = 2x\left(2 + \sin\frac1x\right) - \cos\frac1x .
+  $$
+  En $0$ : $\left|\frac{f(x) - f(0)}{x}\right| = |x|\left(2 + \sin\frac1x\right) \leq 3|x| \to 0$, donc $f'(0) = 0$. Ainsi $f$ est dérivable sur $\mathbb{R}$.
 - *Pas de signe constant à droite.* Soit $\eta > 0$. Pour $k$ entier assez grand, $x_k = \frac{1}{2k\pi} \in \,]0, \eta[$ et $x_k < \frac14$. Alors $\sin\frac{1}{x_k} = 0$, $\cos\frac{1}{x_k} = 1$ et $f'(x_k) = 4x_k - 1 < 0$. Donc $f'$ n'est pas positive sur $[0, \eta[$.
 
 L'assertion est fausse : le changement de signe de $f'$ est suffisant pour un extremum, pas nécessaire.

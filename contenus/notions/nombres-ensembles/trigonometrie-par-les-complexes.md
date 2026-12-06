@@ -18,15 +18,15 @@ Les outils sont les formules d'Euler et de Moivre (voir [[exponentielle-complexe
 1. **Linéarisation** (transformer $\cos^p x \sin^q x$ en combinaison linéaire de $\cos(kx)$ et $\sin(kx)$) : on écrit $\cos x = \frac{e^{ix} + e^{-ix}}{2}$, $\sin x = \frac{e^{ix} - e^{-ix}}{2i}$, on développe, puis on regroupe les termes $e^{ikx}$ et $e^{-ikx}$.
 2. **Opération inverse** (exprimer $\cos(nx)$ ou $\sin(nx)$ en fonction de $\cos x$ et $\sin x$) : on prend la partie réelle ou imaginaire de $(\cos x + i\sin x)^n$ développée par la formule du binôme.
 3. **Factorisation par l'angle moitié** : pour $p, q$ réels,
-$$
-e^{ip} + e^{iq} = 2\cos\left(\tfrac{p-q}{2}\right) e^{i\frac{p+q}{2}}, \qquad e^{ip} - e^{iq} = 2i\sin\left(\tfrac{p-q}{2}\right) e^{i\frac{p+q}{2}},
-$$
-d'où, en prenant parties réelle et imaginaire, $\cos p + \cos q = 2\cos\frac{p+q}{2}\cos\frac{p-q}{2}$ et les formules analogues.
+   $$
+   e^{ip} + e^{iq} = 2\cos\left(\tfrac{p-q}{2}\right) e^{i\frac{p+q}{2}}, \qquad e^{ip} - e^{iq} = 2i\sin\left(\tfrac{p-q}{2}\right) e^{i\frac{p+q}{2}},
+   $$
+   d'où, en prenant parties réelle et imaginaire, $\cos p + \cos q = 2\cos\frac{p+q}{2}\cos\frac{p-q}{2}$ et les formules analogues.
 4. **Sommes trigonométriques** : pour $n \in \mathbb{N}$ et $x \in \mathbb{R} \setminus 2\pi\mathbb{Z}$,
-$$
-\sum_{k=0}^{n} \cos(kx) = \frac{\cos\left(\frac{nx}{2}\right)\sin\left(\frac{(n+1)x}{2}\right)}{\sin\left(\frac{x}{2}\right)},
-$$
-obtenue comme partie réelle de la somme géométrique $\sum_{k=0}^{n} e^{ikx}$, factorisée par l'angle moitié. Pour $x \in 2\pi\mathbb{Z}$, la somme vaut $n + 1$.
+   $$
+   \sum_{k=0}^{n} \cos(kx) = \frac{\cos\left(\frac{nx}{2}\right)\sin\left(\frac{(n+1)x}{2}\right)}{\sin\left(\frac{x}{2}\right)},
+   $$
+   obtenue comme partie réelle de la somme géométrique $\sum_{k=0}^{n} e^{ikx}$, factorisée par l'angle moitié. Pour $x \in 2\pi\mathbb{Z}$, la somme vaut $n + 1$.
 
 ## Exemples et contre-exemples
 

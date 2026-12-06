@@ -1,0 +1,609 @@
+# Confusions classiques en analyse (étiquettes du carnet d'erreurs).
+
+# --- lot1
+# Confusions classiques : suites (généralités, arithmétiques et géométriques, limites, comparaison, limite monotone, suites adjacentes).
+- id: signe-et-variation
+  libelle: "« u_n ≥ 0, donc la suite (u_n) est croissante »"
+  notions: [suites-generalites]
+  explication: "Le sens de variation se lit sur le signe de u_{n+1} − u_n, pas sur celui de u_n. La suite de terme général 1/(n+1) est positive et décroissante."
+
+- id: somme-geometrique-mal-appliquee
+  libelle: "Somme géométrique sans vérifier q ≠ 1 ni compter les termes"
+  notions: [suites-arithmetiques-geometriques]
+  explication: "La somme 1 + q + … + q^n compte n + 1 termes et vaut (1 − q^{n+1})/(1 − q) seulement si q ≠ 1 ; pour q = 1 elle vaut n + 1. Le rapport du jury bac+3 2026 relève ces deux erreurs."
+
+- id: geometrique-toujours-limite
+  libelle: "« Une suite géométrique a toujours une limite »"
+  notions: [suites-arithmetiques-geometriques, limite-suite]
+  explication: "Pour q ≤ −1 et u_0 ≠ 0, la suite u_0 q^n n'a pas de limite. Exemple avec q = −1 : 1, −1, 1, −1, …"
+
+- id: croissante-donc-convergente
+  libelle: "« Croissante, donc convergente »"
+  notions: [limite-monotone-suites]
+  explication: "Il faut aussi que la suite soit majorée. La suite de terme général n est croissante et tend vers +∞."
+
+- id: bornee-donc-convergente
+  libelle: "« Bornée, donc convergente »"
+  notions: [limite-suite, limite-monotone-suites]
+  explication: "Une suite convergente est bornée, mais la réciproque est fausse : (−1)^n est bornée et n'a pas de limite. Pour conclure, il faut en plus la monotonie (théorème de la limite monotone)."
+
+- id: forme-indeterminee-tranchee
+  libelle: "« ∞ − ∞ = 0 », « 0 × ∞ = 0 », « 1^∞ = 1 »"
+  notions: [operations-limites-suites]
+  explication: "Une forme indéterminée n'a pas de valeur. (n + 1) − n tend vers 1 et n² − n vers +∞ ; (1 + 1/n)^n tend vers e, pas vers 1. Il faut transformer l'expression (factorisation, quantité conjuguée, exponentielle)."
+
+- id: gendarmes-limites-differentes
+  libelle: "« Encadrée par deux suites convergentes, donc convergente »"
+  notions: [comparaison-gendarmes]
+  explication: "Le théorème des gendarmes exige que les deux suites qui encadrent aient la même limite. On a 0 ≤ (1 + (−1)^n)/2 ≤ 1, et cette suite n'a pas de limite."
+
+- id: adjacentes-sans-difference
+  libelle: "« L'une croît, l'autre décroît, donc elles sont adjacentes »"
+  notions: [suites-adjacentes]
+  explication: "Il faut aussi que la différence tende vers 0. Les suites −1/n (croissante) et 1 + 1/n (décroissante) convergent vers 0 et 1, limites distinctes."
+
+# --- lot2
+# Confusions classiques : suites extraites, complexes, récurrentes, fonctions, limites, continuité.
+- id: suite-alternee-sans-limite-finie
+  libelle: « Une suite alternée ne peut pas avoir de limite finie »
+  notions: [suites-extraites, limite-suite]
+  explication: La suite de terme général (-1)^n/n change de signe à chaque rang et tend vers 0. Seule une limite non nulle est exclue.
+
+- id: une-extraite-converge-donc-la-suite
+  libelle: « Une suite extraite converge, donc la suite converge »
+  notions: [suites-extraites]
+  explication: Pour u_n = (-1)^n, la suite extraite (u_{2n}) est constante égale à 1, mais (u_n) n'a pas de limite. Il faut que toutes les suites extraites aient la même limite, ou que (u_{2n}) et (u_{2n+1}) aient la même.
+
+- id: pairs-impairs-sans-meme-limite
+  libelle: « (u_{2n}) et (u_{2n+1}) convergent, donc (u_n) converge »
+  notions: [suites-extraites, suites-recurrentes]
+  explication: Il faut que les deux limites soient égales. Pour u_n = (-1)^n, les deux suites extraites convergent, vers 1 et vers -1.
+
+- id: module-converge-donc-suite-complexe-converge
+  libelle: « Le module converge, donc la suite complexe converge »
+  notions: [suites-complexes]
+  explication: z_n = (-1)^n ou z_n = e^{in} ont un module constant égal à 1 et divergent. Seul le sens direct est vrai - si z_n tend vers l, alors |z_n| tend vers |l|.
+
+- id: passage-limite-sans-convergence
+  libelle: « La limite vérifie l = f(l), donc la suite converge vers l »
+  notions: [suites-recurrentes]
+  explication: L'équation l = f(l) ne donne que les limites possibles, une fois la convergence établie. Pour u_0 = 1 et u_{n+1} = 2u_n + 1, le point fixe est -1 mais la suite tend vers +∞.
+
+- id: f-monotone-donc-suite-monotone
+  libelle: « f est décroissante, donc la suite u_{n+1} = f(u_n) est décroissante »
+  notions: [suites-recurrentes]
+  explication: Pour f(x) = -x et u_0 = 1, f est strictement décroissante et u_n = (-1)^n n'est pas monotone. Si f est croissante, la suite est monotone mais son sens dépend du signe de u_1 - u_0.
+
+- id: racine-double-sans-facteur-n
+  libelle: « Racine double r - les solutions sont les λ r^n »
+  notions: [suites-recurrentes-lineaires-ordre-2]
+  explication: Pour une racine double, l'espace des solutions est de dimension 2 et engendré par (r^n) et (n r^n). Pour u_{n+2} = 2u_{n+1} - u_n, la suite u_n = n est solution et n'est pas constante.
+
+- id: monotone-sur-chaque-intervalle-donc-sur-la-reunion
+  libelle: « Croissante sur chacun des deux intervalles, donc croissante sur leur réunion »
+  notions: [fonctions-generalites, sens-de-variation-derivee]
+  explication: x ↦ -1/x est croissante sur ]-∞, 0[ et sur ]0, +∞[, mais f(-1) = 1 > f(1) = -1. Le signe de la dérivée ne donne la monotonie que sur un intervalle.
+
+- id: inegalite-stricte-conservee-a-la-limite
+  libelle: « f(x) > 0 pour tout x, donc la limite est strictement positive »
+  notions: [limite-fonction, limite-suite]
+  explication: Le passage à la limite transforme les inégalités strictes en inégalités larges. f(x) = x est strictement positive sur ]0, 1] et tend vers 0 en 0 ; de même 1/n > 0 et 1/n tend vers 0.
+
+- id: une-suite-suffit-pour-la-limite
+  libelle: « Une suite x_n → a avec f(x_n) → l, donc f tend vers l en a »
+  notions: [caracterisation-sequentielle, limite-fonction]
+  explication: La caractérisation séquentielle porte sur toutes les suites tendant vers a. Pour f(x) = sin(1/x), x_n = 1/(nπ) donne f(x_n) = 0, mais f n'a pas de limite en 0.
+
+# --- lot3
+# Confusions classiques : valeurs intermédiaires, bornes atteintes, bijection, continuité uniforme, dérivation.
+- id: tvi-donne-unicite
+  libelle: « Le théorème des valeurs intermédiaires donne une unique solution »
+  notions: [theoreme-valeurs-intermediaires, theoreme-bijection]
+  explication: Le théorème donne seulement l'existence. Le sinus vaut -1 en -π/2 et 1 en 5π/2, et s'annule trois fois entre les deux. L'unicité demande un argument de plus, en général la stricte monotonie.
+
+- id: tvi-hors-intervalle
+  libelle: « Le théorème des valeurs intermédiaires s'applique sur une réunion d'intervalles »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: La fonction x ↦ 1/x est continue sur R*, vaut -1 en -1 et 1 en 1, et ne s'annule jamais. L'ensemble de départ doit être un intervalle.
+
+- id: valeurs-intermediaires-donc-continue
+  libelle: « Une fonction qui prend toutes les valeurs intermédiaires est continue »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: La fonction égale à sin(1/x) pour x ≠ 0 et à 0 en 0 envoie tout intervalle sur un intervalle, mais n'est pas continue en 0.
+
+- id: meme-signe-donc-pas-de-zero
+  libelle: « f(a) et f(b) de même signe, donc f ne s'annule pas sur [a,b] »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: La fonction x ↦ x² - 1/4 vaut 3/4 en -1 et en 1, et s'annule en -1/2 et 1/2. C'est la réciproque du corollaire du théorème des valeurs intermédiaires, et elle est fausse.
+
+- id: polynome-impair-tend-vers-plus-infini
+  libelle: « Un polynôme de degré impair tend vers +∞ en +∞ »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: Le comportement en ±∞ dépend du signe du coefficient dominant. -x³ tend vers -∞ en +∞. Ce qui est vrai pour tout polynôme de degré impair, c'est que les limites en -∞ et en +∞ sont infinies et de signes opposés.
+
+- id: continue-bornee-donc-atteint
+  libelle: « Continue et bornée, donc elle atteint ses bornes »
+  notions: [bornes-atteintes]
+  explication: Il faut un segment [a,b]. Arctan est continue et bornée sur R, mais n'atteint ni -π/2 ni π/2 ; x ↦ x sur [0,1[ n'atteint pas 1.
+
+- id: image-segment-extremites
+  libelle: « L'image de [a,b] par une fonction continue est [f(a),f(b)] »
+  notions: [bornes-atteintes, theoreme-valeurs-intermediaires]
+  explication: L'image est le segment [min f, max f]. Pour x ↦ x² sur [-1,2], l'image est [0,4], alors que f(-1) = 1. L'égalité avec [f(a),f(b)] n'est vraie que si f est croissante.
+
+- id: monotone-sans-continuite-bijection
+  libelle: « Strictement croissante sur [a,b], donc bijection de [a,b] sur [f(a),f(b)] »
+  notions: [theoreme-bijection]
+  explication: La stricte monotonie donne l'injectivité ; la surjectivité sur [f(a),f(b)] vient de la continuité. La fonction égale à x sur [0,1] et à x+1 sur ]1,2] est strictement croissante et n'atteint pas 3/2.
+
+- id: reciproque-et-inverse
+  libelle: « f⁻¹(y) = 1/f(y) »
+  notions: [theoreme-bijection, derivee-reciproque]
+  explication: f⁻¹ désigne la bijection réciproque, pas l'inverse pour la multiplication. La réciproque de exp est ln, son inverse est x ↦ e^(-x).
+
+- id: continue-donc-uniformement-continue
+  libelle: « Continue, donc uniformément continue »
+  notions: [continuite-uniforme]
+  explication: Le théorème de Heine demande un segment. x ↦ x² est continue sur R sans y être uniformément continue ; x ↦ sin(1/x) est continue et bornée sur ]0,1] sans y être uniformément continue.
+
+- id: uniformement-continue-donc-lipschitzienne
+  libelle: « Uniformément continue, donc lipschitzienne »
+  notions: [continuite-uniforme]
+  explication: La racine carrée est uniformément continue sur [0,+∞[ (|√x - √y| ≤ √|x-y|) mais n'est pas lipschitzienne au voisinage de 0, car √x / x = 1/√x n'est pas borné.
+
+- id: continue-donc-derivable
+  libelle: « Continue en a, donc dérivable en a »
+  notions: [derivabilite]
+  explication: C'est la réciproque qui est vraie. x ↦ |x| est continue en 0 sans y être dérivable (taux d'accroissement égal à 1 à droite et à -1 à gauche).
+
+- id: derivee-sans-limite-donc-non-derivable
+  libelle: « f'(x) n'a pas de limite en a, donc f n'est pas dérivable en a »
+  notions: [derivabilite, limite-de-la-derivee]
+  explication: x ↦ x² sin(1/x), prolongée par 0, est dérivable en 0 avec f'(0) = 0 (le taux d'accroissement est majoré par |x|), alors que f'(x) = 2x sin(1/x) - cos(1/x) n'a pas de limite en 0.
+
+- id: tangente-un-seul-point-commun
+  libelle: « La tangente touche la courbe en un seul point, sans la traverser »
+  notions: [tangente-approximation-affine]
+  explication: La tangente en 0 à y = x³ (l'axe des abscisses) traverse la courbe ; la tangente en 1, y = 3x - 2, la recoupe en x = -2. La tangente se définit par sa pente f'(a), limite des pentes des sécantes.
+
+- id: puissance-variable-derivee
+  libelle: « La dérivée de x ↦ a^x est x ↦ x a^(x-1) »
+  notions: [operations-derivees]
+  explication: La règle (x^n)' = n x^(n-1) vaut pour un exposant fixe. Pour a > 0, a^x = e^(x ln a), donc (a^x)' = (ln a) a^x.
+
+- id: derivee-composee-sans-facteur
+  libelle: « (u ∘ v)' = u' ∘ v »
+  notions: [operations-derivees]
+  explication: Il manque le facteur v'. (cos(x²))' = -2x sin(x²), pas -sin(x²) ; et la dérivée de x ↦ f(-x) est x ↦ -f'(-x).
+
+- id: derivee-produit-produit-des-derivees
+  libelle: « (uv)' = u'v' »
+  notions: [operations-derivees]
+  explication: Avec u(x) = v(x) = x, (uv)'(x) = 2x alors que u'(x)v'(x) = 1. La formule correcte est (uv)' = u'v + uv'.
+
+- id: reciproque-derivee-mauvais-point
+  libelle: « (f⁻¹)'(b) = 1/f'(b) »
+  notions: [derivee-reciproque]
+  explication: La dérivée de f doit être évaluée en f⁻¹(b), pas en b. Pour f(x) = x³ + x, (f⁻¹)'(2) = 1/f'(1) = 1/4, et non 1/f'(2) = 1/13.
+
+- id: reciproque-toujours-derivable
+  libelle: « La réciproque d'une bijection dérivable est dérivable »
+  notions: [derivee-reciproque]
+  explication: Il faut f' ≠ 0 au point f⁻¹(b). x ↦ x³ est une bijection dérivable de R sur R, mais sa réciproque, la racine cubique, n'est pas dérivable en 0, où f'(0) = 0.
+
+# --- lot4
+# Confusions classiques : extremums, Rolle, accroissements finis, variations, dérivées successives, fonctions à valeurs complexes, convexité.
+- id: croissante-donc-pas-extremum
+  libelle: « Croissante, donc pas d'extremum »
+  notions: [extremum-local]
+  explication: Une fonction constante est croissante et atteint un extremum en tout point. Seule une fonction strictement monotone sur un intervalle ouvert n'a pas d'extremum local.
+
+- id: derivee-nulle-donc-extremum
+  libelle: « f'(a) = 0, donc f a un extremum en a »
+  notions: [extremum-local]
+  explication: La condition f'(a) = 0 est nécessaire (en un point intérieur), pas suffisante. La fonction cube a une dérivée nulle en 0 et est strictement croissante.
+
+- id: extremum-au-bord-derivee-nulle
+  libelle: « Un extremum en une extrémité de l'intervalle annule la dérivée »
+  notions: [extremum-local]
+  explication: La condition f'(a) = 0 suppose a intérieur à l'intervalle. Sur [0,1], la fonction identité a un maximum en 1 et sa dérivée y vaut 1.
+
+- id: rolle-sans-continuite-aux-bornes
+  libelle: « Pour Rolle, la dérivabilité sur ]a,b[ et f(a) = f(b) suffisent »
+  notions: [theoreme-de-rolle]
+  explication: Il faut aussi la continuité sur le segment [a,b]. La fonction égale à x sur [0,1[ et à 0 en 1 est dérivable sur ]0,1[, prend la même valeur en 0 et 1, et sa dérivée vaut 1.
+
+- id: point-c-maitrise
+  libelle: « On contrôle le point c donné par les accroissements finis »
+  notions: [accroissements-finis]
+  explication: Le théorème affirme seulement l'existence d'un point c strictement entre a et b. Ce point dépend de a et b, n'est pas unique en général, et rien ne dit qu'il parcourt tout l'intervalle quand une borne varie.
+
+- id: signe-derivee-hors-intervalle
+  libelle: « f' > 0 sur son ensemble de définition, donc f est croissante »
+  notions: [sens-de-variation-derivee]
+  explication: Le lien entre signe de la dérivée et variations n'est valable que sur un intervalle. La fonction x ↦ -1/x a une dérivée strictement positive sur R*, mais f(-1) = 1 > f(1) = -1.
+
+- id: strictement-croissante-derivee-strictement-positive
+  libelle: « Strictement croissante, donc f' > 0 »
+  notions: [sens-de-variation-derivee]
+  explication: La fonction cube est strictement croissante sur R et sa dérivée s'annule en 0. Une fonction strictement croissante dérivable a seulement une dérivée positive ou nulle.
+
+- id: derivable-donc-c1
+  libelle: « Dérivable, donc de classe C¹ »
+  notions: [limite-de-la-derivee, derivees-successives]
+  explication: La fonction x ↦ x² sin(1/x) prolongée par 0 est dérivable sur R, mais sa dérivée n'a pas de limite en 0, donc n'est pas continue. De même, f dérivable en a n'entraîne pas que f' ait une limite en a.
+
+- id: rolle-valeurs-complexes
+  libelle: « Rolle et l'égalité des accroissements finis valent pour les fonctions à valeurs complexes »
+  notions: [fonctions-valeurs-complexes, theoreme-de-rolle, accroissements-finis]
+  explication: t ↦ exp(it) sur [0, 2π] prend la même valeur aux bornes, et sa dérivée i exp(it) ne s'annule jamais. Seule l'inégalité des accroissements finis subsiste.
+
+- id: operations-convexes
+  libelle: « Un produit ou une composée de fonctions convexes est convexe »
+  notions: [convexite]
+  explication: x ↦ x et x ↦ x² sont convexes, mais leur produit x³ ne l'est pas sur R. Pour une composée g ∘ f, il faut f convexe et g convexe croissante ; avec g(x) = -x et f(x) = x², on obtient -x², concave.
+
+# --- lot5
+# Confusions classiques : inégalités de convexité, exponentielle, logarithme, puissances, fonctions trigonométriques et réciproques, hyperboliques, courbes paramétrées.
+- id: positions-convexite-inversees
+  libelle: "« Convexe, donc au-dessus de ses cordes »"
+  notions: [inegalites-convexite, convexite]
+  explication: "Une fonction convexe est au-dessous de ses cordes (entre les deux points) et au-dessus de ses tangentes. Pour x ↦ x², la corde entre −1 et 1 est y = 1, et la courbe passe en dessous (valeur 0 en 0)."
+
+- id: convexite-hors-intervalle
+  libelle: "Utiliser une inégalité de convexité hors de l'intervalle de convexité"
+  notions: [inegalites-convexite]
+  explication: "x ↦ x³ n'est convexe que sur [0, +∞[ : sa courbe passe sous sa tangente en 1 (y = 3x − 2) dès que x < −2. De même, sin x ≤ x est faux pour x < 0."
+
+- id: jensen-poids-quelconques
+  libelle: "Jensen avec des poids négatifs ou de somme différente de 1"
+  notions: [inegalites-convexite]
+  explication: "L'inégalité f(Σ λᵢxᵢ) ≤ Σ λᵢ f(xᵢ) exige λᵢ ≥ 0 et Σ λᵢ = 1. Avec f(x) = x², poids 2 et −1 en 1 et 0 : f(2) = 4 > 2f(1) − f(0) = 2."
+
+- id: proprietes-exp-non-demontrees
+  libelle: "Utiliser une propriété de exp que la définition donnée n'a pas encore fournie"
+  notions: [fonction-exponentielle]
+  explication: "Si exp est définie par f' = f et f(0) = 1, la positivité, la relation exp(a + b) = exp(a)exp(b) et la notation e^x se démontrent. Écrire exp(x)exp(−x) = e^0 = 1 dès le départ tourne en rond. Le rapport du jury bac+5 2026 le signale."
+
+- id: equation-differentielle-sans-condition-initiale
+  libelle: "« f' = f, donc f = exp »"
+  notions: [fonction-exponentielle, edo-lineaire-ordre-1]
+  explication: "Les solutions de f' = f sur R sont les x ↦ k e^x, k réel. Il faut la condition f(0) = 1 pour obtenir exp : x ↦ 2e^x vérifie aussi f' = f."
+
+- id: derivee-exposant-variable
+  libelle: "Dériver une exponentielle comme une puissance : (a^x)' = x a^(x−1)"
+  notions: [fonction-exponentielle, puissances-croissances-comparees]
+  explication: "La règle (x^n)' = n x^(n−1) vaut quand l'exposant est constant. Pour un exposant variable, on écrit a^x = e^(x ln a) : (a^x)' = (ln a) a^x, et (e^u)' = u' e^u."
+
+- id: ln-carre-sans-valeur-absolue
+  libelle: "« ln(x²) = 2 ln x » ou « ln(ab) = ln a + ln b » sans vérifier les signes"
+  notions: [fonction-logarithme]
+  explication: "Ces formules supposent x > 0, ou a > 0 et b > 0. Pour x ≠ 0, ln(x²) = 2 ln|x| ; pour a = b = −1, ln(ab) = 0 existe mais ln a n'est pas défini. Même vigilance pour supprimer une valeur absolue dans ln|u|."
+
+- id: un-puissance-infini
+  libelle: "« 1 puissance l'infini, ça fait 1 »"
+  notions: [puissances-croissances-comparees]
+  explication: "1^∞ est une forme indéterminée : (1 + 1/x)^x tend vers e, pas vers 1. On écrit u^v = e^(v ln u) et l'on étudie le produit v ln u."
+
+- id: cos-egal-oubli-oppose
+  libelle: "« cos a = cos b, donc a = b à 2π près »"
+  notions: [fonctions-trigonometriques]
+  explication: "cos a = cos b équivaut à a ≡ b ou a ≡ −b [2π] ; de même sin a = sin b équivaut à a ≡ b ou a ≡ π − b [2π]. En oubliant la seconde famille, on perd x = π/2 dans cos(3x) = cos x."
+
+- id: reciproque-trigo-composee-identite
+  libelle: "« arcsin(sin x) = x pour tout x »"
+  notions: [fonctions-trigonometriques-reciproques]
+  explication: "arcsin renvoie l'unique antécédent dans [−π/2, π/2] : arcsin(sin(3π/4)) = π/4. De même arccos(cos x) = x seulement sur [0, π], et deux réels de même tangente ne sont pas forcément égaux (formule d'addition de arctan fausse si ab > 1)."
+
+- id: affine-donc-proportionnel
+  libelle: "« Fonction affine, donc situation de proportionnalité »"
+  notions: [fonctions-affines-lineaires, proportionnalite]
+  explication: "Seules les fonctions linéaires x ↦ ax traduisent une proportionnalité. Pour p(d) = 1,5d + 2 (taxi avec prise en charge), p(20) = 32 ≠ 2 × p(10) = 34. Ce sont les accroissements d'une fonction affine qui sont proportionnels."
+
+- id: quelques-valeurs-donc-affine
+  libelle: "« Quelques valeurs alignées, donc la fonction est affine »"
+  notions: [fonctions-affines-lineaires]
+  explication: "Des valeurs en un nombre fini de points ne déterminent pas une fonction. f(x) = 3x + (x − 2)(x − 4)(x − 6) vaut 6, 12, 18 en 2, 4, 6, mais f(0) = −48. Deux valeurs suffisent seulement si l'on sait déjà que f est affine."
+
+# --- lot6
+# Confusions classiques : relations de comparaison, équivalents, formules de Taylor, développements limités.
+- id: sommer-des-equivalents
+  libelle: « On peut additionner des équivalents »
+  notions: [relations-comparaison, equivalents-usuels]
+  explication: "En 0, sin x ~ x et -x ~ -x, mais sin x - x n'est pas équivalent à 0 (il est équivalent à -x³/6). La somme n'est licite que pour des équivalents de même signe strict."
+
+- id: composer-un-equivalent
+  libelle: « Si u ~ v, alors f(u) ~ f(v) », par exemple avec l'exponentielle
+  notions: [relations-comparaison, equivalents-usuels]
+  explication: "n + 1 ~ n, mais e^(n+1) / e^n = e, donc e^(n+1) n'est pas équivalent à e^n. Pour l'exponentielle, il faut que u - v tende vers 0."
+
+- id: o-un-egal-zero
+  libelle: « Un o(1), c'est 0 »
+  notions: [relations-comparaison, applications-dl]
+  explication: "o(1) désigne une quantité qui tend vers 0, pas une quantité nulle. On a 1 + 1/n = 1 + o(1), et pourtant (1 + 1/n)^n tend vers e et non vers 1."
+
+- id: equivalent-a-zero
+  libelle: « u_n tend vers 0, donc u_n ~ 0 »
+  notions: [relations-comparaison]
+  explication: "u_n ~ 0 signifie que u_n est nul à partir d'un certain rang. Pour une suite qui tend vers 0 sans s'annuler, il faut chercher un équivalent non nul, comme 1/n."
+
+- id: equivalent-difference-nulle
+  libelle: « u_n ~ v_n si et seulement si u_n - v_n tend vers 0 »
+  notions: [relations-comparaison]
+  explication: "n² + n ~ n² mais la différence tend vers +∞ ; 1/n - 1/n² tend vers 0 alors que 1/n et 1/n² ne sont pas équivalents. L'équivalence porte sur le quotient, pas sur la différence."
+
+- id: equivalent-usuel-hors-de-zero
+  libelle: « sin u ~ u », quelle que soit la limite de u
+  notions: [equivalents-usuels]
+  explication: "Les équivalents usuels sont des énoncés en 0. On peut y substituer u_n à condition que u_n tende vers 0 et ne s'annule pas. Avec u_n = n, sin(n)/n tend vers 0, donc sin n n'est pas équivalent à n."
+
+- id: dl-donc-derivable
+  libelle: « f a un DL d'ordre n en a, donc f est n fois dérivable en a »
+  notions: [formule-taylor-young, developpements-limites]
+  explication: "Vrai pour n = 1 seulement. x ↦ x³ sin(1/x), prolongée par 0, vérifie f(x) = o(x²) en 0 (DL d'ordre 2 nul), mais f' n'est pas dérivable en 0."
+
+- id: taylor-young-global
+  libelle: « Taylor-Young donne une majoration de l'erreur sur tout un intervalle »
+  notions: [formule-taylor-young, taylor-reste-integral]
+  explication: "Le reste o((x-a)^n) ne donne aucune information en un point x fixé, seulement une limite quand x tend vers a. Pour une inégalité valable sur un intervalle, il faut le reste intégral ou l'inégalité de Taylor-Lagrange."
+
+- id: dl-compose-sans-limite-nulle
+  libelle: « On compose les DL sans vérifier que la fonction intérieure tend vers 0 »
+  notions: [developpements-limites, dl-usuels]
+  explication: "Le DL de exp en 0 ne s'applique qu'à une quantité qui tend vers 0. Pour e^(cos x) en 0, cos x tend vers 1 ; on écrit e^(cos x) = e · e^(cos x - 1) et l'on développe en u = cos x - 1."
+
+- id: deriver-un-dl
+  libelle: « On obtient le DL de f' en dérivant celui de f »
+  notions: [developpements-limites]
+  explication: "On peut intégrer un DL (si f' en a un, f aussi), pas le dériver. f(x) = x³ sin(1/x) est un o(x²) en 0, mais f'(x)/x = 3x sin(1/x) - cos(1/x) n'a pas de limite : f' n'est pas un o(x)."
+
+# --- lot7
+# Confusions classiques : intégrale sur un segment, sommes de Riemann, primitives, intégration par parties,
+# changement de variable, inégalités intégrales, méthodes approchées.
+- id: integrale-nulle-donc-fonction-nulle
+  libelle: « L'intégrale est nulle, donc la fonction est nulle »
+  notions: [integrale-segment, inegalites-integrales-valeur-moyenne]
+  explication: Il faut que la fonction soit continue et de signe constant. L'intégrale de sin sur [0, 2π] est nulle ; la fonction valant 1 en 0 et 0 ailleurs sur [0, 1] est positive, d'intégrale nulle, mais n'est pas continue.
+
+- id: somme-de-n-termes-tendant-vers-zero
+  libelle: « Chaque terme tend vers 0, donc la somme des n termes tend vers 0 »
+  notions: [sommes-de-riemann]
+  explication: La limite d'une somme est la somme des limites pour un nombre fixé de termes seulement. La somme des 1/(n+k) pour k de 1 à n tend vers ln 2.
+
+- id: serie-riemann-somme-riemann
+  libelle: « Somme de Riemann et série de Riemann, c'est pareil »
+  notions: [sommes-de-riemann, series-reference]
+  explication: Une somme de Riemann ((b-a)/n) Σ f(x_k) approche une intégrale. Une série de Riemann Σ 1/n^α est une série numérique, convergente si et seulement si α > 1. Le rapport du jury bac+3 2026 signale la confusion.
+
+- id: la-primitive-unique
+  libelle: « La primitive de f », comme si elle était unique
+  notions: [theoreme-fondamental-analyse, primitives-usuelles]
+  explication: Sur un intervalle, les primitives d'une fonction continue sont les F + c. Une propriété vraie pour l'une (être impaire, s'annuler en 0) peut être fausse pour une autre. Toute primitive d'une fonction paire n'est pas impaire.
+
+- id: primitive-hors-intervalle-continuite
+  libelle: « Les résultats sur les primitives valent sans intervalle ni continuité »
+  notions: [theoreme-fondamental-analyse, primitives-usuelles]
+  explication: La formule ∫ de a à b de f = G(b) - G(a) demande f continue sur tout [a, b] ; le calcul formel de l'intégrale de 1/x² entre -1 et 1 donne -2, valeur négative pour une fonction positive. « Dérivée nulle donc constante » demande un intervalle ; sur R*, arctan x + arctan(1/x) vaut π/2 pour x > 0 et -π/2 pour x < 0.
+
+- id: primitive-sans-derivee-interieure
+  libelle: « J'oublie le facteur u' » (primitive d'une composée, dérivée d'une intégrale à borne variable)
+  notions: [primitives-usuelles, theoreme-fondamental-analyse]
+  explication: Les règles u'u^n, u'/u, u'e^u demandent le facteur u' ; la dérivée de sin³/3 est sin² cos, pas sin² (erreur relevée par le jury bac+3 2026). Dans l'autre sens, x ↦ ∫ de 0 à u(x) de f a pour dérivée u'(x) f(u(x)).
+
+- id: ipp-sans-verifier-c1
+  libelle: « J'intègre par parties sans vérifier les hypothèses »
+  notions: [integration-par-parties]
+  explication: La formule demande u et v de classe C¹ sur le segment. Les rapports du jury 2025 et bac+5 2026 sanctionnent l'oubli de cette vérification. Sur un intervalle ouvert ou non borné, il faut en plus contrôler la limite du crochet.
+
+- id: changement-variable-mal-pose
+  libelle: "« Changement de variable mal posé (bornes, facteur φ'(t), φ non C¹) »"
+  notions: [changement-de-variable]
+  explication: Avec x = φ(t), on remplace f(x) par f(φ(t)), dx par φ'(t) dt et les bornes par α, β tels que φ(α) = a, φ(β) = b ; φ doit être de classe C¹ sur tout [α, β]. Poser x = 1/t dans l'intégrale de 1/(1+x²) sur [-1, 1] donne I = -I, alors que I = π/2.
+
+- id: valeur-moyenne-moyenne-des-extremites
+  libelle: « La valeur moyenne de f sur [a, b] est (f(a) + f(b))/2 »
+  notions: [inegalites-integrales-valeur-moyenne]
+  explication: La valeur moyenne est (1/(b-a)) ∫ de a à b de f. Elle vaut (f(a)+f(b))/2 pour une fonction affine, pas en général ; pour x² sur [0, 1], elle vaut 1/3.
+
+- id: majoration-erreur-sans-regularite
+  libelle: « J'applique une majoration d'erreur sans vérifier la régularité, ou avec f'' en un point »
+  notions: [methodes-approchees-integrales]
+  explication: La majoration des rectangles, (b-a)²M₁/(2n), demande f de classe C¹ et M₁ = max |f'| sur tout [a, b] ; celle des trapèzes, (b-a)³M₂/(12n²), demande f de classe C² et M₂ = max |f''|. Pour √x sur [0, 1], M₁ n'existe pas.
+
+# --- lot8
+- id: arctan-sans-coefficient
+  libelle: « Une primitive de 1/(x² + a²) est arctan(x/a) »
+  notions: [primitives-fractions-rationnelles]
+  explication: La dérivée de arctan(x/a) est a/(x² + a²). Une primitive de 1/(x² + a²) (a > 0) est (1/a) arctan(x/a). Dériver la primitive obtenue détecte l'erreur.
+- id: riemann-zero-infini-meme-condition
+  libelle: « ∫ dt/t^α converge pour α > 1 », quelle que soit la borne impropre
+  notions: [integrales-generalisees, integrales-generalisees-positives]
+  explication: En +∞, ∫ dt/t^α converge si et seulement si α > 1 ; en 0, si et seulement si α < 1. Ainsi ∫ de 0 à +∞ de dt/t^α ne converge pour aucun α.
+- id: suite-integrales-integrale-impropre
+  libelle: « La limite d'une suite d'intégrales est une intégrale généralisée »
+  notions: [integrales-generalisees]
+  explication: I_n = ∫ de 0 à 1 de t^n/(1+t²) dt est, pour chaque n, une intégrale sur un segment ; étudier lim I_n ne demande aucune convergence d'intégrale. Le rapport du jury bac+5 2026 relève cette confusion.
+- id: comparaison-integrale-sans-signe
+  libelle: « f ≤ g (ou f ~ g) et ∫ g converge, donc ∫ f converge »
+  notions: [integrales-generalisees-positives, integrales-absolument-convergentes]
+  explication: La comparaison exige 0 ≤ f ≤ g, et le critère des équivalents un signe constant au voisinage de la borne. Sur [1, +∞[, -1 ≤ 1/t² mais ∫ (-1) dt diverge ; sin t / √t et sin t / √t + sin² t / t sont équivalentes en +∞, la première a une intégrale convergente, pas la seconde.
+- id: convergente-donc-absolument-convergente
+  libelle: « L'intégrale converge, donc elle est absolument convergente »
+  notions: [integrales-absolument-convergentes]
+  explication: C'est la réciproque du théorème, et elle est fausse. ∫ de 1 à +∞ de sin t / t dt converge (intégration par parties), mais ∫ de |sin t| / t diverge, car |sin t| ≥ sin² t = (1 - cos 2t)/2.
+- id: integrale-converge-donc-f-tend-vers-0
+  libelle: « ∫ de a à +∞ de f converge, donc f tend vers 0 »
+  notions: [integrales-generalisees-positives, integrales-generalisees]
+  explication: C'est faux même pour f continue positive. Des triangles de hauteur 1 et d'aire 1/n² centrés en chaque entier n ≥ 2 donnent une intégrale convergente, avec f(n) = 1. Le résultat devient vrai si l'on sait que f a une limite.
+- id: oubli-de-l-intervalle
+  libelle: « Primitiver ou résoudre une équation différentielle sans se placer sur un intervalle »
+  notions: [primitives-fractions-rationnelles, edo-lineaire-ordre-1, edo-variables-separables]
+  explication: Les théorèmes valent sur un intervalle. Sur R privé de points, les primitives ont une constante par intervalle. Pour α(x) y' + β(x) y = γ(x), on résout là où α ne s'annule pas, puis on étudie le recollement (le rapport du jury bac+3 2026 le rappelle pour (1 - x) y' + y = 0). Une solution d'un problème de Cauchy est définie sur l'intervalle qui contient le point initial, pas sur une réunion d'intervalles.
+- id: separation-sans-solutions-constantes
+  libelle: « On divise par g(y) », sans traiter les zéros de g
+  notions: [edo-variables-separables]
+  explication: Écrire y'/g(y) = f(x) suppose g(y(x)) ≠ 0. Il faut d'abord chercher les solutions constantes, puis justifier (par exemple par le théorème de Cauchy-Lipschitz si g est C¹) que les autres solutions évitent les zéros de g. Pour y' = 2√|y|, sans régularité de g, des solutions non constantes s'annulent.
+- id: oubli-facteur-x-ordre-2
+  libelle: « Racine double r, donc y = λ e^{rx} » ; « la solution particulière a la forme du second membre »
+  notions: [edo-ordre-2-coefficients-constants]
+  explication: Pour une racine double r, les solutions homogènes sont (λx + μ) e^{rx}. Si m est racine de l'équation caractéristique, on cherche la solution particulière sous la forme x^k Q(x) e^{mx}, k étant la multiplicité de m. Pour y'' + y = cos x, une solution particulière est (x/2) sin x.
+- id: systeme-sans-vecteurs-propres
+  libelle: « Valeurs propres λ₁ et λ₂, donc x = c₁ e^{λ₁ t} et y = c₂ e^{λ₂ t} »
+  notions: [systemes-differentiels-lineaires]
+  explication: Cela n'est vrai que si A est diagonale. Si A = P D P⁻¹, on pose Y = P⁻¹ X et X(t) = c₁ e^{λ₁ t} V₁ + c₂ e^{λ₂ t} V₂, avec V₁, V₂ vecteurs propres. Si A n'est pas diagonalisable (lignes (1, 1) et (0, 1)), des termes t e^t apparaissent.
+
+- id: une-constante-sur-reunion-intervalles
+  libelle: « Sur une réunion d'intervalles, les primitives sont F + c, avec une seule constante »
+  notions: [primitives-fractions-rationnelles, fonction-logarithme, fonctions-trigonometriques-reciproques]
+  explication: Sur une réunion d'intervalles disjoints, on peut ajouter une constante différente sur chaque intervalle. Pour 2/(x² - 1) sur R privé de -1 et 1, il y a trois constantes indépendantes ; pour ln|x| sur R*, deux.
+
+# --- lot9
+# Confusions classiques : séries numériques (convergence, comparaison, séries alternées, règle de d'Alembert).
+- id: terme-general-vers-zero-donc-converge
+  libelle: « Le terme général tend vers 0, donc la série converge »
+  notions: [series-numeriques, series-reference]
+  explication: La condition u_n → 0 est nécessaire, pas suffisante. 1/n tend vers 0 mais la série harmonique diverge, car H_{2n} - H_n ≥ 1/2.
+
+- id: suite-confondue-avec-serie
+  libelle: « La suite (u_n) converge, donc la série Σ u_n converge » (ou l'inverse)
+  notions: [series-numeriques]
+  explication: La série Σ u_n est la suite des sommes partielles S_n = u_0 + … + u_n, pas la suite (u_n). Sa somme n'existe, et ne s'écrit, qu'une fois la convergence de (S_n) établie.
+
+- id: serie-divergente-donc-somme-infinie
+  libelle: « La série diverge, donc ses sommes partielles tendent vers +∞ »
+  notions: [series-numeriques, series-termes-positifs]
+  explication: Les sommes partielles de Σ (-1)^n valent 1, 0, 1, 0… La conclusion S_n → +∞ n'est valable que pour une série à termes positifs, dont les sommes partielles sont croissantes.
+
+- id: riemann-exposant-variable
+  libelle: « L'exposant est toujours plus grand que 1, donc la série de Riemann converge »
+  notions: [series-reference]
+  explication: Le critère de Riemann porte sur un exposant α constant. Pour α_n = 1 + 1/n, n^{α_n} = n · n^{1/n} et n^{1/n} → 1, donc 1/n^{α_n} ~ 1/n et la série diverge.
+
+- id: comparaison-sans-signe
+  libelle: « u_n ≤ v_n et Σ v_n converge, donc Σ u_n converge »
+  notions: [series-termes-positifs]
+  explication: Le théorème de comparaison exige 0 ≤ u_n ≤ v_n. Pour n ≥ 1, -1/n ≤ 1/n² et Σ 1/n² converge, mais Σ(-1/n) diverge. Le rapport du jury bac+3 2026 relève cet oubli du signe.
+
+- id: serie-integrale-sans-monotonie
+  libelle: « f est positive, donc Σ f(n) et ∫ f sont de même nature »
+  notions: [comparaison-serie-integrale]
+  explication: La comparaison série-intégrale exige f décroissante. Pour f(x) = sin²(πx), continue et positive, f(n) = 0 pour tout entier n, donc Σ f(n) converge, alors que ∫_1^x f tend vers +∞.
+
+- id: convergence-donc-absolue
+  libelle: « La série converge, donc elle converge absolument » (ou « Σ|u_n| diverge, donc Σ u_n diverge »)
+  notions: [series-absolument-convergentes]
+  explication: La convergence absolue est suffisante, pas nécessaire. Σ (-1)^n/n converge (sommes partielles paires et impaires adjacentes) alors que Σ 1/n diverge.
+
+- id: equivalents-signe-non-constant
+  libelle: « u_n ~ v_n et Σ v_n converge, donc Σ u_n converge », pour des séries de signe variable
+  notions: [series-termes-positifs, series-alternees, series-absolument-convergentes]
+  explication: La comparaison par équivalents exige un signe constant. v_n = (-1)^n/√n et u_n = v_n + 1/n sont équivalents ; Σ v_n converge (série alternée), Σ u_n diverge.
+
+- id: alternee-sans-decroissance
+  libelle: « Le terme est alterné et tend vers 0, donc la série converge »
+  notions: [series-alternees]
+  explication: Le critère spécial exige que (|u_n|) soit décroissante. Pour n ≥ 2, a_n = 1/√n + (-1)^n/n est positive et tend vers 0, mais Σ(-1)^n a_n = Σ((-1)^n/√n + 1/n) diverge. Un équivalent de |u_n| ne prouve pas la décroissance.
+
+- id: rapport-inferieur-a-un-donc-converge
+  libelle: « u_{n+1}/u_n < 1 pour tout n, donc la série converge »
+  notions: [regle-de-dalembert]
+  explication: Pour u_n = 1/n, le rapport n/(n+1) est toujours inférieur à 1, et la série diverge. La règle de d'Alembert exige que le rapport ait une limite ℓ < 1, ce qui fournit q < 1 fixé avec u_{n+1} ≤ q u_n à partir d'un certain rang.
+
+# --- lot10
+# Confusions classiques : suites et séries de fonctions, séries entières.
+- id: convergence-simple-donc-uniforme
+  libelle: « Pour chaque x, f_n(x) tend vers f(x), donc la convergence est uniforme »
+  notions: [convergence-simple-uniforme]
+  explication: Le rang N de la convergence simple dépend de x. Pour f_n(x) = n x e^{-nx} sur [0, +∞[, f_n(x) → 0 pour tout x, mais f_n(1/n) = 1/e pour tout n. Un majorant de |f_n(x) - f(x)| qui dépend de x (comme 1/(nx)) ne prouve pas non plus la convergence uniforme.
+
+- id: uniforme-sur-segments-donc-sur-intervalle
+  libelle: « Uniforme (ou normale) sur tout [0, a] avec a < 1, donc sur [0, 1[ »
+  notions: [convergence-simple-uniforme, regularite-limite-uniforme, series-de-fonctions, series-entieres-regularite]
+  explication: x^n converge uniformément vers 0 sur chaque [0, a] (sup = a^n) mais pas sur [0, 1[ (sup = 1). La convergence uniforme passe à une réunion finie d'ensembles, pas à une réunion infinie. De même, une série entière de rayon R converge normalement sur tout [-r, r] avec r < R, pas forcément sur ]-R, R[ - ce qui suffit pour la continuité et la dérivabilité sur ]-R, R[.
+
+- id: limite-simple-continue
+  libelle: « Les f_n sont continues, donc leur limite simple est continue »
+  notions: [regularite-limite-uniforme, series-de-fonctions]
+  explication: x^n est continue sur [0, 1] et sa limite simple vaut 0 sur [0, 1[ et 1 en 1. Il faut la convergence uniforme, au moins sur tout segment. C'est l'erreur de Cauchy (1821), réfutée par Abel avec la série des (-1)^{n+1} sin(nx)/n.
+
+- id: integrale-limite-simple
+  libelle: « f_n → f simplement, donc l'intégrale de f_n tend vers l'intégrale de f »
+  notions: [regularite-limite-uniforme, series-de-fonctions]
+  explication: f_n(x) = n² x (1 - x)^n tend simplement vers 0 sur [0, 1], mais son intégrale vaut n²/((n+1)(n+2)) et tend vers 1. Le théorème d'interversion demande des fonctions continues et une convergence uniforme sur un segment.
+
+- id: uniforme-donc-derivee-converge
+  libelle: « f_n → f uniformément, donc f est dérivable et f' = lim f_n' »
+  notions: [derivation-suites-fonctions, series-de-fonctions]
+  explication: √(x² + 1/n²) tend uniformément vers |x|, non dérivable en 0 ; sin(nx)/n tend uniformément vers 0 alors que cos(nπ) = (-1)^n diverge. Le théorème de dérivation demande la convergence uniforme des dérivées sur tout segment, plus la convergence de (f_n) en un point.
+
+- id: convergence-uniforme-donc-normale
+  libelle: « La série converge uniformément, donc normalement » (ou « pas normalement, donc pas uniformément »)
+  notions: [series-de-fonctions]
+  explication: La convergence normale est suffisante, pas nécessaire. La série des (-1)^n/(n + x), n ≥ 1, converge uniformément sur [0, +∞[ (reste majoré par 1/(n+1) par le critère des séries alternées), alors que la norme infinie de son terme vaut 1/n et que la série harmonique diverge.
+
+- id: rayon-ensemble-de-convergence
+  libelle: « Le rayon de convergence est l'intervalle où la série converge » (ou « la série converge sur [-R, R] »)
+  notions: [series-entieres-rayon, series-entieres-regularite]
+  explication: Le rayon est un nombre de [0, +∞], pas un ensemble ; le rapport du jury bac+3 2026 le rappelle. Pour |x| = R, tout est possible - Σ x^n diverge en ±1, Σ x^n/n diverge en 1 et converge en -1, Σ x^n/n² converge en ±1.
+
+- id: dalembert-coefficients-nuls
+  libelle: « D'Alembert sur les coefficients donne le rayon », pour une série lacunaire
+  notions: [series-entieres-rayon]
+  explication: Pour Σ x^{2n}/4^n, les coefficients d'indice impair sont nuls et le quotient a_{n+1}/a_n n'a pas de sens. On applique la règle de d'Alembert à la série numérique Σ |x|^{2n}/4^n, de quotient x²/4 - d'où R = 2, et non 4.
+
+- id: dl-confondu-avec-dse
+  libelle: « f a un développement limité à tout ordre en 0, donc elle est somme de sa série de Taylor »
+  notions: [developpements-serie-entiere]
+  explication: x ↦ e^{-1/x²}, prolongée par 0, est de classe C∞ et a en 0 un DL nul à tout ordre ; sa série de Taylor est nulle, alors que f(x) > 0 pour x ≠ 0. Un DL décrit f quand x → 0 à ordre fixé ; un DSE est une égalité à x fixé avec la somme d'une série. Le rapport du jury bac+3 2026 relève la confusion.
+
+# --- lot11
+# Confusions classiques : fonctions de deux variables, courbes polaires, longueur d'un arc.
+- id: continuite-partielle-donc-continuite
+  libelle: « Les fonctions partielles sont continues, donc f est continue »
+  notions: [fonctions-deux-variables]
+  explication: f(x,y) = xy/(x²+y²), f(0,0) = 0, a des fonctions partielles nulles en (0,0), mais f(t,t) = 1/2 pour t ≠ 0, donc f n'est pas continue en (0,0).
+
+- id: limite-le-long-des-droites
+  libelle: « Même limite le long de toutes les droites, donc f a une limite »
+  notions: [fonctions-deux-variables]
+  explication: f(x,y) = x²y/(x⁴+y²) tend vers 0 le long de toute droite passant par l'origine, mais vaut 1/2 sur la parabole y = x². Les chemins particuliers peuvent seulement prouver l'absence de limite.
+
+- id: majoration-polaire-dependant-de-theta
+  libelle: « Pour chaque θ, f(r cos θ, r sin θ) tend vers 0, donc f tend vers 0 »
+  notions: [fonctions-deux-variables]
+  explication: La méthode des coordonnées polaires exige une majoration par g(r), indépendante de θ, avec g(r) → 0. Pour x²y/(x⁴+y²), la limite à θ fixé est nulle pour tout θ, et pourtant f n'a pas de limite en (0,0).
+
+- id: derivees-partielles-donc-continue
+  libelle: « f admet des dérivées partielles en a, donc f est continue en a »
+  notions: [derivees-partielles-gradient]
+  explication: f(x,y) = xy/(x²+y²), f(0,0) = 0, a des dérivées partielles nulles en (0,0) car f est nulle sur les axes, mais f(t,t) = 1/2 pour t ≠ 0. C'est la différentiabilité, pas l'existence des dérivées partielles, qui entraîne la continuité.
+
+- id: gradient-tangent-ligne-niveau
+  libelle: « Le gradient est tangent à la ligne de niveau »
+  notions: [derivees-partielles-gradient]
+  explication: Si γ paramètre la ligne de niveau, f(γ(t)) est constant, donc ⟨∇f(γ(t)), γ'(t)⟩ = 0 ; le gradient est donc orthogonal à la ligne de niveau et indique la direction de plus forte croissance.
+
+- id: gradient-nul-donc-extremum
+  libelle: « Le gradient est nul en a, donc f admet un extremum local en a »
+  notions: [points-critiques-deux-variables]
+  explication: La condition ∇f(a) = 0 est nécessaire en un point d'un ouvert, pas suffisante. f(x,y) = x² − y² a un gradient nul en (0,0), mais f(x,0) > 0 et f(0,y) < 0 pour x, y non nuls.
+
+- id: hessienne-sans-signe-de-r
+  libelle: « rt − s² > 0, donc f admet un minimum local »
+  notions: [points-critiques-deux-variables]
+  explication: Quand rt − s² > 0, la nature de l'extremum dépend du signe de r (ou de t, qui a le même signe). f(x,y) = −x² − y² vérifie rt − s² = 4 > 0 en (0,0) et y admet un maximum.
+
+- id: hessienne-cas-douteux-tranche
+  libelle: « rt − s² = 0, donc il y a (ou il n'y a pas) d'extremum »
+  notions: [points-critiques-deux-variables]
+  explication: Le cas rt − s² = 0 est douteux. En (0,0), x² + y⁴ a un minimum strict et x² − y⁴ n'a pas d'extremum, avec la même hessienne. Il faut une étude directe (restrictions à des droites ou des courbes, majorations).
+
+- id: polaire-rho-positif
+  libelle: « En polaires, ρ est une distance, donc on écarte les θ où ρ(θ) < 0 »
+  notions: [courbes-polaires]
+  explication: Le point M(θ) = O + ρ(θ) u(θ) existe pour ρ(θ) < 0, sur la demi-droite d'angle θ + π, et OM = |ρ(θ)|. Pour ρ = cos θ sur [0, π], les θ de ]π/2, π[ tracent la moitié inférieure du cercle.
+
+- id: longueur-sans-valeur-absolue
+  libelle: « √(cos² u) = cos u » dans un calcul de longueur
+  notions: [longueur-arc]
+  explication: √(u²) = |u|. Pour la cardioïde ρ = a(1 + cos θ), √(ρ² + ρ'²) = 2a|cos(θ/2)| ; sans valeur absolue, l'intégrale sur [0, 2π] vaut 0 au lieu de 8a.

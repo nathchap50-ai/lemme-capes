@@ -18,9 +18,9 @@ Soit $p\in[0,1]$ et $n\in\mathbb{N}^*$.
 - Une **épreuve de Bernoulli** de paramètre $p$ est une expérience à deux issues, « succès » de probabilité $p$ et « échec » de probabilité $1-p$. Une variable $X$ suit la **loi de Bernoulli** $\mathcal{B}(p)$ si $X(\Omega)\subset\{0,1\}$ et $P(X=1)=p$, $P(X=0)=1-p$.
 - Un **schéma de Bernoulli** de paramètres $n$ et $p$ est la répétition de $n$ épreuves de Bernoulli de même paramètre $p$, **mutuellement indépendantes**.
 - $X$ suit la **loi binomiale** $\mathcal{B}(n,p)$ si $X(\Omega)\subset\llbracket 0,n\rrbracket$ et, pour tout $k\in\llbracket 0,n\rrbracket$,
-$$
-P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}.
-$$
+  $$
+  P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}.
+  $$
 
 ## Énoncé
 

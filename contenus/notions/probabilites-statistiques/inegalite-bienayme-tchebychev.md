@@ -14,13 +14,13 @@ relecture: a-relire
 ## Énoncé
 
 1. **Inégalité de Markov.** Soit $X$ une variable aléatoire **positive** admettant une espérance. Pour tout $a>0$,
-$$
-P(X\geq a)\leq\frac{E(X)}{a}.
-$$
+   $$
+   P(X\geq a)\leq\frac{E(X)}{a}.
+   $$
 2. **Inégalité de Bienaymé-Tchebychev.** Soit $X$ une variable aléatoire admettant une variance. Pour tout $\delta>0$,
-$$
-P\big(|X-E(X)|\geq\delta\big)\leq\frac{V(X)}{\delta^2}.
-$$
+   $$
+   P\big(|X-E(X)|\geq\delta\big)\leq\frac{V(X)}{\delta^2}.
+   $$
 3. **Inégalité de concentration** (moyenne empirique). Si $X_1,\dots,X_n$ sont indépendantes, de même loi, d'espérance $\mu$ et de variance $V$, et $M_n=\frac1n\sum_{i=1}^nX_i$, alors pour tout $\delta>0$, $P\big(|M_n-\mu|\geq\delta\big)\leq\dfrac{V}{n\delta^2}$.
 
 Preuves (cas fini) : pour Markov, $X\geq a\mathbf{1}_{(X\geq a)}$ et on prend l'espérance. Bienaymé-Tchebychev s'en déduit en appliquant Markov à $(X-E(X))^2$ et $a=\delta^2$. Le point 3 applique le point 2 à $M_n$, avec $E(M_n)=\mu$ et $V(M_n)=\frac{V}{n}$.

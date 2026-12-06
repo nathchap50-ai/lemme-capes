@@ -23,10 +23,10 @@ Soit $E$ un ensemble fini de cardinal $n\geq 1$ et $p\in\mathbb{N}^*$.
 
 1. Le nombre de $p$-listes d'éléments de $E$ est $n^p$. De façon équivalente, si $\operatorname{card}(F)=p$, il y a $n^p$ applications de $F$ dans $E$.
 2. Le nombre d'arrangements de $p$ éléments de $E$ est
-$$
-A_n^p=n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}\quad\text{si } p\leq n,
-$$
-et $0$ si $p>n$. C'est aussi le nombre d'injections d'un ensemble à $p$ éléments dans $E$.
+   $$
+   A_n^p=n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}\quad\text{si } p\leq n,
+   $$
+   et $0$ si $p>n$. C'est aussi le nombre d'injections d'un ensemble à $p$ éléments dans $E$.
 3. Le nombre de permutations de $E$ est $n!$ (avec $0!=1$).
 
 Preuve : récurrence sur $p$, ou principe multiplicatif (choix successifs, le nombre de choix à chaque étape ne dépendant pas des choix précédents).

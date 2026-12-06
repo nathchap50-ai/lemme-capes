@@ -14,9 +14,9 @@ relecture: a-relire
 
 ## Énoncé
 1. Montre que pour tout entier $k \geq 1$,
-$$
-\frac{1}{k+1} < \ln(k+1) - \ln k < \frac{1}{k}.
-$$
+   $$
+   \frac{1}{k+1} < \ln(k+1) - \ln k < \frac{1}{k}.
+   $$
 2. Pour $n \geq 1$, on pose $H_n = \sum_{k=1}^{n} \frac{1}{k}$. Déduis-en que $\ln(n+1) < H_n \leq 1 + \ln n$, puis la limite de $(H_n)$ et un équivalent de $H_n$.
 
 ## Indices

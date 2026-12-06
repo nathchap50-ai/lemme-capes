@@ -17,10 +17,10 @@ Soit $\Omega$ un ensemble non vide.
 
 - Une **tribu** sur $\Omega$ est une partie $\mathcal{A}$ de $\mathcal{P}(\Omega)$ telle que : $\Omega\in\mathcal{A}$ ; $\mathcal{A}$ est stable par passage au complémentaire ; $\mathcal{A}$ est stable par réunion dénombrable (si $A_n\in\mathcal{A}$ pour tout $n\in\mathbb{N}$, alors $\bigcup_{n}A_n\in\mathcal{A}$). Les éléments de $\mathcal{A}$ sont les **événements**.
 - Une **probabilité** sur $(\Omega,\mathcal{A})$ est une application $P:\mathcal{A}\to[0,1]$ telle que $P(\Omega)=1$ et, pour toute suite $(A_n)_{n\in\mathbb{N}}$ d'événements deux à deux incompatibles,
-$$
-P\Big(\bigcup_{n=0}^{+\infty}A_n\Big)=\sum_{n=0}^{+\infty}P(A_n)\qquad(\sigma\text{-additivité}).
-$$
-Le triplet $(\Omega,\mathcal{A},P)$ est un **espace probabilisé**.
+  $$
+  P\Big(\bigcup_{n=0}^{+\infty}A_n\Big)=\sum_{n=0}^{+\infty}P(A_n)\qquad(\sigma\text{-additivité}).
+  $$
+  Le triplet $(\Omega,\mathcal{A},P)$ est un **espace probabilisé**.
 
 Une tribu est aussi stable par intersection dénombrable, par réunion et intersection finies, et contient $\varnothing$.
 

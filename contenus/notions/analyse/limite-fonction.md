@@ -16,9 +16,9 @@ relecture: a-relire
 Soit $f : D \to \mathbb{R}$ avec $D \subset \mathbb{R}$, et $a$ un réel **adhérent** à $D$ (un point de $D$ ou une extrémité d'un intervalle contenu dans $D$ ; plus généralement, tout intervalle $[a - \delta, a + \delta]$ rencontre $D$).
 
 - **Limite finie en un réel $a$.** $f$ admet $\ell \in \mathbb{R}$ pour limite en $a$ si
-$$
-\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \in D,\quad |x - a| \leq \delta \Rightarrow |f(x) - \ell| \leq \varepsilon .
-$$
+  $$
+  \forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \in D,\quad |x - a| \leq \delta \Rightarrow |f(x) - \ell| \leq \varepsilon .
+  $$
 - **Limite finie en $+\infty$** ($D$ non majoré) : $\forall \varepsilon > 0,\ \exists A \in \mathbb{R},\ \forall x \in D,\ x \geq A \Rightarrow |f(x) - \ell| \leq \varepsilon$.
 - **Limite $+\infty$ en $a$** : $\forall M \in \mathbb{R},\ \exists \delta > 0,\ \forall x \in D,\ |x - a| \leq \delta \Rightarrow f(x) \geq M$. Les autres cas ($-\infty$, en $-\infty$…) s'écrivent de même.
 - **Limites à gauche, à droite** : ce sont les limites des restrictions de $f$ à $D \cap\, ]-\infty, a[$ et à $D \cap\, ]a, +\infty[$.

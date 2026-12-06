@@ -16,10 +16,10 @@ relecture: a-relire
 Soit $(u_n)_{n\in\mathbb{N}}$ une suite réelle et $\ell \in \mathbb{R}$.
 
 - $(u_n)$ **converge vers $\ell$** si
-$$
-\forall \varepsilon > 0,\ \exists N \in \mathbb{N},\ \forall n \geq N,\ |u_n - \ell| \leq \varepsilon.
-$$
-On écrit alors $\lim\limits_{n\to+\infty} u_n = \ell$ ou $u_n \xrightarrow[n\to+\infty]{} \ell$. Une suite est **convergente** s'il existe un réel $\ell$ vers lequel elle converge, **divergente** sinon.
+  $$
+  \forall \varepsilon > 0,\ \exists N \in \mathbb{N},\ \forall n \geq N,\ |u_n - \ell| \leq \varepsilon.
+  $$
+  On écrit alors $\lim\limits_{n\to+\infty} u_n = \ell$ ou $u_n \xrightarrow[n\to+\infty]{} \ell$. Une suite est **convergente** s'il existe un réel $\ell$ vers lequel elle converge, **divergente** sinon.
 - $(u_n)$ **tend vers $+\infty$** si $\forall A \in \mathbb{R},\ \exists N \in \mathbb{N},\ \forall n \geq N,\ u_n \geq A$ ; vers $-\infty$ si $\forall A,\ \exists N,\ \forall n \geq N,\ u_n \leq A$.
 
 Le rang $N$ dépend de $\varepsilon$ (ou de $A$). Une suite qui tend vers $\pm\infty$ est divergente ; une suite divergente peut n'avoir aucune limite, comme $(-1)^n$.

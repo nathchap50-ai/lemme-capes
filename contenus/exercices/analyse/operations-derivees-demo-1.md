@@ -40,10 +40,10 @@ Quand $x \to a$ : $\frac{u(x) - u(a)}{x - a} \to u'(a)$ et $\frac{v(x) - v(a)}{x
 **3.** Notons $\mathcal{P}(n)$ : « $u^n$ est dérivable sur $I$ et $(u^n)' = n u' u^{n-1}$ ».
 - *Initialisation.* Pour $n = 1$ : $u^1 = u$ est dérivable et $1 \cdot u' \cdot u^0 = u'$. $\mathcal{P}(1)$ est vraie.
 - *Hérédité.* Soit $n \geq 1$ tel que $\mathcal{P}(n)$ soit vraie. $u^{n+1} = u \times u^n$ est un produit de deux fonctions dérivables sur $I$, donc dérivable, et par la question 1 :
-$$
-(u^{n+1})' = u' u^n + u \times n u' u^{n-1} = u' u^n + n u' u^n = (n+1) u' u^n.
-$$
-$\mathcal{P}(n+1)$ est vraie.
+  $$
+  (u^{n+1})' = u' u^n + u \times n u' u^{n-1} = u' u^n + n u' u^n = (n+1) u' u^n.
+  $$
+  $\mathcal{P}(n+1)$ est vraie.
 - *Conclusion.* Par récurrence, $\mathcal{P}(n)$ est vraie pour tout $n \in \mathbb{N}^*$.
 
 Avec $u(x) = x$, on retrouve $(x^n)' = n x^{n-1}$.

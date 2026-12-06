@@ -56,10 +56,10 @@ $$
 ## Exemples et contre-exemples
 
 - **Primitive par l'exponentielle complexe.** $\int_0^{\pi} e^{x}\cos x\,\mathrm{d}x = \operatorname{Re}\int_0^{\pi} e^{(1+i)x}\,\mathrm{d}x$. Comme $\frac{e^{(1+i)x}}{1+i}$ est une primitive de $e^{(1+i)x}$,
-$$
-\int_0^{\pi} e^{(1+i)x}\,\mathrm{d}x = \frac{e^{\pi}e^{i\pi} - 1}{1+i} = -\frac{(e^{\pi} + 1)(1-i)}{2},
-$$
-donc $\int_0^{\pi} e^{x}\cos x\,\mathrm{d}x = -\frac{e^{\pi}+1}{2}$ et, avec la partie imaginaire, $\int_0^{\pi} e^{x}\sin x\,\mathrm{d}x = \frac{e^{\pi}+1}{2}$. On évite deux intégrations par parties ([[integration-par-parties]]).
+  $$
+  \int_0^{\pi} e^{(1+i)x}\,\mathrm{d}x = \frac{e^{\pi}e^{i\pi} - 1}{1+i} = -\frac{(e^{\pi} + 1)(1-i)}{2},
+  $$
+  donc $\int_0^{\pi} e^{x}\cos x\,\mathrm{d}x = -\frac{e^{\pi}+1}{2}$ et, avec la partie imaginaire, $\int_0^{\pi} e^{x}\sin x\,\mathrm{d}x = \frac{e^{\pi}+1}{2}$. On évite deux intégrations par parties ([[integration-par-parties]]).
 - **Équations différentielles.** Pour $y'' + ay' + by = 0$ à coefficients réels, si l'équation caractéristique a des racines $r \pm i\omega$ ($\omega \neq 0$), les fonctions $t \mapsto e^{(r \pm i\omega)t}$ sont solutions complexes ; leurs parties réelle et imaginaire $e^{rt}\cos(\omega t)$, $e^{rt}\sin(\omega t)$ forment une base des solutions réelles ([[edo-ordre-2-coefficients-constants]]).
 - **Courbes.** Une fonction $f : I \to \mathbb{C}$ décrit une courbe paramétrée du plan ; $f'(t)$ est un vecteur vitesse. Pour $f(t) = e^{it}$, le vecteur vitesse $ie^{it}$ est orthogonal au rayon, et la courbe est fermée sans que la vitesse s'annule : c'est l'image géométrique de l'échec de Rolle.
 

@@ -34,10 +34,10 @@ Réécrire $\sum_{i=1}^{n+1} \lambda_i x_i = \mu y + \lambda_{n+1} x_{n+1}$ avec
 
 - Si $\mu = 0$, tous les $\lambda_i$ ($i \leq n$) sont nuls, $\lambda_{n+1} = 1$, et l'inégalité se réduit à $f(x_{n+1}) \leq f(x_{n+1})$.
 - Si $\mu > 0$, on pose $y = \sum_{i=1}^n \frac{\lambda_i}{\mu} x_i$. Les poids $\frac{\lambda_i}{\mu}$ sont positifs de somme $1$, donc par hypothèse de récurrence $y \in I$ et $f(y) \leq \sum_{i=1}^n \frac{\lambda_i}{\mu} f(x_i)$. Alors $\sum_{i=1}^{n+1} \lambda_i x_i = \mu y + (1 - \mu) x_{n+1}$ avec $\mu \in \,]0,1]$ : c'est un point du segment d'extrémités $y$ et $x_{n+1}$, donc de $I$ (un intervalle contient tout segment joignant deux de ses points). Par définition de la convexité puis par l'hypothèse de récurrence :
-$$
-f\left(\sum_{i=1}^{n+1} \lambda_i x_i\right) \leq \mu f(y) + \lambda_{n+1} f(x_{n+1}) \leq \sum_{i=1}^{n} \lambda_i f(x_i) + \lambda_{n+1} f(x_{n+1}).
-$$
-La propriété est vraie au rang $n+1$.
+  $$
+  f\left(\sum_{i=1}^{n+1} \lambda_i x_i\right) \leq \mu f(y) + \lambda_{n+1} f(x_{n+1}) \leq \sum_{i=1}^{n} \lambda_i f(x_i) + \lambda_{n+1} f(x_{n+1}).
+  $$
+  La propriété est vraie au rang $n+1$.
 
 **2.** La fonction $\ln$ est deux fois dérivable sur $]0, +\infty[$ avec $\ln''(x) = -\frac{1}{x^2} < 0$ : elle est concave, donc $-\ln$ est convexe. La question 1 appliquée à $-\ln$ avec $\lambda_i = \frac1n$ donne
 $$

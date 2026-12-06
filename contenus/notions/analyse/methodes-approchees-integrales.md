@@ -26,13 +26,13 @@ Les trois suites tendent vers $\int_a^bf$ dès que $f$ est continue ([[sommes-de
 Majorations de l'erreur, avec $M_1=\max_{[a,b]}|f'|$ et $M_2=\max_{[a,b]}|f''|$ :
 
 1. **Rectangles** (à gauche ou à droite), si $f$ est de classe $C^1$ sur $[a,b]$ :
-$$
-\left|\int_a^bf-R_n\right|\leq\frac{(b-a)^2M_1}{2n}.
-$$
+   $$
+   \left|\int_a^bf-R_n\right|\leq\frac{(b-a)^2M_1}{2n}.
+   $$
 2. **Trapèzes**, si $f$ est de classe $C^2$ sur $[a,b]$ :
-$$
-\left|\int_a^bf-T_n\right|\leq\frac{(b-a)^3M_2}{12n^2}.
-$$
+   $$
+   \left|\int_a^bf-T_n\right|\leq\frac{(b-a)^3M_2}{12n^2}.
+   $$
 3. **Point milieu**, si $f$ est de classe $C^2$ sur $[a,b]$ : $\left|\int_a^bf-M_n\right|\leq\frac{(b-a)^3M_2}{24n^2}$.
 
 Conséquences : doubler $n$ divise la majoration par $2$ pour les rectangles, par $4$ pour les trapèzes et le point milieu. Les trapèzes et le point milieu sont exacts pour les fonctions affines ($M_2=0$) ; les rectangles seulement pour les constantes. Si $f$ est convexe et $C^2$, $M_n\leq\int_a^bf\leq T_n$ ([[convexite]]).

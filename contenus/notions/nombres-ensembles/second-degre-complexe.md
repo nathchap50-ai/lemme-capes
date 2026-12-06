@@ -14,10 +14,10 @@ relecture: a-relire
 ## Énoncé
 
 1. **Racines carrées.** Tout complexe $w$ non nul a exactement deux racines carrées, opposées. Si $w = re^{i\alpha}$ ($r > 0$), ce sont $\pm\sqrt{r}\,e^{i\alpha/2}$. Sous forme algébrique, pour $w = a + ib$ ($a, b$ réels), $z = x + iy$ ($x, y$ réels) vérifie $z^2 = w$ si et seulement si
-$$
-x^2 - y^2 = a, \qquad 2xy = b, \qquad x^2 + y^2 = \sqrt{a^2 + b^2}
-$$
-(la troisième équation vient de $|z|^2 = |w|$ ; elle rend la résolution immédiate, le signe de $xy$ étant celui de $b$).
+   $$
+   x^2 - y^2 = a, \qquad 2xy = b, \qquad x^2 + y^2 = \sqrt{a^2 + b^2}
+   $$
+   (la troisième équation vient de $|z|^2 = |w|$ ; elle rend la résolution immédiate, le signe de $xy$ étant celui de $b$).
 2. **Équation du second degré.** Soient $a, b, c \in \mathbb{C}$ avec $a \neq 0$, $\Delta = b^2 - 4ac$ et $\delta$ une racine carrée de $\Delta$. Les solutions de $az^2 + bz + c = 0$ sont $\dfrac{-b - \delta}{2a}$ et $\dfrac{-b + \delta}{2a}$ (une solution double $-\frac{b}{2a}$ si $\Delta = 0$).
 3. **Coefficients réels.** Si $a, b, c$ sont réels et $\Delta < 0$, les solutions sont les complexes conjugués $\dfrac{-b \pm i\sqrt{-\Delta}}{2a}$.
 4. Dans tous les cas, les solutions $z_1, z_2$ (comptées avec multiplicité) vérifient $z_1 + z_2 = -\frac{b}{a}$ et $z_1 z_2 = \frac{c}{a}$ (voir [[relations-coefficients-racines]]).
