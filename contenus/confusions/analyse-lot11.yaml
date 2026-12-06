@@ -44,7 +44,7 @@
   notions: [courbes-polaires]
   explication: Le point M(θ) = O + ρ(θ) u(θ) existe pour ρ(θ) < 0, sur la demi-droite d'angle θ + π, et OM = |ρ(θ)|. Pour ρ = cos θ sur [0, π], les θ de ]π/2, π[ tracent la moitié inférieure du cercle.
 
-- id: tangente-polaire-inversee
-  libelle: « tan V = ρ'/ρ »
-  notions: [courbes-polaires]
-  explication: Dans le repère mobile (u, v), le vecteur tangent a pour coordonnées (ρ', ρ), donc tan V = ρ/ρ'. Contrôle sur le cercle ρ = R, où ρ' = 0 et la tangente est perpendiculaire au rayon.
+- id: longueur-sans-valeur-absolue
+  libelle: « √(cos² u) = cos u » dans un calcul de longueur
+  notions: [longueur-arc]
+  explication: √(u²) = |u|. Pour la cardioïde ρ = a(1 + cos θ), √(ρ² + ρ'²) = 2a|cos(θ/2)| ; sans valeur absolue, l'intégrale sur [0, 2π] vaut 0 au lieu de 8a.
