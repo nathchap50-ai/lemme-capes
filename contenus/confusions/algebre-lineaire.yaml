@@ -1,0 +1,334 @@
+# Confusions classiques en algèbre linéaire (étiquettes du carnet d'erreurs).
+
+# --- espaces et sous-espaces
+- id: scalaire-nul-vecteur-nul
+  libelle: "Confondre le scalaire 0 et le vecteur nul 0_E"
+  notions: [espaces-vectoriels]
+  explication: "Le scalaire 0 est un élément du corps, le vecteur nul un élément de E. Dans R+* muni de x ⊕ y = xy et λ·x = x^λ, le vecteur nul est le réel 1. Et λx = λy n'entraîne x = y que si λ ≠ 0."
+
+- id: corps-de-base-oublie
+  libelle: "Oublier de préciser le corps de base"
+  notions: [espaces-vectoriels, familles-libres, bases-dimension, elements-propres, diagonalisation]
+  explication: "La famille (1, i) est libre sur R et liée sur C ; C est de dimension 2 sur R et 1 sur C ; la matrice de rotation d'angle π/2 n'a aucune valeur propre réelle mais deux valeurs propres complexes."
+
+- id: sev-sans-vecteur-nul
+  libelle: "Oublier de vérifier que le vecteur nul appartient à la partie"
+  notions: [sous-espaces-vectoriels, systemes-lineaires]
+  explication: "Une partie définie par une équation non homogène, comme x + y = 1 ou u_{n+1} = 2u_n + 1, ne contient pas 0 : ce n'est pas un sous-espace, même si les calculs de stabilité semblent marcher."
+
+- id: reunion-sous-espaces
+  libelle: "« La réunion de deux sous-espaces est un sous-espace »"
+  notions: [sous-espaces-vectoriels, somme-directe]
+  explication: "La réunion des deux axes de R² n'est pas stable par addition : (1, 0) + (0, 1) = (1, 1). F ∪ G n'est un sous-espace que si F ⊂ G ou G ⊂ F ; le plus petit sous-espace contenant F et G est F + G."
+
+# --- familles, bases, dimension
+- id: appartenance-donc-generatrice
+  libelle: "« Les vecteurs sont dans E, donc ils engendrent E »"
+  notions: [familles-generatrices]
+  explication: "Montrer que x_1, …, x_n appartiennent à E prouve seulement Vect(x_1, …, x_n) ⊂ E. Pour l'égalité, il faut écrire tout vecteur de E comme combinaison des x_k, ou utiliser un argument de dimension."
+
+- id: generatrice-libre-confondues
+  libelle: "Confondre famille génératrice et famille libre"
+  notions: [familles-generatrices, familles-libres]
+  explication: "Génératrice : tout vecteur s'écrit comme combinaison (existence). Libre : au plus une écriture (unicité). La famille ((1, 0), (0, 1), (1, 1)) engendre R² sans être libre ; ((1, 0)) est libre sans engendrer R²."
+
+- id: deux-a-deux-non-colineaires-donc-libre
+  libelle: "« Deux à deux non colinéaires, donc libre »"
+  notions: [familles-libres, bases-dimension]
+  explication: "Le critère « non colinéaires » ne vaut que pour deux vecteurs. Les vecteurs (1, 0), (0, 1), (1, 1) sont deux à deux non colinéaires et (1, 1) = (1, 0) + (0, 1)."
+
+- id: n-vecteurs-donc-base
+  libelle: "« n vecteurs libres, donc une base » sans connaître la dimension"
+  notions: [bases-dimension]
+  explication: "L'argument « libre et de cardinal égal à la dimension » exige de connaître dim E. Deux vecteurs libres de R³ ne forment pas une base ; et dim K_n[X] vaut n + 1, pas n."
+
+- id: completer-sans-verifier
+  libelle: "Compléter une famille libre sans vérifier que chaque ajout la laisse libre"
+  notions: [base-incomplete]
+  explication: "Le théorème assure qu'on peut choisir les vecteurs ajoutés parmi une famille génératrice, pas que n'importe lesquels conviennent. La famille ((1, 1, 0), (1, 0, 0), (0, 1, 0)) n'est pas une base de R³."
+
+# --- somme directe, Grassmann
+- id: supplementaire-unique
+  libelle: "« Le » supplémentaire d'un sous-espace"
+  notions: [somme-directe, base-incomplete]
+  explication: "Un sous-espace F avec {0} ≠ F ≠ E a une infinité de supplémentaires : dans R², toute droite distincte de Vect((1, 0)) en est un supplémentaire. Si E = F ⊕ G et E = F ⊕ H, on ne peut pas conclure G = H."
+
+- id: supplementaire-complementaire
+  libelle: "Confondre supplémentaire et complémentaire ensembliste"
+  notions: [somme-directe]
+  explication: "E \\ F ne contient pas le vecteur nul : ce n'est jamais un sous-espace. Un supplémentaire G vérifie F ∩ G = {0} et F + G = E."
+
+- id: intersections-deux-a-deux-donc-directe
+  libelle: "« Intersections deux à deux nulles, donc somme directe »"
+  notions: [somme-directe, formule-grassmann]
+  explication: "Le critère F ∩ G = {0} ne vaut que pour deux sous-espaces. Trois droites distinctes de R² se coupent deux à deux en {0}, mais leur somme R² est de dimension 2 et non 3."
+
+- id: grassmann-trois-sous-espaces
+  libelle: "Appliquer une formule d'inclusion-exclusion à trois sous-espaces"
+  notions: [formule-grassmann]
+  explication: "La formule dim(F + G + H) = Σ dim − Σ dim des intersections deux à deux + dim(F ∩ G ∩ H) est fausse : pour trois droites distinctes de R², elle donne 3 au lieu de 2."
+
+# --- applications linéaires, noyau, image, rang
+- id: affine-donc-lineaire
+  libelle: "« x ↦ ax + b est linéaire »"
+  notions: [applications-lineaires]
+  explication: "Une application linéaire envoie 0 sur 0. L'application x ↦ 2x + 1 est affine, pas linéaire, puisqu'elle envoie 0 sur 1."
+
+- id: image-libre-sans-injectivite
+  libelle: "« L'image d'une famille libre est libre » sans hypothèse d'injectivité"
+  notions: [noyau-image, applications-lineaires]
+  explication: "Si f est l'application nulle, l'image de toute famille est formée de vecteurs nuls. L'image d'une famille libre par f est libre pour toute famille libre si et seulement si f est injective."
+
+- id: noyau-image-supplementaires
+  libelle: "« Le noyau et l'image sont supplémentaires »"
+  notions: [noyau-image, theoreme-du-rang]
+  explication: "Le théorème du rang donne dim Ker f + dim Im f = dim E, pas Ker f ⊕ Im f = E. Pour f(x, y) = (y, 0) sur R², Ker f = Im f = Vect((1, 0))."
+
+- id: injective-surjective-dimension-infinie
+  libelle: "« Injective équivaut à surjective » hors de son cadre"
+  notions: [theoreme-du-rang]
+  explication: "L'équivalence suppose dim E = dim F finie. Sur R[X], la dérivation est surjective non injective, et P ↦ XP est injective non surjective."
+
+- id: projection-orthogonale-par-defaut
+  libelle: "Croire qu'une projection est forcément orthogonale"
+  notions: [homotheties-projections-symetries]
+  explication: "Une projection est définie par deux sous-espaces supplémentaires quelconques, sans produit scalaire. Ce qui la caractérise est p ∘ p = p."
+
+- id: composee-projections
+  libelle: "« La composée de deux projections est une projection »"
+  notions: [homotheties-projections-symetries]
+  explication: "C'est faux en général. Avec p(x, y) = (x, 0) et q(x, y) = ((x + y)/2, (x + y)/2), on a p ∘ q(x, y) = ((x + y)/2, 0), et (p ∘ q)² ≠ p ∘ q. C'est vrai si p et q commutent."
+
+# --- calcul matriciel
+- id: lignes-colonnes-matrice
+  libelle: "Ranger en lignes les coordonnées des images des vecteurs de base"
+  notions: [matrice-application-lineaire, changement-de-base]
+  explication: "La j-ième colonne de Mat_{B,C}(f) contient les coordonnées de f(e_j) dans C. En les rangeant en lignes, on obtient la transposée, qui représente en général une autre application."
+
+- id: produit-nul-facteur-nul
+  libelle: "« AB = 0, donc A = 0 ou B = 0 »"
+  notions: [calcul-matriciel]
+  explication: "M_n(K) n'est pas intègre pour n ≥ 2 : la matrice E_12 est non nulle et vérifie E_12² = 0. De même (A − I)(A + I) = 0 n'entraîne pas A = ± I."
+
+- id: commutativite-matrices
+  libelle: "Utiliser (A + B)² = A² + 2AB + B² ou le binôme sans vérifier AB = BA"
+  notions: [calcul-matriciel, puissances-matrices]
+  explication: "En général (A + B)² = A² + AB + BA + B². La formule du binôme de Newton n'est valable que pour deux matrices qui commutent."
+
+- id: inverse-produit-ordre
+  libelle: "« (AB)⁻¹ = A⁻¹B⁻¹ »"
+  notions: [matrices-inversibles]
+  explication: "On a (AB)(B⁻¹A⁻¹) = I : l'inverse d'un produit est le produit des inverses dans l'ordre inverse. Même règle pour la transposée : (AB)ᵀ = BᵀAᵀ."
+
+- id: somme-inversibles
+  libelle: "« Une somme de matrices inversibles est inversible »"
+  notions: [matrices-inversibles]
+  explication: "I + (−I) = 0. L'ensemble GL_n(K) n'est pas un sous-espace vectoriel ; il n'est stable que par produit et par passage à l'inverse."
+
+- id: transposee-produit-ordre
+  libelle: "« (AB)ᵀ = AᵀBᵀ »"
+  notions: [transposition]
+  explication: "On a (AB)ᵀ = BᵀAᵀ. Pour A de taille n × p et B de taille p × q, le produit AᵀBᵀ n'est même pas défini si n ≠ q."
+
+- id: symetriques-stables-produit
+  libelle: "« Le produit de deux matrices symétriques est symétrique »"
+  notions: [transposition]
+  explication: "(AB)ᵀ = BA : le produit de deux matrices symétriques est symétrique si et seulement si elles commutent."
+
+- id: operations-simultanees
+  libelle: "Effectuer simultanément L1 ← L1 + L2 et L2 ← L2 + L1"
+  notions: [pivot-de-gauss]
+  explication: "Les deux nouvelles lignes sont égales : l'information d'une équation est perdue, le système obtenu n'est plus équivalent. Les opérations élémentaires se font une à une, chacune à partir du système courant."
+
+- id: colonnes-pour-resoudre
+  libelle: "Faire des opérations sur les colonnes pour résoudre un système"
+  notions: [pivot-de-gauss, systemes-lineaires]
+  explication: "Une opération sur les colonnes revient à changer d'inconnues. Elle conserve le rang, mais pas l'ensemble des solutions."
+
+- id: plus-inconnues-donc-solutions
+  libelle: "« Plus d'inconnues que d'équations, donc une infinité de solutions »"
+  notions: [systemes-lineaires]
+  explication: "C'est vrai pour un système homogène. Un système non homogène peut être incompatible : x + y + z = 0 et x + y + z = 1 n'a aucune solution."
+
+# --- rang, changement de base, similitude
+- id: rang-lignes-non-nulles
+  libelle: "Lire le rang en comptant les lignes non nulles d'une matrice non échelonnée"
+  notions: [rang-matrice, pivot-de-gauss]
+  explication: "Les trois lignes de [[1, 2], [2, 4], [3, 6]] sont non nulles, mais la matrice est de rang 1. Le rang se lit comme le nombre de pivots après échelonnement."
+
+- id: rang-somme-produit-egalites
+  libelle: "« rg(A + B) = rg A + rg B » ou « rg(AB) = min(rg A, rg B) »"
+  notions: [rang-matrice]
+  explication: "Ce ne sont que des inégalités. E_11 et −E_11 sont de rang 1 et leur somme est nulle ; E_12 est de rang 1 et E_12² = 0."
+
+- id: formule-changement-base-inversee
+  libelle: "Écrire A' = PAP⁻¹ au lieu de A' = P⁻¹AP"
+  notions: [changement-de-base, matrices-equivalentes-semblables]
+  explication: "Avec P la matrice de passage de l'ancienne base B à la nouvelle B' (colonnes = nouveaux vecteurs exprimés dans B), on a X = PX' et A' = P⁻¹AP. Contrôle simple : si les colonnes de P sont des vecteurs propres, P⁻¹AP doit être diagonale."
+
+- id: coordonnees-sens-passage
+  libelle: "Écrire X' = PX pour les nouvelles coordonnées"
+  notions: [changement-de-base]
+  explication: "La matrice de passage exprime les nouveaux vecteurs dans l'ancienne base ; elle donne donc les anciennes coordonnées en fonction des nouvelles : X = PX', et X' = P⁻¹X."
+
+- id: invariants-suffisants-similitude
+  libelle: "« Même trace, même déterminant (ou même polynôme caractéristique), donc semblables »"
+  notions: [matrices-equivalentes-semblables, polynome-caracteristique]
+  explication: "I_2 et [[1, 1], [0, 1]] ont la même trace, le même déterminant et le même polynôme caractéristique (X − 1)², mais la seule matrice semblable à I_2 est I_2 elle-même."
+
+- id: equivalence-similitude-confondues
+  libelle: "Confondre matrices équivalentes et matrices semblables"
+  notions: [matrices-equivalentes-semblables]
+  explication: "Équivalentes (B = QAP) : même rang suffit. Semblables (B = P⁻¹AP) : il faut beaucoup plus. diag(1, 0) et diag(2, 0) sont équivalentes mais pas semblables (traces différentes)."
+
+# --- déterminants
+- id: det-additif
+  libelle: "« det(A + B) = det A + det B »"
+  notions: [determinant]
+  explication: "Le déterminant est multiplicatif, pas additif : det(I_2 + I_2) = det(2I_2) = 4, alors que det I_2 + det I_2 = 2. Il est linéaire par rapport à chaque colonne séparément."
+
+- id: det-homogeneite
+  libelle: "« det(λA) = λ det A » ou « det(λ id_E) = λ »"
+  notions: [determinant, determinant-endomorphisme]
+  explication: "Chacune des n colonnes est multipliée par λ : det(λA) = λⁿ det A pour A carrée de taille n, et det(λ id_E) = λⁿ si dim E = n. En particulier det(−A) = (−1)ⁿ det A."
+
+- id: sarrus-generalise
+  libelle: "Appliquer la règle de Sarrus à une matrice de taille 4 ou plus"
+  notions: [calcul-determinants]
+  explication: "La règle de Sarrus ne vaut qu'en taille 3. En taille 4, le déterminant compte 24 termes, alors que la « règle de Sarrus » n'en produirait que 8."
+
+- id: det-blocs-quelconques
+  libelle: "« det [[A, B], [C, D]] = det A det D − det B det C »"
+  notions: [calcul-determinants]
+  explication: "Cette formule est fausse pour des blocs. On a det [[A, B], [0, D]] = det A det D pour des blocs carrés A et D ; dans le cas général, il n'y a pas de formule aussi simple."
+
+- id: operation-facteur-oublie
+  libelle: "Oublier le facteur introduit par L_i ← αL_i + βL_j"
+  notions: [calcul-determinants, determinant]
+  explication: "Seule l'opération L_i ← L_i + βL_j (j ≠ i) conserve le déterminant. L'opération L_i ← αL_i + βL_j le multiplie par α : il faut diviser le résultat par α."
+
+- id: det-famille-sans-base
+  libelle: "Parler du déterminant d'une famille de vecteurs sans préciser la base"
+  notions: [determinant-endomorphisme]
+  explication: "det_B(x_1, …, x_n) dépend de la base B : det_B' = det_B'(B) · det_B. Seule sa nullité (la famille est liée) ne dépend pas de la base. Le déterminant d'un endomorphisme, lui, ne dépend pas de la base."
+
+# --- réduction
+- id: vecteur-propre-nul
+  libelle: "Accepter le vecteur nul comme vecteur propre, ou refuser 0 comme valeur propre"
+  notions: [elements-propres]
+  explication: "Un vecteur propre est non nul par définition (sinon tout scalaire serait valeur propre). En revanche 0 peut être valeur propre : c'est le cas exactement quand f n'est pas injective."
+
+- id: racine-annulateur-donc-vp
+  libelle: "« Toute racine d'un polynôme annulateur est valeur propre »"
+  notions: [elements-propres, polynomes-endomorphisme]
+  explication: "Seule l'inclusion inverse est vraie : toute valeur propre est racine d'un polynôme annulateur. L'identité annule X(X − 1), et 0 n'est pas valeur propre de l'identité."
+
+- id: vp-somme-produit
+  libelle: "« Les valeurs propres de A + B sont les sommes de celles de A et de B »"
+  notions: [elements-propres]
+  explication: "C'est faux en général : diag(1, 0) et diag(0, 1) ont chacune la valeur propre 1, mais leur somme I_2 n'a pas 2 pour valeur propre. Même problème pour le produit."
+
+- id: multiplicite-dimension
+  libelle: "Confondre multiplicité d'une valeur propre et dimension du sous-espace propre"
+  notions: [polynome-caracteristique, diagonalisation]
+  explication: "On a seulement 1 ≤ dim E_λ ≤ m(λ). Pour [[1, 1], [0, 1]], la valeur propre 1 est de multiplicité 2, mais son sous-espace propre est une droite."
+
+- id: convention-chi-signe
+  libelle: "Mélanger det(XI_n − A) et det(A − XI_n)"
+  notions: [polynome-caracteristique]
+  explication: "Les deux conventions diffèrent du facteur (−1)ⁿ. Elles ont les mêmes racines, mais mélanger les deux dans un calcul fausse les signes des coefficients (trace, déterminant)."
+
+- id: scinde-donc-diagonalisable
+  libelle: "« Le polynôme caractéristique est scindé, donc la matrice est diagonalisable »"
+  notions: [diagonalisation, trigonalisation]
+  explication: "« Scindé » donne seulement la trigonalisabilité. Il faut en plus dim E_λ = m(λ) pour chaque valeur propre. La matrice [[1, 1], [0, 1]] a un polynôme caractéristique scindé et n'est pas diagonalisable."
+
+- id: vp-distinctes-necessaire
+  libelle: "« Diagonalisable, donc n valeurs propres distinctes »"
+  notions: [diagonalisation]
+  explication: "Avoir n valeurs propres distinctes est une condition suffisante, pas nécessaire : I_n est diagonale avec une seule valeur propre."
+
+- id: diagonalisable-inversible
+  libelle: "Confondre diagonalisable et inversible"
+  notions: [diagonalisation]
+  explication: "Ces deux propriétés sont indépendantes : [[1, 1], [0, 1]] est inversible et non diagonalisable ; diag(0, 1) est diagonalisable et non inversible."
+
+- id: reelle-donc-trigonalisable
+  libelle: "« Toute matrice réelle est trigonalisable sur R »"
+  notions: [trigonalisation]
+  explication: "Il faut que le polynôme caractéristique soit scindé sur R. La rotation d'angle π/2, de polynôme caractéristique X² + 1, n'a aucune valeur propre réelle : elle n'est pas trigonalisable sur R (elle l'est sur C)."
+
+- id: puissance-coefficients
+  libelle: "Élever chaque coefficient à la puissance k pour calculer A^k"
+  notions: [puissances-matrices]
+  explication: "Cela ne vaut que pour une matrice diagonale. Pour [[1, 1], [0, 1]], on a A² = [[1, 2], [0, 1]], et non A."
+
+- id: pdp-puissance
+  libelle: "« (PDP⁻¹)^k = P^k D^k P^{−k} »"
+  notions: [puissances-matrices]
+  explication: "Dans le produit (PDP⁻¹)(PDP⁻¹)…, les facteurs P⁻¹P se simplifient : (PDP⁻¹)^k = PD^kP⁻¹."
+
+- id: chemins-sans-repetition
+  libelle: "Croire que (M^k)_ij compte les chemins sans sommet répété"
+  notions: [graphes-et-matrices]
+  explication: "Le coefficient (M^k)_ij compte toutes les suites de k arêtes consécutives de i à j, allers-retours compris. Dans le graphe 1 – 2, (M²)_11 = 1 compte le chemin 1 → 2 → 1."
+
+- id: adjacence-transition
+  libelle: "Confondre matrice d'adjacence et matrice de transition"
+  notions: [graphes-et-matrices]
+  explication: "La matrice d'adjacence compte des arêtes (coefficients entiers) ; la matrice de transition d'un graphe probabiliste porte des probabilités, avec des lignes de somme 1. Leurs puissances ne s'interprètent pas de la même façon."
+
+- id: trace-permutation-quelconque
+  libelle: "« tr(ABC) = tr(ACB) »"
+  notions: [trace]
+  explication: "Seules les permutations circulaires conservent la trace : tr(ABC) = tr(BCA) = tr(CAB). Avec A = E11, B = E12, C = E21, on a tr(ABC) = 1 et tr(ACB) = 0."
+
+- id: trace-multiplicative
+  libelle: "« tr(AB) = tr A × tr B »"
+  notions: [trace]
+  explication: "La trace est linéaire, pas multiplicative : tr(I2 × I2) = 2 alors que tr I2 × tr I2 = 4."
+
+- id: hyperplan-plan
+  libelle: "Confondre hyperplan et plan"
+  notions: [formes-lineaires-hyperplans]
+  explication: "Un hyperplan d'un espace de dimension n est de dimension n − 1. Ce n'est un plan que si n = 3 ; dans ℝ⁴, un hyperplan est de dimension 3."
+
+- id: forme-injective
+  libelle: "Croire qu'une forme linéaire non nulle est injective"
+  notions: [formes-lineaires-hyperplans]
+  explication: "Une forme linéaire non nulle sur un espace de dimension n a un noyau de dimension n − 1 : elle n'est injective que si n = 1."
+
+- id: base-duale-locale
+  libelle: "Croire que e_i* ne dépend que du vecteur e_i"
+  notions: [formes-lineaires-hyperplans]
+  explication: "La forme e_i* donne la i-ème coordonnée dans la base entière : changer les autres vecteurs change e_i*. Dans ℝ², la première forme duale vaut x pour la base canonique et x − 2y pour la base ((1, 0), (2, 1))."
+
+- id: symetrique-complexe-diagonalisable
+  libelle: "Appliquer le théorème spectral à une matrice symétrique complexe"
+  notions: [matrices-symetriques-reelles]
+  explication: "Le théorème spectral exige des coefficients réels. La matrice symétrique complexe de lignes (2, i) et (i, 0) a pour polynôme caractéristique (X − 1)² sans être égale à I2 : elle n'est pas diagonalisable."
+
+- id: diagonalisable-donc-symetrique
+  libelle: "Croire qu'une matrice réelle diagonalisable est symétrique"
+  notions: [matrices-symetriques-reelles]
+  explication: "Une matrice réelle est symétrique si et seulement si elle est diagonalisable dans une base orthonormée. Une matrice triangulaire à valeurs propres distinctes et non diagonale est diagonalisable sans être symétrique : ses vecteurs propres ne sont pas orthogonaux."
+
+- id: normalisation-oubliee
+  libelle: "Oublier de normaliser les vecteurs propres"
+  notions: [matrices-symetriques-reelles]
+  explication: "Des vecteurs propres orthogonaux non normés donnent une matrice P inversible mais non orthogonale : P⁻¹ ≠ Pᵀ. Il faut les diviser par leur norme."
+
+- id: cayley-hamilton-substitution
+  libelle: "« χ_A(A) = det(A − A) = 0 »"
+  notions: [polynomes-endomorphisme]
+  explication: "Remplacer X par A dans det(XIn − A) donne un scalaire, alors que χ_A(A) est une matrice : l'évaluation en A et le calcul du déterminant ne s'échangent pas. Cayley-Hamilton demande une vraie preuve."
+
+- id: terme-constant-scalaire
+  libelle: "Écrire le terme constant de P(A) comme un scalaire"
+  notions: [polynomes-endomorphisme]
+  explication: "Pour P = X² − 5X − 2, on a P(A) = A² − 5A − 2In : le terme constant devient a₀In (ou a₀ id pour un endomorphisme). Écrire A² − 5A − 2 n'a pas de sens."
+
+- id: polynome-image-vecteur
+  libelle: "Confondre P(f)(x) et P(f(x))"
+  notions: [polynomes-endomorphisme]
+  explication: "P(f)(x) est l'image de x par l'endomorphisme P(f) : pour P = X² + 1, c'est f(f(x)) + x. L'expression P(f(x)) demanderait d'élever un vecteur au carré, ce qui n'a pas de sens en général."
