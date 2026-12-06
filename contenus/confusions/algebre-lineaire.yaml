@@ -180,3 +180,34 @@
   libelle: "Confondre matrices équivalentes et matrices semblables"
   notions: [matrices-equivalentes-semblables]
   explication: "Équivalentes (B = QAP) : même rang suffit. Semblables (B = P⁻¹AP) : il faut beaucoup plus. diag(1, 0) et diag(2, 0) sont équivalentes mais pas semblables (traces différentes)."
+
+# --- déterminants
+- id: det-additif
+  libelle: "« det(A + B) = det A + det B »"
+  notions: [determinant]
+  explication: "Le déterminant est multiplicatif, pas additif : det(I_2 + I_2) = det(2I_2) = 4, alors que det I_2 + det I_2 = 2. Il est linéaire par rapport à chaque colonne séparément."
+
+- id: det-homogeneite
+  libelle: "« det(λA) = λ det A » ou « det(λ id_E) = λ »"
+  notions: [determinant, determinant-endomorphisme]
+  explication: "Chacune des n colonnes est multipliée par λ : det(λA) = λⁿ det A pour A carrée de taille n, et det(λ id_E) = λⁿ si dim E = n. En particulier det(−A) = (−1)ⁿ det A."
+
+- id: sarrus-generalise
+  libelle: "Appliquer la règle de Sarrus à une matrice de taille 4 ou plus"
+  notions: [calcul-determinants]
+  explication: "La règle de Sarrus ne vaut qu'en taille 3. En taille 4, le déterminant compte 24 termes, alors que la « règle de Sarrus » n'en produirait que 8."
+
+- id: det-blocs-quelconques
+  libelle: "« det [[A, B], [C, D]] = det A det D − det B det C »"
+  notions: [calcul-determinants]
+  explication: "Cette formule est fausse pour des blocs. On a det [[A, B], [0, D]] = det A det D pour des blocs carrés A et D ; dans le cas général, il n'y a pas de formule aussi simple."
+
+- id: operation-facteur-oublie
+  libelle: "Oublier le facteur introduit par L_i ← αL_i + βL_j"
+  notions: [calcul-determinants, determinant]
+  explication: "Seule l'opération L_i ← L_i + βL_j (j ≠ i) conserve le déterminant. L'opération L_i ← αL_i + βL_j le multiplie par α : il faut diviser le résultat par α."
+
+- id: det-famille-sans-base
+  libelle: "Parler du déterminant d'une famille de vecteurs sans préciser la base"
+  notions: [determinant-endomorphisme]
+  explication: "det_B(x_1, …, x_n) dépend de la base B : det_B' = det_B'(B) · det_B. Seule sa nullité (la famille est liée) ne dépend pas de la base. Le déterminant d'un endomorphisme, lui, ne dépend pas de la base."
