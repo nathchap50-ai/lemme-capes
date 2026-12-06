@@ -83,19 +83,33 @@ function difficulteCible(faiblesse: number): number {
 }
 
 /** Exercices classés : jamais faits ni prévus d'abord, puis proches de la difficulté visée, puis courts. */
-function classer(ctx: Contexte, acts: Activite[], jour: Jour, utilisees: Set<string>, cible: number, preferer?: (a: Activite) => number): Activite[] {
-  const deja = (a: Activite) => {
+interface Classee {
+  a: Activite;
+  deja: number;
+  pref: number;
+  ecart: number;
+}
+
+/** Clés de tri calculées une seule fois par activité (le plan compose ~100 séances). */
+function decorer(ctx: Contexte, acts: Activite[], jour: Jour, utilisees: Set<string>, cible: number, preferer?: (a: Activite) => number): Classee[] {
+  return acts.map((a) => {
     const p = ctx.premiereTentative(a.id);
-    return (p != null && p < jour) || utilisees.has(a.id) ? 1 : 0;
-  };
-  return [...acts].sort(
-    (a, b) =>
-      deja(a) - deja(b) ||
-      (preferer ? preferer(b) - preferer(a) : 0) ||
-      Math.abs(a.difficulte - cible) - Math.abs(b.difficulte - cible) ||
-      a.dureeMinutes - b.dureeMinutes ||
-      a.id.localeCompare(b.id)
-  );
+    return { a, deja: (p != null && p < jour) || utilisees.has(a.id) ? 1 : 0, pref: preferer ? preferer(a) : 0, ecart: Math.abs(a.difficulte - cible) };
+  });
+}
+
+const comparerClassees = (x: Classee, y: Classee) =>
+  x.deja - y.deja || y.pref - x.pref || x.ecart - y.ecart || x.a.dureeMinutes - y.a.dureeMinutes || x.a.id.localeCompare(y.a.id);
+
+function classer(ctx: Contexte, acts: Activite[], jour: Jour, utilisees: Set<string>, cible: number, preferer?: (a: Activite) => number): Activite[] {
+  return decorer(ctx, acts, jour, utilisees, cible, preferer).sort(comparerClassees).map((x) => x.a);
+}
+
+/** Premier élément de `classer`, sans trier toute la liste. */
+function meilleur(ctx: Contexte, acts: Activite[], jour: Jour, utilisees: Set<string>, cible: number, preferer?: (a: Activite) => number): Activite | undefined {
+  let m: Classee | undefined;
+  for (const x of decorer(ctx, acts, jour, utilisees, cible, preferer)) if (!m || comparerClassees(x, m) < 0) m = x;
+  return m?.a;
 }
 
 function detailActivite(ctx: Contexte, a: Activite): string {
@@ -132,8 +146,8 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     if (GESTES_ECRITS_ORAUX.includes(a.geste)) res.geste = true;
   };
   // Une activité ne mobilise que des notions déjà introduites (ou introduites aujourd'hui).
-  const permises = new Set([...r.introduites, c.notion, ...c.secondaires]);
-  const libre = (a: Activite) => !dansSeance.has(a.id) && a.notions.every((n) => permises.has(n) || !ctx.rang.has(n));
+  const permise = (n: string) => r.introduites.has(n) || n === c.notion || c.secondaires.includes(n) || !ctx.rang.has(n);
+  const libre = (a: Activite) => !dansSeance.has(a.id) && a.notions.every(permise);
 
   // Place gardée pour le cœur de la séance (fiche ou premier exercice).
   const fiche = minutesFiche(budget);
@@ -164,7 +178,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
   for (const m of r.notionsDues) {
     const id = idNotion(m.id);
     if (id === c.notion || !estNotion(m.id)) continue;
-    const ex = classer(ctx, ctx.exercices(id).filter(libre), jour, r.utilisees, difficulteCible(ctx.faiblesse(id)), (a) => -a.dureeMinutes)[0];
+    const ex = meilleur(ctx, ctx.exercices(id).filter(libre), jour, r.utilisees, difficulteCible(ctx.faiblesse(id)), (a) => -a.dureeMinutes);
     const duree = ex ? ex.dureeMinutes : MINUTES_REVISION_NOTION;
     if (Math.ceil(tRev + duree) > capNotions) continue;
     res.notions.add(m.id);
@@ -207,7 +221,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     const echouees = new Set((ctx.h.parNotion.get(s) ?? []).filter((t) => t.resultat === 'echoue').map((t) => t.activiteId));
     const candidates = ctx.exercices(s).filter((a) => libre(a) && !echouees.has(a.id));
     if (c.remediation.niveau === 1) {
-      const verif = classer(ctx, candidates.filter((a) => ['qcm', 'vrai-faux', 'critique', 'contre-exemple'].includes(a.type)), jour, r.utilisees, 1)[0];
+      const verif = meilleur(ctx, candidates.filter((a) => ['qcm', 'vrai-faux', 'critique', 'contre-exemple'].includes(a.type)), jour, r.utilisees, 1);
       const acts = verif && verif.dureeMinutes <= reste - 5 ? [verif] : [];
       acts.forEach(prendre);
       const m = Math.min(reste, 5 + minutesActs(acts));
@@ -313,9 +327,10 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
       const essais = [preferes, ...rotationCroiser.filter((l) => l !== preferes)];
       for (const liste of essais) {
         const pool = liste.flatMap((t) => ctx.parType.get(t) ?? []);
-        const ok = pool.filter((a) => libre(a) && a.dureeMinutes <= reste && a.notions.every((n) => r.introduites.has(n) || !ctx.rang.has(n)));
+        // Déjà introduites (plus strict que `libre`) : les tests les moins coûteux d'abord, le pool est grand.
+        const ok = pool.filter((a) => a.dureeMinutes <= reste && !dansSeance.has(a.id) && a.notions.every((n) => r.introduites.has(n) || !ctx.rang.has(n)));
         const score = (a: Activite) => (a.notions.includes(c.notion) ? 2 : 0) + (a.notions.some((n) => ctx.notion(n)?.domaine === domaine) ? 1 : 0);
-        const a = classer(ctx, ok, jour, r.utilisees, 2, score)[0];
+        const a = meilleur(ctx, ok, jour, r.utilisees, 2, score);
         if (!a) continue;
         prendre(a);
         const et = etapeExercices(ctx, [a], a.type === 'annale-question' ? "Question d'annale" : titre);
@@ -350,7 +365,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
   if (r.geste && !res.geste && c.type !== 'reprise') {
     const proches = [c.notion, ...(ctx.etapes[c.etape]?.notions ?? []).filter((n) => r.introduites.has(n) && n !== c.notion)];
     for (const id of proches) {
-      const a = classer(ctx, ctx.exercices(id).filter((x) => libre(x) && GESTES_ECRITS_ORAUX.includes(x.geste) && x.dureeMinutes <= reste), jour, r.utilisees, cible)[0];
+      const a = meilleur(ctx, ctx.exercices(id).filter((x) => libre(x) && GESTES_ECRITS_ORAUX.includes(x.geste) && x.dureeMinutes <= reste), jour, r.utilisees, cible);
       if (!a) continue;
       prendre(a);
       etapes.push(etapeExercices(ctx, [a], a.geste === 'rediger-preuve' ? 'Rédaction' : 'Oral', a.notions[0] !== c.notion ? a.notions[0] : undefined));

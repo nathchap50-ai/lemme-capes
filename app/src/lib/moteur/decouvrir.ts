@@ -180,8 +180,8 @@ export function planifierDecouvrir(
   const commencee = (et: number) => creneaux.some((c) => c.type === 'nouveaute' && c.etape === et && etat.introduites.has(c.notion));
   const total = () => [...intros.values()].reduce((s, v) => s + Math.ceil(v / k), 0) + bilans.size;
   const candidates = r
-    .flatMap((c, i) => (c.type === 'nouveaute' ? [{ c, i }] : []))
-    .sort((a, b) => importance(a.c.notion) - importance(b.c.notion) || b.i - a.i);
+    .flatMap((c, i) => (c.type === 'nouveaute' ? [{ c, i, imp: importance(c.notion) }] : []))
+    .sort((a, b) => a.imp - b.imp || b.i - a.i);
   const survol = new Set<string>();
   for (const { c } of candidates) {
     if (total() <= joursMax) break;
