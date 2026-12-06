@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 1
 duree: 10
 profils: []
-confusions: [croissante-donc-convergente, limite-avant-existence]
+confusions: [croissante-donc-convergente, passage-limite-sans-convergence]
 ligne_fautive: 3
 origine: lemme
 relecture: a-relire

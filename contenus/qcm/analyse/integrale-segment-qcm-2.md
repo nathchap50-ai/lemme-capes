@@ -4,7 +4,7 @@ notions: [integrale-segment]
 geste: appliquer
 difficulte: 1
 duree: 2
-confusions: [integrer-inegalite-bornes-inversees]
+confusions: []
 origine: lemme
 relecture: a-relire
 ---

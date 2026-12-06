@@ -1,0 +1,40 @@
+# Confusions classiques : relations de comparaison, équivalents, formules de Taylor, développements limités.
+- id: sommer-des-equivalents
+  libelle: « On peut additionner des équivalents »
+  notions: [relations-comparaison, equivalents-usuels]
+  explication: "En 0, sin x ~ x et -x ~ -x, mais sin x - x n'est pas équivalent à 0 (il est équivalent à -x³/6). La somme n'est licite que pour des équivalents de même signe strict."
+
+- id: composer-un-equivalent
+  libelle: « Si u ~ v, alors f(u) ~ f(v) », par exemple avec l'exponentielle
+  notions: [relations-comparaison, equivalents-usuels]
+  explication: "n + 1 ~ n, mais e^(n+1) / e^n = e, donc e^(n+1) n'est pas équivalent à e^n. Pour l'exponentielle, il faut que u - v tende vers 0."
+
+- id: o-un-egal-zero
+  libelle: « Un o(1), c'est 0 »
+  notions: [relations-comparaison, applications-dl]
+  explication: "o(1) désigne une quantité qui tend vers 0, pas une quantité nulle. On a 1 + 1/n = 1 + o(1), et pourtant (1 + 1/n)^n tend vers e et non vers 1."
+
+- id: equivalent-a-zero
+  libelle: « u_n tend vers 0, donc u_n ~ 0 »
+  notions: [relations-comparaison]
+  explication: "u_n ~ 0 signifie que u_n est nul à partir d'un certain rang. Pour une suite qui tend vers 0 sans s'annuler, il faut chercher un équivalent non nul, comme 1/n."
+
+- id: equivalent-difference-nulle
+  libelle: « u_n ~ v_n si et seulement si u_n - v_n tend vers 0 »
+  notions: [relations-comparaison]
+  explication: "n² + n ~ n² mais la différence tend vers +∞ ; 1/n - 1/n² tend vers 0 alors que 1/n et 1/n² ne sont pas équivalents. L'équivalence porte sur le quotient, pas sur la différence."
+
+- id: equivalent-usuel-hors-de-zero
+  libelle: « sin u ~ u », quelle que soit la limite de u
+  notions: [equivalents-usuels]
+  explication: "Les équivalents usuels sont des énoncés en 0. On peut y substituer u_n à condition que u_n tende vers 0 et ne s'annule pas. Avec u_n = n, sin(n)/n tend vers 0, donc sin n n'est pas équivalent à n."
+
+- id: dl-donc-derivable
+  libelle: « f a un DL d'ordre n en a, donc f est n fois dérivable en a »
+  notions: [formule-taylor-young, developpements-limites]
+  explication: "Vrai pour n = 1 seulement. x ↦ x³ sin(1/x), prolongée par 0, vérifie f(x) = o(x²) en 0 (DL d'ordre 2 nul), mais f' n'est pas dérivable en 0."
+
+- id: taylor-young-global
+  libelle: « Taylor-Young donne une majoration de l'erreur sur tout un intervalle »
+  notions: [formule-taylor-young, taylor-reste-integral]
+  explication: "Le reste o((x-a)^n) ne donne aucune information en un point x fixé, seulement une limite quand x tend vers a. Pour une inégalité valable sur un intervalle, il faut le reste intégral ou l'inégalité de Taylor-Lagrange."

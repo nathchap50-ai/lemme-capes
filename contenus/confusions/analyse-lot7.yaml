@@ -39,3 +39,43 @@
   libelle: « Dérivée nulle, donc fonction constante », sur une réunion d'intervalles
   notions: [theoreme-fondamental-analyse]
   explication: Le résultat vaut sur un intervalle. Sur R*, arctan x + arctan(1/x) vaut π/2 pour x > 0 et -π/2 pour x < 0.
+
+- id: primitive-sans-derivee-interieure
+  libelle: « Une primitive de u^n est u^(n+1)/(n+1) », sans le facteur u'
+  notions: [primitives-usuelles]
+  explication: Les règles u'u^n, u'/u, u'e^u demandent le facteur u'. La dérivée de sin³/3 est sin² cos, pas sin² ; une primitive de 1/(x²+2x+2) n'est pas ln(x²+2x+2). Le rapport du jury bac+3 2026 relève l'erreur sur sin².
+
+- id: ipp-sans-verifier-c1
+  libelle: « J'intègre par parties sans vérifier les hypothèses »
+  notions: [integration-par-parties]
+  explication: La formule demande u et v de classe C¹ sur le segment. Les rapports du jury 2025 et bac+5 2026 sanctionnent l'oubli de cette vérification. Sur un intervalle ouvert ou non borné, il faut en plus contrôler la limite du crochet.
+
+- id: ipp-erreur-de-signe
+  libelle: « ∫ u'v = [uv] + ∫ uv' »
+  notions: [integration-par-parties]
+  explication: Le terme restant est soustrait, car (uv)' = u'v + uv'. Pour ∫ de 0 à 1 de t eᵗ, le bon signe donne 1, le mauvais 2e - 1.
+
+- id: changement-variable-incomplet
+  libelle: « Changer de variable sans changer les bornes ou sans le facteur φ'(t) »
+  notions: [changement-de-variable]
+  explication: Avec x = φ(t), il faut remplacer f(x) par f(φ(t)), dx par φ'(t) dt, et les bornes a, b par α, β tels que φ(α) = a et φ(β) = b.
+
+- id: changement-variable-non-c1
+  libelle: « Il suffit que φ soit correcte aux bornes »
+  notions: [changement-de-variable]
+  explication: φ doit être de classe C¹ sur tout le segment [α, β]. Poser x = 1/t dans l'intégrale de 1/(1+x²) sur [-1, 1] donne I = -I, alors que I = π/2.
+
+- id: valeur-moyenne-moyenne-des-extremites
+  libelle: « La valeur moyenne de f sur [a, b] est (f(a) + f(b))/2 »
+  notions: [inegalites-integrales-valeur-moyenne]
+  explication: La valeur moyenne est (1/(b-a)) ∫ de a à b de f. Elle vaut (f(a)+f(b))/2 pour une fonction affine, pas en général ; pour x² sur [0, 1], elle vaut 1/3.
+
+- id: majoration-erreur-sans-regularite
+  libelle: « J'applique une majoration d'erreur sans vérifier la régularité, ou avec f'' en un point »
+  notions: [methodes-approchees-integrales]
+  explication: La majoration des rectangles demande f de classe C¹ et M₁ = max |f'| sur tout [a, b] ; celle des trapèzes demande f de classe C² et M₂ = max |f''|. Pour √x sur [0, 1], M₁ n'existe pas.
+
+- id: ordre-erreur-rectangles-trapezes
+  libelle: « Rectangles et trapèzes ont des erreurs du même ordre »
+  notions: [methodes-approchees-integrales]
+  explication: La majoration est en (b-a)²M₁/(2n) pour les rectangles et en (b-a)³M₂/(12n²) pour les trapèzes. Pour ln 2 à 10⁻³ près, elles garantissent la précision avec 501 et 13 intervalles respectivement.

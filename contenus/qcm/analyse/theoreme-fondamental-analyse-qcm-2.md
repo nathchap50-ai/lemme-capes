@@ -4,7 +4,7 @@ notions: [theoreme-fondamental-analyse]
 geste: appliquer
 difficulte: 1
 duree: 2
-confusions: [borne-variable-sans-derivee]
+confusions: [primitive-sans-derivee-interieure]
 origine: lemme
 relecture: a-relire
 ---

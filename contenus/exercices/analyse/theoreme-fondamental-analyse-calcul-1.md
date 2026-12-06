@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 15
 profils: []
-confusions: [borne-variable-sans-derivee]
+confusions: [primitive-sans-derivee-interieure]
 reponse: '2\mathrm{e}^{-4x^2}-\mathrm{e}^{-x^2}'
 origine: lemme
 relecture: a-relire

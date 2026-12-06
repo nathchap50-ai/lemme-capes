@@ -1,0 +1,35 @@
+# Confusions classiques : inégalités de convexité, exponentielle, logarithme, puissances, fonctions trigonométriques et réciproques, hyperboliques, courbes paramétrées.
+- id: positions-convexite-inversees
+  libelle: "« Convexe, donc au-dessus de ses cordes »"
+  notions: [inegalites-convexite, convexite]
+  explication: "Une fonction convexe est au-dessous de ses cordes (entre les deux points) et au-dessus de ses tangentes. Pour x ↦ x², la corde entre −1 et 1 est y = 1, et la courbe passe en dessous (valeur 0 en 0)."
+
+- id: convexite-hors-intervalle
+  libelle: "Utiliser une inégalité de convexité hors de l'intervalle de convexité"
+  notions: [inegalites-convexite]
+  explication: "x ↦ x³ n'est convexe que sur [0, +∞[ : sa courbe passe sous sa tangente en 1 (y = 3x − 2) dès que x < −2. De même, sin x ≤ x est faux pour x < 0."
+
+- id: jensen-poids-quelconques
+  libelle: "Jensen avec des poids négatifs ou de somme différente de 1"
+  notions: [inegalites-convexite]
+  explication: "L'inégalité f(Σ λᵢxᵢ) ≤ Σ λᵢ f(xᵢ) exige λᵢ ≥ 0 et Σ λᵢ = 1. Avec f(x) = x², poids 2 et −1 en 1 et 0 : f(2) = 4 > 2f(1) − f(0) = 2."
+
+- id: proprietes-exp-non-demontrees
+  libelle: "Utiliser une propriété de exp que la définition donnée n'a pas encore fournie"
+  notions: [fonction-exponentielle]
+  explication: "Si exp est définie par f' = f et f(0) = 1, la positivité, la relation exp(a + b) = exp(a)exp(b) et la notation e^x se démontrent. Écrire exp(x)exp(−x) = e^0 = 1 dès le départ tourne en rond. Le rapport du jury bac+5 2026 le signale."
+
+- id: equation-differentielle-sans-condition-initiale
+  libelle: "« f' = f, donc f = exp »"
+  notions: [fonction-exponentielle, edo-lineaire-ordre-1]
+  explication: "Les solutions de f' = f sur R sont les x ↦ k e^x, k réel. Il faut la condition f(0) = 1 pour obtenir exp : x ↦ 2e^x vérifie aussi f' = f."
+
+- id: derivee-exposant-variable
+  libelle: "Dériver une exponentielle comme une puissance : (a^x)' = x a^(x−1)"
+  notions: [fonction-exponentielle, puissances-croissances-comparees]
+  explication: "La règle (x^n)' = n x^(n−1) vaut quand l'exposant est constant. Pour un exposant variable, on écrit a^x = e^(x ln a) : (a^x)' = (ln a) a^x, et (e^u)' = u' e^u."
+
+- id: ln-carre-sans-valeur-absolue
+  libelle: "« ln(x²) = 2 ln x » ou « ln(ab) = ln a + ln b » sans vérifier les signes"
+  notions: [fonction-logarithme]
+  explication: "Ces formules supposent x > 0, ou a > 0 et b > 0. Pour x ≠ 0, ln(x²) = 2 ln|x| ; pour a = b = −1, ln(ab) = 0 existe mais ln a n'est pas défini. Même vigilance pour supprimer une valeur absolue dans ln|u|."

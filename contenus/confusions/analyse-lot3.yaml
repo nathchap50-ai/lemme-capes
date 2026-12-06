@@ -33,3 +33,53 @@
   libelle: « L'image de [a,b] par une fonction continue est [f(a),f(b)] »
   notions: [bornes-atteintes, theoreme-valeurs-intermediaires]
   explication: L'image est le segment [min f, max f]. Pour x ↦ x² sur [-1,2], l'image est [0,4], alors que f(-1) = 1. L'égalité avec [f(a),f(b)] n'est vraie que si f est croissante.
+
+- id: monotone-sans-continuite-bijection
+  libelle: « Strictement croissante sur [a,b], donc bijection de [a,b] sur [f(a),f(b)] »
+  notions: [theoreme-bijection]
+  explication: La stricte monotonie donne l'injectivité ; la surjectivité sur [f(a),f(b)] vient de la continuité. La fonction égale à x sur [0,1] et à x+1 sur ]1,2] est strictement croissante et n'atteint pas 3/2.
+
+- id: reciproque-et-inverse
+  libelle: « f⁻¹(y) = 1/f(y) »
+  notions: [theoreme-bijection, derivee-reciproque]
+  explication: f⁻¹ désigne la bijection réciproque, pas l'inverse pour la multiplication. La réciproque de exp est ln, son inverse est x ↦ e^(-x).
+
+- id: continue-donc-uniformement-continue
+  libelle: « Continue, donc uniformément continue »
+  notions: [continuite-uniforme]
+  explication: Le théorème de Heine demande un segment. x ↦ x² est continue sur R sans y être uniformément continue ; x ↦ sin(1/x) est continue et bornée sur ]0,1] sans y être uniformément continue.
+
+- id: uniformement-continue-donc-lipschitzienne
+  libelle: « Uniformément continue, donc lipschitzienne »
+  notions: [continuite-uniforme]
+  explication: La racine carrée est uniformément continue sur [0,+∞[ (|√x - √y| ≤ √|x-y|) mais n'est pas lipschitzienne au voisinage de 0, car √x / x = 1/√x n'est pas borné.
+
+- id: continue-donc-derivable
+  libelle: « Continue en a, donc dérivable en a »
+  notions: [derivabilite]
+  explication: C'est la réciproque qui est vraie. x ↦ |x| est continue en 0 sans y être dérivable (taux d'accroissement égal à 1 à droite et à -1 à gauche).
+
+- id: derivee-sans-limite-donc-non-derivable
+  libelle: « f'(x) n'a pas de limite en a, donc f n'est pas dérivable en a »
+  notions: [derivabilite, limite-de-la-derivee]
+  explication: x ↦ x² sin(1/x), prolongée par 0, est dérivable en 0 avec f'(0) = 0 (le taux d'accroissement est majoré par |x|), alors que f'(x) = 2x sin(1/x) - cos(1/x) n'a pas de limite en 0.
+
+- id: tangente-un-seul-point-commun
+  libelle: « La tangente touche la courbe en un seul point, sans la traverser »
+  notions: [tangente-approximation-affine]
+  explication: La tangente en 0 à y = x³ (l'axe des abscisses) traverse la courbe ; la tangente en 1, y = 3x - 2, la recoupe en x = -2. La tangente se définit par sa pente f'(a), limite des pentes des sécantes.
+
+- id: puissance-variable-derivee
+  libelle: « La dérivée de x ↦ a^x est x ↦ x a^(x-1) »
+  notions: [operations-derivees]
+  explication: La règle (x^n)' = n x^(n-1) vaut pour un exposant fixe. Pour a > 0, a^x = e^(x ln a), donc (a^x)' = (ln a) a^x.
+
+- id: derivee-composee-sans-facteur
+  libelle: « (u ∘ v)' = u' ∘ v »
+  notions: [operations-derivees]
+  explication: Il manque le facteur v'. (cos(x²))' = -2x sin(x²), pas -sin(x²) ; et la dérivée de x ↦ f(-x) est x ↦ -f'(-x).
+
+- id: derivee-produit-produit-des-derivees
+  libelle: « (uv)' = u'v' »
+  notions: [operations-derivees]
+  explication: Avec u(x) = v(x) = x, (uv)'(x) = 2x alors que u'(x)v'(x) = 1. La formule correcte est (uv)' = u'v + uv'.

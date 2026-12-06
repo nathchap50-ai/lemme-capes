@@ -7,7 +7,7 @@ geste: rediger-preuve
 difficulte: 2
 duree: 25
 profils: []
-confusions: [limite-avant-existence]
+confusions: [passage-limite-sans-convergence]
 origine: lemme
 relecture: a-relire
 ---

@@ -4,7 +4,7 @@ notions: [suites-arithmetico-geometriques]
 geste: verifier-hypotheses
 difficulte: 1
 duree: 2
-confusions: [limite-avant-existence]
+confusions: [passage-limite-sans-convergence]
 origine: lemme
 relecture: a-relire
 ---
