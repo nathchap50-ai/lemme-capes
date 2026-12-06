@@ -98,3 +98,54 @@
   libelle: "« La composée de deux projections est une projection »"
   notions: [homotheties-projections-symetries]
   explication: "C'est faux en général. Avec p(x, y) = (x, 0) et q(x, y) = ((x + y)/2, (x + y)/2), on a p ∘ q(x, y) = ((x + y)/2, 0), et (p ∘ q)² ≠ p ∘ q. C'est vrai si p et q commutent."
+
+# --- calcul matriciel
+- id: lignes-colonnes-matrice
+  libelle: "Ranger en lignes les coordonnées des images des vecteurs de base"
+  notions: [matrice-application-lineaire, changement-de-base]
+  explication: "La j-ième colonne de Mat_{B,C}(f) contient les coordonnées de f(e_j) dans C. En les rangeant en lignes, on obtient la transposée, qui représente en général une autre application."
+
+- id: produit-nul-facteur-nul
+  libelle: "« AB = 0, donc A = 0 ou B = 0 »"
+  notions: [calcul-matriciel]
+  explication: "M_n(K) n'est pas intègre pour n ≥ 2 : la matrice E_12 est non nulle et vérifie E_12² = 0. De même (A − I)(A + I) = 0 n'entraîne pas A = ± I."
+
+- id: commutativite-matrices
+  libelle: "Utiliser (A + B)² = A² + 2AB + B² ou le binôme sans vérifier AB = BA"
+  notions: [calcul-matriciel, puissances-matrices]
+  explication: "En général (A + B)² = A² + AB + BA + B². La formule du binôme de Newton n'est valable que pour deux matrices qui commutent."
+
+- id: inverse-produit-ordre
+  libelle: "« (AB)⁻¹ = A⁻¹B⁻¹ »"
+  notions: [matrices-inversibles]
+  explication: "On a (AB)(B⁻¹A⁻¹) = I : l'inverse d'un produit est le produit des inverses dans l'ordre inverse. Même règle pour la transposée : (AB)ᵀ = BᵀAᵀ."
+
+- id: somme-inversibles
+  libelle: "« Une somme de matrices inversibles est inversible »"
+  notions: [matrices-inversibles]
+  explication: "I + (−I) = 0. L'ensemble GL_n(K) n'est pas un sous-espace vectoriel ; il n'est stable que par produit et par passage à l'inverse."
+
+- id: transposee-produit-ordre
+  libelle: "« (AB)ᵀ = AᵀBᵀ »"
+  notions: [transposition]
+  explication: "On a (AB)ᵀ = BᵀAᵀ. Pour A de taille n × p et B de taille p × q, le produit AᵀBᵀ n'est même pas défini si n ≠ q."
+
+- id: symetriques-stables-produit
+  libelle: "« Le produit de deux matrices symétriques est symétrique »"
+  notions: [transposition]
+  explication: "(AB)ᵀ = BA : le produit de deux matrices symétriques est symétrique si et seulement si elles commutent."
+
+- id: operations-simultanees
+  libelle: "Effectuer simultanément L1 ← L1 + L2 et L2 ← L2 + L1"
+  notions: [pivot-de-gauss]
+  explication: "Les deux nouvelles lignes sont égales : l'information d'une équation est perdue, le système obtenu n'est plus équivalent. Les opérations élémentaires se font une à une, chacune à partir du système courant."
+
+- id: colonnes-pour-resoudre
+  libelle: "Faire des opérations sur les colonnes pour résoudre un système"
+  notions: [pivot-de-gauss, systemes-lineaires]
+  explication: "Une opération sur les colonnes revient à changer d'inconnues. Elle conserve le rang, mais pas l'ensemble des solutions."
+
+- id: plus-inconnues-donc-solutions
+  libelle: "« Plus d'inconnues que d'équations, donc une infinité de solutions »"
+  notions: [systemes-lineaires]
+  explication: "C'est vrai pour un système homogène. Un système non homogène peut être incompatible : x + y + z = 0 et x + y + z = 1 n'a aucune solution."
