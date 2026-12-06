@@ -83,3 +83,13 @@
   libelle: « (uv)' = u'v' »
   notions: [operations-derivees]
   explication: Avec u(x) = v(x) = x, (uv)'(x) = 2x alors que u'(x)v'(x) = 1. La formule correcte est (uv)' = u'v + uv'.
+
+- id: reciproque-derivee-mauvais-point
+  libelle: « (f⁻¹)'(b) = 1/f'(b) »
+  notions: [derivee-reciproque]
+  explication: La dérivée de f doit être évaluée en f⁻¹(b), pas en b. Pour f(x) = x³ + x, (f⁻¹)'(2) = 1/f'(1) = 1/4, et non 1/f'(2) = 1/13.
+
+- id: reciproque-toujours-derivable
+  libelle: « La réciproque d'une bijection dérivable est dérivable »
+  notions: [derivee-reciproque]
+  explication: Il faut f' ≠ 0 au point f⁻¹(b). x ↦ x³ est une bijection dérivable de R sur R, mais sa réciproque, la racine cubique, n'est pas dérivable en 0, où f'(0) = 0.
