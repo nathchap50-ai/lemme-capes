@@ -182,7 +182,7 @@ export function tentative(m: Partial<Tentative> & { activiteId: string; jour: Jo
 
 /**
  * Simule un candidat qui fait chaque séance prévue jusqu'à `jusqua` (exclu), en réussissant
- * la première activité de chaque étape de séance. Renvoie l'historique obtenu.
+ * toutes ses activités. Renvoie l'historique obtenu.
  */
 export function suivreLePlan(
   calculer: (e: EntreeMoteur) => { seances: Record<Jour, { etapes: { activites: string[] }[] }> },
@@ -198,10 +198,10 @@ export function suivreLePlan(
       const s = plan.seances[jour];
       if (s) {
         for (const et of s.etapes) {
-          const id = et.activites.find((x) => e.base.activites.has(x));
-          if (id) tentatives = [...tentatives, tentative({ activiteId: id, jour }, e.base)];
-          else if (et.activites[0]?.startsWith('notion:'))
-            tentatives = [...tentatives, tentative({ activiteId: `fiche-${et.activites[0]}`, jour, notions: [et.activites[0].slice(7)] })];
+          for (const id of et.activites) {
+            if (e.base.activites.has(id)) tentatives = [...tentatives, tentative({ activiteId: id, jour }, e.base)];
+            else if (id.startsWith('notion:')) tentatives = [...tentatives, tentative({ activiteId: `fiche-${id}`, jour, notions: [id.slice(7)] })];
+          }
         }
       }
     }

@@ -18,6 +18,11 @@ export function quand(jour: Jour, reference: Jour): string {
   return `le ${dateCourte(jour)}`;
 }
 
+/** Termine une phrase par un point, sans doubler celui d'une abréviation (« déc. »). */
+export function point(phrase: string): string {
+  return phrase.endsWith('.') ? phrase : `${phrase}.`;
+}
+
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 export const raisons = {
@@ -54,7 +59,7 @@ export const raisons = {
     return `Erreur du ${dateCourte(creeLe)} : à retenter aujourd'hui.`;
   },
   prerequis(jourEchec: Jour, reference: Jour): string {
-    return `Prérequis de la notion qui t'a posé problème ${quand(jourEchec, reference)}.`;
+    return point(`Prérequis de la notion qui t'a posé problème ${quand(jourEchec, reference)}`);
   },
   autreExplication(titre: string): string {
     return `Deux échecs sur « ${titre} » : une autre explication avant d'avancer.`;

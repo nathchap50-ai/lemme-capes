@@ -69,7 +69,10 @@ function debutSujets(c: Cadre, finDecouvrir: number): number {
 
 interface Etat {
   dec: EtatDecouvrir;
+  /** Dernier jour où la notion a été travaillée avec succès (tentatives, activités prévues). */
   derniereVue: Map<string, Jour>;
+  /** Dernier jour où la notion a été la notion principale d'une séance : règle les rotations. */
+  dernierPrincipal: Map<string, Jour>;
   vuesSujets: Set<string>;
   domaineVeille?: Domaine;
   /** Index du dernier jour de Découvrir (passé ou prévu), -1 si aucun. */
@@ -83,6 +86,7 @@ function etatInitial(c: Cadre): Etat {
   return {
     dec: { introduites: new Set(), bilans: new Set(), revisions: c.ctx.etapes.map(() => 0) },
     derniereVue: new Map(),
+    dernierPrincipal: new Map(),
     vuesSujets: new Set(),
     finDecouvrir: -1,
     semainesGeste: new Set(),
@@ -97,10 +101,13 @@ function absorber(c: Cadre, etat: Etat, jour: Jour) {
   if (!ts) return;
   const enSujets = (c.index.get(jour) ?? -1) >= debutSujets(c, etat.finDecouvrir) && etat.finDecouvrir >= 0;
   for (const t of ts) {
+    // Un échec hors séance (diagnostic, entraînement) ne vaut pas introduction de la notion.
+    const introduit = t.resultat !== 'echoue' || t.contexte === 'seance' || !!t.seanceId;
     for (const n of t.notions) {
       if (!c.ctx.rang.has(n)) continue;
-      etat.dec.introduites.add(n);
-      etat.derniereVue.set(n, jour);
+      if (introduit) etat.dec.introduites.add(n);
+      // Un échec ne compte pas comme une consolidation : l'espacement part de la dernière réussite.
+      if (t.resultat !== 'echoue') etat.derniereVue.set(n, jour);
       if (enSujets) etat.vuesSujets.add(n);
     }
     if (GESTES_ECRITS_ORAUX.includes(t.geste)) etat.semainesGeste.add(lundiDe(jour));
@@ -117,7 +124,12 @@ function notionARevoir(c: Cadre, etat: Etat, etape: number): string {
   const notions = c.ctx.etapes[etape].notions;
   const vues = notions.filter((n) => etat.dec.introduites.has(n));
   const pool = vues.length ? vues : notions;
-  return [...pool].sort((a, b) => (etat.derniereVue.get(a) ?? '').localeCompare(etat.derniereVue.get(b) ?? '') || c.ctx.rang.get(a)! - c.ctx.rang.get(b)!)[0];
+  return [...pool].sort((a, b) => rotation(etat, a).localeCompare(rotation(etat, b)) || c.ctx.rang.get(a)! - c.ctx.rang.get(b)!)[0];
+}
+
+/** Repère de rotation : dernier jour comme notion principale, sinon dernier jour travaillée. */
+function rotation(etat: Etat, notion: string): Jour {
+  return etat.dernierPrincipal.get(notion) ?? etat.derniereVue.get(notion) ?? '';
 }
 
 /** Notion principale d'un bilan : la plus fragile de l'étape. */
@@ -130,7 +142,7 @@ function notionDuBilan(c: Cadre, etat: Etat, etape: number): string {
 
 /**
  * Croiser et Sujets : la notion la plus prioritaire du jour. Priorité = poids du domaine ×
- * (1 + faiblesse mesurée) × temps écoulé depuis la dernière fois ; en Sujets, les notions pas
+ * (1 + faiblesse mesurée) × temps écoulé depuis la dernière fois qu'elle a été au centre d'une séance ; en Sujets, les notions pas
  * encore revues dans la phase passent devant ; on évite deux jours de suite le même domaine.
  */
 function choisirNotion(c: Cadre, etat: Etat, jour: Jour, phase: IdPhase, exclure?: string): string {
@@ -141,7 +153,7 @@ function choisirNotion(c: Cadre, etat: Etat, jour: Jour, phase: IdPhase, exclure
   let score = -Infinity;
   for (const n of pool) {
     const notion = ctx.notion(n)!;
-    const v = etat.derniereVue.get(n);
+    const v = rotation(etat, n);
     const gap = v ? Math.max(0, ecart(ctx, v, jour)) : 30;
     let s = ctx.poids(notion.domaine) * (1 + ctx.faiblesse(n)) * (gap / (gap + 7));
     if (phase === 'sujets' && !etat.vuesSujets.has(n)) s *= 3;
@@ -176,9 +188,7 @@ function commandePour(
   };
   if (special?.type === 'reprise') {
     const vues = c.ctx.ordre.filter((n) => etat.dec.introduites.has(n));
-    const notion = [...(vues.length ? vues : c.ctx.ordre)].sort(
-      (a, b) => (etat.derniereVue.get(a) ?? '').localeCompare(etat.derniereVue.get(b) ?? '') || c.ctx.rang.get(a)! - c.ctx.rang.get(b)!
-    )[0];
+    const notion = [...(vues.length ? vues : c.ctx.ordre)].sort((a, b) => rotation(etat, a).localeCompare(rotation(etat, b)) || c.ctx.rang.get(a)! - c.ctx.rang.get(b)!)[0];
     const phase: IdPhase = decouvrirEnCours ? 'decouvrir' : phaseApres(c, etat, i);
     return { ...base, type: 'reprise', phase, etape: etapeCourante(), notion, raison: raisons.reprise(special.retour.absenceJours), rotation: 0 };
   }
@@ -237,11 +247,16 @@ function appliquer(c: Cadre, etat: Etat, cmd: Commande, groupe: Groupe | undefin
   else etat.rangs[cmd.phase]++;
   for (const n of [cmd.notion, ...cmd.secondaires]) {
     etat.derniereVue.set(n, cmd.jour);
+    etat.dernierPrincipal.set(n, cmd.jour);
     if (cmd.phase === 'sujets') etat.vuesSujets.add(n);
   }
   etat.domaineVeille = c.ctx.notion(cmd.notion)?.domaine;
   if (geste) etat.semainesGeste.add(lundiDe(cmd.jour));
-  for (const a of activites) etat.utilisees.add(a);
+  for (const id of activites) {
+    etat.utilisees.add(id);
+    // Comme une tentative : chaque notion travaillée compte comme vue ce jour-là.
+    for (const n of c.ctx.e.base.activites.get(id)?.notions ?? []) if (c.ctx.rang.has(n)) etat.derniereVue.set(n, cmd.jour);
+  }
 }
 
 /** File de révisions projetée : chaque élément revient au premier jour de séance où il tient. */
@@ -517,8 +532,8 @@ export function calculerPlan(e: EntreeMoteur): Plan {
     const finEt = pts.at(-1)?.jour ?? debut;
     const bilanFait = pts.some((p) => p.type === 'bilan' && p.statut === 'faite');
     const aVenir = pts.some((p) => p.statut === 'a-venir' || p.statut === 'aujourdhui');
-    const commencee = pts.some((p) => p.statut === 'faite') || et.notions.some((nn) => etat.dec.introduites.has(nn) && pts.length > 0);
-    const statut: EtapePlanifiee['statut'] = bilanFait || (!aVenir && finEt < aujourdhui && pts.length > 0) ? 'faite' : commencee || (debut <= aujourdhui && aVenir) ? 'en-cours' : 'a-venir';
+    const commencee = pts.some((p) => p.statut !== 'a-venir');
+    const statut: EtapePlanifiee['statut'] = bilanFait || (commencee && !aVenir) ? 'faite' : commencee ? 'en-cours' : 'a-venir';
     return { id: et.id, numero: i + 1, titre: et.titre, domaine: et.domaine, notions: et.notions, debut, fin: finEt, statut, seances: pts };
   });
 
@@ -552,7 +567,7 @@ function ressourcesDuJourFait(c: Cadre, etat: Etat, jour: Jour): Ressources {
     cartes: cartes.filter(duMatin),
     notionsDues: notions.filter(duMatin),
     erreurs: c.ctx.e.erreurs.filter((x) => x.aRetenter && (x.statut === 'active' ? (x.retenterLe ?? x.creeLe) <= jour : false)),
-    geste: false,
+    geste: !etat.semainesGeste.has(lundiDe(jour)),
     utilisees: new Set(),
     introduites: etat.dec.introduites
   };

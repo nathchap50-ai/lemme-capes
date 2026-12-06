@@ -131,7 +131,9 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     dansSeance.add(a.id);
     if (GESTES_ECRITS_ORAUX.includes(a.geste)) res.geste = true;
   };
-  const libre = (a: Activite) => !dansSeance.has(a.id);
+  // Une activité ne mobilise que des notions déjà introduites (ou introduites aujourd'hui).
+  const permises = new Set([...r.introduites, c.notion, ...c.secondaires]);
+  const libre = (a: Activite) => !dansSeance.has(a.id) && a.notions.every((n) => permises.has(n) || !ctx.rang.has(n));
 
   // Place gardée pour le cœur de la séance (fiche ou premier exercice).
   const fiche = minutesFiche(budget);
@@ -275,14 +277,21 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     const et = ctx.etapes[c.etape];
     const vues = et.notions.filter((n) => r.introduites.has(n));
     const choisis: Activite[] = [];
-    for (const n of vues.length ? vues : et.notions) {
-      const acts = ctx.exercices(n).filter(libre);
-      const a =
-        classer(ctx, acts.filter((x) => x.type === 'qcm'), jour, r.utilisees, 2)[0] ??
-        classer(ctx, acts, jour, r.utilisees, 2, (x) => -x.dureeMinutes)[0];
-      if (!a || minutesActs([...choisis, a]) > reste) continue;
-      choisis.push(a);
-      prendre(a);
+    // Tour par tour sur les notions de l'étape : d'abord un QCM chacune, puis des exercices courts.
+    const files = (vues.length ? vues : et.notions).map((n) => {
+      const acts = ctx.exercices(n).filter((x) => libre(x) && x.notions.every((m) => et.notions.includes(m)));
+      return [...classer(ctx, acts.filter((x) => x.type === 'qcm'), jour, r.utilisees, 2), ...classer(ctx, acts.filter((x) => x.type !== 'qcm'), jour, r.utilisees, 2, (x) => -x.dureeMinutes)];
+    });
+    for (let ajout = true; ajout; ) {
+      ajout = false;
+      for (const file of files) {
+        while (file.length && (dansSeance.has(file[0].id) || minutesActs([...choisis, file[0]]) > reste)) file.shift();
+        const a = file.shift();
+        if (!a) continue;
+        choisis.push(a);
+        prendre(a);
+        ajout = true;
+      }
     }
     if (choisis.length) {
       const m = minutesActs(choisis);
@@ -352,7 +361,9 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
 
   // 5. Remplir le budget avec d'autres exercices de la notion (puis des fiches du jour).
   if (reste >= 3 && c.type !== 'bilan') {
-    const autres = c.type === 'reprise' ? [c.notion] : [c.notion, ...c.secondaires];
+    // La notion principale d'abord, puis les fiches du jour, puis les notions déjà vues de l'étape.
+    const voisines = (ctx.etapes[c.etape]?.notions ?? []).filter((n) => n !== c.notion && r.introduites.has(n));
+    const autres = c.type === 'reprise' ? [c.notion] : [c.notion, ...c.secondaires, ...voisines];
     const choisis: Activite[] = [];
     for (const id of autres) {
       for (const a of classer(ctx, ctx.exercices(id).filter(libre), jour, r.utilisees, cible)) {
@@ -362,11 +373,10 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
       }
     }
     if (choisis.length) {
-      const dernier = etapes.at(-1);
-      if (dernier?.type === 'exercice' && !dernier.remediation && !dernier.notion && dernier.titre !== 'Rédaction' && dernier.titre !== 'Oral' && dernier.titre !== "Question d'annale") {
-        const tous = [...dernier.activites.map((id) => ctx.e.base.activites.get(id)!), ...choisis];
-        etapes[etapes.length - 1] = etapeExercices(ctx, tous);
-      } else etapes.push(etapeExercices(ctx, choisis));
+      // On complète la première étape d'exercices ordinaire de la séance, s'il y en a une.
+      const i = etapes.findIndex((x) => x.type === 'exercice' && !x.remediation && !x.notion && !['Rédaction', 'Oral', "Question d'annale"].includes(x.titre));
+      if (i >= 0) etapes[i] = etapeExercices(ctx, [...etapes[i].activites.map((id) => ctx.e.base.activites.get(id)!), ...choisis], etapes[i].titre === 'Reprise ciblée' ? 'Reprise ciblée' : undefined);
+      else etapes.push(etapeExercices(ctx, choisis));
       reste = budget - etapes.reduce((s, x) => s + x.minutes, 0);
     }
   }

@@ -24,6 +24,7 @@ import type { EntreeMoteur } from './contrat';
 import { estJourDeSeance } from './calendrier';
 import { echecsConsecutifs, indexerHistorique, seanceFaite } from './historique';
 import { filtrePerimetre } from './perimetre';
+import { dateCourte, point } from './raisons';
 
 const RANG: Record<NiveauMaitrise, number> = { 'non-aborde': 0, aborde: 1, 'en-cours': 2, acquis: 3 };
 
@@ -117,7 +118,6 @@ function justifier(d: Detail): JustificationNiveau | undefined {
   return { tentative: d.preuve.id, jour: d.preuve.jour, niveau: d.niveau, texte: texteJustification({ niveau: d.niveau, preuve: d.preuve, redescendu: d.redescendu }) };
 }
 
-const dateCourte = (j: Jour) => formatCourt(j).split(' ').slice(1).join(' ');
 
 export function calculerProgression(e: EntreeMoteur): Progression {
   const h = indexerHistorique(e.tentatives);
@@ -182,7 +182,7 @@ export function calculerProgression(e: EntreeMoteur): Progression {
     const due = !x.retenterLe || x.retenterLe <= e.aujourdhui;
     aRetravailler.push({
       titre: titre(x.notions[0] ?? ''),
-      raison: due ? `Erreur du ${dateCourte(x.creeLe)} : à retenter.` : `Erreur du ${dateCourte(x.creeLe)} : à retenter le ${dateCourte(x.retenterLe!)}.`,
+      raison: due ? `Erreur du ${dateCourte(x.creeLe)} : à retenter.` : point(`Erreur du ${dateCourte(x.creeLe)} : à retenter le ${dateCourte(x.retenterLe!)}`),
       action: 'Retenter',
       cible: x.aRetenter ?? x.activiteId
     });
@@ -198,7 +198,7 @@ export function calculerProgression(e: EntreeMoteur): Progression {
   }
   for (const r of redescendues.sort((a, b) => b.jour.localeCompare(a.jour))) {
     if (dejaCibles.has(r.notion)) continue;
-    aRetravailler.push({ titre: titre(r.notion), raison: `Acquise, puis un échec le ${dateCourte(r.jour)}.`, action: "S'entraîner", cible: r.notion });
+    aRetravailler.push({ titre: titre(r.notion), raison: point(`Acquise, puis un échec le ${dateCourte(r.jour)}`), action: "S'entraîner", cible: r.notion });
     dejaCibles.add(r.notion);
   }
 

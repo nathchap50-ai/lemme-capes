@@ -29,7 +29,7 @@ export interface Contexte {
   /** Activités du profil par type (annales, démonstrations, oraux…), hors cartes. */
   parType: Map<TypeActivite, Activite[]>;
   poids(domaine: Domaine): number;
-  /** Faiblesse mesurée d'une notion (0 = solide, jusqu'à ~1,5), d'après les tentatives avant `jourReference`. */
+  /** Faiblesse mesurée d'une notion (0,1 = solide, jusqu'à 2 après des échecs répétés), d'après les tentatives avant `jourReference`. */
   faiblesse(notion: string): number;
   faiblesseDomaine(domaine: Domaine): number;
   /** Première tentative sur une activité (pour préférer l'inédit). */
@@ -104,7 +104,7 @@ export function preparerContexte(e: EntreeMoteur, jourReference: Jour = e.aujour
       if (f == null) {
         const ts = avant(h.parNotion.get(notion), jourReference);
         const base = { 'non-aborde': 1, aborde: 0.8, 'en-cours': 0.5, acquis: 0.1 }[niveauNotion(ts).niveau];
-        f = base + Math.min(0.5, 0.25 * echecsConsecutifs(ts));
+        f = base + Math.min(1, 0.4 * echecsConsecutifs(ts));
         cacheFaiblesse.set(notion, f);
       }
       return f;
