@@ -1,7 +1,8 @@
 <!--
   Cours et notions : toutes les fiches, par domaine, avec recherche (vue « Liste »),
   ou la carte d'un domaine, des prérequis vers ce qu'elles ouvrent (vue « Carte »).
-  Paramètres d'URL : `?vue=carte&domaine=<id>`.
+  Vue « Mes documents » : les documents personnels de la candidate.
+  Paramètres d'URL : `?vue=carte&domaine=<id>`, `?vue=documents`.
 -->
 <script lang="ts">
   import { goto } from '$app/navigation';
@@ -14,9 +15,13 @@
   import EnTetePage from '$lib/ui/EnTetePage.svelte';
   import Icone from '$lib/ui/Icone.svelte';
   import CarteDomaine from '$lib/ui/notions/CarteDomaine.svelte';
+  import MesDocuments from '$lib/ui/notions/MesDocuments.svelte';
   import PastilleNiveau from '$lib/ui/progression/PastilleNiveau.svelte';
 
-  const vue = $derived(page.url.searchParams.get('vue') === 'carte' ? 'carte' : 'liste');
+  const vue = $derived.by(() => {
+    const v = page.url.searchParams.get('vue');
+    return v === 'carte' || v === 'documents' ? v : 'liste';
+  });
   const domainesPresents = $derived(DOMAINES.filter((d) => [...app.base.notions.values()].some((n) => n.domaine === d)));
   const notionDuJour = $derived(app.seancePrevue?.notionPrincipale);
   const domaineCarte = $derived.by((): Domaine | undefined => {
@@ -69,12 +74,15 @@
       <div class="vues" role="group" aria-label="Affichage">
         <Bouton variante="pastille" actif={vue === 'liste'} onclick={() => changer({ vue: 'liste' })}>Liste</Bouton>
         <Bouton variante="pastille" actif={vue === 'carte'} onclick={() => changer({ vue: 'carte' })}>Carte</Bouton>
+        <Bouton variante="pastille" actif={vue === 'documents'} onclick={() => changer({ vue: 'documents' })}>Mes documents</Bouton>
       </div>
     </div>
   {/snippet}
 </EnTetePage>
 
-{#if vue === 'carte'}
+{#if vue === 'documents'}
+  <MesDocuments />
+{:else if vue === 'carte'}
   <section class="vue-carte" aria-labelledby="t-carte">
     <div class="tete-carte">
       <h2 id="t-carte">{domaineCarte ? LIBELLES_DOMAINES[domaineCarte] : 'Carte'}</h2>

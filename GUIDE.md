@@ -18,7 +18,7 @@ Cinq petits écrans pour préparer ton chemin :
 2. **Quand travailles-tu ?** Les jours de la semaine et le temps habituel. Choisis un rythme tenable : un jour sans séance ne compte jamais contre toi.
 3. **Tes pauses.** Vacances, semaines chargées : elles sont prises en compte dès le départ.
 4. **À partir de quand ?** Aujourd'hui, ou une autre date.
-5. **Ton niveau.** Tu peux commencer directement ; le chemin suit alors l'ordre des notions.
+5. **Ton niveau.** Un court diagnostic d'une dizaine de questions, ou commencer directement. Les notions que tu maîtrises déjà passent en révision au lieu d'être découvertes. Le diagnostic reste disponible plus tard dans **Réglages › Concours**.
 
 Tout reste modifiable ensuite dans **Réglages**, et le chemin se recalcule seul.
 
@@ -49,8 +49,8 @@ Une séance enchaîne des rappels (cartes à retourner), des QCM et des exercice
 | **Mon chemin** | Toute la route jusqu'aux écrits, étape par étape, avec les bilans. |
 | **Entraînement libre** | Travailler ce que tu veux, quand tu as plus de temps. |
 | **Sujets du CAPES** | Les sujets officiels découpés question par question, à traiter seule ou chronométrés en conditions réelles, avec les rapports du jury. |
-| **Préparer l'oral** | Tirage de deux sujets de leçon, comme le jour J, puis questions du jury ; entraînement à l'entretien. |
-| **Cours et notions** | Toutes les fiches, reliées entre elles (prérequis, suites, « voir aussi »). |
+| **Préparer l'oral** | Tirage de deux sujets de leçon, comme le jour J, préparation chronométrée, exposé (avec enregistrement facultatif pour te réécouter), puis questions du jury ; entraînement à l'entretien. |
+| **Cours et notions** | Toutes les fiches, reliées entre elles (prérequis, suites, « voir aussi »), en liste ou en carte. Dans **Mes documents**, tu ranges tes propres cours (PDF, photos de notes, notes écrites dans l'app) et tu les relies aux notions : ils apparaissent alors sur leurs fiches. |
 | **Carnet d'erreurs** | Tes erreurs gardées, à retenter plus tard. |
 | **Progression** | Ce que tu sais faire, domaine par domaine et geste par geste, et ce qu'il vaut la peine de retravailler. |
 
@@ -66,7 +66,7 @@ La connexion se fait toujours sur la page officielle d'OpenAI ou dans Claude Cod
 
 ## Sauvegarder
 
-**Réglages › Mes données** : **Enregistrer une sauvegarde** crée un fichier contenant toute ta progression. Garde-le de temps en temps sur une clé ou dans ton espace en ligne ; **Restaurer une sauvegarde** le recharge, par exemple sur un autre ordinateur (cela remplace les données présentes).
+**Réglages › Mes données** : **Enregistrer une sauvegarde** crée un fichier contenant toute ta progression (les photos de copies et les documents importés restent, eux, dans le dossier de l'application). Garde-le de temps en temps sur une clé ou dans ton espace en ligne ; **Restaurer une sauvegarde** le recharge, par exemple sur un autre ordinateur (cela remplace les données présentes).
 
 ## Réglages utiles
 

@@ -23,6 +23,14 @@
     "fs:allow-copy-file",
     "fs:allow-remove",
     "fs:allow-write-text-file",
-    "fs:allow-read-text-file"
+    "fs:allow-read-text-file",
+    {
+      "identifier": "opener:allow-open-path",
+      "allow": [
+        {
+          "path": "$APPLOCALDATA/documents/**"
+        }
+      ]
+    }
   ]
 }

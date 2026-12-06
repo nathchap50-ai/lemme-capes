@@ -117,6 +117,17 @@
     </div>
 
     <aside>
+      <Panneau serre>
+        <h2>Mes documents</h2>
+        {#if app.documentsDe(notion.id).length}
+          <ul class="liens">
+            {#each app.documentsDe(notion.id) as d (d.id)}<li><a href="/notions/mes-documents/{d.id}">{d.titre}</a></li>{/each}
+          </ul>
+        {:else}
+          <p class="discret petit">Ton cours sur cette notion peut être rangé ici.</p>
+        {/if}
+        <p class="petit"><a href="/notions?vue=documents">Ajouter ou relier un document</a></p>
+      </Panneau>
       {#if notion.prerequis.length}
         <Panneau serre>
           <h2>Prérequis</h2>

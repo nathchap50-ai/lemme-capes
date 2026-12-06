@@ -108,6 +108,20 @@ export interface PhotoCopie {
   transcription?: string;
 }
 
+/** Un document personnel (cours, polycopié, notes), relié à des notions (« Mes documents », docs/03 § 3.8). */
+export interface DocumentPerso {
+  id: string;
+  titre: string;
+  genre: 'pdf' | 'image' | 'texte';
+  /** Fichier copié dans le dossier de données de l'app (`documents/…`) ; `navigateur:<nom>` en développement. */
+  chemin?: string;
+  /** Contenu d'une note saisie directement dans l'app (genre `texte`, sans fichier). */
+  texte?: string;
+  /** Notions reliées (ids). */
+  notions: string[];
+  ajouteLe: string;
+}
+
 export interface EnvoiAssistant {
   id: string;
   instant: string;
