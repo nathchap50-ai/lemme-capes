@@ -1,0 +1,272 @@
+# Confusions classiques en probabilités et statistique (étiquettes du carnet d'erreurs).
+
+# --- Dénombrement
+- id: intervalle-entiers-mal-compte
+  libelle: "« Il y a b − a entiers entre a et b »"
+  notions: [cardinal-ensemble-fini, loi-uniforme-discrete]
+  explication: "Pour a ≤ b entiers, l'intervalle ⟦a, b⟧ compte b − a + 1 éléments. Exemple : ⟦3, 7⟧ = {3, 4, 5, 6, 7} a 5 éléments, pas 4."
+
+- id: reunion-sans-intersection
+  libelle: "Additionner les cardinaux (ou les probabilités) de deux ensembles qui se recoupent"
+  notions: [cardinal-ensemble-fini, espaces-probabilises-finis]
+  explication: "card(A ∪ B) = card(A) + card(B) − card(A ∩ B), et de même P(A ∪ B) = P(A) + P(B) − P(A ∩ B). On ne peut additionner que si A et B sont disjoints."
+
+- id: ordre-ou-pas-ordre
+  libelle: "Compter des listes ordonnées quand l'ordre ne compte pas (ou l'inverse)"
+  notions: [listes-arrangements, combinaisons, equiprobabilite]
+  explication: "Un podium est ordonné (arrangements, A_n^k) ; un groupe de k personnes ne l'est pas (combinaisons, k parmi n). Chaque partie à k éléments correspond à k! arrangements."
+
+- id: avec-ou-sans-remise
+  libelle: "Confondre tirage avec remise et tirage sans remise"
+  notions: [listes-arrangements, loi-binomiale, echantillonnage]
+  explication: "Avec remise, les tirages sont indépendants et il y a n^p listes ; sans remise, les tirages ne sont pas indépendants, il y a A_n^p listes et le nombre de boules d'une couleur ne suit pas une loi binomiale."
+
+- id: au-moins-un-compte-double
+  libelle: "Compter « au moins un » en choisissant d'abord un élément imposé"
+  notions: [combinaisons, equiprobabilite]
+  explication: "Choisir un élément de B puis k − 1 autres compte plusieurs fois les parties qui contiennent plusieurs éléments de B. On passe par le complémentaire : parties sans aucun élément de B."
+
+- id: binome-newton-sans-commutation
+  libelle: "Appliquer la formule du binôme à deux éléments qui ne commutent pas"
+  notions: [formule-du-binome]
+  explication: "(a + b)^n = Σ (n parmi k) a^k b^(n−k) exige ab = ba. Pour des matrices qui ne commutent pas, (A + B)² = A² + AB + BA + B² ≠ A² + 2AB + B² en général."
+
+- id: univers-non-equiprobable
+  libelle: "Supposer l'équiprobabilité sur un univers où elle est fausse"
+  notions: [equiprobabilite, experience-aleatoire]
+  explication: "Pour la somme de deux dés, les 11 valeurs de 2 à 12 ne sont pas équiprobables : P(S = 7) = 6/36 = 1/6, pas 1/11. On travaille sur les 36 couples, qui eux sont équiprobables."
+
+- id: denombrements-univers-differents
+  libelle: "Compter les cas favorables et les cas possibles dans deux univers différents"
+  notions: [equiprobabilite]
+  explication: "Si les cas possibles sont comptés sans ordre (combinaisons), les cas favorables doivent l'être aussi. Mélanger listes ordonnées et parties fausse le quotient d'un facteur k!."
+
+# --- Événements et probabilités
+- id: incompatibles-et-contraires
+  libelle: "« Incompatibles, donc contraires »"
+  notions: [experience-aleatoire]
+  explication: "A et son contraire sont incompatibles, mais deux événements incompatibles ne sont pas forcément contraires : avec un dé, « obtenir 1 » et « obtenir 2 » sont incompatibles et leur réunion n'est pas l'univers."
+
+- id: incompatibles-et-independants
+  libelle: "Confondre incompatibles et indépendants"
+  notions: [independance-evenements, experience-aleatoire]
+  explication: "Incompatibles : A ∩ B = ∅ (notion ensembliste). Indépendants : P(A ∩ B) = P(A)P(B) (dépend de P). Deux événements incompatibles de probabilités non nulles ne sont jamais indépendants."
+
+- id: deux-a-deux-donc-mutuellement
+  libelle: "« Deux à deux indépendants, donc mutuellement indépendants »"
+  notions: [independance-evenements, variables-independantes]
+  explication: "Avec deux lancers de pièce, « pile au 1er », « pile au 2e » et « résultats identiques » sont deux à deux indépendants, mais l'intersection des trois a probabilité 1/4 et non 1/8."
+
+- id: conditionnement-inverse
+  libelle: "Confondre P_B(A) et P_A(B)"
+  notions: [probabilites-conditionnelles, formule-de-bayes, arbres-ponderes]
+  explication: "La probabilité d'avoir un test positif sachant qu'on est malade n'est pas celle d'être malade sachant que le test est positif. On passe de l'une à l'autre par la formule de Bayes."
+
+- id: conditionnelle-et-intersection
+  libelle: "Confondre P_B(A) et P(A ∩ B)"
+  notions: [probabilites-conditionnelles, arbres-ponderes]
+  explication: "P(A ∩ B) = P(B) P_B(A). Sur un arbre, une branche de second niveau porte la probabilité conditionnelle ; la probabilité de l'intersection est le produit le long du chemin."
+
+- id: oubli-taux-de-base
+  libelle: "Négliger la probabilité a priori (le taux de base)"
+  notions: [formule-de-bayes]
+  explication: "Un test fiable à 99 % pour une maladie qui touche 1 % de la population, avec 2 % de faux positifs, ne donne qu'une chance sur trois d'être malade en cas de test positif : les faux positifs, pris sur une grande population saine, sont nombreux."
+
+- id: probabilites-totales-sans-poids
+  libelle: "Écrire P(B) = Σ P_{A_i}(B) en oubliant les poids P(A_i)"
+  notions: [probabilites-totales]
+  explication: "La formule est P(B) = Σ P(A_i) P_{A_i}(B). Sans les poids, la somme peut dépasser 1 : avec deux urnes contenant chacune 80 % de boules rouges, on obtiendrait 1,6."
+
+- id: systeme-incomplet
+  libelle: "Utiliser une famille qui n'est pas un système complet d'événements"
+  notions: [probabilites-totales, formule-de-bayes]
+  explication: "Les événements doivent être deux à deux incompatibles et recouvrir l'univers. Sinon la somme compte deux fois certaines issues ou en oublie."
+
+- id: probabilite-nulle-donc-impossible
+  libelle: "« De probabilité nulle, donc impossible »"
+  notions: [espaces-probabilises-generaux, variables-a-densite]
+  explication: "Si X suit une loi à densité, P(X = a) = 0 pour tout a, alors que X prend bien une valeur. De même, « ne jamais obtenir pile en une infinité de lancers » est non vide mais de probabilité nulle."
+
+- id: limite-sans-monotonie-evenements
+  libelle: "Passer à la limite dans P(A_n) sans suite monotone d'événements"
+  notions: [espaces-probabilises-generaux]
+  explication: "La continuité croissante (ou décroissante) exige A_n ⊂ A_{n+1} (ou A_{n+1} ⊂ A_n). Sans monotonie, P(A_n) peut n'avoir aucun rapport avec la probabilité de la réunion."
+
+# --- Variables aléatoires
+- id: variable-evenement-nombre
+  libelle: "Confondre la variable X, l'événement (X = k) et le nombre P(X = k)"
+  notions: [variables-aleatoires-finies]
+  explication: "X est une fonction sur l'univers, (X = k) est une partie de l'univers, P(X = k) est un réel de [0, 1]. Écrire « X = 3/8 » ou « P(X) » n'a pas de sens."
+
+- id: loi-egale-donc-variables-egales
+  libelle: "« Même loi, donc même variable »"
+  notions: [variables-aleatoires-finies]
+  explication: "Pour un lancer de pièce équilibrée, X = 1 si pile et Y = 1 − X suivent la même loi de Bernoulli de paramètre 1/2, mais X ≠ Y pour toute issue."
+
+- id: linearite-exige-independance
+  libelle: "« E(X + Y) = E(X) + E(Y) seulement si X et Y sont indépendantes »"
+  notions: [esperance]
+  explication: "La linéarité de l'espérance est toujours vraie. C'est E(XY) = E(X)E(Y) et V(X + Y) = V(X) + V(Y) qui demandent l'indépendance (ou une covariance nulle)."
+
+- id: esperance-de-fonction
+  libelle: "Écrire E(f(X)) = f(E(X))"
+  notions: [esperance]
+  explication: "C'est faux en général : pour X uniforme sur {−1, 1}, E(X²) = 1 alors que E(X)² = 0. Le théorème de transfert donne E(f(X)) = Σ f(x) P(X = x)."
+
+- id: esperance-valeur-prise
+  libelle: "Voir l'espérance comme une valeur prise ou la plus probable"
+  notions: [esperance]
+  explication: "Pour un dé équilibré, E(X) = 3,5 n'est pas une valeur possible. L'espérance est une moyenne pondérée par les probabilités, interprétée comme moyenne à long terme."
+
+- id: variance-lineaire
+  libelle: "Écrire V(aX + b) = aV(X) + b"
+  notions: [variance-ecart-type]
+  explication: "V(aX + b) = a² V(X) : la constante ne disperse pas, et le facteur est élevé au carré. En particulier V(−X) = V(X) et σ(aX + b) = |a| σ(X)."
+
+- id: variance-difference
+  libelle: "Écrire V(X − Y) = V(X) − V(Y)"
+  notions: [variance-ecart-type, variables-independantes]
+  explication: "Pour X et Y indépendantes, V(X − Y) = V(X) + V(−Y) = V(X) + V(Y). Une différence de variances peut d'ailleurs être négative."
+
+- id: variance-additive-sans-independance
+  libelle: "Additionner des variances sans indépendance"
+  notions: [variance-ecart-type, variables-independantes, covariance]
+  explication: "En général V(X + Y) = V(X) + V(Y) + 2 Cov(X, Y). Exemple : V(X + X) = V(2X) = 4 V(X), et non 2 V(X)."
+
+- id: ecarts-types-additifs
+  libelle: "Additionner des écarts-types"
+  notions: [variance-ecart-type]
+  explication: "Même pour des variables indépendantes, ce sont les variances qui s'additionnent : σ(X + Y) = √(σ(X)² + σ(Y)²), en général strictement inférieur à σ(X) + σ(Y)."
+
+- id: covariance-nulle-donc-independance
+  libelle: "« Covariance nulle, donc indépendance »"
+  notions: [covariance, variables-independantes]
+  explication: "X uniforme sur {−1, 0, 1} et Y = X² vérifient Cov(X, Y) = 0, alors que Y est une fonction de X. L'indépendance entraîne une covariance nulle, pas l'inverse."
+
+- id: correlation-nulle-donc-aucun-lien
+  libelle: "« Coefficient de corrélation nul, donc aucun lien »"
+  notions: [covariance, series-deux-variables]
+  explication: "Le coefficient de corrélation ne mesure que la dépendance affine. Des points posés sur la parabole y = x², symétriques par rapport à l'axe des ordonnées, donnent r = 0."
+
+- id: esperance-sans-convergence
+  libelle: "Calculer une espérance infinie sans justifier la convergence absolue"
+  notions: [variables-discretes, variables-a-densite]
+  explication: "Une variable discrète infinie ou à densité n'a pas toujours d'espérance : P(X = n) = 1/(n(n+1)) pour n ≥ 1 définit une loi sans espérance, la loi de Cauchy aussi."
+
+# --- Lois usuelles
+- id: binomiale-sans-justification
+  libelle: "Annoncer une loi binomiale sans justifier ses hypothèses"
+  notions: [loi-binomiale, variables-independantes]
+  explication: "Il faut nommer les n épreuves, montrer qu'elles ont deux issues, la même probabilité de succès p et qu'elles sont indépendantes. Le rapport du jury bac+3 2026 relève cet oubli."
+
+- id: variance-binomiale-np
+  libelle: "Écrire V(X) = np, ou σ(X) = np(1 − p), pour X de loi binomiale"
+  notions: [loi-binomiale]
+  explication: "V(X) = np(1 − p) et σ(X) = √(np(1 − p)). C'est l'espérance qui vaut np."
+
+- id: geometrique-conventions
+  libelle: "Mélanger les deux conventions de la loi géométrique"
+  notions: [loi-geometrique]
+  explication: "Rang du premier succès (valeurs dans ℕ*) : P(X = k) = (1 − p)^(k−1) p, E(X) = 1/p. Nombre d'échecs avant le succès (valeurs dans ℕ) : P(Y = k) = (1 − p)^k p, E(Y) = (1 − p)/p."
+
+- id: absence-de-memoire-mal-comprise
+  libelle: "« Après une longue attente, l'événement devient plus probable »"
+  notions: [loi-geometrique, loi-exponentielle, loi-grands-nombres]
+  explication: "Pour une loi géométrique ou exponentielle, savoir qu'on a déjà attendu ne change pas la loi de l'attente restante. Les épreuves passées n'ont pas de mémoire."
+
+- id: poisson-variance-carre
+  libelle: "Écrire V(X) = λ² pour une loi de Poisson"
+  notions: [loi-de-poisson]
+  explication: "Si X suit la loi de Poisson de paramètre λ, E(X) = V(X) = λ, donc σ(X) = √λ."
+
+- id: uniforme-discrete-formule-continue
+  libelle: "Mélanger les variances des lois uniformes discrète et continue"
+  notions: [loi-uniforme-discrete, loi-uniforme-continue]
+  explication: "Sur ⟦1, n⟧ (loi discrète), V(X) = (n² − 1)/12 ; sur [a, b] (loi à densité), V(X) = (b − a)²/12. Pour un dé, la première donne 35/12, la seconde appliquée à [1, 6] donnerait 25/12, ce qui est faux."
+
+- id: somme-uniformes-uniforme
+  libelle: "« Une somme de variables uniformes est uniforme »"
+  notions: [loi-uniforme-discrete, loi-uniforme-continue]
+  explication: "La somme de deux dés équilibrés indépendants prend 7 avec probabilité 6/36 et 2 avec probabilité 1/36 : elle n'est pas uniforme. Seule une transformation affine non constante conserve l'uniformité."
+
+- id: densite-lue-comme-probabilite
+  libelle: "Lire la densité f(x) comme la probabilité P(X = x)"
+  notions: [variables-a-densite, loi-uniforme-continue, loi-exponentielle]
+  explication: "Pour une variable à densité, P(X = x) = 0. La densité peut dépasser 1 : la loi uniforme sur [0, 1/2] a pour densité 2 sur cet intervalle. Ce sont les intégrales de f qui sont des probabilités."
+
+- id: exponentielle-parametre-moyenne
+  libelle: "Confondre le paramètre λ et la moyenne d'une loi exponentielle"
+  notions: [loi-exponentielle]
+  explication: "Si X suit la loi exponentielle de paramètre λ, E(X) = 1/λ et V(X) = 1/λ². Une durée de vie moyenne de 1000 heures correspond à λ = 0,001."
+
+# --- Inégalités, grands nombres, échantillonnage
+- id: markov-sans-positivite
+  libelle: "Appliquer l'inégalité de Markov à une variable qui n'est pas positive"
+  notions: [inegalite-bienayme-tchebychev]
+  explication: "P(X ≥ a) ≤ E(X)/a exige X ≥ 0. Pour X uniforme sur {−10, 1}, E(X) = −4,5 < 0 alors que P(X ≥ 1) = 1/2."
+
+- id: borne-prise-pour-valeur
+  libelle: "Prendre une majoration (Bienaymé-Tchebychev) pour une valeur approchée"
+  notions: [inegalite-bienayme-tchebychev, echantillonnage, loi-grands-nombres]
+  explication: "Pour X de loi binomiale de paramètres 100 et 1/2, Bienaymé-Tchebychev donne P(|X − 50| ≥ 10) ≤ 1/4, alors que la valeur exacte est d'environ 0,057. La borne est valable mais grossière."
+
+- id: compensation-des-ecarts
+  libelle: "« La loi des grands nombres compense les écarts »"
+  notions: [loi-grands-nombres]
+  explication: "Après dix « pile », la probabilité de « face » au lancer suivant reste 1/2. C'est la fréquence qui se stabilise, pas l'écart entre nombres de piles et de faces, qui peut même grandir."
+
+- id: fluctuation-et-confiance
+  libelle: "Confondre intervalle de fluctuation et intervalle de confiance"
+  notions: [echantillonnage]
+  explication: "Fluctuation : p est connu, on encadre la fréquence aléatoire F_n. Confiance : on observe une fréquence f et on estime p inconnu. Dans le premier cas, c'est F_n qui est aléatoire."
+
+- id: markov-convention-matrice
+  libelle: "Écrire π_{n+1} = P π_n avec une matrice dont les lignes ont pour somme 1"
+  notions: [chaines-de-markov]
+  explication: "Avec p_ij = P(X_{n+1} = j | X_n = i), la loi π_n est une matrice ligne et π_{n+1} = π_n P. Le produit P π_n mélange les conventions."
+
+- id: invariante-donc-limite
+  libelle: "« La loi converge toujours vers la loi invariante »"
+  notions: [chaines-de-markov]
+  explication: "Pour la chaîne à deux états qui change d'état à chaque pas, la loi (1/2, 1/2) est invariante, mais partant de l'état 1 la loi alterne entre (1, 0) et (0, 1) sans converger."
+
+# --- Statistique descriptive
+- id: moyenne-des-moyennes
+  libelle: "Faire la moyenne des moyennes de groupes d'effectifs différents"
+  notions: [statistique-position]
+  explication: "Classes de 10 élèves (moyenne 12) et de 30 élèves (moyenne 8) : la moyenne globale est (120 + 240)/40 = 9, pas 10. Il faut pondérer par les effectifs."
+
+- id: mediane-sans-effectifs
+  libelle: "Prendre la valeur du milieu du tableau sans tenir compte des effectifs"
+  notions: [statistique-position]
+  explication: "La médiane se lit sur la liste ordonnée de toutes les données, répétées selon leurs effectifs (ou sur les effectifs cumulés), pas au milieu de la liste des valeurs distinctes."
+
+- id: moyenne-et-valeurs-extremes
+  libelle: "Oublier que la moyenne est sensible aux valeurs extrêmes"
+  notions: [statistique-position, statistique-dispersion]
+  explication: "Dans la série 2, 3, 3, 5, 7, 8, 30, la moyenne vaut environ 8,3 et la médiane 5. Une seule valeur extrême déplace la moyenne et l'écart-type, presque pas la médiane ni l'écart interquartile."
+
+- id: boite-quart-exact
+  libelle: "Lire que chaque partie d'un diagramme en boîte contient exactement 25 % des données"
+  notions: [representations-donnees, statistique-position]
+  explication: "Avec les définitions des quartiles, on a « au moins 25 % des données inférieures ou égales à Q1 », pas « exactement 25 % ». Avec des valeurs répétées, l'écart peut être important."
+
+- id: histogramme-hauteur-effectif
+  libelle: "Tracer un histogramme à classes inégales avec des hauteurs égales aux effectifs"
+  notions: [representations-donnees]
+  explication: "Dans un histogramme, c'est l'aire du rectangle qui est proportionnelle à l'effectif. Pour des classes d'amplitudes différentes, la hauteur est l'effectif divisé par l'amplitude."
+
+- id: correlation-causalite
+  libelle: "« Fortement corrélés, donc l'un cause l'autre »"
+  notions: [series-deux-variables, moindres-carres]
+  explication: "Ventes de glaces et noyades sont corrélées parce qu'elles dépendent toutes deux de la température. Une corrélation ne dit rien du sens ni de l'existence d'un lien de cause."
+
+- id: regression-y-en-x-et-x-en-y
+  libelle: "Croire que la droite de régression de y en x est celle de x en y"
+  notions: [moindres-carres]
+  explication: "Les pentes sont cov/σ_x² et σ_y²/cov (pour la seconde écrite y = …) : les deux droites passent par le point moyen mais ne coïncident que si |r| = 1."
+
+- id: extrapolation-abusive
+  libelle: "Prolonger un ajustement loin de la plage des données"
+  notions: [moindres-carres, series-deux-variables]
+  explication: "Un ajustement affine valable entre 2010 et 2020 ne dit rien de 2060. L'extrapolation suppose que le modèle reste valable hors des observations, ce qu'il faut justifier."
