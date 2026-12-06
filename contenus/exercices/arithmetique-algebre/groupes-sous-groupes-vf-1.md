@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 2
 duree: 8
 profils: []
-confusions: [inverse-produit-ordre]
+confusions: [inverse-produit-ordre-groupe]
 reponse: vrai
 origine: lemme
 relecture: a-relire

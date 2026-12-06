@@ -4,7 +4,7 @@ notions: [groupes-sous-groupes]
 geste: appliquer
 difficulte: 2
 duree: 2
-confusions: [inverse-produit-ordre]
+confusions: [inverse-produit-ordre-groupe]
 origine: lemme
 relecture: a-relire
 ---

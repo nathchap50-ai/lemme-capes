@@ -143,7 +143,7 @@
   notions: [groupes-sous-groupes, sous-groupes-de-z]
   explication: "N est non vide et stable par + dans Z, mais n'est pas un sous-groupe : −1 ∉ N. La caractérisation pratique est : H non vide et x y^{−1} ∈ H pour tous x, y ∈ H."
 
-- id: inverse-produit-ordre
+- id: inverse-produit-ordre-groupe
   libelle: "« (xy)^{−1} = x^{−1}y^{−1} »"
   notions: [groupes-sous-groupes]
   explication: "Dans un groupe quelconque, (xy)^{−1} = y^{−1}x^{−1} : on défait les opérations dans l'ordre inverse. L'autre écriture n'est juste que si x et y commutent."
