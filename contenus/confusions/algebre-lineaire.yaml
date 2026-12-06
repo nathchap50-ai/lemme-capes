@@ -149,3 +149,34 @@
   libelle: "« Plus d'inconnues que d'équations, donc une infinité de solutions »"
   notions: [systemes-lineaires]
   explication: "C'est vrai pour un système homogène. Un système non homogène peut être incompatible : x + y + z = 0 et x + y + z = 1 n'a aucune solution."
+
+# --- rang, changement de base, similitude
+- id: rang-lignes-non-nulles
+  libelle: "Lire le rang en comptant les lignes non nulles d'une matrice non échelonnée"
+  notions: [rang-matrice, pivot-de-gauss]
+  explication: "Les trois lignes de [[1, 2], [2, 4], [3, 6]] sont non nulles, mais la matrice est de rang 1. Le rang se lit comme le nombre de pivots après échelonnement."
+
+- id: rang-somme-produit-egalites
+  libelle: "« rg(A + B) = rg A + rg B » ou « rg(AB) = min(rg A, rg B) »"
+  notions: [rang-matrice]
+  explication: "Ce ne sont que des inégalités. E_11 et −E_11 sont de rang 1 et leur somme est nulle ; E_12 est de rang 1 et E_12² = 0."
+
+- id: formule-changement-base-inversee
+  libelle: "Écrire A' = PAP⁻¹ au lieu de A' = P⁻¹AP"
+  notions: [changement-de-base, matrices-equivalentes-semblables]
+  explication: "Avec P la matrice de passage de l'ancienne base B à la nouvelle B' (colonnes = nouveaux vecteurs exprimés dans B), on a X = PX' et A' = P⁻¹AP. Contrôle simple : si les colonnes de P sont des vecteurs propres, P⁻¹AP doit être diagonale."
+
+- id: coordonnees-sens-passage
+  libelle: "Écrire X' = PX pour les nouvelles coordonnées"
+  notions: [changement-de-base]
+  explication: "La matrice de passage exprime les nouveaux vecteurs dans l'ancienne base ; elle donne donc les anciennes coordonnées en fonction des nouvelles : X = PX', et X' = P⁻¹X."
+
+- id: invariants-suffisants-similitude
+  libelle: "« Même trace, même déterminant (ou même polynôme caractéristique), donc semblables »"
+  notions: [matrices-equivalentes-semblables, polynome-caracteristique]
+  explication: "I_2 et [[1, 1], [0, 1]] ont la même trace, le même déterminant et le même polynôme caractéristique (X − 1)², mais la seule matrice semblable à I_2 est I_2 elle-même."
+
+- id: equivalence-similitude-confondues
+  libelle: "Confondre matrices équivalentes et matrices semblables"
+  notions: [matrices-equivalentes-semblables]
+  explication: "Équivalentes (B = QAP) : même rang suffit. Semblables (B = P⁻¹AP) : il faut beaucoup plus. diag(1, 0) et diag(2, 0) sont équivalentes mais pas semblables (traces différentes)."
