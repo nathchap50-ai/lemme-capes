@@ -25,7 +25,7 @@ Premier sujet de la nouvelle voie bac+3, sur le tronc commun des licences. Quatr
 ### Exercice 2 — Une suite d'intégrales
 
 - **Questions 1 à 3** : développement en série entière de l'exponentielle, calcul des premiers termes par décomposition en éléments simples, encadrement de $I_n = \int_0^1 \frac{\mathrm{d}x}{(x+1)\cdots(x+n)}$ entre deux inverses de factorielles, convergence de la série $\sum I_n$ et encadrement de sa somme. Notions : [[developpements-serie-entiere]], [[decomposition-elements-simples]], [[primitives-fractions-rationnelles]], [[inegalites-integrales-valeur-moyenne]], [[series-termes-positifs]].
-- **Questions 4 à 7** : inégalités de convexité pour l'exponentielle et le logarithme sur $[0,1]$, séries de Riemann, divergence de la série harmonique, encadrement du produit $\prod (x+k)$, équivalent de $I_n$ puis comparaison de la somme harmonique et de $\ln n$ par une comparaison série-intégrale. Notions : [[inegalites-convexite]], [[fonction-exponentielle]], [[fonction-logarithme]], [[series-reference]], [[relations-comparaison]], [[comparaison-serie-integrale]], [[limite-monotone-suites]], [[equivalents-usuels]].
+- **Questions 4 à 7** : inégalités classiques pour l'exponentielle et le logarithme sur $[0,1]$ (étude de fonctions, convexité), séries de Riemann, divergence de la série harmonique, encadrement du produit $\prod (x+k)$, équivalent de $I_n$ puis comparaison de la somme harmonique et de $\ln n$ par une comparaison série-intégrale. Notions : [[inegalites-convexite]], [[fonction-exponentielle]], [[fonction-logarithme]], [[series-reference]], [[relations-comparaison]], [[comparaison-serie-integrale]], [[limite-monotone-suites]], [[equivalents-usuels]].
 
 ### Exercice 3 — Puissances universelles
 

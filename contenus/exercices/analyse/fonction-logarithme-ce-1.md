@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 2
 duree: 10
 profils: []
-confusions: [derivee-nulle-hors-intervalle]
+confusions: [une-constante-sur-reunion-intervalles]
 origine: lemme
 relecture: a-relire
 ---

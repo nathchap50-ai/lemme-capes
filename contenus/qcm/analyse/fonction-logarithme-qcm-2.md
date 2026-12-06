@@ -4,7 +4,7 @@ notions: [fonction-logarithme]
 geste: appliquer
 difficulte: 2
 duree: 3
-confusions: [derivee-nulle-hors-intervalle]
+confusions: [une-constante-sur-reunion-intervalles]
 origine: lemme
 relecture: a-relire
 ---
