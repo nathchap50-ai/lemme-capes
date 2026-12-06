@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 10
 profils: []
-confusions: []
+confusions: [plan-dirige-par-vecteurs-colineaires]
 reponse: 'a=-1'
 origine: lemme
 relecture: a-relire

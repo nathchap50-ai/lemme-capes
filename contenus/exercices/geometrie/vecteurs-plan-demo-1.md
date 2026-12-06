@@ -7,7 +7,7 @@ geste: rediger-preuve
 difficulte: 1
 duree: 12
 profils: []
-confusions: [parallelogramme-ordre-sommets]
+confusions: [parallelogramme-ordre-sommets, chasles-sans-enchainement]
 origine: lemme
 relecture: a-relire
 ---
