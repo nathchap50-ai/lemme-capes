@@ -38,3 +38,13 @@
   libelle: « Taylor-Young donne une majoration de l'erreur sur tout un intervalle »
   notions: [formule-taylor-young, taylor-reste-integral]
   explication: "Le reste o((x-a)^n) ne donne aucune information en un point x fixé, seulement une limite quand x tend vers a. Pour une inégalité valable sur un intervalle, il faut le reste intégral ou l'inégalité de Taylor-Lagrange."
+
+- id: dl-compose-sans-limite-nulle
+  libelle: « On compose les DL sans vérifier que la fonction intérieure tend vers 0 »
+  notions: [developpements-limites, dl-usuels]
+  explication: "Le DL de exp en 0 ne s'applique qu'à une quantité qui tend vers 0. Pour e^(cos x) en 0, cos x tend vers 1 ; on écrit e^(cos x) = e · e^(cos x - 1) et l'on développe en u = cos x - 1."
+
+- id: deriver-un-dl
+  libelle: « On obtient le DL de f' en dérivant celui de f »
+  notions: [developpements-limites]
+  explication: "On peut intégrer un DL (si f' en a un, f aussi), pas le dériver. f(x) = x³ sin(1/x) est un o(x²) en 0, mais f'(x)/x = 3x sin(1/x) - cos(1/x) n'a pas de limite : f' n'est pas un o(x)."

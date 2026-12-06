@@ -22,3 +22,15 @@
   libelle: « On peut toujours écrire ∫(f + g) = ∫f + ∫g » pour des intégrales généralisées
   notions: [integrales-generalisees]
   explication: La linéarité ne vaut qu'entre intégrales convergentes. ∫ de 1 à +∞ de (1/t - 1/(t+1)) dt = ln 2 converge, alors que les deux morceaux divergent.
+- id: comparaison-integrale-sans-signe
+  libelle: « f ≤ g et ∫ g converge, donc ∫ f converge »
+  notions: [integrales-generalisees-positives]
+  explication: Le théorème de comparaison exige 0 ≤ f ≤ g. Sur [1, +∞[, -1 ≤ 1/t² et ∫ dt/t² converge, mais ∫ (-1) dt diverge.
+- id: integrale-converge-donc-f-tend-vers-0
+  libelle: « ∫ de a à +∞ de f converge, donc f tend vers 0 »
+  notions: [integrales-generalisees-positives, integrales-generalisees]
+  explication: C'est faux même pour f continue positive. Des triangles de hauteur 1 et d'aire 1/n² centrés en chaque entier n ≥ 2 donnent une intégrale convergente, avec f(n) = 1. Le résultat devient vrai si l'on sait que f a une limite.
+- id: une-constante-sur-reunion-intervalles
+  libelle: « Les primitives sur R privé de quelques points sont F + c, avec une seule constante »
+  notions: [primitives-fractions-rationnelles]
+  explication: Sur une réunion d'intervalles disjoints, on peut ajouter une constante différente sur chaque intervalle. Pour 2/(x² - 1) sur R privé de -1 et 1, il y a trois constantes indépendantes.

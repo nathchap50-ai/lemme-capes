@@ -57,7 +57,7 @@ Appliquées à $w = z_n - \ell$ : la première et la deuxième inégalité donne
 - $z_n = \left(\frac{1+i}{2}\right)^n$ : $\left|\frac{1+i}{2}\right| = \frac{\sqrt{2}}{2} < 1$, donc $z_n \to 0$.
 - $z_n = e^{in\theta}$ avec $\theta \notin 2\pi\mathbb{Z}$ : $q = e^{i\theta}$ est de module $1$ et différent de $1$, donc la suite diverge. En particulier les suites réelles $(\cos(n\theta))$ et $(\sin(n\theta))$ ne convergent pas toutes les deux.
 - Pour $|q| < 1$, $\sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1-q} \to \frac{1}{1-q}$. En prenant la partie réelle avec $q = \frac{e^{i\theta}}{2}$, on obtient la limite de $\sum_{k=0}^{n} \frac{\cos(k\theta)}{2^k}$ : c'est une technique de calcul classique.
-- Suite arithmético-géométrique complexe $z_{n+1} = a z_n + b$ avec $a \neq 1$ : en posant $\omega = \frac{b}{1-a}$, on a $z_n - \omega = a^n (z_0 - \omega)$. Si $|a| < 1$, $z_n \to \omega$. Géométriquement, les points $M_n$ d'affixe $z_n$ s'obtiennent en itérant une similitude de centre $\Omega(\omega)$.
+- Suite arithmético-géométrique complexe $z_{n+1} = a z_n + b$ avec $a \notin \{0, 1\}$ : en posant $\omega = \frac{b}{1-a}$, on a $z_n - \omega = a^n (z_0 - \omega)$. Si $|a| < 1$, $z_n \to \omega$. Géométriquement, les points $M_n$ d'affixe $z_n$ s'obtiennent en itérant une similitude de centre $\Omega(\omega)$.
 
 ## Erreurs classiques
 

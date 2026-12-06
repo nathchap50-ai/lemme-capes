@@ -33,3 +33,8 @@
   libelle: "« ln(x²) = 2 ln x » ou « ln(ab) = ln a + ln b » sans vérifier les signes"
   notions: [fonction-logarithme]
   explication: "Ces formules supposent x > 0, ou a > 0 et b > 0. Pour x ≠ 0, ln(x²) = 2 ln|x| ; pour a = b = −1, ln(ab) = 0 existe mais ln a n'est pas défini. Même vigilance pour supprimer une valeur absolue dans ln|u|."
+
+- id: un-puissance-infini
+  libelle: "« 1 puissance l'infini, ça fait 1 »"
+  notions: [puissances-croissances-comparees]
+  explication: "1^∞ est une forme indéterminée : (1 + 1/x)^x tend vers e, pas vers 1. On écrit u^v = e^(v ln u) et l'on étudie le produit v ln u."

@@ -61,7 +61,7 @@ Les propriétés globales des fonctions continues sur un intervalle font l'objet
 ## Erreurs classiques
 
 - Croire qu'une fonction continue est dérivable (vrai-faux 2025, question 14 ; le rapport du jury cite cette erreur parmi les « énoncés de propriétés classiques faux »).
-- Invoquer la continuité comme un argument magique sans dire où elle sert (rapport du jury bac+3 2026, écrit 2, exercice 2).
+- Invoquer la continuité sans dire où ni comment elle sert (rapport du jury bac+3 2026, écrit 2, exercice 2).
 - Pour une fonction définie par morceaux, oublier d'étudier le point de raccord, ou n'étudier qu'un côté.
 - Confondre « continue sur $\mathbb{R}^*$ » et « continue sur $\mathbb{R}$ », puis appliquer le théorème des valeurs intermédiaires sur un domaine qui n'est pas un intervalle.
 - Définir la continuité par « on trace la courbe sans lever le crayon » : c'est une image utile au lycée, pas une définition (la fonction $x \mapsto x\sin\frac{1}{x}$ prolongée par $0$ est continue, mais sa courbe oscille une infinité de fois près de $0$ et y est de longueur infinie).

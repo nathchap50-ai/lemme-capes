@@ -62,7 +62,7 @@ Quand $x \to +\infty$, $u \to +\infty$, $\frac{\alpha}{\beta}\frac{e^u}{u} \to +
 
 ## Erreurs classiques
 
-- **« $(2^x)' = x\,2^{x-1}$ »** : règle des puissances appliquée à un exposant variable. C'est l'item 6 du vrai-faux de l'épreuve 1 bac+5 2026 ; le rapport du jury note que beaucoup de candidats calculent la bonne dérivée sans montrer pourquoi celle proposée est fausse (une valeur numérique suffit : en $x = 0$, $\ln 2 \neq 0$).
+- **« $(2^x)' = x\,2^{x-1}$ »** : règle des puissances appliquée à un exposant variable. C'est l'item 6 du vrai-faux de l'épreuve 1 bac+5 2026 ; le rapport du jury note qu'environ un quart des réponses calculent la bonne dérivée sans vérifier que celle proposée est effectivement différente (une valeur numérique suffit : en $x = 0$, $\ln 2 \neq 0$).
 - **« $1^{+\infty} = 1$ »** : $\left(1 + \frac1x\right)^x$ tend vers $e$, pas vers $1$. Les formes $1^\infty$, $0^0$, $\infty^0$ sont indéterminées ; on passe à la forme $e^{b\ln a}$.
 - **Dériver $x^x$** comme $x \cdot x^{x-1}$ ou comme $x^x \ln x$ : $(x^x)' = (\ln x + 1)\,x^x$.
 - **Invoquer les croissances comparées sans écrire la forme exacte** : il faut se ramener à l'une des limites de référence par un changement de variable explicite.
