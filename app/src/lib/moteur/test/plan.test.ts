@@ -237,6 +237,48 @@ describe('micro : la séance du jour', () => {
     const terminee = calculerPlan(entree(base, { tentatives, statutsSeances: { [avant.id]: 'terminee' } }));
     expect(seanceDuJour(terminee, DEBUT)!.statut).toBe('faite');
   });
+
+  describe('travail hors séance du jour (diagnostic, entraînement libre)', () => {
+    const libre = (activiteId: string, m: Partial<Parameters<typeof tentative>[0]> = {}) =>
+      tentative({ activiteId, jour: DEBUT, contexte: 'libre', seanceId: undefined, ...m }, base);
+    const avant = seanceDuJour(calculerPlan(entree(base)), DEBUT)!;
+    const principale = avant.notionPrincipale;
+    const notionsDuJour = (s: SeancePrevue) => [s.notionPrincipale, ...(s.notionsSecondaires ?? [])];
+
+    it('compte tout de suite, avant la séance : une notion réussie n’est plus présentée comme nouvelle', () => {
+      const p = calculerPlan(entree(base, { tentatives: [libre(`${principale}-qcm`)] }));
+      const s = seanceDuJour(p, DEBUT)!;
+      expect(s.statut).not.toBe('faite');
+      expect(notionsDuJour(s)).not.toContain(principale);
+      const nouvelles = Object.values(p.seances).filter((x) => x.type === 'nouveaute').flatMap(notionsDuJour);
+      expect(nouvelles).not.toContain(principale);
+    });
+
+    it('un échec hors séance ne vaut pas introduction', () => {
+      const p = calculerPlan(entree(base, { tentatives: [libre(`${principale}-qcm`, { resultat: 'echoue' })] }));
+      expect(seanceDuJour(p, DEBUT)!.notionPrincipale).toBe(principale);
+    });
+
+    it('ne change pas la séance du jour une fois commencée, et compte dès le lendemain', () => {
+      const premiere = avant.etapes.flatMap((x) => x.activites).find((a) => base.activites.has(a))!;
+      const commencee = [tentative({ activiteId: premiere, jour: DEBUT, seanceId: avant.id }, base)];
+      const statutsSeances = { [avant.id]: 'en-cours' as const };
+      const reference = seanceDuJour(calculerPlan(entree(base, { tentatives: commencee, statutsSeances })), DEBUT)!;
+      const apresLibre = seanceDuJour(calculerPlan(entree(base, { tentatives: [...commencee, libre(`${principale}-qcm`)], statutsSeances })), DEBUT)!;
+      expect(apresLibre.notionPrincipale).toBe(reference.notionPrincipale);
+      expect(apresLibre.etapes).toEqual(reference.etapes);
+      // Même sans statut du lecteur : une tentative rattachée suffit à figer la séance (elle est alors faite).
+      const sansStatut = calculerPlan(entree(base, { tentatives: [...commencee, libre(`${principale}-qcm`)] }));
+      expect(seanceDuJour(sansStatut, DEBUT)!.notionPrincipale).toBe(avant.notionPrincipale);
+    });
+
+    it('un jour sans séance prévue, le travail du jour compte pour la suite', () => {
+      const samedi = '2026-12-12';
+      const p = calculerPlan(entree(base, { aujourdhui: samedi, tentatives: [libre(`${principale}-qcm`, { jour: samedi })] }));
+      const nouvelles = Object.values(p.seances).filter((x) => x.jour > samedi && x.type === 'nouveaute').flatMap(notionsDuJour);
+      expect(nouvelles).not.toContain(principale);
+    });
+  });
 });
 
 describe('réorganisation', () => {
