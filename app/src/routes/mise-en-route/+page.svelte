@@ -1,104 +1,226 @@
-<!-- Mise en route (premier lancement) : concours, temps disponible, date de début. -->
+<!--
+  Mise en route (docs/03 § 3.0 ; maquette CheminConcours) : cinq écrans calmes, une question à la fois.
+  Ton concours · Tes jours · Tes pauses · Ton niveau · Ton chemin est prêt. Tout reste modifiable dans les réglages.
+-->
 <script lang="ts">
+  import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { app } from '$lib/etat/app.svelte';
-  import { formatJourMois } from '$lib/outils/dates';
+  import { calculerPlan, profilActif } from '$lib/moteur';
+  import { ajouterJours, formatJourMois, formatLong, jourSemaine } from '$lib/outils/dates';
   import type { JourSemaine, Reglages } from '$lib/types';
   import Bouton from '$lib/ui/Bouton.svelte';
+  import Icone from '$lib/ui/Icone.svelte';
+  import PointChemin from '$lib/ui/PointChemin.svelte';
+  import Frise from '$lib/ui/accueil/Frise.svelte';
+  import ApercuConcours from '$lib/ui/accueil/reglages/ApercuConcours.svelte';
+  import ChoixConcours from '$lib/ui/accueil/reglages/ChoixConcours.svelte';
+  import ChoixJours from '$lib/ui/accueil/reglages/ChoixJours.svelte';
+  import ChoixPauses from '$lib/ui/accueil/reglages/ChoixPauses.svelte';
+  import { libelleDuree } from '$lib/ui/accueil/reglages/textes';
 
-  const profils = [...app.base.profils.values()].sort((a, b) => b.voie.localeCompare(a.voie));
-  let concours = $state<Reglages['concours']>(app.reglages.concours);
-  let cafep = $state(app.reglages.cafep);
-  let jours = $state<JourSemaine[]>([...app.reglages.joursTravailles]);
-  let minutes = $state(app.reglages.minutesParJour);
-  const NOMS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-  const DUREES = [20, 30, 45, 60, 90, 120];
+  const ETAPES = ['Ton concours', 'Tes jours', 'Tes pauses', 'Ton niveau', 'Ton chemin est prêt'];
+  const profils = [...app.base.profils.values()];
+  const r = app.reglages;
 
-  function basculer(j: JourSemaine) {
-    jours = jours.includes(j) ? jours.filter((x) => x !== j) : [...jours, j].sort();
+  let etape = $state(0);
+  let concours = $state<Reglages['concours']>(r.concours);
+  let cafep = $state(r.cafep);
+  let jours = $state<JourSemaine[]>([...r.joursTravailles]);
+  let minutes = $state(r.minutesParJour);
+  let minutesWeekend = $state<number | null>(r.minutesWeekend);
+  let exclureFeries = $state(r.exclureFeries);
+  let datesBloquees = $state([...r.datesBloquees]);
+  let diagnostic = $state<Reglages['diagnostic']>(r.diagnostic === 'fait' ? 'fait' : 'ignore');
+
+  const lundiProchain = ajouterJours(app.aujourdhui, 7 - jourSemaine(app.aujourdhui));
+  let choixDebut = $state<'aujourdhui' | 'lundi' | 'autre'>(r.miseEnRouteTerminee && r.dateDebut !== app.aujourdhui ? 'autre' : 'aujourdhui');
+  let autreDebut = $state(r.miseEnRouteTerminee || r.dateDebut > app.aujourdhui ? r.dateDebut : lundiProchain);
+  /** Une préparation déjà commencée garde sa date de début, même passée. */
+  const debutMin = r.miseEnRouteTerminee && r.dateDebut < app.aujourdhui ? r.dateDebut : app.aujourdhui;
+  const dateDebut = $derived(choixDebut === 'aujourdhui' ? app.aujourdhui : choixDebut === 'lundi' ? lundiProchain : autreDebut || app.aujourdhui);
+
+  const brouillon = $derived<Reglages>({
+    ...app.reglages,
+    concours,
+    cafep,
+    joursTravailles: jours,
+    minutesParJour: minutes,
+    minutesWeekend,
+    exclureFeries,
+    datesBloquees,
+    dateDebut,
+    diagnostic
+  });
+  const profil = $derived(profilActif(app.base, brouillon));
+  const plan = $derived(etape === 4 ? calculerPlan({ ...app.entree, reglages: brouillon, tentatives: [], memoire: {}, erreurs: [] }) : null);
+  const nbSeances = $derived(plan ? Object.keys(plan.seances).length : 0);
+  /** La prochaine séance à faire (la première, sauf si la préparation a déjà commencé). */
+  const premiere = $derived(
+    plan
+      ? Object.values(plan.seances)
+          .filter((s) => s.jour >= app.aujourdhui)
+          .sort((a, b) => a.jour.localeCompare(b.jour))[0]
+      : undefined
+  );
+  const dejaCommence = $derived(dateDebut < app.aujourdhui);
+  const peutContinuer = $derived(etape !== 1 || jours.length > 0);
+
+  let titre = $state<HTMLElement>();
+  async function aller(i: number) {
+    etape = i;
+    await tick();
+    titre?.focus();
+    window.scrollTo({ top: 0 });
   }
 
-  async function valider() {
+  async function commencer() {
     await app.majReglages({
       concours,
       cafep,
       joursTravailles: jours,
       minutesParJour: minutes,
-      dateDebut: app.aujourdhui,
+      minutesWeekend,
+      exclureFeries,
+      datesBloquees,
+      dateDebut,
+      diagnostic,
       miseEnRouteTerminee: true
     });
     goto('/', { replaceState: true });
   }
+  const statutPoint = (i: number) => (i < etape ? 'faite' : i === etape ? 'aujourdhui' : 'a-venir') as 'faite' | 'aujourdhui' | 'a-venir';
 </script>
 
-<svelte:head><title>Bienvenue · Lemme</title></svelte:head>
+<svelte:head><title>{ETAPES[etape]} · Lemme</title></svelte:head>
 
-<main class="quadrille">
-  <div class="feuille">
+<div class="ecran">
+  <header class="haut">
     <p class="logo serif">Lemme<span>.</span></p>
-    <h1>On prépare ton chemin jusqu'au concours.</h1>
-    <p class="discret intro">Trois questions, et tu sauras chaque jour quoi travailler. Tout reste modifiable dans les réglages.</p>
+    <ol class="etapes" aria-label="Étapes de la mise en route">
+      {#each ETAPES as e, i (e)}
+        {#if i > 0}<li class="liaison" class:faite={i <= etape} aria-hidden="true"></li>{/if}
+        <li class="etape" class:courante={i === etape} class:passee={i < etape} aria-current={i === etape ? 'step' : undefined}>
+          {#if i === ETAPES.length - 1}
+            <span class="fanion" class:atteint={i === etape}><Icone nom="drapeau" taille={18} /></span>
+          {:else}
+            <PointChemin statut={statutPoint(i)} taille={i === etape ? 26 : i < etape ? 20 : 16} />
+          {/if}
+          {#if i < etape}
+            <button type="button" class="lien-etape" onclick={() => aller(i)}>{e}</button>
+          {:else}
+            <span>{e}</span>
+          {/if}
+        </li>
+      {/each}
+    </ol>
+  </header>
 
-    <fieldset>
-      <legend>Quel concours passes-tu ?</legend>
-      <div class="choix">
-        {#each profils as p (p.id)}
-          <label class:actif={concours === p.id}>
-            <input type="radio" name="concours" value={p.id} bind:group={concours} />
-            <strong>{p.nomCourt}</strong>
-            <span class="discret petit">{p.voie === 'bac5' ? 'Voie master' : 'Voie licence'} · écrits le {formatJourMois(p.dateEcrits)}</span>
-          </label>
-        {/each}
-        <label class:actif={concours === 'indecis'}>
-          <input type="radio" name="concours" value="indecis" bind:group={concours} />
-          <strong>Je n'ai pas encore décidé</strong>
-          <span class="discret petit">On commence par le socle commun.</span>
-        </label>
+  <main>
+    {#if etape === 0}
+      <div class="deux">
+        <section class="principal" aria-labelledby="titre-etape">
+          <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Quel concours prépares-tu&#8239;?</h1>
+          <ChoixConcours {profils} bind:concours bind:cafep />
+        </section>
+        <div class="cote"><ApercuConcours {concours} {profils} /></div>
       </div>
-      <label class="case"><input type="checkbox" bind:checked={cafep} /> Je passe le CAFEP (enseignement privé) : mêmes épreuves.</label>
-    </fieldset>
+    {:else if etape === 1}
+      <section class="principal etroit" aria-labelledby="titre-etape">
+        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Quand travailles-tu&#8239;?</h1>
+        <p class="intro">Choisis un rythme tenable. Les jours sans séance ne comptent jamais contre toi.</p>
+        <ChoixJours bind:jours bind:minutes bind:minutesWeekend />
+        <div class="bloc">
+          <p class="question" id="q-debut">À partir de quand&#8239;?</p>
+          <div class="pastilles" role="radiogroup" aria-labelledby="q-debut">
+            <label class:actif={choixDebut === 'aujourdhui'}><input type="radio" bind:group={choixDebut} value="aujourdhui" />Aujourd'hui</label>
+            <label class:actif={choixDebut === 'lundi'}><input type="radio" bind:group={choixDebut} value="lundi" />Lundi {formatJourMois(lundiProchain)}</label>
+            <label class:actif={choixDebut === 'autre'}><input type="radio" bind:group={choixDebut} value="autre" />Une autre date</label>
+            {#if choixDebut === 'autre'}
+              <input type="date" class="date" bind:value={autreDebut} min={debutMin} aria-label="Date de début" />
+            {/if}
+          </div>
+        </div>
+      </section>
+    {:else if etape === 2}
+      <section class="principal etroit" aria-labelledby="titre-etape">
+        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Tes pauses</h1>
+        <p class="intro">Les jours de pause sont prévus dès maintenant : le chemin se répartit autour, sans rien à rattraper.</p>
+        <ChoixPauses bind:exclureFeries bind:datesBloquees aujourdhui={app.aujourdhui} />
+      </section>
+    {:else if etape === 3}
+      <section class="principal etroit" aria-labelledby="titre-etape">
+        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Ton niveau</h1>
+        <p class="intro">
+          Un court diagnostic d'une dizaine de minutes permettra bientôt de placer les premières notions selon ce que tu sais déjà.
+          Il n'est pas encore prêt : pour l'instant, le chemin part du début, et les premières séances te remettront en jambes.
+        </p>
+        <div class="options">
+          <div class="option actif">
+            <span class="rond" aria-hidden="true"><span></span></span>
+            <span><strong>Commencer directement</strong><br /><span class="discret">Le chemin suit l'ordre des notions.</span></span>
+          </div>
+          <div class="option indisponible" aria-disabled="true">
+            <span class="rond" aria-hidden="true"><span></span></span>
+            <span><strong>Faire le diagnostic</strong><br /><span class="discret">Plus tard : il sera proposé dans les réglages quand il sera prêt.</span></span>
+          </div>
+        </div>
+      </section>
+    {:else}
+      <section class="principal" aria-labelledby="titre-etape">
+        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Ton chemin est prêt.</h1>
+        {#if plan && profil && plan.phases.length}
+          <p class="intro">
+            <strong>{nbSeances} séances</strong> jusqu'aux écrits du {formatJourMois(profil.dateEcrits)}, en {plan.etapes.length} étape{plan.etapes.length > 1 ? 's' : ''} puis
+            deux phases de reprise. Les deux derniers jours avant les écrits restent libres.
+          </p>
+          <Frise phases={plan.phases} debut={dateDebut} dateEcrits={profil.dateEcrits} aujourdhui={dejaCommence ? app.aujourdhui : dateDebut} jalons={plan.phases.slice(1).map((p) => p.debut)} />
+          <ol class="phases">
+            {#each plan.phases as p (p.id)}
+              {@const n = Object.keys(plan.seances).filter((j) => j >= p.debut && j <= p.fin).length}
+              <li><strong>{p.titre}</strong><span class="discret">du {formatJourMois(p.debut)} au {formatJourMois(p.fin)} · {n} séance{n > 1 ? 's' : ''}</span></li>
+            {/each}
+          </ol>
+          {#if premiere}
+            <div class="premiere">
+              <p class="surtitre">{dejaCommence ? 'Prochaine séance' : 'Première séance'} · {libelleDuree(premiere.minutes)}</p>
+              <p class="serif titre-seance">{premiere.titre}</p>
+              <p class="discret">{formatLong(premiere.jour)}</p>
+            </div>
+          {/if}
+        {:else}
+          <p class="intro">Avec ces réglages, aucune séance ne tient avant les écrits. Reviens à « Tes jours » pour ajouter du temps.</p>
+        {/if}
+      </section>
+    {/if}
 
-    <fieldset>
-      <legend>Quels jours travailles-tu ?</legend>
-      <div class="jours">
-        {#each NOMS as n, i (i)}
-          <button type="button" class:actif={jours.includes(i as JourSemaine)} aria-pressed={jours.includes(i as JourSemaine)} onclick={() => basculer(i as JourSemaine)}>{n}</button>
-        {/each}
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Combien de temps par séance ?</legend>
-      <div class="jours">
-        {#each DUREES as d (d)}
-          <button type="button" class:actif={minutes === d} aria-pressed={minutes === d} onclick={() => (minutes = d)}>{d < 60 ? `${d} min` : `${d / 60} h`}</button>
-        {/each}
-      </div>
-    </fieldset>
-
-    <div class="fin">
-      <Bouton onclick={valider} disabled={jours.length === 0}>Voir mon chemin</Bouton>
+    <div class="navigation">
+      {#if etape < ETAPES.length - 1}
+        <Bouton onclick={() => aller(etape + 1)} disabled={!peutContinuer}>Continuer</Bouton>
+      {:else}
+        <Bouton onclick={commencer} disabled={!plan || nbSeances === 0}>Commencer</Bouton>
+      {/if}
+      {#if etape > 0}<Bouton variante="lien" onclick={() => aller(etape - 1)}>Retour</Bouton>{/if}
+      <span class="discret petit">Modifiable à tout moment dans les réglages.</span>
     </div>
-  </div>
-</main>
+  </main>
+</div>
 
 <style>
-  main {
+  .ecran {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 48px 20px;
-  }
-  .feuille {
-    width: min(640px, 100%);
-    background: var(--carte);
-    border: 1px solid var(--ligne);
-    border-radius: var(--rayon);
-    padding: 36px 40px;
+    background: var(--papier);
+    padding: 40px clamp(20px, 5vw, 72px);
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    align-self: flex-start;
+    gap: 28px;
+  }
+  .haut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
   .logo {
     font-size: 26px;
@@ -107,79 +229,223 @@
   .logo span {
     color: var(--rouge);
   }
-  h1 {
-    font-size: 32px;
+  .etapes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 14px;
   }
-  .intro {
-    margin-top: -10px;
+  .etape {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gris);
   }
-  fieldset {
+  .etape.courante {
+    font-weight: 700;
+    color: var(--encre);
+  }
+  .etape.passee {
+    color: var(--encre);
+  }
+  .liaison {
+    width: 32px;
+    border-top: 2px dotted var(--crayon);
+  }
+  .liaison.faite {
+    border-top: 2px solid var(--encre);
+  }
+  .lien-etape {
+    background: none;
     border: 0;
     padding: 0;
-    margin: 0;
+    min-height: var(--cible-min);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--crayon);
+  }
+  .fanion {
+    color: var(--crayon);
+    display: inline-flex;
+  }
+  .fanion.atteint {
+    color: var(--rouge);
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .deux {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .principal {
+    flex: 3 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .principal.etroit {
+    max-width: 720px;
+    gap: 22px;
+  }
+  .cote {
+    flex: 2 1 340px;
+    min-width: 0;
+  }
+  h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  h1:focus {
+    outline: none;
+  }
+  .intro {
+    color: var(--encre-douce);
+    max-width: 62ch;
+    margin-top: -10px;
+  }
+  .intro strong {
+    color: var(--encre);
+  }
+  .bloc {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  legend {
+  .question {
     font-family: var(--police-titre);
     font-size: 20px;
-    margin-bottom: 10px;
   }
-  .choix {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .choix label {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 10px;
-    align-items: baseline;
-    padding: 12px 14px;
-    border: 1px solid var(--ligne);
-    border-radius: var(--rayon-petit);
-    cursor: pointer;
-  }
-  .choix label.actif {
-    border-color: var(--encre);
-    background: var(--papier);
-  }
-  .choix input {
-    grid-row: span 2;
-    accent-color: var(--encre);
-  }
-  .case {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font-size: 14px;
-    color: var(--encre-douce);
-  }
-  .case input {
-    accent-color: var(--encre);
-  }
-  .jours {
+  .pastilles {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    align-items: center;
   }
-  .jours button {
-    min-width: 64px;
+  .pastilles label {
     min-height: var(--cible-min);
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
     border: 1px solid var(--bordure-douce);
-    background: var(--carte);
     border-radius: 999px;
-    padding: 8px 14px;
+    background: var(--carte);
+    cursor: pointer;
   }
-  .jours button.actif {
+  .pastilles label.actif {
     background: var(--encre);
     border-color: var(--encre);
     color: var(--carte);
     font-weight: 600;
   }
-  .fin {
+  .pastilles label:has(input:focus-visible) {
+    outline: 2px solid var(--rouge);
+    outline-offset: 2px;
+  }
+  .pastilles input[type='radio'] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .date {
+    min-height: var(--cible-min);
+    padding: 8px 10px;
+    border: 1px solid var(--bordure-douce);
+    border-radius: var(--rayon-mini);
+    background: var(--carte);
+    font: inherit;
+    color: inherit;
+  }
+  .options {
     display: flex;
-    justify-content: flex-end;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: var(--carte);
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon);
+    padding: 18px 20px;
+  }
+  .option.actif {
+    border: 2px solid var(--encre);
+    padding: 17px 19px;
+  }
+  .option.indisponible {
+    background: transparent;
+    border-style: dashed;
+    color: var(--gris);
+  }
+  .rond {
+    flex: 0 0 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 50%;
+    border: 2px solid var(--encre);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .indisponible .rond {
+    border-color: var(--crayon);
+  }
+  .rond span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .actif .rond span {
+    background: var(--rouge);
+  }
+  .phases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--ligne-interne);
+    max-width: 720px;
+  }
+  .phases li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ligne-interne);
+  }
+  .phases strong {
+    min-width: 90px;
+  }
+  .premiere {
+    align-self: flex-start;
+    background: var(--carte);
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon);
+    padding: 18px 22px;
+    min-width: min(360px, 100%);
+  }
+  .titre-seance {
+    font-size: 24px;
+    margin: 4px 0 2px;
+  }
+  .navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
   }
 </style>
