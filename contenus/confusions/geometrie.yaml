@@ -132,3 +132,51 @@
   libelle: "Déduire un angle unique de la valeur de son sinus"
   notions: [relations-metriques-triangle]
   explication: "Deux angles supplémentaires ont le même sinus. Avec la loi des sinus, sin B = s donne B ou 180° - B ; il faut vérifier si les deux sont compatibles avec la somme des angles."
+- id: orthogonales-a-une-meme-droite-paralleles
+  libelle: "Croire que deux droites orthogonales à une même droite sont parallèles"
+  notions: [droites-plans-espace, produit-scalaire-espace]
+  explication: "C'est vrai dans le plan, faux dans l'espace : dans un cube ABCDEFGH, (AB) et (AD) sont toutes deux orthogonales à (AE) et sont sécantes."
+- id: plan-dirige-par-vecteurs-colineaires
+  libelle: "Décrire un plan avec deux vecteurs colinéaires"
+  notions: [droites-plans-espace, representations-parametriques-espace]
+  explication: "Un point et deux vecteurs ne définissent un plan que si les vecteurs sont non colinéaires ; sinon on n'obtient qu'une droite."
+- id: meme-parametre-pour-deux-droites
+  libelle: "Utiliser le même paramètre pour deux droites dont on cherche l'intersection"
+  notions: [representations-parametriques-espace]
+  explication: "Un point commun correspond à une valeur t sur la première droite et à une valeur s, a priori différente, sur la seconde. Imposer t = s peut faire croire à tort que les droites ne se coupent pas."
+- id: equation-plan-prise-pour-droite
+  libelle: "Prendre une équation cartésienne de l'espace pour celle d'une droite"
+  notions: [representations-parametriques-espace]
+  explication: "Dans l'espace, une seule équation ax + by + cz + d = 0 définit un plan : y = 2x + 1 est un plan parallèle à l'axe des cotes. Une droite se décrit par une représentation paramétrique ou par deux équations."
+- id: orthogonale-a-une-seule-droite-du-plan
+  libelle: "Déclarer une droite orthogonale à un plan d'après une seule droite du plan"
+  notions: [produit-scalaire-espace]
+  explication: "Il faut l'orthogonalité à deux droites sécantes du plan. L'orthogonalité à une droite, ou à deux droites parallèles, ne suffit pas."
+- id: orthogonales-et-perpendiculaires
+  libelle: "Confondre droites orthogonales et droites perpendiculaires dans l'espace"
+  notions: [produit-scalaire-espace]
+  explication: "Deux droites sont orthogonales si leurs vecteurs directeurs le sont ; elles sont perpendiculaires si de plus elles sont sécantes. Dans un cube, (AE) et (BC) sont orthogonales sans se couper."
+- id: mesures-sur-perspective
+  libelle: "Lire des longueurs ou des angles sur une perspective cavalière"
+  notions: [solides-espace]
+  explication: "La perspective cavalière conserve le parallélisme, l'alignement et les milieux, mais pas les longueurs ni les angles hors du plan frontal : un angle droit peut y apparaître aigu."
+- id: section-cube-toujours-rectangle
+  libelle: "Croire qu'une section plane de cube est toujours un rectangle"
+  notions: [solides-espace]
+  explication: "Une section de cube peut être un triangle, un quadrilatère (pas forcément un rectangle), un pentagone ou un hexagone."
+- id: sphere-et-boule
+  libelle: "Confondre sphère et boule"
+  notions: [solides-espace, perimetres-aires-volumes]
+  explication: "La sphère est la surface (aire 4πR²), la boule est le solide qu'elle limite (volume 4πR³/3)."
+- id: produit-vectoriel-commutatif
+  libelle: "Traiter le produit vectoriel comme commutatif ou associatif"
+  notions: [orientation-produit-vectoriel]
+  explication: "u ∧ v = -(v ∧ u), et (u ∧ v) ∧ w diffère en général de u ∧ (v ∧ w) : (e1 ∧ e1) ∧ e2 = 0 alors que e1 ∧ (e1 ∧ e2) = -e2."
+- id: produit-vectoriel-hors-base-orthonormee-directe
+  libelle: "Calculer un produit vectoriel en coordonnées dans une base quelconque"
+  notions: [orientation-produit-vectoriel]
+  explication: "La formule (x2y3 - x3y2, x3y1 - x1y3, x1y2 - x2y1) suppose une base orthonormée directe. Dans une base indirecte, elle donne l'opposé."
+- id: simplification-produit-vectoriel
+  libelle: "Simplifier par un vecteur dans une égalité de produits vectoriels"
+  notions: [orientation-produit-vectoriel]
+  explication: "u ∧ v = u ∧ w avec u non nul donne seulement u ∧ (v - w) = 0, donc v - w colinéaire à u, et non v = w."
