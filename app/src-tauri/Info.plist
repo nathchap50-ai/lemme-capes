@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Lemme utilise le micro seulement si tu choisis de t'enregistrer pendant un exposé d'oral, pour te réécouter. L'enregistrement reste sur ton ordinateur.</string>
+</dict>
+</plist>

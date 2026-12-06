@@ -18,6 +18,7 @@
   import { arreter, demarrer, ecoule, formatDuree, LIBELLES_BILAN, restant } from '../sujets/chrono';
   import { creerHorloge } from '../sujets/horloge.svelte';
   import Minuteur from '../sujets/Minuteur.svelte';
+  import Enregistreur from './Enregistreur.svelte';
   import EtapesPassage from './EtapesPassage.svelte';
   import GrilleAutoControle from './GrilleAutoControle.svelte';
   import {
@@ -201,6 +202,7 @@
             {#if passage.etape === 'preparation'}J'ai fini ma préparation{:else if passage.etape === 'developpement' || type !== 'lecon'}J'ai terminé{:else}Passer au développement{/if}
           </Bouton>
         </div>
+        {#if passage.etape !== 'preparation'}<Enregistreur />{/if}
       </Panneau>
       <Panneau class="sujet">
         <div class="ligne-haut">
