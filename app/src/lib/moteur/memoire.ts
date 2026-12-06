@@ -86,7 +86,8 @@ function hachage(s: string): number {
 export function tronquerEcheance(id: string, jour: Jour, echeance: Jour, options: OptionsRevision): Jour {
   const max = options.echeanceMax;
   if (!max || echeance <= max) return echeance;
-  if (max <= jour) return ajouterJours(jour, 1);
+  // Révision faite dans la marge : plus rien n'est planifié, l'échéance naturelle reste.
+  if (max <= jour) return echeance;
   let debut = options.debutSujets ?? ajouterJours(max, -4);
   debut = maxJour(debut, ajouterJours(jour, 1));
   if (debut > max) return max;
