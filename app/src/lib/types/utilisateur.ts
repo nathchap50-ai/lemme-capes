@@ -35,6 +35,8 @@ export interface ReglagesAssistant {
   /** Plafond quotidien de requêtes (garde-fou, voir docs/06 § 6.4). */
   plafondQuotidien: number;
   avertissementClaudeAccepte: boolean;
+  /** Message d'accueil « Tu utilises ton abonnement ChatGPT » déjà lu (affiché une seule fois). */
+  bienvenueChatgptVue?: boolean;
 }
 
 /** Degré d'autonomie lors d'une tentative. Une réussite aidée compte moins. */
@@ -112,6 +114,12 @@ export interface EnvoiAssistant {
   action: string;
   fournisseur: ReglagesAssistant['fournisseur'];
   elements: string[];
+  /** Issue de l'envoi : réponse reçue, ou échec (hors ligne, quota…). Absent = envoyé. */
+  statut?: 'repondu' | 'echec';
+  /** Activité concernée, s'il y en a une. */
+  activiteId?: string;
+  /** Motif d'un échec, en clair. */
+  detail?: string;
 }
 
 export interface DocumentUtilisateur {

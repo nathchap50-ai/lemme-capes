@@ -1,10 +1,11 @@
 <!--
   Réglages (docs/03 § 3.13) : concours, jours et durée, semaines allégées, pauses, affichage, mes données.
   Chaque changement est enregistré tout de suite ; le chemin se recalcule seul.
-  La section « Assistant » reste à construire (phase 2).
+  La section « Assistant » (connexions, garde-fous, journal) vit dans `lib/assistant/ConnexionsAssistant.svelte`.
 -->
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import ConnexionsAssistant from '$lib/assistant/ConnexionsAssistant.svelte';
   import { app } from '$lib/etat/app.svelte';
   import { formatJourMois } from '$lib/outils/dates';
   import type { JourSemaine, Reglages } from '$lib/types';
@@ -197,7 +198,7 @@
 
     <section id="assistant" aria-labelledby="t-assistant">
       <h2 id="t-assistant">Assistant</h2>
-      <p class="discret">La connexion à un assistant (ChatGPT, Claude, Gemini) arrive dans une prochaine version. Lemme fonctionne entièrement sans.</p>
+      <ConnexionsAssistant />
     </section>
 
     <section id="donnees" aria-labelledby="t-donnees">

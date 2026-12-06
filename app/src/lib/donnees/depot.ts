@@ -20,7 +20,9 @@ export type Collection =
   | 'seances-ajustees'
   | 'brouillons'
   /** Sujets officiels traités en conditions réelles (`SujetChrono`). */
-  | 'sujets';
+  | 'sujets'
+  /** Demandes à l'assistant mises en attente (hors ligne), et leurs réponses arrivées depuis. */
+  | 'assistant-attente';
 
 export interface Depot {
   lire<T>(collection: Collection, id: string): Promise<T | undefined>;

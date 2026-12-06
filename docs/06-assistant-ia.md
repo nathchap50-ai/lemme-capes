@@ -106,3 +106,67 @@ L'utilisateur du projet a choisi de reprendre le fonctionnement de ShortCrew pou
 ## 6.7 Indisponibilité
 
 Quand l'assistant ne répond pas (hors ligne, quota atteint, non connecté), l'interface l'indique sobrement et propose les alternatives sans IA : corrigé relu, rapport du jury, auto-évaluation avec grille. La demande peut être **mise en attente** et traitée au retour de la connexion.
+
+## 6.8 Ce qui est implémenté (6 décembre 2026)
+
+### Organisation du code
+
+| Couche | Fichiers | Rôle |
+|---|---|---|
+| Actions et requêtes | `app/src/lib/assistant/prompts.ts` | Catalogue des actions du § 6.5, choix des pièces envoyées par action, consignes de membre du jury, format JSON attendu |
+| Lecture des réponses | `app/src/lib/assistant/analyse.ts` | Extraction défensive du JSON, champs vérifiés et bornés ; un indice qui annonce le verdict, la ligne fautive ou le résultat attendu est écarté |
+| Garde-fous | `app/src/lib/assistant/garde-fous.ts` | Confirmation (premier envoi vers un fournisseur, chaque photo sauf réglage contraire), plafond quotidien, journal `envois`, file d'attente `assistant-attente` |
+| Service | `app/src/lib/assistant/service.svelte.ts`, `etat.svelte.ts` | Relie actions, garde-fous et fournisseur ; une demande à la fois ; relance de la file au retour du réseau |
+| Natif | `app/src-tauri/src/assistant/` (`chatgpt.rs`, `claude.rs`, `commun.rs`) | Connexions et acheminement ; aucun jeton ne remonte à l'interface |
+| Écrans | `ConnexionsAssistant.svelte` (Réglages), `ActionsAssistant.svelte`, `ConfirmationEnvoi.svelte`, `ReponseAssistant.svelte`, `VerificationLecture.svelte` | Voir docs/03 et la maquette `CheminSeance` |
+
+Rien n'est envoyé automatiquement : l'ancien appel de fin d'exercice (`corrigerCopie`) ne part plus vers un fournisseur ; c'est le candidat qui clique sur « Corrige ma copie ».
+
+### ChatGPT : écarts avec la première lecture (§ 6.3)
+
+La documentation officielle a été relue le 6 décembre 2026 (pages *Sign in*, *Models and inference*, *Token reference*, *Errors and recovery*, *Preview limitations*, *UI/UX guidelines*). L'implémentation la suit ; points nouveaux par rapport au § 6.3 :
+
+- **Paramètres d'autorisation** : en plus de `client_id=dynamic_agent_client`, la première connexion envoie `agent_name_hint=Lemme` et `ext_agent_host_id` (un `urn:uuid:` tiré une fois par installation, gardé dans le fichier de connexion), `resource=https://api.openai.com/v1`, `nonce`, `state`, PKCE S256. Scopes : `openid profile email offline_access resource.invoke chatgpt.tokens.use.direct`. Vérifié le 6 décembre : OpenAI accepte cette requête (redirection vers sa page de connexion), et refuse un identifiant client inconnu.
+- **Identifiant client délivré** : le retour fournit un `client_id` `oaiapp_…`, gardé avec le compte et réutilisé pour l'échange du code, le rafraîchissement, la révocation et les reconnexions (avec `id_token_hint` et `login_hint`, jamais après une déconnexion).
+- **Port** : `127.0.0.1:1455` ; s'il est pris (par Codex, par exemple), un port libre, ce que la documentation autorise (« seul le port peut changer »).
+- **Jeton d'identité** : `iss`, `aud`, `exp` et `nonce` sont vérifiés. La signature ne l'est pas : le jeton arrive directement de l'URL de jeton d'OpenAI sur une connexion TLS ouverte par Lemme, ce qu'autorise OpenID Connect Core § 3.1.3.7 (6). À revoir si l'on ajoute une bibliothèque JWT.
+- **Scope d'usage absent** : la connexion est gardée mais l'assistant reste inactif ; « Accorder l'autorisation » relance OAuth avec `prompt=consent` (et non `force_reconsent`, pas encore déployé).
+- **Appels** : `POST /v1/responses` avec `store: false` et `stream: true` (obligatoires), consignes dans `instructions`, aucun des champs refusés en préversion (`temperature`, `max_output_tokens`, `metadata`…). Seul `response.completed` vaut succès. Le format JSON est demandé dans les consignes et lu défensivement, sans `text.format` (non documenté pour ce programme).
+- **Modèles** : catalogue du compte (`GET /v1/models`, entrées `visibility: list`) ; le premier est pris par défaut, modifiable dans les réglages.
+- **Photos** : envoyées en `input_image` avec une URL `data:` (format standard de l'API Responses ; la documentation du programme dit seulement que les images sont acceptées si le modèle les lit). HEIC refusé avec un message clair.
+- **Erreurs** : `subscription_sharing_usage_limit_exceeded` → quota (lien « Gérer l'utilisation » vers https://chatgpt.com/settings/usage), `…_user_not_eligible` → abonnement non éligible, `…_unavailable` → indisponibilité passagère, refus de rafraîchissement (`invalid_grant`, `refresh_token_reused`…) → jetons effacés et reconnexion demandée.
+- **Déconnexion** : révocation du jeton de rafraîchissement (`/api/accounts/oauth/revoke`, trois essais) ; si elle n'est pas confirmée, l'interface le dit et renvoie aux réglages de ChatGPT.
+- **Présentation** : bouton « Continuer avec ChatGPT », message d'accueil affiché une fois (« Tu utilises ton abonnement ChatGPT »), lien « Gérer l'utilisation », d'après les consignes d'interface d'OpenAI (traduites).
+
+### Claude Code : invocation retenue
+
+`claude -p --output-format json --tools Read|"" --disallowedTools "mcp__*" --permission-mode dontAsk --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disable-slash-commands --no-session-persistence --system-prompt-file <consignes> --max-turns <n> --json-schema <schéma>`, le message sur l'entrée standard, dans un dossier temporaire qui ne contient que les photos (copiées) et les consignes, effacé ensuite. `ANTHROPIC_API_KEY` et `ANTHROPIC_AUTH_TOKEN` sont retirés de l'environnement pour que la demande passe par l'abonnement et non par une clé. `--bare` n'est **pas** utilisé : il ignore la connexion par abonnement. Délai : 3 minutes.
+
+- Détection : `~/.local/bin/claude` (installation native), PATH, `~/.claude/local/claude`, Homebrew, npm, puis le PATH du shell de connexion ; sous Windows `%USERPROFILE%\.local\bin\claude.exe`, npm, WinGet. Version par `claude --version`, état par `claude auth status` (seule la méthode de connexion est lue).
+- Connexion : « Ouvrir Claude Code pour me connecter » ouvre un terminal qui lance `claude` ; la connexion se fait dans Claude Code.
+- Si Claude Code est trop ancien pour ces options, l'interface demande `claude update`.
+
+### À vérifier avec un vrai compte
+
+Personne n'a encore terminé une connexion réelle : les tests couvrent tout jusqu'à l'ouverture du navigateur, et l'envoi avec des fournisseurs simulés. À la première connexion réelle, vérifier : le `client_id` rendu au retour, le scope accordé, le catalogue de modèles, la lecture d'une photo, et, pour Claude, la forme exacte de la sortie JSON de la version installée.
+
+## 6.9 Connecteur Lemme pour l'application Claude (MCP) : conception
+
+*Non implémenté. C'est la voie conforme si la connexion Claude Code doit être retirée (§ 6.4).*
+
+**Principe** : Lemme lance, à la demande, un petit serveur MCP local (transport stdio, exécutable `lemme-mcp` livré avec l'app). L'utilisateur l'ajoute une fois à l'application Claude de bureau (fichier d'extension `.mcpb` fourni par Lemme, ou réglage « Connecteurs »). C'est lui qui utilise Claude, dans l'app officielle, avec son abonnement : usage normal d'un connecteur.
+
+**Ressources et outils exposés** (lecture seule sauf le dernier) :
+
+| Nom | Type | Contenu |
+|---|---|---|
+| `lemme://question-en-cours` | ressource | Énoncé, type, notions, barème de l'activité ouverte dans Lemme |
+| `lemme://copie` | ressource | Réponse au clavier et transcription validée |
+| `lemme://photos/{n}` | ressource (image) | Photos de la copie en cours, sur confirmation dans Lemme |
+| `lemme://corrige` | ressource | Corrigé relu (seulement après « J'ai terminé » dans Lemme) |
+| `preparer_demande` | outil | Renvoie la requête complète d'une action du § 6.5 (mêmes constructeurs que `prompts.ts`) |
+| `enregistrer_retour` | outil | Enregistre la réponse de Claude dans Lemme (validée par `analyse.ts`), étiquetée `ia` |
+
+**Échange entre l'app et le serveur** : un fichier `assistant/mcp-session.json` (0600) écrit par Lemme quand l'utilisateur clique sur « Ouvrir dans Claude » (activité, éléments autorisés), lu par le serveur ; les retours sont déposés dans `assistant/mcp-retours/` et importés par Lemme, avec une entrée au journal `envois`. Le serveur n'a aucun accès réseau.
+
+**Parcours** : dans le panneau de correction, « Ouvrir dans Claude » écrit la session, copie dans le presse-papiers une phrase prête (« Utilise Lemme : donne-moi un indice sur la question en cours »), puis ouvre l'application Claude. La réponse arrive dans Lemme quand Claude appelle `enregistrer_retour`.
