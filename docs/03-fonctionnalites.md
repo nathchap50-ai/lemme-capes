@@ -66,6 +66,8 @@ Activités propres à chaque profil :
 
 Un filtre par domaine, notion, type d'activité et durée, plus trois raccourcis permanents : **Cartes à revoir**, **QCM rapide (10 min)** et **Reprendre une question en suspens**. Tout ce qui est fait ici alimente la progression et peut décaler le planning, par exemple en avançant une révision déjà faite.
 
+Une série de plusieurs activités est enregistrée à chaque pas (collection `series`) : « Reprendre plus tard » la range dans **Séries en cours**, d'où on la reprend à l'activité laissée, avec la réponse commencée. Les séries terminées forment l'**historique** (résultat de chaque activité) ; « Refaire celles qui ont résisté » relance une série avec les activités réussies avec aide ou pas encore. Les séries « question par question » d'un sujet officiel y figurent aussi.
+
 ## 3.6 Sujets du CAPES
 
 - Une liste par session et par épreuve, avec la source affichée (sujet officiel, sujet zéro).
@@ -76,7 +78,7 @@ Un filtre par domaine, notion, type d'activité et durée, plus trois raccourcis
 
 - **Tirage** : deux sujets proposés, un à choisir, comme le jour J.
 - **Préparation** : minuteur (2 h 30 ou version courte), brouillon papier ou clavier.
-- **Exposé** : enregistrement audio local facultatif, minuteur de 20 min, plan visible.
+- **Exposé** : enregistrement audio local facultatif, minuteur de 20 min, plan visible. L'enregistrement s'efface en quittant l'écran, sauf si l'on clique sur « Garder l'enregistrement » : il est alors écrit dans `oral/` et listé dans **Mes enregistrements** (bas de la page Oral), avec une mesure faite sur l'ordinateur, sans IA : durée, temps de parole, blancs de plus de 4 s.
 - **Relances** : l'assistant joue le jury et pose 3 à 5 questions à partir du plan et du sujet (« Pose-moi une question de jury »).
 - **Entretien sur le métier** : banque de questions (valeurs de la République, laïcité, situations de classe, motivation), réponse orale ou écrite, puis retour.
 - Sans assistant : questions de la banque et grille d'auto-évaluation.
@@ -131,4 +133,12 @@ Quand une confusion revient, l'app affiche les tentatives liées. Une confusion 
 
 ## 3.13 Réglages
 
-Concours et profil, jours et durée, pauses, assistant (connexion, état, données transmises), export et sauvegarde des données, taille du texte, thème clair ou sombre.
+Concours et profil, jours et durée, pauses, assistant (connexion, état, données transmises), taille du texte, thème clair ou sombre.
+
+**Mes données** :
+- Tout est écrit au fur et à mesure dans la base locale.
+- **Copies automatiques** : l'export JSON des données est écrit au lancement, toutes les 20 minutes et quand la fenêtre passe en arrière-plan, dans `sauvegardes/lemme-AAAA-MM-JJ.json` ; on garde les 7 derniers jours puis une copie par semaine sur 4 semaines. « Revenir à une copie… » les liste et les restaure.
+- **Dossier hors de l'ordinateur** (iCloud Drive, OneDrive, Google Drive…) choisi par le candidat : mêmes copies dans `<dossier>/Lemme/`, plus les photos, documents et enregistrements (chaque fichier copié une fois).
+- **Fichier de sauvegarde** `.lemme` (archive zip : `donnees.json`, `photos/`, `documents/`, `oral/`) ; la restauration accepte aussi les anciens `.json`.
+- Sans dossier externe, un rappel discret (barre latérale) apparaît si aucune sauvegarde n'a été mise à l'abri depuis 14 jours.
+- Les photos importées sont réduites à 2000 px de côté (JPEG) si elles sont plus grandes ; un format illisible par le moteur web (HEIC sous Windows) est copié tel quel.
