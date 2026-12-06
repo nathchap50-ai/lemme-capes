@@ -78,3 +78,15 @@
   libelle: « On détermine les constantes sur la solution homogène, puis on ajoute la solution particulière »
   notions: [edo-ordre-2-coefficients-constants, edo-lineaire-ordre-1]
   explication: Les conditions initiales portent sur la solution complète y_p + y_H. Ajouter y_p après coup modifie y(x0) (et y'(x0)).
+- id: changement-inconnue-sens-p
+  libelle: « Si A = P D P⁻¹, on pose Y = P X »
+  notions: [systemes-differentiels-lineaires]
+  explication: Le bon changement est Y = P⁻¹ X (soit X = P Y) ; alors Y' = P⁻¹ A P Y = D Y. Avec Y = P X, on obtient Y' = P A P⁻¹ Y, qui n'est pas diagonal en général.
+- id: systeme-sans-vecteurs-propres
+  libelle: « Valeurs propres λ₁ et λ₂, donc x = c₁ e^{λ₁ t} et y = c₂ e^{λ₂ t} »
+  notions: [systemes-differentiels-lineaires]
+  explication: Cela n'est vrai que si A est diagonale. En général, X(t) = c₁ e^{λ₁ t} V₁ + c₂ e^{λ₂ t} V₂, où V₁ et V₂ sont des vecteurs propres ; chaque composante mélange les deux exponentielles.
+- id: systeme-toujours-diagonalisable
+  libelle: « Toute matrice 2 × 2 se diagonalise, on applique la méthode »
+  notions: [systemes-differentiels-lineaires]
+  explication: La matrice de lignes (1, 1) et (0, 1) n'est pas diagonalisable. Pour x' = x + y, y' = y, les solutions font apparaître t e^t, que la méthode par diagonalisation ne peut pas produire.

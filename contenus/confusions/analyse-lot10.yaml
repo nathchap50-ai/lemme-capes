@@ -23,3 +23,8 @@
   libelle: « f_n → f uniformément, donc f est dérivable et f' = lim f_n' »
   notions: [derivation-suites-fonctions, series-de-fonctions]
   explication: √(x² + 1/n²) tend uniformément vers |x|, non dérivable en 0 ; sin(nx)/n tend uniformément vers 0 alors que cos(nπ) = (-1)^n diverge. Le théorème de dérivation demande la convergence uniforme des dérivées sur tout segment, plus la convergence de (f_n) en un point.
+
+- id: convergence-uniforme-donc-normale
+  libelle: « La série converge uniformément, donc normalement » (ou « pas normalement, donc pas uniformément »)
+  notions: [series-de-fonctions]
+  explication: La convergence normale est suffisante, pas nécessaire. La série des (-1)^n/(n + x), n ≥ 1, converge uniformément sur [0, +∞[ (reste majoré par 1/(n+1) par le critère des séries alternées), alors que la norme infinie de son terme vaut 1/n et que la série harmonique diverge.
