@@ -48,3 +48,13 @@
   libelle: "« arcsin(sin x) = x pour tout x »"
   notions: [fonctions-trigonometriques-reciproques]
   explication: "arcsin renvoie l'unique antécédent dans [−π/2, π/2] : arcsin(sin(3π/4)) = π/4. De même arccos(cos x) = x seulement sur [0, π], et deux réels de même tangente ne sont pas forcément égaux (formule d'addition de arctan fausse si ab > 1)."
+
+- id: affine-donc-proportionnel
+  libelle: "« Fonction affine, donc situation de proportionnalité »"
+  notions: [fonctions-affines-lineaires, proportionnalite]
+  explication: "Seules les fonctions linéaires x ↦ ax traduisent une proportionnalité. Pour p(d) = 1,5d + 2 (taxi avec prise en charge), p(20) = 32 ≠ 2 × p(10) = 34. Ce sont les accroissements d'une fonction affine qui sont proportionnels."
+
+- id: quelques-valeurs-donc-affine
+  libelle: "« Quelques valeurs alignées, donc la fonction est affine »"
+  notions: [fonctions-affines-lineaires]
+  explication: "Des valeurs en un nombre fini de points ne déterminent pas une fonction. f(x) = 3x + (x − 2)(x − 4)(x − 6) vaut 6, 12, 18 en 2, 4, 6, mais f(0) = −48. Deux valeurs suffisent seulement si l'on sait déjà que f est affine."
