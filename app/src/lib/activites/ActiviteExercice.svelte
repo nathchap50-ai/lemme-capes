@@ -11,10 +11,10 @@
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
   import { LIBELLES_ACTIVITES, type BrouillonReponse, type ErreurCarnet, type Exercice, type Resultat, type Tentative } from '$lib/types';
-  import ChampMath from './ChampMath.svelte';
+  import ClavierMath from '$lib/clavier/ClavierMath.svelte';
   import Conclusion from './Conclusion.svelte';
   import type { IssueActivite } from './enregistrer';
-  import { comparerExpressions, type Verdict } from './expression';
+  import { comparerSaisie, type Verdict } from './expression';
   import { autonomieDepuisAide, LIBELLES_AIDES, type NiveauAide } from './logique';
   import ZoneCopie from './ZoneCopie.svelte';
 
@@ -64,7 +64,7 @@
       return (choix[0] === 1) === activite.reponseVraiFaux ? 'juste' : 'faux';
     }
     if (type === 'critique' && activite.ligneFautive && choix.length) return choix[0] + 1 === activite.ligneFautive ? 'juste' : 'faux';
-    if (type === 'calcul' && activite.reponseAttendue && saisie.trim()) return comparerExpressions(saisie, activite.reponseAttendue);
+    if (type === 'calcul' && activite.reponseAttendue && saisie.trim()) return comparerSaisie(saisie, activite.reponseAttendue);
     return 'indetermine';
   });
 
@@ -190,7 +190,7 @@
     {/if}
 
     {#if avecExpression}
-      <ChampMath
+      <ClavierMath
         id="saisie-{activite.id}"
         etiquette={type === 'calcul' ? 'Ton résultat' : 'Ton contre-exemple'}
         bind:valeur={saisie}

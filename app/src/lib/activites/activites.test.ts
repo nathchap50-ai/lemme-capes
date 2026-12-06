@@ -11,6 +11,7 @@ import ActiviteQcm from './ActiviteQcm.svelte';
 import CarteRevision from './CarteRevision.svelte';
 import { FICHIERS, tentative } from './fixtures';
 import LecteurSeance from './LecteurSeance.svelte';
+import ZoneCopie from './ZoneCopie.svelte';
 
 const base = construireBase(FICHIERS);
 
@@ -176,5 +177,22 @@ describe('séance', () => {
     expect(app.avancements[avecExercice.id].brouillons?.['0:0']).toMatchObject({ choix: [0] });
     expect(erreurs).not.toHaveBeenCalled();
     erreurs.mockRestore();
+  });
+});
+
+describe('rédaction au clavier', () => {
+  it('insère une formule du clavier mathématique au curseur, entre $', async () => {
+    render(ZoneCopie, { id: 'c', texte: '' });
+    await fireEvent.click(screen.getByRole('button', { name: /Rédiger au clavier/ }));
+    const zone = screen.getByLabelText('Ta rédaction') as HTMLTextAreaElement;
+    await fireEvent.input(zone, { target: { value: 'Donc pour tout x,' } });
+    await fireEvent.click(screen.getByRole('button', { name: 'Insérer une formule' }));
+    expect(screen.getByRole('region', { name: 'Clavier mathématique' })).toBeInTheDocument();
+    await fireEvent.input(screen.getByLabelText('Ta formule'), { target: { value: 'x^2 <= 1' } });
+    await fireEvent.click(screen.getByRole('button', { name: 'Insérer dans ma rédaction' }));
+    expect(zone.value).toBe('Donc pour tout x, $x^2 \\leq 1$');
+    expect(screen.queryByLabelText('Ta formule')).toBeNull();
+    await attendre();
+    expect(zone).toHaveFocus();
   });
 });

@@ -1,8 +1,12 @@
 <!--
   La copie du candidat : photos de son travail sur papier (miniatures, ajout, retrait)
   ou rédaction au clavier sur une feuille lignée, avec aperçu des formules écrites entre $…$.
+  « Insérer une formule » ouvre le clavier mathématique et place la formule ($…$) au curseur.
 -->
 <script lang="ts">
+  import { tick } from 'svelte';
+  import ClavierMath from '$lib/clavier/ClavierMath.svelte';
+  import { versLatex } from '$lib/clavier/naturel';
   import { app } from '$lib/etat/app.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import Icone from '$lib/ui/Icone.svelte';
@@ -34,6 +38,42 @@
   let zoneTexte = $state<HTMLTextAreaElement>();
   let erreur = $state<string | null>(null);
   let agrandie = $state<PhotoCopie | null>(null);
+  let formuleOuverte = $state(false);
+  let formule = $state('');
+  /** Curseur de la rédaction, gardé pendant qu'on compose la formule. */
+  let curseur = { debut: 0, fin: 0 };
+
+  function retenirCurseur() {
+    if (zoneTexte) curseur = { debut: zoneTexte.selectionStart, fin: zoneTexte.selectionEnd };
+  }
+
+  function ouvrirFormule() {
+    retenirCurseur();
+    formule = '';
+    formuleOuverte = true;
+    tick().then(() => document.getElementById(`formule-${id}`)?.focus());
+  }
+
+  function fermerFormule() {
+    formuleOuverte = false;
+    queueMicrotask(() => {
+      zoneTexte?.focus();
+      zoneTexte?.setSelectionRange(curseur.debut, curseur.fin);
+    });
+  }
+
+  function insererFormule() {
+    const latex = versLatex(formule);
+    if (!latex) return fermerFormule();
+    const avant = texte.slice(0, curseur.debut);
+    const apres = texte.slice(curseur.fin);
+    const morceau = `${avant && !/\s$/.test(avant) ? ' ' : ''}$${latex}$${apres && !/^\s/.test(apres) ? ' ' : ''}`;
+    texte = avant + morceau + apres;
+    const pos = avant.length + morceau.length;
+    curseur = { debut: pos, fin: pos };
+    onchange?.();
+    fermerFormule();
+  }
 
   // Charge les photos déjà associées (reprise d'une séance).
   $effect(() => {
@@ -97,9 +137,26 @@
         bind:value={texte}
         readonly={verrouille}
         oninput={() => onchange?.()}
+        onblur={retenirCurseur}
         placeholder="Rédige ici. Les formules s'écrivent entre $ : $f'(x) = 3x^2$."
         rows="6"
       ></textarea>
+      {#if formuleOuverte && !verrouille}
+        <div class="formule" role="group" aria-label="Insérer une formule">
+          <ClavierMath
+            id="formule-{id}"
+            etiquette="Ta formule"
+            bind:valeur={formule}
+            clavierOuvert
+            placeholder="Par exemple : f'(x) = 3x^2, u_n <= 1"
+            onvalider={insererFormule}
+          />
+          <div class="actions-formule">
+            <button type="button" class="outil principal" onclick={insererFormule} disabled={!formule.trim()}>Insérer dans ma rédaction</button>
+            <button type="button" class="outil" onclick={fermerFormule}>Annuler</button>
+          </div>
+        </div>
+      {/if}
       {#if texte.includes('$')}
         <div class="apercu">
           <span class="surtitre">Aperçu</span>
@@ -146,6 +203,7 @@
         {#if mode === 'papier'}
           <button type="button" class="outil" onclick={clavier}><Icone nom="clavier" taille={16} />Rédiger au clavier</button>
         {:else}
+          <button type="button" class="outil" onclick={ouvrirFormule} aria-expanded={formuleOuverte}>Insérer une formule</button>
           <button type="button" class="outil" onclick={() => (mode = 'papier')}>Voir les photos</button>
         {/if}
       </span>
@@ -223,6 +281,31 @@
     border: 1px solid var(--ligne-interne);
     border-radius: var(--rayon-mini);
     line-height: 1.5;
+  }
+  .formule {
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--papier-clair);
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-mini);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .actions-formule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .outil.principal {
+    background: var(--encre);
+    border-color: var(--encre);
+    color: var(--carte);
+    font-weight: 600;
+  }
+  .outil:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
   .miniatures {
     list-style: none;
