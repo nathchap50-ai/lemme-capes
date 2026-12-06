@@ -139,3 +139,68 @@
   libelle: "Oublier le facteur 2i dans la formule d'Euler du sinus"
   notions: [exponentielle-complexe, trigonometrie-par-les-complexes]
   explication: "sin θ = (e^{iθ} − e^{−iθ})/(2i). Avec 2 au dénominateur, on obtient i sin θ, ce qui fausse les signes dans les linéarisations."
+
+- id: somme-fractions-terme-a-terme
+  libelle: "« a/b + c/d = (a + c)/(b + d) »"
+  notions: [fractions-et-rationnels]
+  explication: "On réduit au même dénominateur : a/b + c/d = (ad + bc)/(bd). Contrôle : 1/2 + 1/2 vaut 1, pas 2/4."
+
+- id: simplifier-une-somme
+  libelle: "Simplifier un terme d'une somme dans une fraction"
+  notions: [fractions-et-rationnels, calcul-litteral]
+  explication: "On ne simplifie que par un facteur commun : (2 + x)/2 = 1 + x/2, et non 1 + x. Factoriser d'abord le numérateur et le dénominateur."
+
+- id: image-par-les-bornes
+  libelle: "Calculer f([a, b]) avec les seules images des bornes"
+  notions: [image-directe-reciproque]
+  explication: "C'est faux si f n'est pas monotone : pour f(x) = x², f([−1, 2]) = [0, 4] et non [1, 4]. On découpe l'intervalle selon les variations."
+
+- id: image-reciproque-suppose-bijection
+  libelle: "« f⁻¹(B) n'a de sens que si f est bijective »"
+  notions: [image-directe-reciproque, applications-injections-surjections]
+  explication: "L'image réciproque f⁻¹(B) = {x | f(x) ∈ B} existe pour toute application. La réciproque f⁻¹, elle, n'existe que pour une bijection."
+
+- id: implication-comme-donc
+  libelle: "Employer « ⇒ » comme abréviation de « donc »"
+  notions: [logique-connecteurs]
+  explication: "P ⇒ Q est une assertion qui n'affirme ni P ni Q ; « donc » affirme une conclusion. Le rapport du jury 2026 (bac+5) sanctionne cet usage."
+
+- id: equivalence-non-justifiee
+  libelle: "Écrire une chaîne d'équivalences alors qu'une étape n'est qu'une implication"
+  notions: [logique-connecteurs, calcul-litteral]
+  explication: "Élever au carré ou diviser par une quantité qui peut s'annuler ne donne qu'une implication : √(x + 2) = x ⇒ x + 2 = x², mais −1 vérifie la seconde et pas la première."
+
+- id: cn-cs-inversees
+  libelle: "Confondre condition nécessaire et condition suffisante"
+  notions: [logique-connecteurs, negation-contraposee]
+  explication: "Dans P ⇒ Q, P est suffisante pour Q et Q est nécessaire pour P. « x = 2 » suffit pour « x² = 4 », mais n'est pas nécessaire."
+
+- id: negation-implication-en-implication
+  libelle: "Écrire la négation d'une implication sous forme d'implication"
+  notions: [logique-connecteurs, negation-contraposee]
+  explication: "La négation de P ⇒ Q est « P et non Q ». « P ⇒ non Q » peut être vraie en même temps que P ⇒ Q (quand P est fausse)."
+
+- id: contraposee-reciproque
+  libelle: "Confondre contraposée et réciproque"
+  notions: [negation-contraposee, types-de-raisonnement]
+  explication: "La contraposée de P ⇒ Q est non Q ⇒ non P, équivalente à P ⇒ Q. La réciproque Q ⇒ P n'a aucun lien logique avec elle. Le jury 2026 relève souvent cette confusion."
+
+- id: critere-decimal-non-irreductible
+  libelle: "Appliquer le critère « dénominateur en 2 et 5 » à une fraction non irréductible"
+  notions: [nombres-decimaux-approximations]
+  explication: "3/6 a un dénominateur divisible par 3 et vaut pourtant 0,5. Le critère porte sur la forme irréductible."
+
+- id: troncature-et-defaut-negatif
+  libelle: "Confondre troncature et valeur approchée par défaut pour un négatif"
+  notions: [nombres-decimaux-approximations, propriete-archimede-partie-entiere]
+  explication: "Pour x = −2,37, la troncature au dixième est −2,3, valeur par excès ; la valeur par défaut est −2,4 = ⌊−23,7⌋/10."
+
+- id: irrationnel-car-decimales-infinies
+  libelle: "« Irrationnel, car son écriture décimale est infinie »"
+  notions: [nombres-irrationnels, nombres-decimaux-approximations]
+  explication: "1/3 = 0,333… a une écriture illimitée et il est rationnel. Ce qui caractérise un irrationnel, c'est un développement décimal non périodique."
+
+- id: somme-irrationnels-irrationnelle
+  libelle: "« La somme (ou le produit) de deux irrationnels est irrationnelle »"
+  notions: [nombres-irrationnels]
+  explication: "√2 + (1 − √2) = 1 et √2 × √2 = 2. Seuls les cas « rationnel + irrationnel » et « rationnel non nul × irrationnel » donnent à coup sûr un irrationnel."
