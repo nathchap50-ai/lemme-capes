@@ -202,7 +202,7 @@
             {#if passage.etape === 'preparation'}J'ai fini ma préparation{:else if passage.etape === 'developpement' || type !== 'lecon'}J'ai terminé{:else}Passer au développement{/if}
           </Bouton>
         </div>
-        {#if passage.etape !== 'preparation'}<Enregistreur />{/if}
+        {#if passage.etape !== 'preparation'}<Enregistreur titre={sujet.titre} sujetId={sujet.id} />{/if}
       </Panneau>
       <Panneau class="sujet">
         <div class="ligne-haut">

@@ -9,6 +9,7 @@
   import EnTetePage from '$lib/ui/EnTetePage.svelte';
   import EpreuveEntretien from '$lib/ui/oral/EpreuveEntretien.svelte';
   import EpreuveSujets from '$lib/ui/oral/EpreuveSujets.svelte';
+  import MesEnregistrements from '$lib/ui/oral/MesEnregistrements.svelte';
   import { memoireOral } from '$lib/ui/oral/etat.svelte';
   import { epreuvesOrales } from '$lib/ui/oral/logique';
 
@@ -70,6 +71,8 @@
     {/if}
   {/key}
 </div>
+
+<MesEnregistrements />
 
 <style>
   .onglets {

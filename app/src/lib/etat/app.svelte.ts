@@ -19,7 +19,7 @@ import {
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { AjustementsSeance, AvancementSeance, BaseContenus, DocumentPerso, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
+import type { AjustementsSeance, AvancementSeance, BaseContenus, DocumentPerso, EnregistrementOral, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
 import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
 import { ecrireCopieDuJour, INTERVALLE_COPIE_MS, rappelSauvegarde, restaurerFichiers, type SauvegardeChoisie } from '$lib/donnees/copies';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
@@ -51,6 +51,8 @@ export class EtatApp {
   sujets = $state.raw<Record<string, SujetChrono>>({});
   /** Séries d'entraînement libre, en cours ou terminées (collection `series`), par id. */
   series = $state.raw<Record<string, SerieLibre>>({});
+  /** Enregistrements de l'oral gardés à la demande, du plus récent au plus ancien. */
+  enregistrements = $state.raw<EnregistrementOral[]>([]);
   /** Documents personnels (« Mes documents »), du plus récent au plus ancien. */
   documents = $state.raw<DocumentPerso[]>([]);
   /** Dernière copie automatique (ISO) et état du dossier externe, pour Réglages › Mes données. */
@@ -122,6 +124,7 @@ export class EtatApp {
     this.avancements = Object.fromEntries((await this.depot.tous<AvancementSeance>('seances')).map((a) => [a.id, a]));
     this.sujets = Object.fromEntries((await this.depot.tous<SujetChrono>('sujets')).map((s) => [s.id, s]));
     this.series = Object.fromEntries((await this.depot.tous<SerieLibre>('series')).map((x) => [x.id, x]));
+    this.enregistrements = (await this.depot.tous<EnregistrementOral>('enregistrements')).sort((a, b) => b.creeLe.localeCompare(a.creeLe));
     this.documents = (await this.depot.tous<DocumentPerso>('documents')).sort((a, b) => b.ajouteLe.localeCompare(a.ajouteLe));
   }
 
@@ -311,6 +314,17 @@ export class EtatApp {
     delete suite[id];
     this.series = suite;
     await this.depot?.supprimer('series', id);
+  }
+
+  /** Garde un enregistrement de l'oral (le fichier est déjà écrit dans `oral/`). */
+  async ajouterEnregistrement(e: EnregistrementOral) {
+    this.enregistrements = [e, ...this.enregistrements.filter((x) => x.id !== e.id)];
+    await this.depot?.ecrire('enregistrements', e.id, e);
+  }
+
+  async supprimerEnregistrement(id: string) {
+    this.enregistrements = this.enregistrements.filter((x) => x.id !== id);
+    await this.depot?.supprimer('enregistrements', id);
   }
 
   /** Applique à une séance prévue les ajustements enregistrés pour elle (thème, puis durée). */

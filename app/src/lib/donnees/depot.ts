@@ -23,6 +23,8 @@ export type Collection =
   | 'sujets'
   /** Séries d'entraînement libre, en cours ou terminées (`SerieLibre`). */
   | 'series'
+  /** Enregistrements audio de l'oral gardés à la demande (`EnregistrementOral`). */
+  | 'enregistrements'
   /** Demandes à l'assistant mises en attente (hors ligne), et leurs réponses arrivées depuis. */
   | 'assistant-attente';
 

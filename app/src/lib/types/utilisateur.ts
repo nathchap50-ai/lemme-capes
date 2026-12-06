@@ -215,6 +215,29 @@ export interface SerieLibre {
   brouillons?: Record<string, BrouillonReponse>;
 }
 
+/** Enregistrement audio d'un passage d'oral, gardé à la demande (collection `enregistrements`, fichier dans `oral/`). */
+export interface EnregistrementOral {
+  id: string;
+  /** Fichier dans le dossier de données de l'app (`oral/<id>.<ext>`). */
+  chemin: string;
+  /** Type du fichier (`audio/webm`, `audio/mp4`…). */
+  type: string;
+  /** Sujet travaillé (titre lisible) et son id d'activité, s'il est connu. */
+  titre: string;
+  sujetId?: string;
+  secondes: number;
+  creeLe: string;
+  /** Mesures faites sur l'ordinateur à l'enregistrement (aucune IA) ; absentes si le son n'a pas pu être lu. */
+  analyse?: AnalyseParole;
+}
+
+export interface AnalyseParole {
+  /** Temps où l'on entend la voix, en secondes. */
+  parole: number;
+  /** Blancs de plus de quelques secondes au milieu de l'exposé : début et durée, en secondes. */
+  blancs: { debut: number; duree: number }[];
+}
+
 /** Auto-évaluation d'un exercice après un sujet en conditions réelles. */
 export type BilanExercice = Resultat | 'non-aborde';
 
