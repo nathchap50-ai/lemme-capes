@@ -42,7 +42,7 @@ export class EtatApp {
   tentatives = $state.raw<Tentative[]>([]);
   memoire = $state.raw<Record<string, EtatMemoire>>({});
   erreurs = $state.raw<ErreurCarnet[]>([]);
-  /** Ajustements de séance choisis sur l'accueil, par id de séance (collection `seances`). */
+  /** Ajustements de séance choisis sur l'accueil, par id de séance (collection `seances-ajustees`). */
   ajustements = $state.raw<Record<string, AjustementsSeance>>({});
   /** Dernière ouverture avant celle-ci : sert aux animations « une fois par jour » et au retour d'absence. */
   ouverturePrecedente = $state<Jour | undefined>(undefined);
@@ -96,7 +96,7 @@ export class EtatApp {
     this.tentatives = (await this.depot.tous<Tentative>('tentatives')).sort((a, b) => a.instant.localeCompare(b.instant));
     this.memoire = Object.fromEntries((await this.depot.tous<EtatMemoire>('memoire')).map((m) => [m.id, m]));
     this.erreurs = await this.depot.tous<ErreurCarnet>('erreurs');
-    this.ajustements = Object.fromEntries((await this.depot.tous<AjustementsSeance>('seances')).map((a) => [a.seanceId, a]));
+    this.ajustements = Object.fromEntries((await this.depot.tous<AjustementsSeance>('seances-ajustees')).map((a) => [a.seanceId, a]));
   }
 
   /** Passe au jour suivant si l'app reste ouverte après minuit. */
@@ -203,8 +203,8 @@ export class EtatApp {
     if (vide) delete suite[s.id];
     else suite[s.id] = maj;
     this.ajustements = suite;
-    if (vide) await this.depot?.supprimer('seances', s.id);
-    else await this.depot?.ecrire('seances', s.id, maj);
+    if (vide) await this.depot?.supprimer('seances-ajustees', s.id);
+    else await this.depot?.ecrire('seances-ajustees', s.id, maj);
   }
 
   /** Toutes les données du candidat, en texte JSON, pour une sauvegarde dans un fichier. */

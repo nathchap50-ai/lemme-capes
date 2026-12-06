@@ -36,7 +36,7 @@ describe('ajustements de la séance du jour', () => {
     expect(app.seance!.notionPrincipale).toBe(alt.notion);
     await app.ajusterSeanceDuJour({ theme: null });
     expect(app.seance!.notionPrincipale).toBe(prevue.notionPrincipale);
-    expect(await depot.tous('seances')).toEqual([]);
+    expect(await depot.tous('seances-ajustees')).toEqual([]);
   });
 
   it('ignore une durée qui ne raccourcit pas', async () => {
