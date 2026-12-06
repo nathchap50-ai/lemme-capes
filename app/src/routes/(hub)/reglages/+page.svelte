@@ -14,7 +14,18 @@
   import ChoixConcours from '$lib/ui/accueil/reglages/ChoixConcours.svelte';
   import ChoixJours from '$lib/ui/accueil/reglages/ChoixJours.svelte';
   import ChoixPauses from '$lib/ui/accueil/reglages/ChoixPauses.svelte';
-  import { enregistrerFichier, ouvrirFichier } from '$lib/ui/accueil/reglages/fichiers';
+  import { enregistrerFichier } from '$lib/ui/accueil/reglages/fichiers';
+  import {
+    choisirDossierExterne,
+    enregistrerSauvegardeComplete,
+    lireCopie,
+    listerCopies,
+    nomDossier,
+    ouvrirSauvegarde,
+    type CopieDisponible,
+    type SauvegardeChoisie
+  } from '$lib/donnees/copies';
+  import { dansTauri } from '$lib/donnees';
   import { CHARGES, fixerCharge, prochainesSemaines } from '$lib/ui/accueil/reglages/semaines';
 
   const profils = [...app.base.profils.values()];
@@ -59,17 +70,34 @@
 
   // Mes données
   let message = $state<{ texte: string; erreur?: boolean } | null>(null);
-  let texteImport = $state<string | null>(null);
+  /** Sauvegarde à restaurer, en attente de confirmation (fichier choisi ou copie automatique). */
+  let aRestaurer = $state<(SauvegardeChoisie & { libelle: string }) | null>(null);
   let occupe = $state(false);
+  const bureau = dansTauri();
+  let copies = $state<CopieDisponible[]>([]);
+  let voirCopies = $state(false);
+  const dossierExterne = $derived(app.reglages.sauvegarde?.dossierExterne);
+
+  const erreurTexte = (e: unknown) => (e as Error)?.message ?? String(e);
+  const heure = (iso: string) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const libelleCopie = (c: CopieDisponible) =>
+    c.jour === app.aujourdhui ? "aujourd'hui" : formatJourMois(c.jour);
+  const taille = (octets: number) => (octets < 1_000_000 ? `${Math.max(1, Math.round(octets / 1000))} Ko` : `${(octets / 1_000_000).toFixed(1)} Mo`);
 
   async function exporter() {
     message = null;
     occupe = true;
     try {
-      const ok = await enregistrerFichier(`lemme-sauvegarde-${app.aujourdhui}.json`, await app.exporterDonnees());
-      if (ok) message = { texte: 'Sauvegarde enregistrée.' };
+      const donnees = await app.exporterDonnees();
+      const ok = bureau
+        ? await enregistrerSauvegardeComplete(`lemme-sauvegarde-${app.aujourdhui}.lemme`, donnees)
+        : await enregistrerFichier(`lemme-sauvegarde-${app.aujourdhui}.json`, donnees);
+      if (ok) {
+        await app.noterSauvegardeHorsOrdinateur();
+        message = { texte: bureau ? 'Sauvegarde enregistrée, avec tes photos, tes documents et tes enregistrements.' : 'Sauvegarde enregistrée.' };
+      }
     } catch (e) {
-      message = { texte: `La sauvegarde n'a pas pu être écrite : ${(e as Error).message ?? e}`, erreur: true };
+      message = { texte: `La sauvegarde n'a pas pu être écrite : ${erreurTexte(e)}`, erreur: true };
     } finally {
       occupe = false;
     }
@@ -78,18 +106,57 @@
   async function choisirImport() {
     message = null;
     try {
-      texteImport = await ouvrirFichier();
+      const s = await ouvrirSauvegarde();
+      if (s) aRestaurer = { ...s, libelle: 'cette sauvegarde' };
     } catch (e) {
-      message = { texte: `Le fichier n'a pas pu être lu : ${(e as Error).message ?? e}`, erreur: true };
+      message = { texte: `Le fichier n'a pas pu être lu : ${erreurTexte(e)}`, erreur: true };
     }
   }
 
+  async function afficherCopies() {
+    voirCopies = !voirCopies;
+    if (!voirCopies) return;
+    try {
+      copies = await listerCopies();
+    } catch (e) {
+      message = { texte: `Les copies n'ont pas pu être lues : ${erreurTexte(e)}`, erreur: true };
+    }
+  }
+
+  async function choisirCopie(c: CopieDisponible) {
+    message = null;
+    try {
+      aRestaurer = { texte: await lireCopie(c.jour), libelle: `la copie du ${libelleCopie(c)}` };
+    } catch (e) {
+      message = { texte: erreurTexte(e), erreur: true };
+    }
+  }
+
+  async function choisirDossier() {
+    message = null;
+    const d = await choisirDossierExterne();
+    if (!d) return;
+    await app.majReglages({ sauvegarde: { ...app.reglages.sauvegarde, dossierExterne: d } });
+    occupe = true;
+    await app.copieAutomatique(true);
+    occupe = false;
+    message = app.copie.erreurExterne
+      ? { texte: app.copie.erreurExterne, erreur: true }
+      : { texte: `Copie déposée dans « ${nomDossier(d)} ». Lemme la mettra à jour pendant que tu travailles.` };
+  }
+
+  async function arreterDossier() {
+    await app.majReglages({ sauvegarde: { ...app.reglages.sauvegarde, dossierExterne: undefined } });
+    message = { texte: 'Lemme ne dépose plus de copie dans ce dossier. Les copies déjà déposées y restent.' };
+  }
+
   async function confirmerImport() {
-    if (!texteImport) return;
+    if (!aRestaurer) return;
     occupe = true;
     try {
-      await app.importerDonnees(texteImport);
-      texteImport = null;
+      await app.restaurer(aRestaurer);
+      aRestaurer = null;
+      voirCopies = false;
       message = { texte: 'Sauvegarde restaurée. Tes réglages et ton historique ont été remplacés.' };
       const s = app.reglages;
       concours = s.concours;
@@ -101,8 +168,8 @@
       datesBloquees = [...s.datesBloquees];
       dateDebut = s.dateDebut;
     } catch (e) {
-      texteImport = null;
-      message = { texte: (e as Error).message, erreur: true };
+      aRestaurer = null;
+      message = { texte: erreurTexte(e), erreur: true };
     } finally {
       occupe = false;
     }
@@ -207,18 +274,77 @@
 
     <section id="donnees" aria-labelledby="t-donnees">
       <h2 id="t-donnees">Mes données</h2>
-      <p class="aide">Tout reste sur cet ordinateur. Une sauvegarde est un fichier que tu peux garder ailleurs, ou ouvrir sur un autre ordinateur.</p>
-      <div class="actions">
-        <Bouton variante="secondaire" onclick={exporter} disabled={occupe}>Enregistrer une sauvegarde</Bouton>
-        <Bouton variante="secondaire" onclick={choisirImport} disabled={occupe}>Restaurer une sauvegarde</Bouton>
+      <p class="aide">Tout est enregistré au fur et à mesure, sur cet ordinateur.</p>
+
+      {#if bureau}
+        <div class="bloc">
+          <h3>Copies automatiques</h3>
+          <p class="discret">
+            Lemme garde une copie de tes données chaque jour, les 7 derniers jours puis une par semaine sur un mois.
+            {#if app.copie.derniere}Dernière copie : aujourd'hui à {heure(app.copie.derniere)}.{/if}
+          </p>
+          {#if app.copie.erreur}<p class="message erreur">La dernière copie a échoué : {app.copie.erreur}</p>{/if}
+          <div class="actions">
+            <Bouton variante="lien" onclick={afficherCopies} aria-expanded={voirCopies}>{voirCopies ? 'Masquer les copies' : 'Revenir à une copie…'}</Bouton>
+          </div>
+          {#if voirCopies}
+            {#if copies.length}
+              <ul class="copies">
+                {#each copies as c (c.jour)}
+                  <li>
+                    <span>Copie du {libelleCopie(c)} <span class="discret petit">· {taille(c.octets)}</span></span>
+                    <Bouton variante="secondaire" petit onclick={() => choisirCopie(c)} disabled={occupe}>Restaurer</Bouton>
+                  </li>
+                {/each}
+              </ul>
+            {:else}
+              <p class="discret">Pas encore de copie.</p>
+            {/if}
+          {/if}
+        </div>
+
+        <div class="bloc">
+          <h3>À l'abri en dehors de cet ordinateur</h3>
+          {#if dossierExterne}
+            <p class="discret">
+              Lemme dépose aussi ses copies, tes photos, tes documents et tes enregistrements dans
+              <strong title={dossierExterne}>« {nomDossier(dossierExterne)} »</strong>.
+            </p>
+            {#if app.copie.erreurExterne}<p class="message erreur">{app.copie.erreurExterne}</p>{/if}
+            <div class="actions">
+              <Bouton variante="secondaire" onclick={choisirDossier} disabled={occupe}>Changer de dossier</Bouton>
+              <Bouton variante="lien" onclick={arreterDossier}>Arrêter</Bouton>
+            </div>
+          {:else}
+            <p class="discret">
+              Choisis un dossier synchronisé, par exemple dans iCloud Drive, OneDrive ou Google Drive : si l'ordinateur
+              tombe en panne, tes données seront ailleurs. Lemme y met sa copie à jour pendant que tu travailles.
+            </p>
+            {#if app.rappelerSauvegarde}<p class="rappel">Aucune sauvegarde n'est à l'abri depuis plus de deux semaines.</p>{/if}
+            <div class="actions">
+              <Bouton variante="secondaire" onclick={choisirDossier} disabled={occupe}>Choisir un dossier</Bouton>
+            </div>
+          {/if}
+        </div>
+      {/if}
+
+      <div class="bloc">
+        <h3>Fichier de sauvegarde</h3>
+        <p class="discret">
+          Un fichier unique{bureau ? ', avec tes photos, tes documents et tes enregistrements,' : ''} que tu peux garder ailleurs ou ouvrir sur un autre ordinateur.
+        </p>
+        <div class="actions">
+          <Bouton variante="secondaire" onclick={exporter} disabled={occupe}>Enregistrer une sauvegarde</Bouton>
+          <Bouton variante="secondaire" onclick={choisirImport} disabled={occupe}>Restaurer une sauvegarde</Bouton>
+        </div>
       </div>
-      {#if texteImport}
+      {#if aRestaurer}
         <div class="confirmation" role="alertdialog" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
-          <p id="t-confirmer"><strong>Remplacer toutes tes données par cette sauvegarde ?</strong></p>
+          <p id="t-confirmer"><strong>Remplacer toutes tes données par {aRestaurer.libelle} ?</strong></p>
           <p id="d-confirmer" class="discret">Tes réglages, tes séances et ton carnet d'erreurs actuels seront remplacés. Pense à enregistrer une sauvegarde d'abord si tu veux les garder.</p>
           <div class="actions">
             <Bouton onclick={confirmerImport} disabled={occupe}>Remplacer</Bouton>
-            <Bouton variante="lien" onclick={() => (texteImport = null)}>Annuler</Bouton>
+            <Bouton variante="lien" onclick={() => (aRestaurer = null)}>Annuler</Bouton>
           </div>
         </div>
       {/if}
@@ -234,6 +360,35 @@
 </div>
 
 <style>
+  .bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 0;
+    border-top: 1px solid var(--ligne);
+  }
+  .bloc h3 {
+    font-size: 18px;
+  }
+  .copies {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 480px;
+  }
+  .copies li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .rappel {
+    color: var(--rouge);
+    font-size: 15px;
+  }
   .mise-en-page {
     display: flex;
     gap: 32px;

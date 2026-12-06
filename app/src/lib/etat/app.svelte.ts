@@ -21,6 +21,7 @@ import {
 } from '$lib/moteur';
 import type { AjustementsSeance, AvancementSeance, BaseContenus, DocumentPerso, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
 import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
+import { ecrireCopieDuJour, INTERVALLE_COPIE_MS, rappelSauvegarde, restaurerFichiers, type SauvegardeChoisie } from '$lib/donnees/copies';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
 import { identifiant } from '$lib/outils/id';
 
@@ -52,6 +53,9 @@ export class EtatApp {
   series = $state.raw<Record<string, SerieLibre>>({});
   /** Documents personnels (« Mes documents »), du plus récent au plus ancien. */
   documents = $state.raw<DocumentPerso[]>([]);
+  /** Dernière copie automatique (ISO) et état du dossier externe, pour Réglages › Mes données. */
+  copie = $state<{ derniere?: string; erreurExterne?: string; erreur?: string }>({});
+  private derniereCopieEcrite: string | undefined;
   /** Dernière ouverture avant celle-ci : sert aux animations « une fois par jour » et au retour d'absence. */
   ouverturePrecedente = $state<Jour | undefined>(undefined);
 
@@ -99,6 +103,7 @@ export class EtatApp {
       if (this.reglages.derniereOuverture !== this.aujourdhui) await this.majReglages({ derniereOuverture: this.aujourdhui });
       this.surveillerMinuit();
       this.pret = true;
+      this.programmerCopies();
     } catch (e) {
       console.error(e);
       this.erreurChargement = (e as Error).message ?? String(e);
@@ -127,6 +132,48 @@ export class EtatApp {
       const j = jourLocal();
       if (j !== this.aujourdhui) this.aujourdhui = j;
     }, 60_000);
+  }
+
+  /** Copie automatique au lancement, toutes les 20 minutes, et quand la fenêtre passe en arrière-plan. */
+  private programmerCopies() {
+    if (typeof window === 'undefined') return;
+    void this.copieAutomatique();
+    setInterval(() => void this.copieAutomatique(), INTERVALLE_COPIE_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') void this.copieAutomatique();
+    });
+  }
+
+  /**
+   * Écrit la copie du jour (et dans le dossier externe s'il est choisi). Rien n'est écrit si les données
+   * n'ont pas changé depuis la dernière copie. Ne lève jamais d'exception : l'état est dans `copie`.
+   */
+  async copieAutomatique(force = false) {
+    if (!this.depot) return;
+    try {
+      const donnees = await this.exporterDonnees(false);
+      if (!force && donnees === this.derniereCopieEcrite) return;
+      const dossier = this.reglages.sauvegarde?.dossierExterne;
+      const issue = await ecrireCopieDuJour(this.aujourdhui, donnees, dossier);
+      if (!issue) return;
+      this.derniereCopieEcrite = donnees;
+      this.copie = { derniere: new Date().toISOString(), erreurExterne: issue.erreurExterne ?? undefined };
+      // Une fois par jour au plus, on note la copie mise à l'abri (le réglage modifie lui-même les données).
+      const derniere = this.reglages.sauvegarde?.derniereHorsOrdinateur;
+      if (issue.externe && derniere?.slice(0, 10) !== this.aujourdhui) await this.noterSauvegardeHorsOrdinateur();
+    } catch (e) {
+      this.copie = { ...this.copie, erreur: (e as Error).message ?? String(e) };
+    }
+  }
+
+  /** Note qu'une sauvegarde vient d'être mise hors du dossier de l'app (fichier enregistré, dossier externe). */
+  async noterSauvegardeHorsOrdinateur() {
+    await this.majReglages({ sauvegarde: { ...this.reglages.sauvegarde, derniereHorsOrdinateur: new Date().toISOString() } });
+  }
+
+  /** Faut-il rappeler de mettre une sauvegarde à l'abri (pas de dossier externe, rien depuis 14 jours) ? */
+  get rappelerSauvegarde(): boolean {
+    return rappelSauvegarde(this.reglages.sauvegarde, this.aujourdhui, this.tentatives[0]?.jour);
   }
 
   async majReglages(modifs: Partial<Reglages>) {
@@ -312,9 +359,10 @@ export class EtatApp {
   }
 
   /** Toutes les données du candidat, en texte JSON, pour une sauvegarde dans un fichier. */
-  async exporterDonnees(): Promise<string> {
+  async exporterDonnees(horodater = true): Promise<string> {
     const donnees = this.depot ? await this.depot.exporter() : {};
-    return preparerSauvegarde(donnees, new Date().toISOString());
+    // Sans horodatage, deux exports des mêmes données sont identiques : la copie automatique s'en sert.
+    return preparerSauvegarde(donnees, horodater ? new Date().toISOString() : `${this.aujourdhui}T00:00:00.000Z`);
   }
 
   /**
@@ -325,6 +373,20 @@ export class EtatApp {
     const donnees = lireSauvegarde(texte);
     await this.depot?.importer(donnees);
     await this.charger();
+  }
+
+  /**
+   * Restaure une sauvegarde choisie : vérifie les données, remet en place les fichiers d'un `.lemme`
+   * (photos, documents, enregistrements), puis remplace les données. Le dossier externe actuel est gardé :
+   * celui de la sauvegarde peut venir d'un autre ordinateur.
+   */
+  async restaurer(s: SauvegardeChoisie) {
+    lireSauvegarde(s.texte);
+    const dossierActuel = this.reglages.sauvegarde?.dossierExterne;
+    await restaurerFichiers(s.chemin);
+    await this.importerDonnees(s.texte);
+    await this.majReglages({ sauvegarde: { ...this.reglages.sauvegarde, dossierExterne: dossierActuel } });
+    await this.copieAutomatique(true);
   }
 
   titreNotion = (id: string): string | undefined => this.base.notions.get(id)?.titre;

@@ -26,6 +26,15 @@ export interface Reglages {
   assistant: ReglagesAssistant;
   affichage: { tailleTexte: 'normale' | 'grande'; theme: 'clair' | 'sombre' | 'systeme'; reduireAnimations: boolean };
   miseEnRouteTerminee: boolean;
+  /** Sauvegardes (Réglages › Mes données). Absent = aucun réglage particulier. */
+  sauvegarde?: ReglagesSauvegarde;
+}
+
+export interface ReglagesSauvegarde {
+  /** Dossier choisi (iCloud Drive, OneDrive…) où Lemme dépose aussi ses copies, photos et documents. */
+  dossierExterne?: string;
+  /** Dernière sauvegarde hors du dossier de l'app (fichier enregistré ou copie dans le dossier choisi), ISO. */
+  derniereHorsOrdinateur?: string;
 }
 
 export interface ReglagesAssistant {

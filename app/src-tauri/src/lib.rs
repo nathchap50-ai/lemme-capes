@@ -3,6 +3,7 @@
 // (base SQLite locale, fichiers, boîtes de dialogue) et le pilotage des assistants (docs/06).
 
 mod assistant;
+mod sauvegarde;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -22,6 +23,12 @@ pub fn run() {
             assistant::chatgpt::chatgpt_choisir_modele,
             assistant::claude::claude_etat,
             assistant::claude::claude_ouvrir_terminal,
+            sauvegarde::sauvegarde_copie_du_jour,
+            sauvegarde::sauvegarde_lister,
+            sauvegarde::sauvegarde_lire_copie,
+            sauvegarde::sauvegarde_exporter_complete,
+            sauvegarde::sauvegarde_lire_fichier,
+            sauvegarde::sauvegarde_restaurer_fichiers,
         ])
         .run(tauri::generate_context!())
         .expect("erreur au lancement de Lemme");

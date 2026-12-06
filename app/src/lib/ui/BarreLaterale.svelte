@@ -38,6 +38,9 @@
       <span class="voyant" class:allume={app.reglages.assistant.fournisseur !== 'aucun'} aria-hidden="true"></span>
       Assistant : {fournisseurs[app.reglages.assistant.fournisseur]}
     </span>
+    {#if app.rappelerSauvegarde}
+      <a href="/reglages#donnees" class="rappel">Pense à mettre une sauvegarde à l'abri</a>
+    {/if}
     <a href="/reglages" class="lien reglages" aria-current={actif('/reglages') ? 'page' : undefined}><Icone nom="reglages" taille={18} />Réglages</a>
   </div>
 </nav>
@@ -117,6 +120,15 @@
   }
   .voyant.allume {
     background: var(--vert);
+  }
+  .rappel {
+    display: flex;
+    align-items: center;
+    min-height: var(--cible-min);
+    color: var(--rouge);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .reglages {
     margin: 2px -10px 0;
