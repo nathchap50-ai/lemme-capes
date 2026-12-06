@@ -12,7 +12,9 @@ export const MARGE_AVANT_ECRITS = 2;
 export const PROPORTIONS_PHASES: Record<IdPhase, number> = { decouvrir: 0.45, croiser: 0.3, sujets: 0.25 };
 
 /** Parts minimales gardées pour Croiser et Sujets quand Découvrir doit s'allonger. */
-export const PART_MIN = { croiser: 0.1, sujets: 0.15 };
+export const PART_MIN = { croiser: 0.2, sujets: 0.2 };
+/** Planchers de dernier recours, pour que chaque étape du parcours ait au moins un jour de Découvrir. */
+export const PART_PLANCHER = { croiser: 0.1, sujets: 0.15 };
 
 export const TITRES_PHASES: Record<IdPhase, string> = { decouvrir: 'Découvrir', croiser: 'Croiser', sujets: 'Sujets' };
 
@@ -90,29 +92,55 @@ export interface DecoupagePhases {
   sujets: number;
   /** Découvrir ne peut pas dépasser ce nombre de jours (Croiser et Sujets gardent leur minimum). */
   decouvrirMax: number;
+  /** Limite absolue (planchers 10 % et 15 %) : seulement pour garder un jour à chaque étape restante. */
+  decouvrirLimite: number;
+  /** Jours de Croiser et de Sujets aux planchers de dernier recours. */
+  croiserPlancher: number;
+  sujetsPlancher: number;
   sujetsMin: number;
 }
 
 /**
  * Découpe `n` jours de séance en trois phases (45 / 30 / 25 %).
  * Les proportions s'adaptent : si Découvrir a besoin de `besoinDecouvrir` jours, elle s'allonge
- * en prenant sur Croiser puis sur Sujets, sans descendre sous 10 % et 15 %.
+ * en prenant sur Croiser puis sur Sujets, sans descendre sous 20 % chacune. Seule exception :
+ * pour que chacune des `etapesMin` étapes ait au moins un jour, Découvrir peut encore prendre
+ * sur Croiser puis sur Sujets, jusqu'à 10 % et 15 %.
  * Avec très peu de jours, Croiser puis Sujets disparaissent.
  */
-export function decouperPhases(n: number, besoinDecouvrir = 0): DecoupagePhases {
-  if (n <= 0) return { decouvrir: 0, croiser: 0, sujets: 0, decouvrirMax: 0, sujetsMin: 0 };
+export function decouperPhases(n: number, besoinDecouvrir = 0, etapesMin = 0): DecoupagePhases {
+  if (n <= 0) return { decouvrir: 0, croiser: 0, sujets: 0, decouvrirMax: 0, decouvrirLimite: 0, croiserPlancher: 0, sujetsPlancher: 0, sujetsMin: 0 };
   const avecSujets = n >= 3;
   const avecCroiser = n >= 6;
-  const sujetsMin = avecSujets ? Math.max(1, Math.round(n * PART_MIN.sujets)) : 0;
-  const croiserMin = avecCroiser ? Math.max(1, Math.round(n * PART_MIN.croiser)) : 0;
+  const part = (p: number, avec: boolean) => (avec ? Math.max(1, Math.round(n * p)) : 0);
+  let sujetsMin = part(PART_MIN.sujets, avecSujets);
+  let croiserMin = part(PART_MIN.croiser, avecCroiser);
+  // Pas assez de jours pour une journée par étape : on entame les parts minimales.
+  const manqueEtapes = Math.max(0, etapesMin - (n - croiserMin - sujetsMin));
+  if (manqueEtapes > 0) {
+    const cede = Math.min(manqueEtapes, croiserMin - part(PART_PLANCHER.croiser, avecCroiser));
+    croiserMin -= cede;
+    sujetsMin -= Math.min(manqueEtapes - cede, sujetsMin - part(PART_PLANCHER.sujets, avecSujets));
+  }
   let sujets = avecSujets ? Math.max(sujetsMin, Math.round(n * PROPORTIONS_PHASES.sujets)) : 0;
   let croiser = avecCroiser ? Math.max(croiserMin, Math.round(n * PROPORTIONS_PHASES.croiser)) : 0;
   let decouvrir = n - croiser - sujets;
-  const manque = Math.max(0, besoinDecouvrir - decouvrir);
+  const manque = Math.max(0, Math.max(besoinDecouvrir, etapesMin) - decouvrir);
   const prisCroiser = Math.min(manque, croiser - croiserMin);
   croiser -= prisCroiser;
   const prisSujets = Math.min(manque - prisCroiser, sujets - sujetsMin);
   sujets -= prisSujets;
   decouvrir = n - croiser - sujets;
-  return { decouvrir, croiser, sujets, decouvrirMax: n - croiserMin - sujetsMin, sujetsMin };
+  const croiserPlancher = part(PART_PLANCHER.croiser, avecCroiser);
+  const sujetsPlancher = part(PART_PLANCHER.sujets, avecSujets);
+  return {
+    decouvrir,
+    croiser,
+    sujets,
+    decouvrirMax: n - croiserMin - sujetsMin,
+    decouvrirLimite: n - croiserPlancher - sujetsPlancher,
+    croiserPlancher,
+    sujetsPlancher,
+    sujetsMin
+  };
 }

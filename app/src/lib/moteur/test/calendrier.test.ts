@@ -52,10 +52,17 @@ describe('phases', () => {
     expect(d).toMatchObject({ decouvrir: 45, croiser: 30, sujets: 25 });
   });
 
-  it('allonge Découvrir sur Croiser puis sur Sujets, sans passer sous 10 % et 15 %', () => {
+  it('allonge Découvrir sur Croiser puis sur Sujets, sans passer sous 20 % chacune', () => {
     expect(decouperPhases(100, 55)).toMatchObject({ decouvrir: 55, croiser: 20, sujets: 25 });
-    const d = decouperPhases(100, 90);
-    expect(d).toMatchObject({ decouvrir: 75, croiser: 10, sujets: 15, decouvrirMax: 75 });
+    expect(decouperPhases(100, 90)).toMatchObject({ decouvrir: 60, croiser: 20, sujets: 20, decouvrirMax: 60 });
+  });
+
+  it('descend jusqu’à 10 % et 15 % seulement pour donner un jour à chaque étape', () => {
+    expect(decouperPhases(100, 300, 40)).toMatchObject({ decouvrir: 60, croiser: 20, sujets: 20 });
+    expect(decouperPhases(100, 300, 70)).toMatchObject({ decouvrir: 70, croiser: 10, sujets: 20, decouvrirMax: 70 });
+    expect(decouperPhases(100, 300, 90)).toMatchObject({ decouvrir: 75, croiser: 10, sujets: 15, decouvrirMax: 75 });
+    // Avec assez de temps, le nombre d'étapes ne change rien.
+    expect(decouperPhases(100, 20, 10)).toMatchObject({ decouvrir: 45, croiser: 30, sujets: 25 });
   });
 
   it('s’adapte à un départ tardif', () => {
