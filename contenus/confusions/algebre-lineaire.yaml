@@ -67,3 +67,34 @@
   libelle: "Appliquer une formule d'inclusion-exclusion à trois sous-espaces"
   notions: [formule-grassmann]
   explication: "La formule dim(F + G + H) = Σ dim − Σ dim des intersections deux à deux + dim(F ∩ G ∩ H) est fausse : pour trois droites distinctes de R², elle donne 3 au lieu de 2."
+
+# --- applications linéaires, noyau, image, rang
+- id: affine-donc-lineaire
+  libelle: "« x ↦ ax + b est linéaire »"
+  notions: [applications-lineaires]
+  explication: "Une application linéaire envoie 0 sur 0. L'application x ↦ 2x + 1 est affine, pas linéaire, puisqu'elle envoie 0 sur 1."
+
+- id: image-libre-sans-injectivite
+  libelle: "« L'image d'une famille libre est libre » sans hypothèse d'injectivité"
+  notions: [noyau-image, applications-lineaires]
+  explication: "Si f est l'application nulle, l'image de toute famille est formée de vecteurs nuls. L'image d'une famille libre par f est libre pour toute famille libre si et seulement si f est injective."
+
+- id: noyau-image-supplementaires
+  libelle: "« Le noyau et l'image sont supplémentaires »"
+  notions: [noyau-image, theoreme-du-rang]
+  explication: "Le théorème du rang donne dim Ker f + dim Im f = dim E, pas Ker f ⊕ Im f = E. Pour f(x, y) = (y, 0) sur R², Ker f = Im f = Vect((1, 0))."
+
+- id: injective-surjective-dimension-infinie
+  libelle: "« Injective équivaut à surjective » hors de son cadre"
+  notions: [theoreme-du-rang]
+  explication: "L'équivalence suppose dim E = dim F finie. Sur R[X], la dérivation est surjective non injective, et P ↦ XP est injective non surjective."
+
+- id: projection-orthogonale-par-defaut
+  libelle: "Croire qu'une projection est forcément orthogonale"
+  notions: [homotheties-projections-symetries]
+  explication: "Une projection est définie par deux sous-espaces supplémentaires quelconques, sans produit scalaire. Ce qui la caractérise est p ∘ p = p."
+
+- id: composee-projections
+  libelle: "« La composée de deux projections est une projection »"
+  notions: [homotheties-projections-symetries]
+  explication: "C'est faux en général. Avec p(x, y) = (x, 0) et q(x, y) = ((x + y)/2, (x + y)/2), on a p ∘ q(x, y) = ((x + y)/2, 0), et (p ∘ q)² ≠ p ∘ q. C'est vrai si p et q commutent."
