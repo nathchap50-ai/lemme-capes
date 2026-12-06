@@ -302,3 +302,33 @@
   libelle: "Croire que e_i* ne dépend que du vecteur e_i"
   notions: [formes-lineaires-hyperplans]
   explication: "La forme e_i* donne la i-ème coordonnée dans la base entière : changer les autres vecteurs change e_i*. Dans ℝ², la première forme duale vaut x pour la base canonique et x − 2y pour la base ((1, 0), (2, 1))."
+
+- id: symetrique-complexe-diagonalisable
+  libelle: "Appliquer le théorème spectral à une matrice symétrique complexe"
+  notions: [matrices-symetriques-reelles]
+  explication: "Le théorème spectral exige des coefficients réels. La matrice symétrique complexe de lignes (2, i) et (i, 0) a pour polynôme caractéristique (X − 1)² sans être égale à I2 : elle n'est pas diagonalisable."
+
+- id: diagonalisable-donc-symetrique
+  libelle: "Croire qu'une matrice réelle diagonalisable est symétrique"
+  notions: [matrices-symetriques-reelles]
+  explication: "Une matrice réelle est symétrique si et seulement si elle est diagonalisable dans une base orthonormée. Une matrice triangulaire à valeurs propres distinctes et non diagonale est diagonalisable sans être symétrique : ses vecteurs propres ne sont pas orthogonaux."
+
+- id: normalisation-oubliee
+  libelle: "Oublier de normaliser les vecteurs propres"
+  notions: [matrices-symetriques-reelles]
+  explication: "Des vecteurs propres orthogonaux non normés donnent une matrice P inversible mais non orthogonale : P⁻¹ ≠ Pᵀ. Il faut les diviser par leur norme."
+
+- id: cayley-hamilton-substitution
+  libelle: "« χ_A(A) = det(A − A) = 0 »"
+  notions: [polynomes-endomorphisme]
+  explication: "Remplacer X par A dans det(XIn − A) donne un scalaire, alors que χ_A(A) est une matrice : l'évaluation en A et le calcul du déterminant ne s'échangent pas. Cayley-Hamilton demande une vraie preuve."
+
+- id: terme-constant-scalaire
+  libelle: "Écrire le terme constant de P(A) comme un scalaire"
+  notions: [polynomes-endomorphisme]
+  explication: "Pour P = X² − 5X − 2, on a P(A) = A² − 5A − 2In : le terme constant devient a₀In (ou a₀ id pour un endomorphisme). Écrire A² − 5A − 2 n'a pas de sens."
+
+- id: polynome-image-vecteur
+  libelle: "Confondre P(f)(x) et P(f(x))"
+  notions: [polynomes-endomorphisme]
+  explication: "P(f)(x) est l'image de x par l'endomorphisme P(f) : pour P = X² + 1, c'est f(f(x)) + x. L'expression P(f(x)) demanderait d'élever un vecteur au carré, ce qui n'a pas de sens en général."
