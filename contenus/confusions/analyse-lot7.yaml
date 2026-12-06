@@ -1,0 +1,41 @@
+# Confusions classiques : intégrale sur un segment, sommes de Riemann, primitives, intégration par parties,
+# changement de variable, inégalités intégrales, méthodes approchées.
+- id: integrale-nulle-donc-fonction-nulle
+  libelle: « L'intégrale est nulle, donc la fonction est nulle »
+  notions: [integrale-segment, inegalites-integrales-valeur-moyenne]
+  explication: Il faut que la fonction soit continue et de signe constant. L'intégrale de sin sur [0, 2π] est nulle ; la fonction valant 1 en 0 et 0 ailleurs sur [0, 1] est positive, d'intégrale nulle, mais n'est pas continue.
+
+- id: integrer-inegalite-bornes-inversees
+  libelle: « On intègre une inégalité sans regarder l'ordre des bornes »
+  notions: [integrale-segment, inegalites-integrales-valeur-moyenne]
+  explication: La croissance de l'intégrale demande a ≤ b. Si a > b, l'inégalité change de sens. Ainsi 1 > 0 mais l'intégrale de 1 entre 1 et 0 vaut -1.
+
+- id: somme-de-n-termes-tendant-vers-zero
+  libelle: « Chaque terme tend vers 0, donc la somme des n termes tend vers 0 »
+  notions: [sommes-de-riemann]
+  explication: La limite d'une somme est la somme des limites pour un nombre fixé de termes seulement. La somme des 1/(n+k) pour k de 1 à n tend vers ln 2.
+
+- id: serie-riemann-somme-riemann
+  libelle: « Somme de Riemann et série de Riemann, c'est pareil »
+  notions: [sommes-de-riemann, series-reference]
+  explication: Une somme de Riemann ((b-a)/n) Σ f(x_k) approche une intégrale. Une série de Riemann Σ 1/n^α est une série numérique, convergente si et seulement si α > 1. Le rapport du jury bac+3 2026 signale la confusion.
+
+- id: la-primitive-unique
+  libelle: « La primitive de f », comme si elle était unique
+  notions: [theoreme-fondamental-analyse, primitives-usuelles]
+  explication: Sur un intervalle, les primitives d'une fonction continue sont les F + c. Une propriété vraie pour l'une (être impaire, s'annuler en 0) peut être fausse pour une autre. Toute primitive d'une fonction paire n'est pas impaire.
+
+- id: borne-variable-sans-derivee
+  libelle: « La dérivée de x ↦ ∫ de a à u(x) de f est f(u(x)) »
+  notions: [theoreme-fondamental-analyse]
+  explication: C'est une composée F∘u, de dérivée u'(x) f(u(x)). Pour la borne x², la dérivée de x ↦ ∫ de 0 à x² de cos est 2x cos(x²).
+
+- id: primitive-hors-intervalle-continuite
+  libelle: « ∫ de a à b de f = G(b) - G(a), même si f n'est pas continue sur [a, b] »
+  notions: [theoreme-fondamental-analyse, primitives-usuelles]
+  explication: La formule demande f continue sur tout le segment. Le calcul formel de l'intégrale de 1/x² entre -1 et 1 donne -2, valeur négative pour une fonction positive.
+
+- id: derivee-nulle-hors-intervalle
+  libelle: « Dérivée nulle, donc fonction constante », sur une réunion d'intervalles
+  notions: [theoreme-fondamental-analyse]
+  explication: Le résultat vaut sur un intervalle. Sur R*, arctan x + arctan(1/x) vaut π/2 pour x > 0 et -π/2 pour x < 0.

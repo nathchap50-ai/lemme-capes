@@ -1,0 +1,35 @@
+# Confusions classiques : valeurs intermédiaires, bornes atteintes, bijection, continuité uniforme, dérivation.
+- id: tvi-donne-unicite
+  libelle: « Le théorème des valeurs intermédiaires donne une unique solution »
+  notions: [theoreme-valeurs-intermediaires, theoreme-bijection]
+  explication: Le théorème donne seulement l'existence. Le sinus vaut -1 en -π/2 et 1 en 5π/2, et s'annule trois fois entre les deux. L'unicité demande un argument de plus, en général la stricte monotonie.
+
+- id: tvi-hors-intervalle
+  libelle: « Le théorème des valeurs intermédiaires s'applique sur une réunion d'intervalles »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: La fonction x ↦ 1/x est continue sur R*, vaut -1 en -1 et 1 en 1, et ne s'annule jamais. L'ensemble de départ doit être un intervalle.
+
+- id: valeurs-intermediaires-donc-continue
+  libelle: « Une fonction qui prend toutes les valeurs intermédiaires est continue »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: La fonction égale à sin(1/x) pour x ≠ 0 et à 0 en 0 envoie tout intervalle sur un intervalle, mais n'est pas continue en 0.
+
+- id: meme-signe-donc-pas-de-zero
+  libelle: « f(a) et f(b) de même signe, donc f ne s'annule pas sur [a,b] »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: La fonction x ↦ x² - 1/4 vaut 3/4 en -1 et en 1, et s'annule en -1/2 et 1/2. C'est la réciproque du corollaire du théorème des valeurs intermédiaires, et elle est fausse.
+
+- id: polynome-impair-tend-vers-plus-infini
+  libelle: « Un polynôme de degré impair tend vers +∞ en +∞ »
+  notions: [theoreme-valeurs-intermediaires]
+  explication: Le comportement en ±∞ dépend du signe du coefficient dominant. -x³ tend vers -∞ en +∞. Ce qui est vrai pour tout polynôme de degré impair, c'est que les limites en -∞ et en +∞ sont infinies et de signes opposés.
+
+- id: continue-bornee-donc-atteint
+  libelle: « Continue et bornée, donc elle atteint ses bornes »
+  notions: [bornes-atteintes]
+  explication: Il faut un segment [a,b]. Arctan est continue et bornée sur R, mais n'atteint ni -π/2 ni π/2 ; x ↦ x sur [0,1[ n'atteint pas 1.
+
+- id: image-segment-extremites
+  libelle: « L'image de [a,b] par une fonction continue est [f(a),f(b)] »
+  notions: [bornes-atteintes, theoreme-valeurs-intermediaires]
+  explication: L'image est le segment [min f, max f]. Pour x ↦ x² sur [-1,2], l'image est [0,4], alors que f(-1) = 1. L'égalité avec [f(a),f(b)] n'est vraie que si f est croissante.

@@ -1,0 +1,20 @@
+# Confusions classiques : extremums, Rolle, accroissements finis, variations, dérivées successives, fonctions à valeurs complexes, convexité.
+- id: croissante-donc-pas-extremum
+  libelle: « Croissante, donc pas d'extremum »
+  notions: [extremum-local]
+  explication: Une fonction constante est croissante et atteint un extremum en tout point. Seule une fonction strictement monotone sur un intervalle ouvert n'a pas d'extremum local.
+
+- id: derivee-nulle-donc-extremum
+  libelle: « f'(a) = 0, donc f a un extremum en a »
+  notions: [extremum-local]
+  explication: La condition f'(a) = 0 est nécessaire (en un point intérieur), pas suffisante. La fonction cube a une dérivée nulle en 0 et est strictement croissante.
+
+- id: extremum-au-bord-derivee-nulle
+  libelle: « Un extremum en une extrémité de l'intervalle annule la dérivée »
+  notions: [extremum-local]
+  explication: La condition f'(a) = 0 suppose a intérieur à l'intervalle. Sur [0,1], la fonction identité a un maximum en 1 et sa dérivée y vaut 1.
+
+- id: rolle-sans-continuite-aux-bornes
+  libelle: « Pour Rolle, la dérivabilité sur ]a,b[ et f(a) = f(b) suffisent »
+  notions: [theoreme-de-rolle]
+  explication: Il faut aussi la continuité sur le segment [a,b]. La fonction égale à x sur [0,1[ et à 0 en 1 est dérivable sur ]0,1[, prend la même valeur en 0 et 1, et sa dérivée vaut 1.

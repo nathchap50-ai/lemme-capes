@@ -1,0 +1,25 @@
+# Confusions classiques : suites (généralités, arithmétiques et géométriques, limites, comparaison, limite monotone, suites adjacentes).
+- id: signe-et-variation
+  libelle: "« u_n ≥ 0, donc la suite (u_n) est croissante »"
+  notions: [suites-generalites]
+  explication: "Le sens de variation se lit sur le signe de u_{n+1} − u_n, pas sur celui de u_n. La suite de terme général 1/(n+1) est positive et décroissante."
+
+- id: somme-geometrique-mal-appliquee
+  libelle: "Somme géométrique sans vérifier q ≠ 1 ni compter les termes"
+  notions: [suites-arithmetiques-geometriques]
+  explication: "La somme 1 + q + … + q^n compte n + 1 termes et vaut (1 − q^{n+1})/(1 − q) seulement si q ≠ 1 ; pour q = 1 elle vaut n + 1. Le rapport du jury bac+3 2026 relève ces deux erreurs."
+
+- id: geometrique-toujours-limite
+  libelle: "« Une suite géométrique a toujours une limite »"
+  notions: [suites-arithmetiques-geometriques, limite-suite]
+  explication: "Pour q ≤ −1 et u_0 ≠ 0, la suite u_0 q^n n'a pas de limite. Exemple avec q = −1 : 1, −1, 1, −1, …"
+
+- id: limite-avant-existence
+  libelle: "Passer à la limite avant d'avoir prouvé que la limite existe"
+  notions: [suites-arithmetico-geometriques, limite-suite, operations-limites-suites]
+  explication: "Écrire lim u_n, ou passer à la limite dans u_{n+1} = f(u_n), suppose la convergence établie. Pour u_0 = 1 et u_{n+1} = 2u_n + 1, l'équation ℓ = 2ℓ + 1 donne ℓ = −1, alors que u_n = 2^{n+1} − 1 tend vers +∞."
+
+- id: croissante-donc-convergente
+  libelle: "« Croissante, donc convergente »"
+  notions: [limite-monotone-suites]
+  explication: "Il faut aussi que la suite soit majorée. La suite de terme général n est croissante et tend vers +∞."

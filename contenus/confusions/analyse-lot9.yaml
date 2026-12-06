@@ -1,0 +1,20 @@
+# Confusions classiques : séries numériques (convergence, comparaison, séries alternées, règle de d'Alembert).
+- id: terme-general-vers-zero-donc-converge
+  libelle: « Le terme général tend vers 0, donc la série converge »
+  notions: [series-numeriques, series-reference]
+  explication: La condition u_n → 0 est nécessaire, pas suffisante. 1/n tend vers 0 mais la série harmonique diverge, car H_{2n} - H_n ≥ 1/2.
+
+- id: suite-confondue-avec-serie
+  libelle: « La suite (u_n) converge, donc la série Σ u_n converge » (ou l'inverse)
+  notions: [series-numeriques]
+  explication: La série Σ u_n est la suite des sommes partielles S_n = u_0 + … + u_n, pas la suite (u_n). Sa somme n'existe, et ne s'écrit, qu'une fois la convergence de (S_n) établie.
+
+- id: serie-divergente-donc-somme-infinie
+  libelle: « La série diverge, donc ses sommes partielles tendent vers +∞ »
+  notions: [series-numeriques, series-termes-positifs]
+  explication: Les sommes partielles de Σ (-1)^n valent 1, 0, 1, 0… La conclusion S_n → +∞ n'est valable que pour une série à termes positifs, dont les sommes partielles sont croissantes.
+
+- id: riemann-exposant-variable
+  libelle: « L'exposant est toujours plus grand que 1, donc la série de Riemann converge »
+  notions: [series-reference]
+  explication: Le critère de Riemann porte sur un exposant α constant. Pour α_n = 1 + 1/n, n^{α_n} = n · n^{1/n} et n^{1/n} → 1, donc 1/n^{α_n} ~ 1/n et la série diverge.

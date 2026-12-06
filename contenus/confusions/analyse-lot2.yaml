@@ -1,0 +1,20 @@
+# Confusions classiques : suites extraites, complexes, récurrentes, fonctions, limites, continuité.
+- id: suite-alternee-sans-limite-finie
+  libelle: « Une suite alternée ne peut pas avoir de limite finie »
+  notions: [suites-extraites, limite-suite]
+  explication: La suite de terme général (-1)^n/n change de signe à chaque rang et tend vers 0. Seule une limite non nulle est exclue.
+
+- id: une-extraite-converge-donc-la-suite
+  libelle: « Une suite extraite converge, donc la suite converge »
+  notions: [suites-extraites]
+  explication: Pour u_n = (-1)^n, la suite extraite (u_{2n}) est constante égale à 1, mais (u_n) n'a pas de limite. Il faut que toutes les suites extraites aient la même limite, ou que (u_{2n}) et (u_{2n+1}) aient la même.
+
+- id: pairs-impairs-sans-meme-limite
+  libelle: « (u_{2n}) et (u_{2n+1}) convergent, donc (u_n) converge »
+  notions: [suites-extraites, suites-recurrentes]
+  explication: Il faut que les deux limites soient égales. Pour u_n = (-1)^n, les deux suites extraites convergent, vers 1 et vers -1.
+
+- id: module-converge-donc-suite-complexe-converge
+  libelle: « Le module converge, donc la suite complexe converge »
+  notions: [suites-complexes]
+  explication: z_n = (-1)^n ou z_n = e^{in} ont un module constant égal à 1 et divergent. Seul le sens direct est vrai - si z_n tend vers l, alors |z_n| tend vers |l|.
