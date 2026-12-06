@@ -95,6 +95,10 @@
     border-color: var(--bordure-douce);
     background: var(--carte);
     padding: 9px 16px;
+    /* Un libellé long passe à la ligne au lieu de déborder. */
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
   }
   .pastille.actif {
     border-color: var(--encre);

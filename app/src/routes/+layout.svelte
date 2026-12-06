@@ -12,9 +12,13 @@
     app.demarrer();
   });
 
+  /** Tant que la mise en route n'est pas faite, seul son écran s'affiche (pas d'accueil fugitif). */
+  const surMiseEnRoute = $derived(page.url.pathname.startsWith('/mise-en-route'));
+  const afficher = $derived(app.pret && (app.reglages.miseEnRouteTerminee || surMiseEnRoute));
+
   $effect(() => {
-    if (app.pret && !app.reglages.miseEnRouteTerminee && !page.url.pathname.startsWith('/mise-en-route')) {
-      goto('/mise-en-route', { replaceState: true });
+    if (app.pret && !app.reglages.miseEnRouteTerminee && !surMiseEnRoute) {
+      goto('/mise-en-route' + page.url.search, { replaceState: true });
     }
   });
 
@@ -30,7 +34,7 @@
     <h1>Lemme n'a pas pu ouvrir tes données.</h1>
     <p class="discret">{app.erreurChargement}</p>
   </main>
-{:else if app.pret}
+{:else if afficher}
   {@render children()}
 {:else}
   <main class="attente quadrille" aria-busy="true">
