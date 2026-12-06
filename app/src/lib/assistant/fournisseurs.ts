@@ -93,9 +93,12 @@ export async function lireEtatConnexions(): Promise<EtatConnexions> {
   return { bureau: true, chatgpt, claude };
 }
 
-/** Ouvre le navigateur sur la page de connexion de ChatGPT et attend le retour (quelques minutes au plus). */
-export function connecterChatgpt(): Promise<EtatChatgpt> {
-  return appeler<EtatChatgpt>('chatgpt_connecter');
+/**
+ * Ouvre le navigateur sur la page de connexion de ChatGPT et attend le retour (cinq minutes au plus).
+ * `reconsentement` : redemande l'accord, quand l'usage de l'abonnement n'avait pas été accepté.
+ */
+export function connecterChatgpt(reconsentement = false): Promise<EtatChatgpt> {
+  return appeler<EtatChatgpt>('chatgpt_connecter', { reconsentement });
 }
 
 export function annulerConnexionChatgpt(): Promise<void> {
