@@ -1,0 +1,306 @@
+# Confusions fréquentes en géométrie (rédigé pour Lemme, à relire).
+
+- id: pythagore-direct-pour-angle-droit
+  libelle: "Utiliser le théorème de Pythagore direct pour prouver un angle droit"
+  notions: [theoreme-pythagore]
+  explication: "Le théorème direct part d'un triangle rectangle. Pour établir qu'un triangle est rectangle, c'est la réciproque qui sert ; pour établir qu'il ne l'est pas, la contraposée."
+- id: hypotenuse-mal-choisie
+  libelle: "Tester l'égalité de Pythagore sans prendre le plus grand côté"
+  notions: [theoreme-pythagore]
+  explication: "Seul le plus grand côté peut être l'hypoténuse. Si l'égalité échoue avec un autre côté, on a seulement montré que le triangle n'est pas rectangle en un sommet précis."
+- id: thales-reciproque-sans-ordre
+  libelle: "Appliquer la réciproque de Thalès sans vérifier l'ordre des points"
+  notions: [theoreme-thales]
+  explication: "L'égalité AM/AB = AN/AC ne suffit pas : il faut aussi que A, B, M et A, C, N soient dans le même ordre. Sinon M et N peuvent être de part et d'autre de A et (MN) non parallèle à (BC)."
+- id: thales-rapports-melanges
+  libelle: "Mélanger les rapports dans le théorème de Thalès"
+  notions: [theoreme-thales]
+  explication: "Les rapports égaux sont AM/AB, AN/AC et MN/BC, tous pris depuis le sommet A. Écrire AM/MB à côté de AN/AC, ou MB/AB pour le rapport MN/BC, donne des résultats faux."
+- id: egalite-par-valeurs-approchees
+  libelle: "Conclure une égalité exacte à partir de valeurs approchées"
+  notions: [theoreme-thales, theoreme-pythagore]
+  explication: "Deux rapports ou deux carrés égaux « à la calculatrice » ne sont pas forcément égaux. Pour une réciproque, on compare des valeurs exactes (produits en croix, fractions)."
+- id: trigonometrie-hors-triangle-rectangle
+  libelle: "Utiliser cosinus = adjacent / hypoténuse dans un triangle quelconque"
+  notions: [trigonometrie-triangle-rectangle, relations-metriques-triangle]
+  explication: "Les rapports trigonométriques du collège n'ont de sens que dans un triangle rectangle, pour un angle aigu. Dans un triangle quelconque, on utilise la formule d'Al-Kashi ou la loi des sinus."
+- id: calculatrice-degres-radians
+  libelle: "Calculer un cosinus avec la calculatrice dans la mauvaise unité d'angle"
+  notions: [trigonometrie-triangle-rectangle]
+  explication: "En mode radian, cos(60) vaut environ -0,95 et non 0,5. Un cosinus négatif ou un côté plus long que l'hypoténuse doit alerter."
+- id: angles-egaux-sans-parallelisme
+  libelle: "Affirmer que des angles alternes-internes sont égaux sans droites parallèles"
+  notions: [angles-paralleles-triangle]
+  explication: "Les angles alternes-internes (ou correspondants) sont égaux si et seulement si les deux droites coupées par la sécante sont parallèles. Sans parallélisme, ils n'ont aucune raison d'être égaux."
+- id: droites-remarquables-confondues
+  libelle: "Confondre médiane, médiatrice, hauteur et bissectrice"
+  notions: [droites-remarquables-triangle]
+  explication: "La médiane joint un sommet au milieu du côté opposé ; la médiatrice est perpendiculaire à un côté en son milieu ; la hauteur passe par un sommet perpendiculairement au côté opposé. Elles ne coïncident que dans des triangles particuliers (isocèle, pour celles issues du sommet principal)."
+- id: centre-gravite-milieu-mediane
+  libelle: "Placer le centre de gravité au milieu d'une médiane"
+  notions: [droites-remarquables-triangle, barycentres]
+  explication: "Le centre de gravité est situé aux deux tiers de chaque médiane en partant du sommet : AG = (2/3)AA', où A' est le milieu de [BC]."
+- id: angle-inscrit-mauvais-arc
+  libelle: "Appliquer le théorème de l'angle inscrit avec le mauvais arc"
+  notions: [angle-inscrit-angle-au-centre]
+  explication: "Un angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc. Si le sommet est sur l'autre arc, l'angle inscrit est le supplémentaire : 180° moins la moitié de l'angle au centre saillant."
+- id: angles-egaux-donc-cocycliques
+  libelle: "Conclure à la cocyclicité dès que deux angles sont égaux"
+  notions: [angle-inscrit-angle-au-centre]
+  explication: "Si AMB = ANB, les points A, B, M, N sont cocycliques à condition que M et N soient du même côté de (AB). De part et d'autre, il faut des angles supplémentaires."
+- id: agrandissement-aire-volume
+  libelle: "Multiplier aires et volumes par le coefficient d'agrandissement"
+  notions: [perimetres-aires-volumes, similitudes]
+  explication: "Un agrandissement de rapport k multiplie les longueurs par k, les aires par k² et les volumes par k³."
+- id: aire-et-perimetre-lies
+  libelle: "Croire que l'aire et le périmètre varient ensemble"
+  notions: [perimetres-aires-volumes]
+  explication: "Deux figures de même aire peuvent avoir des périmètres différents, et inversement : un rectangle 1 × 4 et un carré 2 × 2 ont la même aire mais des périmètres 10 et 8."
+- id: construction-sans-justification
+  libelle: "Donner une construction sans programme ni preuve"
+  notions: [constructions-geometriques]
+  explication: "Une construction à la règle et au compas comporte un programme (les étapes) et une justification (pourquoi la figure obtenue a la propriété voulue). Un tracé qui « a l'air juste » ne prouve rien."
+- id: relations-triangle-rectangle-melangees
+  libelle: "Mélanger les relations métriques dans le triangle rectangle"
+  notions: [constructions-geometriques, relations-metriques-triangle, theoreme-pythagore]
+  explication: "Si [MH] est la hauteur issue de l'angle droit M du triangle AMB, alors HM² = HA × HB, AM² = AH × AB et BM² = BH × BA. Les confondre fausse les constructions de moyennes géométriques."
+- id: longueurs-egales-vecteurs-egaux
+  libelle: "Déduire l'égalité de deux vecteurs de l'égalité de leurs longueurs"
+  notions: [vecteurs-plan]
+  explication: "AB = CD ne dit rien de la direction ni du sens. Deux vecteurs sont égaux s'ils ont même direction, même sens et même norme, c'est-à-dire si ABDC est un parallélogramme (éventuellement aplati)."
+- id: parallelogramme-ordre-sommets
+  libelle: "Lire ABCD au lieu de ABDC dans l'égalité de vecteurs AB = CD"
+  notions: [vecteurs-plan]
+  explication: "L'égalité vectorielle AB = CD signifie que ABDC est un parallélogramme : [AD] et [BC] ont même milieu. Le quadrilatère ABCD, lui, est croisé."
+- id: chasles-sans-enchainement
+  libelle: "Appliquer la relation de Chasles à des vecteurs qui ne s'enchaînent pas"
+  notions: [vecteurs-plan]
+  explication: "AB + BC = AC exige que l'extrémité du premier vecteur soit l'origine du second. AB + CD n'est pas AD en général."
+- id: colinearite-par-quotients
+  libelle: "Tester la colinéarité par des quotients de coordonnées"
+  notions: [vecteurs-plan, alignement-intersection]
+  explication: "Comparer x'/x et y'/y échoue dès qu'une coordonnée est nulle. Le critère du déterminant xy' - x'y = 0 marche dans tous les cas."
+- id: vecteur-normal-pris-pour-directeur
+  libelle: "Prendre (a, b) comme vecteur directeur de la droite ax + by + c = 0"
+  notions: [equations-droites]
+  explication: "Un vecteur directeur de ax + by + c = 0 est (-b, a). Le vecteur (a, b) est normal à la droite, en repère orthonormé."
+- id: droite-verticale-oubliee
+  libelle: "Oublier les droites parallèles à l'axe des ordonnées"
+  notions: [equations-droites, alignement-intersection]
+  explication: "Une droite d'équation x = k n'a pas de coefficient directeur ni d'équation réduite y = mx + p. Les méthodes fondées sur le coefficient directeur doivent traiter ce cas à part ; l'équation cartésienne l'englobe."
+- id: formule-orthonormee-hors-repere-orthonorme
+  libelle: "Utiliser une formule de distance ou d'orthogonalité dans un repère non orthonormé"
+  notions: [reperage, equations-droites, produit-scalaire-plan, cercle-equation]
+  explication: "Les formules sqrt((x'-x)² + (y'-y)²), xx' + yy', mm' = -1 et l'équation (x-a)² + (y-b)² = r² supposent un repère orthonormé. Le milieu et la colinéarité, eux, se calculent dans tout repère."
+- id: coordonnees-vecteur-inversees
+  libelle: "Calculer les coordonnées de AB comme celles de A moins celles de B"
+  notions: [reperage]
+  explication: "Le vecteur AB a pour coordonnées (x_B - x_A, y_B - y_A) : extrémité moins origine."
+- id: parallele-terrestre-grand-cercle
+  libelle: "Croire que les parallèles terrestres sont des grands cercles"
+  notions: [reperage, solides-espace]
+  explication: "Seul l'équateur est un grand cercle parmi les parallèles. Le parallèle de latitude λ a pour rayon R cos λ ; les méridiens, eux, sont des demi-grands cercles."
+- id: non-paralleles-donc-secantes-espace
+  libelle: "Croire que deux droites de l'espace non parallèles sont sécantes"
+  notions: [alignement-intersection, droites-plans-espace]
+  explication: "Dans l'espace, deux droites peuvent être non coplanaires : ni parallèles, ni sécantes. Dans un cube ABCDEFGH, (AB) et (CG) en sont un exemple."
+- id: alignement-constate-sur-figure
+  libelle: "Conclure à un alignement d'après la figure"
+  notions: [alignement-intersection]
+  explication: "Une figure ou des valeurs approchées ne prouvent ni un alignement ni un parallélisme. Il faut un argument exact : colinéarité, déterminant nul, transformation, théorème."
+- id: simplification-produit-scalaire
+  libelle: "Simplifier par un vecteur dans une égalité de produits scalaires"
+  notions: [produit-scalaire-plan, produit-scalaire-abstrait]
+  explication: "u·v = u·w avec u non nul donne seulement u·(v - w) = 0, c'est-à-dire v - w orthogonal à u, et non v = w."
+- id: projection-signe-oublie
+  libelle: "Oublier le signe dans le calcul d'un produit scalaire par projection"
+  notions: [produit-scalaire-plan]
+  explication: "AB·AC = AB × AH si AB et AH sont de même sens, et -AB × AH sinon (angle obtus). Le produit scalaire peut être négatif."
+- id: cercle-centre-rayon-mal-lus
+  libelle: "Mal lire le centre ou le rayon dans (x - a)² + (y - b)² = r²"
+  notions: [cercle-equation]
+  explication: "Le centre est (a, b), donc (x - 2)² + (y + 3)² = 16 a pour centre (2, -3) et non (-2, 3), et pour rayon 4, la racine du second membre."
+- id: equation-toujours-cercle
+  libelle: "Croire que x² + y² + αx + βy + γ = 0 définit toujours un cercle"
+  notions: [cercle-equation]
+  explication: "Après mise sous forme canonique, (x - a)² + (y - b)² = k : cercle si k > 0, point si k = 0, ensemble vide si k < 0."
+- id: al-kashi-signe
+  libelle: "Se tromper de signe dans la formule d'Al-Kashi"
+  notions: [relations-metriques-triangle, theoreme-pythagore]
+  explication: "a² = b² + c² - 2bc cos A. Pour un angle obtus, cos A < 0 et le terme -2bc cos A est positif : a² > b² + c²."
+- id: sinus-donne-angle-unique
+  libelle: "Déduire un angle unique de la valeur de son sinus"
+  notions: [relations-metriques-triangle]
+  explication: "Deux angles supplémentaires ont le même sinus. Avec la loi des sinus, sin B = s donne B ou 180° - B ; il faut vérifier si les deux sont compatibles avec la somme des angles."
+- id: orthogonales-a-une-meme-droite-paralleles
+  libelle: "Croire que deux droites orthogonales à une même droite sont parallèles"
+  notions: [droites-plans-espace, produit-scalaire-espace]
+  explication: "C'est vrai dans le plan, faux dans l'espace : dans un cube ABCDEFGH, (AB) et (AD) sont toutes deux orthogonales à (AE) et sont sécantes."
+- id: plan-dirige-par-vecteurs-colineaires
+  libelle: "Décrire un plan avec deux vecteurs colinéaires"
+  notions: [droites-plans-espace, representations-parametriques-espace]
+  explication: "Un point et deux vecteurs ne définissent un plan que si les vecteurs sont non colinéaires ; sinon on n'obtient qu'une droite."
+- id: meme-parametre-pour-deux-droites
+  libelle: "Utiliser le même paramètre pour deux droites dont on cherche l'intersection"
+  notions: [representations-parametriques-espace]
+  explication: "Un point commun correspond à une valeur t sur la première droite et à une valeur s, a priori différente, sur la seconde. Imposer t = s peut faire croire à tort que les droites ne se coupent pas."
+- id: equation-plan-prise-pour-droite
+  libelle: "Prendre une équation cartésienne de l'espace pour celle d'une droite"
+  notions: [representations-parametriques-espace]
+  explication: "Dans l'espace, une seule équation ax + by + cz + d = 0 définit un plan : y = 2x + 1 est un plan parallèle à l'axe des cotes. Une droite se décrit par une représentation paramétrique ou par deux équations."
+- id: orthogonale-a-une-seule-droite-du-plan
+  libelle: "Déclarer une droite orthogonale à un plan d'après une seule droite du plan"
+  notions: [produit-scalaire-espace]
+  explication: "Il faut l'orthogonalité à deux droites sécantes du plan. L'orthogonalité à une droite, ou à deux droites parallèles, ne suffit pas."
+- id: orthogonales-et-perpendiculaires
+  libelle: "Confondre droites orthogonales et droites perpendiculaires dans l'espace"
+  notions: [produit-scalaire-espace]
+  explication: "Deux droites sont orthogonales si leurs vecteurs directeurs le sont ; elles sont perpendiculaires si de plus elles sont sécantes. Dans un cube, (AE) et (BC) sont orthogonales sans se couper."
+- id: mesures-sur-perspective
+  libelle: "Lire des longueurs ou des angles sur une perspective cavalière"
+  notions: [solides-espace]
+  explication: "La perspective cavalière conserve le parallélisme, l'alignement et les milieux, mais pas les longueurs ni les angles hors du plan frontal : un angle droit peut y apparaître aigu."
+- id: section-cube-toujours-rectangle
+  libelle: "Croire qu'une section plane de cube est toujours un rectangle"
+  notions: [solides-espace]
+  explication: "Une section de cube peut être un triangle, un quadrilatère (pas forcément un rectangle), un pentagone ou un hexagone."
+- id: sphere-et-boule
+  libelle: "Confondre sphère et boule"
+  notions: [solides-espace, perimetres-aires-volumes]
+  explication: "La sphère est la surface (aire 4πR²), la boule est le solide qu'elle limite (volume 4πR³/3)."
+- id: produit-vectoriel-commutatif
+  libelle: "Traiter le produit vectoriel comme commutatif ou associatif"
+  notions: [orientation-produit-vectoriel]
+  explication: "u ∧ v = -(v ∧ u), et (u ∧ v) ∧ w diffère en général de u ∧ (v ∧ w) : (e1 ∧ e1) ∧ e2 = 0 alors que e1 ∧ (e1 ∧ e2) = -e2."
+- id: produit-vectoriel-hors-base-orthonormee-directe
+  libelle: "Calculer un produit vectoriel en coordonnées dans une base quelconque"
+  notions: [orientation-produit-vectoriel]
+  explication: "La formule (x2y3 - x3y2, x3y1 - x1y3, x1y2 - x2y1) suppose une base orthonormée directe. Dans une base indirecte, elle donne l'opposé."
+- id: simplification-produit-vectoriel
+  libelle: "Simplifier par un vecteur dans une égalité de produits vectoriels"
+  notions: [orientation-produit-vectoriel]
+  explication: "u ∧ v = u ∧ w avec u non nul donne seulement u ∧ (v - w) = 0, donc v - w colinéaire à u, et non v = w."
+- id: symetrie-axiale-et-centrale
+  libelle: "Confondre symétrie axiale et symétrie centrale"
+  notions: [transformations-du-plan]
+  explication: "La symétrie d'axe D fait de D la médiatrice de [MM'] et retourne les figures ; la symétrie de centre O fait de O le milieu de [MM'] : c'est une rotation d'angle π, qui ne retourne pas les figures."
+- id: composee-ordre-indifferent
+  libelle: "Croire que l'ordre de composition des transformations est indifférent"
+  notions: [transformations-du-plan, isometries-affines-plan]
+  explication: "En général g ∘ f ≠ f ∘ g : la composée de deux réflexions d'axes sécants est une rotation d'angle 2α ou -2α selon l'ordre."
+- id: composee-rotations-toujours-rotation
+  libelle: "Croire que la composée de deux rotations est toujours une rotation"
+  notions: [transformations-du-plan, isometries-affines-plan]
+  explication: "Si la somme des angles est un multiple de 2π, la composée de deux rotations de centres distincts est une translation de vecteur non nul."
+- id: symetrie-glissee-vecteur-quelconque
+  libelle: "Appeler symétrie glissée toute réflexion suivie d'une translation"
+  notions: [isometries-affines-plan, frises-pavages]
+  explication: "Dans une symétrie glissée t_u ∘ s_D, le vecteur u dirige l'axe D. Si u est orthogonal à D, on obtient une simple réflexion d'axe parallèle à D."
+- id: pavage-regulier-et-pavage
+  libelle: "Croire que seuls trois pavages du plan par polygones existent"
+  notions: [frises-pavages]
+  explication: "Il n'y a que trois pavages réguliers (triangles équilatéraux, carrés, hexagones réguliers), mais une infinité de pavages : tout triangle, tout quadrilatère pave le plan."
+- id: frise-rotation-quelconque
+  libelle: "Attribuer à une frise une rotation d'angle autre que π"
+  notions: [frises-pavages]
+  explication: "Une rotation qui conserve une frise doit conserver la direction de ses translations : son angle est 0 ou π."
+- id: similitude-rapport-negatif
+  libelle: "Donner un rapport négatif à une similitude"
+  notions: [similitudes]
+  explication: "Le rapport d'une similitude est un réel strictement positif : l'homothétie de rapport -2 est une similitude directe de rapport 2 et d'angle π."
+- id: centre-similitude-indirecte
+  libelle: "Chercher le centre de z ↦ a z̄ + b en résolvant ω = aω + b"
+  notions: [similitudes]
+  explication: "Le point fixe d'une similitude indirecte vérifie ω = a ω̄ + b : on pose ω = x + iy et on identifie parties réelle et imaginaire."
+- id: argument-quotient-inverse
+  libelle: "Écrire l'angle (AB, AC) comme arg((b - a)/(c - a))"
+  notions: [complexes-geometrie]
+  explication: "(AB, AC) = arg((c - a)/(b - a)) : le vecteur d'arrivée au numérateur. Inverser le quotient change le signe de l'angle."
+- id: rotation-complexe-sans-recentrer
+  libelle: "Écrire la rotation de centre ω comme z ↦ e^{iθ} z + ω"
+  notions: [complexes-geometrie]
+  explication: "La rotation de centre ω et d'angle θ s'écrit z ↦ ω + e^{iθ}(z - ω). L'expression e^{iθ} z + ω ne fixe pas ω en général."
+- id: diagonales-axes-de-symetrie
+  libelle: "Prendre les diagonales d'un rectangle pour des axes de symétrie"
+  notions: [groupes-isometries-figures]
+  explication: "Les axes de symétrie d'un rectangle non carré sont les médiatrices de ses côtés. Ses diagonales n'en sont pas : la réflexion d'axe (AC) n'envoie pas B sur D."
+- id: isometries-figure-oubli-reflexions
+  libelle: "Oublier les réflexions dans le groupe des isométries d'une figure"
+  notions: [groupes-isometries-figures]
+  explication: "Le groupe des isométries d'un polygone régulier à n côtés a 2n éléments : n rotations (identité comprise) et n réflexions."
+- id: barycentre-poids-total-nul
+  libelle: "Parler du barycentre d'un système de poids total nul"
+  notions: [barycentres]
+  explication: "Le barycentre n'existe que si la somme des poids est non nulle. L'associativité ne s'applique pas à un sous-système de poids total nul."
+- id: barycentre-sans-diviser
+  libelle: "Oublier de diviser par la somme des poids"
+  notions: [barycentres]
+  explication: "OG = (1/Λ) Σ λ_i OA_i, où Λ est la somme des poids. Sans la division, on obtient un vecteur qui dépend de l'origine O."
+- id: affine-confondue-avec-lineaire
+  libelle: "Confondre application affine et application linéaire"
+  notions: [applications-affines]
+  explication: "Une application affine de ℝⁿ dans lui-même s'écrit x ↦ Ax + b ; elle n'est linéaire que si b = 0, c'est-à-dire si elle fixe l'origine."
+- id: affine-conserve-distances
+  libelle: "Croire qu'une application affine conserve distances et angles"
+  notions: [applications-affines]
+  explication: "Une application affine conserve l'alignement, le parallélisme, les barycentres et les rapports de longueurs sur une même droite, mais pas les distances ni les angles (homothétie, projection, affinité)."
+- id: produit-scalaire-caractere-defini-oublie
+  libelle: "Oublier de vérifier le caractère défini d'un produit scalaire"
+  notions: [produit-scalaire-abstrait]
+  explication: "Bilinéaire, symétrique et positive ne suffit pas : il faut que ⟨x, x⟩ = 0 entraîne x = 0. Pour ∫fg, c'est la continuité qui le garantit."
+- id: forme-bilineaire-non-positive
+  libelle: "Utiliser une forme bilinéaire symétrique non positive comme un produit scalaire"
+  notions: [produit-scalaire-abstrait, cauchy-schwarz]
+  explication: "Sans positivité, ni la norme associée ni l'inégalité de Cauchy-Schwarz n'ont de sens : φ(x, y) = x1y1 - x2y2 donne φ((0,1),(0,1)) = -1."
+- id: cauchy-schwarz-egalite-mal-enoncee
+  libelle: "Énoncer le cas d'égalité de Cauchy-Schwarz comme x = y ou « même sens »"
+  notions: [cauchy-schwarz]
+  explication: "|⟨x, y⟩| = ‖x‖ ‖y‖ si et seulement si x et y sont colinéaires. La condition « même sens » concerne le cas d'égalité de l'inégalité triangulaire."
+- id: cauchy-schwarz-vecteur-nul-oublie
+  libelle: "Oublier le cas x = 0 dans la preuve de Cauchy-Schwarz par le discriminant"
+  notions: [cauchy-schwarz]
+  explication: "Si x = 0, t ↦ ‖tx + y‖² est constante, pas un trinôme de degré 2 : l'argument du discriminant ne s'applique pas, il faut traiter ce cas à part."
+- id: famille-orthogonale-toujours-libre
+  libelle: "Croire qu'une famille orthogonale est toujours libre"
+  notions: [bases-orthonormees]
+  explication: "Le vecteur nul est orthogonal à tout vecteur : une famille orthogonale n'est libre que si ses vecteurs sont non nuls."
+- id: gram-schmidt-mal-conduit
+  libelle: "Projeter sur les vecteurs de départ ou oublier de normaliser dans Gram-Schmidt"
+  notions: [bases-orthonormees]
+  explication: "À l'étape k, on retire à u_k sa projection sur Vect(e_1, …, e_{k-1}) calculée avec les e_i orthonormés déjà construits, puis on normalise."
+- id: coordonnees-base-non-orthonormee
+  libelle: "Calculer ⟨x, y⟩ = Σ x_i y_i dans une base non orthonormée"
+  notions: [bases-orthonormees, isometries-vectorielles]
+  explication: "Cette formule, comme ‖x‖² = Σ x_i² et la lecture d'une matrice orthogonale, n'est valable qu'en base orthonormée. Sinon ⟨x, y⟩ = ᵗX S Y avec S la matrice de Gram."
+- id: projection-base-non-normee
+  libelle: "Appliquer p(x) = Σ ⟨x, e_i⟩ e_i avec une base non orthonormée"
+  notions: [projections-orthogonales]
+  explication: "La formule exige une base orthonormée de F. Avec une base orthogonale (u_i), il faut diviser : p(x) = Σ ⟨x, u_i⟩ / ‖u_i‖² u_i."
+- id: projection-et-symetrie-orthogonales
+  libelle: "Confondre projection orthogonale et symétrie orthogonale"
+  notions: [projections-orthogonales, isometries-vectorielles]
+  explication: "La symétrie orthogonale par rapport à F vaut s = 2p - id. La projection n'est pas une isométrie (sauf p = id) ; la symétrie orthogonale en est une."
+- id: colonnes-orthogonales-donc-orthogonale
+  libelle: "Déclarer orthogonale une matrice dont les colonnes sont seulement orthogonales"
+  notions: [isometries-vectorielles]
+  explication: "Une matrice est orthogonale si ses colonnes forment une base orthonormée : orthogonales deux à deux et de norme 1."
+- id: determinant-un-donc-orthogonale
+  libelle: "Croire qu'une matrice de déterminant ±1 est orthogonale"
+  notions: [isometries-vectorielles]
+  explication: "Toute matrice orthogonale a un déterminant ±1, mais la réciproque est fausse : la matrice de transvection [[1, 1], [0, 1]] a pour déterminant 1."
+- id: axe-reflexion-angle-theta
+  libelle: "Lire l'angle de l'axe de la réflexion S_θ comme θ au lieu de θ/2"
+  notions: [isometries-plan]
+  explication: "La matrice S_θ = [[cos θ, sin θ], [sin θ, -cos θ]] est celle de la réflexion d'axe dirigé par (cos(θ/2), sin(θ/2))."
+- id: angle-rotation-sans-orientation
+  libelle: "Donner l'angle d'une rotation sans orientation"
+  notions: [isometries-plan, isometries-espace]
+  explication: "L'angle d'une rotation n'a de sens qu'une fois le plan orienté (ou, dans l'espace, l'axe orienté). Changer d'orientation change θ en -θ."
+- id: retournement-pris-pour-reflexion
+  libelle: "Prendre une symétrie orthogonale par rapport à une droite de l'espace pour une réflexion"
+  notions: [isometries-espace]
+  explication: "En dimension 3, la symétrie orthogonale par rapport à une droite est le retournement d'axe cette droite : une rotation d'angle π, de déterminant 1. Une réflexion est une symétrie par rapport à un plan."
+- id: signe-angle-rotation-par-la-trace
+  libelle: "Déterminer l'angle d'une rotation de l'espace par la seule trace"
+  notions: [isometries-espace]
+  explication: "cos θ = (tr A - 1)/2 ne donne θ qu'au signe près. Le signe de sin θ, pour l'axe orienté par u, est celui de det(u, x, Ax) pour un x hors de l'axe."
