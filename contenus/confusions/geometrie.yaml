@@ -244,3 +244,63 @@
   libelle: "Croire qu'une application affine conserve distances et angles"
   notions: [applications-affines]
   explication: "Une application affine conserve l'alignement, le parallélisme, les barycentres et les rapports de longueurs sur une même droite, mais pas les distances ni les angles (homothétie, projection, affinité)."
+- id: produit-scalaire-caractere-defini-oublie
+  libelle: "Oublier de vérifier le caractère défini d'un produit scalaire"
+  notions: [produit-scalaire-abstrait]
+  explication: "Bilinéaire, symétrique et positive ne suffit pas : il faut que ⟨x, x⟩ = 0 entraîne x = 0. Pour ∫fg, c'est la continuité qui le garantit."
+- id: forme-bilineaire-non-positive
+  libelle: "Utiliser une forme bilinéaire symétrique non positive comme un produit scalaire"
+  notions: [produit-scalaire-abstrait, cauchy-schwarz]
+  explication: "Sans positivité, ni la norme associée ni l'inégalité de Cauchy-Schwarz n'ont de sens : φ(x, y) = x1y1 - x2y2 donne φ((0,1),(0,1)) = -1."
+- id: cauchy-schwarz-egalite-mal-enoncee
+  libelle: "Énoncer le cas d'égalité de Cauchy-Schwarz comme x = y ou « même sens »"
+  notions: [cauchy-schwarz]
+  explication: "|⟨x, y⟩| = ‖x‖ ‖y‖ si et seulement si x et y sont colinéaires. La condition « même sens » concerne le cas d'égalité de l'inégalité triangulaire."
+- id: cauchy-schwarz-vecteur-nul-oublie
+  libelle: "Oublier le cas x = 0 dans la preuve de Cauchy-Schwarz par le discriminant"
+  notions: [cauchy-schwarz]
+  explication: "Si x = 0, t ↦ ‖tx + y‖² est constante, pas un trinôme de degré 2 : l'argument du discriminant ne s'applique pas, il faut traiter ce cas à part."
+- id: famille-orthogonale-toujours-libre
+  libelle: "Croire qu'une famille orthogonale est toujours libre"
+  notions: [bases-orthonormees]
+  explication: "Le vecteur nul est orthogonal à tout vecteur : une famille orthogonale n'est libre que si ses vecteurs sont non nuls."
+- id: gram-schmidt-mal-conduit
+  libelle: "Projeter sur les vecteurs de départ ou oublier de normaliser dans Gram-Schmidt"
+  notions: [bases-orthonormees]
+  explication: "À l'étape k, on retire à u_k sa projection sur Vect(e_1, …, e_{k-1}) calculée avec les e_i orthonormés déjà construits, puis on normalise."
+- id: coordonnees-base-non-orthonormee
+  libelle: "Calculer ⟨x, y⟩ = Σ x_i y_i dans une base non orthonormée"
+  notions: [bases-orthonormees, isometries-vectorielles]
+  explication: "Cette formule, comme ‖x‖² = Σ x_i² et la lecture d'une matrice orthogonale, n'est valable qu'en base orthonormée. Sinon ⟨x, y⟩ = ᵗX S Y avec S la matrice de Gram."
+- id: projection-base-non-normee
+  libelle: "Appliquer p(x) = Σ ⟨x, e_i⟩ e_i avec une base non orthonormée"
+  notions: [projections-orthogonales]
+  explication: "La formule exige une base orthonormée de F. Avec une base orthogonale (u_i), il faut diviser : p(x) = Σ ⟨x, u_i⟩ / ‖u_i‖² u_i."
+- id: projection-et-symetrie-orthogonales
+  libelle: "Confondre projection orthogonale et symétrie orthogonale"
+  notions: [projections-orthogonales, isometries-vectorielles]
+  explication: "La symétrie orthogonale par rapport à F vaut s = 2p - id. La projection n'est pas une isométrie (sauf p = id) ; la symétrie orthogonale en est une."
+- id: colonnes-orthogonales-donc-orthogonale
+  libelle: "Déclarer orthogonale une matrice dont les colonnes sont seulement orthogonales"
+  notions: [isometries-vectorielles]
+  explication: "Une matrice est orthogonale si ses colonnes forment une base orthonormée : orthogonales deux à deux et de norme 1."
+- id: determinant-un-donc-orthogonale
+  libelle: "Croire qu'une matrice de déterminant ±1 est orthogonale"
+  notions: [isometries-vectorielles]
+  explication: "Toute matrice orthogonale a un déterminant ±1, mais la réciproque est fausse : la matrice de transvection [[1, 1], [0, 1]] a pour déterminant 1."
+- id: axe-reflexion-angle-theta
+  libelle: "Lire l'angle de l'axe de la réflexion S_θ comme θ au lieu de θ/2"
+  notions: [isometries-plan]
+  explication: "La matrice S_θ = [[cos θ, sin θ], [sin θ, -cos θ]] est celle de la réflexion d'axe dirigé par (cos(θ/2), sin(θ/2))."
+- id: angle-rotation-sans-orientation
+  libelle: "Donner l'angle d'une rotation sans orientation"
+  notions: [isometries-plan, isometries-espace]
+  explication: "L'angle d'une rotation n'a de sens qu'une fois le plan orienté (ou, dans l'espace, l'axe orienté). Changer d'orientation change θ en -θ."
+- id: retournement-pris-pour-reflexion
+  libelle: "Prendre une symétrie orthogonale par rapport à une droite de l'espace pour une réflexion"
+  notions: [isometries-espace]
+  explication: "En dimension 3, la symétrie orthogonale par rapport à une droite est le retournement d'axe cette droite : une rotation d'angle π, de déterminant 1. Une réflexion est une symétrie par rapport à un plan."
+- id: signe-angle-rotation-par-la-trace
+  libelle: "Déterminer l'angle d'une rotation de l'espace par la seule trace"
+  notions: [isometries-espace]
+  explication: "cos θ = (tr A - 1)/2 ne donne θ qu'au signe près. Le signe de sin θ, pour l'axe orienté par u, est celui de det(u, x, Ax) pour un x hors de l'axe."
