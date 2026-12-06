@@ -1,0 +1,127 @@
+# Confusions fréquentes en algorithmique et programmation.
+# Rédigé pour Lemme (origine: lemme), à relire.
+
+- id: affectations-simultanees
+  libelle: "Croire que des affectations successives utilisent toutes les anciennes valeurs"
+  notions: [variables-affectation, algorithmes-suites]
+  explication: "Les lignes s'exécutent l'une après l'autre : après a = b, l'ancienne valeur de a est perdue. Pour mettre à jour deux variables liées, on utilise une variable auxiliaire ou l'affectation simultanée a, b = b, a + b."
+
+- id: egalite-flottants
+  libelle: "Tester l'égalité de deux flottants avec =="
+  notions: [variables-affectation, boucles]
+  explication: "Les flottants sont des valeurs approchées : 0.1 + 0.2 == 0.3 vaut False. On teste plutôt abs(x - y) < 1e-9, et on préfère < ou > à != dans une condition de boucle."
+
+- id: cas-particulier-apres-general
+  libelle: "Placer un cas particulier après un cas plus général dans if … elif"
+  notions: [instructions-conditionnelles]
+  explication: "Seul le premier bloc dont la condition est vraie s'exécute. Si « divisible par 4 » est testé avant « divisible par 100 », 1900 est déclarée bissextile."
+
+- id: indentation-bloc
+  libelle: "Se tromper sur le bloc auquel appartient une instruction"
+  notions: [instructions-conditionnelles, boucles]
+  explication: "En Python, l'indentation délimite les blocs : une ligne alignée sur le if n'en dépend pas ; une ligne alignée sur le for n'est exécutée qu'une fois, après la boucle."
+
+- id: range-decalage
+  libelle: "Se décaler d'une unité avec range"
+  notions: [boucles, listes-python]
+  explication: "range(n) parcourt 0, 1, …, n − 1 (n valeurs) et range(a, b) parcourt a, …, b − 1 (b − a valeurs) : la borne de droite est exclue."
+
+- id: condition-arret-au-lieu-de-negation
+  libelle: "Écrire la condition d'arrêt dans le while au lieu de sa négation"
+  notions: [boucles, algorithmes-suites]
+  explication: "while condition répète tant que la condition est vraie. Pour s'arrêter au premier n tel que u_n > S, on écrit while u <= S."
+
+- id: accumulateur-dans-boucle
+  libelle: "Initialiser l'accumulateur à l'intérieur de la boucle"
+  notions: [boucles, algorithmes-suites]
+  explication: "s = 0 placé dans le for remet la somme à zéro à chaque passage : à la sortie, s ne contient que le dernier terme ajouté."
+
+- id: print-au-lieu-de-return
+  libelle: "Confondre afficher (print) et renvoyer (return)"
+  notions: [fonctions-python]
+  explication: "print montre une valeur à l'écran ; return la transmet au programme qui appelle la fonction. Une fonction sans return renvoie None : carre(3) + 1 provoque alors une erreur."
+
+- id: return-dans-boucle
+  libelle: "Placer return dans la boucle"
+  notions: [fonctions-python, boucles]
+  explication: "return arrête la fonction immédiatement : placé dans le bloc d'un for, il renvoie le résultat dès le premier passage."
+
+- id: alias-liste
+  libelle: "Croire que M = L copie la liste"
+  notions: [listes-python]
+  explication: "Après M = L, les deux noms désignent la même liste : modifier M modifie L. Pour une copie indépendante, on écrit M = list(L)."
+
+- id: dernier-indice
+  libelle: "Utiliser l'indice len(L), ou numéroter à partir de 1"
+  notions: [listes-python]
+  explication: "Les indices d'une liste vont de 0 à len(L) − 1 : L[len(L)] provoque une erreur, et le k-ième élément est L[k − 1]."
+
+- id: borne-stricte-primalite
+  libelle: "Tester les diviseurs d tels que d² < n au lieu de d² ≤ n"
+  notions: [algorithmes-arithmetiques]
+  explication: "Avec la borne stricte, le diviseur d = p de n = p² n'est jamais testé : 4, 9, 25, 49… sont déclarés premiers."
+
+- id: seuil-renvoie-le-terme
+  libelle: "Renvoyer le terme au lieu du rang dans un algorithme de seuil"
+  notions: [algorithmes-suites]
+  explication: "On cherche le plus petit n tel que u_n dépasse une valeur : la fonction doit renvoyer n, le compteur, et non u."
+
+- id: somme-terme-decale
+  libelle: "Décaler les termes d'une somme (oublier u_0 ou ajouter u_(n+1))"
+  notions: [algorithmes-suites, boucles]
+  explication: "Dans S_n = u_0 + … + u_n, il y a n + 1 termes. Si l'on met u à jour avant de l'ajouter, il faut avoir compté u_0 à l'initialisation (s = u), sinon on l'oublie."
+
+- id: dichotomie-sans-continuite
+  libelle: "Appliquer la dichotomie à une fonction non continue"
+  notions: [dichotomie]
+  explication: "Le changement de signe aux bornes ne suffit pas : pour la fonction égale à −1 sur ]−∞, 0[ et à 1 sur [0, +∞[, la dichotomie sur [−1, 1] converge vers 0, qui n'est pas un zéro."
+
+- id: precision-x-et-f-petit
+  libelle: "Confondre précision sur x et petitesse de f(x)"
+  notions: [dichotomie, methode-de-newton]
+  explication: "Un encadrement de largeur ε du zéro c garantit |x − c| ≤ ε. Que |f(x)| soit petit ne dit rien de |x − c| si f est très plate près de c."
+
+- id: newton-converge-toujours
+  libelle: "Croire que la suite de Newton converge dès qu'elle est définie"
+  notions: [methode-de-newton]
+  explication: "Pour f(x) = x³ − 2x + 2 et x_0 = 0, la suite vaut 0, 1, 0, 1… Les hypothèses (signe de f', convexité, choix de x_0) garantissent la convergence ; sans elles, rien n'est assuré."
+
+- id: euler-mauvais-instant
+  libelle: "Dans la méthode d'Euler, évaluer F à l'instant t_(k+1)"
+  notions: [methode-euler]
+  explication: "Le schéma est y_(k+1) = y_k + h F(t_k, y_k). Dans un programme, y doit être mis à jour avant t, sinon on calcule h F(t_(k+1), y_k)."
+
+- id: degres-somme-paire-suffit
+  libelle: "Croire qu'une liste de degrés de somme paire est toujours réalisable"
+  notions: [graphes-parcours]
+  explication: "La somme des degrés paire est nécessaire, pas suffisante : dans un graphe simple à 3 sommets, aucun sommet ne peut être de degré 4, bien que 4 + 1 + 1 soit pair."
+
+- id: euler-sans-connexite
+  libelle: "Appliquer le théorème d'Euler à un graphe non connexe"
+  notions: [graphes-parcours]
+  explication: "Deux triangles disjoints ont tous leurs sommets de degré 2, mais aucune chaîne ne passe par les arêtes des deux triangles. Le théorème suppose le graphe connexe."
+
+- id: randint-borne-exclue
+  libelle: "Croire que randint(a, b) exclut b, comme range"
+  notions: [simulation-aleatoire]
+  explication: "randint(1, 6) renvoie un entier de 1 à 6, bornes comprises ; range(1, 6) s'arrête à 5."
+
+- id: tirage-unique-pour-somme
+  libelle: "Simuler une somme de tirages par un seul tirage"
+  notions: [simulation-aleatoire]
+  explication: "randint(2, 12) est uniforme : P(7) = 1/11, alors que pour deux dés P(7) = 1/6. De même, d + d avec un seul tirage d ne donne que des nombres pairs."
+
+- id: frequence-egale-probabilite
+  libelle: "Identifier une fréquence observée à la probabilité"
+  notions: [simulation-aleatoire]
+  explication: "Une fréquence fluctue d'une simulation à l'autre ; la loi des grands nombres dit seulement qu'elle s'approche de la probabilité quand le nombre d'essais grandit."
+
+- id: dollar-oublie
+  libelle: "Oublier le $ devant la référence d'un paramètre au tableur"
+  notions: [tableur]
+  explication: "=B2*E1 recopiée vers le bas devient =B3*E2 : la référence au paramètre se décale vers une cellule vide. Il faut écrire =B2*$E$1."
+
+- id: angle-interieur-scratch
+  libelle: "Faire tourner le lutin de l'angle intérieur d'un polygone"
+  notions: [scratch-college]
+  explication: "Pour tracer un polygone régulier à n côtés, le lutin tourne de l'angle extérieur, 360/n degrés : 120° pour un triangle équilatéral, pas 60°."
