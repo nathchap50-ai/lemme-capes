@@ -58,7 +58,8 @@
     for (const c of app.base.confusions.values()) if (c.notions.some((n) => activite.notions.includes(n))) ids.add(c.id);
     return [...ids].map((id) => app.base.confusions.get(id)).filter((c) => !!c);
   });
-  const dejaVues = (id: string) => app.erreurs.filter((e) => e.confusions.includes(id)).length;
+  // L'erreur qu'on vient de garder ne compte pas comme « déjà vue ».
+  const dejaVues = (id: string) => app.erreurs.filter((e) => e.id !== erreur?.id && e.confusions.includes(id)).length;
   const verrouille = $derived(!!tentative);
 
   function basculer(id: string) {

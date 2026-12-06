@@ -125,6 +125,8 @@
           </li>
         {/each}
       </ul>
+    {:else if verrouille}
+      <p class="invitation discret">Pas de copie ajoutée pour cette question.</p>
     {:else}
       <p class="invitation">
         Travaille sur ta feuille{facultatif ? ' si tu en as besoin' : ''}, puis ajoute une photo.<br />

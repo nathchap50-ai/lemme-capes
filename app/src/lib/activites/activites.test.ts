@@ -162,4 +162,19 @@ describe('séance', () => {
     expect(app.avancements[seance.id].tentatives).toHaveLength(3);
     expect(app.memoire['notion:extremum-local']).toBeDefined();
   });
+
+  it('garde le brouillon d’un exercice en cours sans boucler', async () => {
+    const erreurs = vi.spyOn(console, 'error');
+    const avecExercice: SeancePrevue = {
+      ...seance,
+      id: 'seance-2026-12-09',
+      etapes: [{ type: 'exercice', titre: 'Exercice', detail: '', minutes: 10, activites: ['ex-vf'], typeActivite: 'vrai-faux' }]
+    };
+    render(LecteurSeance, { id: avecExercice.id, seance: avecExercice, onfin: vi.fn() });
+    await fireEvent.click(screen.getByRole('radio', { name: 'Faux' }));
+    await new Promise((r) => setTimeout(r, 900));
+    expect(app.avancements[avecExercice.id].brouillons?.['0:0']).toMatchObject({ choix: [0] });
+    expect(erreurs).not.toHaveBeenCalled();
+    erreurs.mockRestore();
+  });
 });

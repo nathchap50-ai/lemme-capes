@@ -4,6 +4,7 @@
   à gauche l'énoncé et la copie, à droite les aides graduées puis la correction.
 -->
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { assistantPour, type RetourCorrection } from '$lib/assistant/contrat';
   import { app } from '$lib/etat/app.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
@@ -104,7 +105,8 @@
   // Sauvegarde du brouillon à chaque changement (pause et reprise).
   $effect(() => {
     const b: BrouillonReponse = { texte, photos: [...photos], choix: [...choix], aide, indices: indicesVus, expression: saisie };
-    onbrouillon?.(b);
+    // Le parent lit et écrit son propre état : hors suivi, sinon l'effet se relance sans fin.
+    untrack(() => onbrouillon?.(b));
   });
 
   function ouvrir(n: NiveauAide) {
