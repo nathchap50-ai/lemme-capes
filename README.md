@@ -63,6 +63,7 @@ Une voie conforme (un connecteur Lemme pour l'application Claude, par MCP) est d
 | [design/archives/](design/archives/) | Les anciens aperçus |
 | [contenus/](contenus/) | La base de ressources (notions, cartes, QCM, exercices), avec son format ([contenus/README.md](contenus/README.md)) |
 | [app/](app/) | Le code de l'application (Tauri 2 + SvelteKit) |
+| [GUIDE.md](GUIDE.md) | Le guide d'utilisation, pour la candidate |
 | [CLAUDE.md](CLAUDE.md) | Les conventions de code, de design et de contenu |
 
 ## Licences
