@@ -5,11 +5,13 @@
 <script lang="ts">
   import { page } from '$app/state';
   import LecteurSerie from '$lib/activites/LecteurSerie.svelte';
+  import { nouvelleSerie, TAILLE_MIN_HISTORIQUE } from '$lib/activites/series';
   import { questionsDeLExercice } from '$lib/contenus/annales';
   import { app } from '$lib/etat/app.svelte';
   import { formatCourt } from '$lib/outils/dates';
+  import { identifiant } from '$lib/outils/id';
   import { ouvrirLien } from '$lib/outils/systeme';
-  import type { ExerciceAnnale } from '$lib/types';
+  import type { ExerciceAnnale, SerieLibre } from '$lib/types';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
@@ -29,19 +31,25 @@
   const niveaux = $derived(app.progression.notions);
   const titre = (id: string) => app.base.notions.get(id)?.titre ?? id;
 
-  let serie = $state<{ titre: string; elements: string[] } | null>(null);
+  let serie = $state<SerieLibre | null>(null);
 
   function questionParQuestion(x?: ExerciceAnnale) {
     if (!annale) return;
     const elements = x ? questionsDeLExercice(app.base, annale, x) : questions;
-    serie = { titre: `${nomEpreuve(app.base, annale)} ${annale.session}${x ? ` · ${x.titre.split(/\s+[—–-]\s+/)[0]}` : ''} · question par question`, elements };
+    const titre = `${nomEpreuve(app.base, annale)} ${annale.session}${x ? ` · ${x.titre.split(/\s+[—–-]\s+/)[0]}` : ''} · question par question`;
+    // Gardée comme une série libre : elle se reprend depuis l'entraînement libre et rejoint son historique.
+    const s = nouvelleSerie(identifiant('serie'), titre, elements, app.aujourdhui, new Date().toISOString());
+    if (elements.length >= TAILLE_MIN_HISTORIQUE) void app.enregistrerSerie(s);
+    serie = s;
   }
 </script>
 
 <svelte:head><title>{annale ? `${nomEpreuve(app.base, annale)} ${annale.session}` : 'Sujet'} · Lemme</title></svelte:head>
 
 {#if serie}
-  <LecteurSerie titre={serie.titre} elements={serie.elements} onfin={() => (serie = null)} />
+  {#key serie.id}
+    <LecteurSerie {serie} onfin={() => (serie = null)} />
+  {/key}
 {:else if annale}
   <a href="/sujets" class="retour"><Icone nom="retour" taille={18} />Sujets du CAPES</a>
 

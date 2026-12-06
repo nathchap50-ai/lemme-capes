@@ -19,7 +19,7 @@ import {
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { AjustementsSeance, AvancementSeance, BaseContenus, DocumentPerso, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SujetChrono, Tentative } from '$lib/types';
+import type { AjustementsSeance, AvancementSeance, BaseContenus, DocumentPerso, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
 import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
 import { identifiant } from '$lib/outils/id';
@@ -48,6 +48,8 @@ export class EtatApp {
   ajustements = $state.raw<Record<string, AjustementsSeance>>({});
   /** Sujets officiels traités en conditions réelles (collection `sujets`), par id. */
   sujets = $state.raw<Record<string, SujetChrono>>({});
+  /** Séries d'entraînement libre, en cours ou terminées (collection `series`), par id. */
+  series = $state.raw<Record<string, SerieLibre>>({});
   /** Documents personnels (« Mes documents »), du plus récent au plus ancien. */
   documents = $state.raw<DocumentPerso[]>([]);
   /** Dernière ouverture avant celle-ci : sert aux animations « une fois par jour » et au retour d'absence. */
@@ -114,6 +116,7 @@ export class EtatApp {
     this.ajustements = Object.fromEntries((await this.depot.tous<AjustementsSeance>('seances-ajustees')).map((a) => [a.seanceId, a]));
     this.avancements = Object.fromEntries((await this.depot.tous<AvancementSeance>('seances')).map((a) => [a.id, a]));
     this.sujets = Object.fromEntries((await this.depot.tous<SujetChrono>('sujets')).map((s) => [s.id, s]));
+    this.series = Object.fromEntries((await this.depot.tous<SerieLibre>('series')).map((x) => [x.id, x]));
     this.documents = (await this.depot.tous<DocumentPerso>('documents')).sort((a, b) => b.ajouteLe.localeCompare(a.ajouteLe));
   }
 
@@ -246,6 +249,21 @@ export class EtatApp {
     delete suite[id];
     this.sujets = suite;
     await this.depot?.supprimer('sujets', id);
+  }
+
+  /** Enregistre une série d'entraînement libre (début, avancement, brouillon, fin). */
+  async enregistrerSerie(serie: SerieLibre) {
+    const copie = $state.snapshot(serie) as SerieLibre;
+    this.series = { ...this.series, [serie.id]: copie };
+    await this.depot?.ecrire('series', serie.id, copie);
+  }
+
+  /** Retire une série (en cours abandonnée, ou effacée de l'historique). Les tentatives restent dans la progression. */
+  async supprimerSerie(id: string) {
+    const suite = { ...this.series };
+    delete suite[id];
+    this.series = suite;
+    await this.depot?.supprimer('series', id);
   }
 
   /** Applique à une séance prévue les ajustements enregistrés pour elle (thème, puis durée). */

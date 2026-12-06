@@ -21,6 +21,8 @@ export type Collection =
   | 'brouillons'
   /** Sujets officiels traités en conditions réelles (`SujetChrono`). */
   | 'sujets'
+  /** Séries d'entraînement libre, en cours ou terminées (`SerieLibre`). */
+  | 'series'
   /** Demandes à l'assistant mises en attente (hors ligne), et leurs réponses arrivées depuis. */
   | 'assistant-attente';
 

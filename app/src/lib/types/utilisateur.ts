@@ -183,6 +183,29 @@ export interface AvancementSeance {
   brouillons?: Record<string, BrouillonReponse>;
 }
 
+/**
+ * Série d'entraînement libre (collection `series`) : on peut la laisser en cours et la reprendre,
+ * et les séries terminées forment l'historique de l'entraînement libre.
+ */
+export interface SerieLibre {
+  id: string;
+  titre: string;
+  /** Éléments joués, dans l'ordre : ids d'activité, ou `notion:<id>` pour lire une fiche. */
+  elements: string[];
+  /** Index de l'élément en cours. */
+  position: number;
+  /** Tentatives enregistrées pendant la série, dans l'ordre (ids). */
+  tentatives: string[];
+  jour: Jour;
+  commenceeLe: string;
+  /** Dernière activité dans la série (horodatage ISO) : sert au classement. */
+  vueLe: string;
+  termineeLe?: string;
+  statut: 'en-cours' | 'terminee';
+  /** Réponse commencée sur l'élément en cours (clé `<position>:<élément>`). */
+  brouillons?: Record<string, BrouillonReponse>;
+}
+
 /** Auto-évaluation d'un exercice après un sujet en conditions réelles. */
 export type BilanExercice = Resultat | 'non-aborde';
 
