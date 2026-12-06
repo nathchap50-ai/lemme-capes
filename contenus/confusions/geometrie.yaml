@@ -180,3 +180,67 @@
   libelle: "Simplifier par un vecteur dans une égalité de produits vectoriels"
   notions: [orientation-produit-vectoriel]
   explication: "u ∧ v = u ∧ w avec u non nul donne seulement u ∧ (v - w) = 0, donc v - w colinéaire à u, et non v = w."
+- id: symetrie-axiale-et-centrale
+  libelle: "Confondre symétrie axiale et symétrie centrale"
+  notions: [transformations-du-plan]
+  explication: "La symétrie d'axe D fait de D la médiatrice de [MM'] et retourne les figures ; la symétrie de centre O fait de O le milieu de [MM'] : c'est une rotation d'angle π, qui ne retourne pas les figures."
+- id: composee-ordre-indifferent
+  libelle: "Croire que l'ordre de composition des transformations est indifférent"
+  notions: [transformations-du-plan, isometries-affines-plan]
+  explication: "En général g ∘ f ≠ f ∘ g : la composée de deux réflexions d'axes sécants est une rotation d'angle 2α ou -2α selon l'ordre."
+- id: composee-rotations-toujours-rotation
+  libelle: "Croire que la composée de deux rotations est toujours une rotation"
+  notions: [transformations-du-plan, isometries-affines-plan]
+  explication: "Si la somme des angles est un multiple de 2π, la composée de deux rotations de centres distincts est une translation de vecteur non nul."
+- id: symetrie-glissee-vecteur-quelconque
+  libelle: "Appeler symétrie glissée toute réflexion suivie d'une translation"
+  notions: [isometries-affines-plan, frises-pavages]
+  explication: "Dans une symétrie glissée t_u ∘ s_D, le vecteur u dirige l'axe D. Si u est orthogonal à D, on obtient une simple réflexion d'axe parallèle à D."
+- id: pavage-regulier-et-pavage
+  libelle: "Croire que seuls trois pavages du plan par polygones existent"
+  notions: [frises-pavages]
+  explication: "Il n'y a que trois pavages réguliers (triangles équilatéraux, carrés, hexagones réguliers), mais une infinité de pavages : tout triangle, tout quadrilatère pave le plan."
+- id: frise-rotation-quelconque
+  libelle: "Attribuer à une frise une rotation d'angle autre que π"
+  notions: [frises-pavages]
+  explication: "Une rotation qui conserve une frise doit conserver la direction de ses translations : son angle est 0 ou π."
+- id: similitude-rapport-negatif
+  libelle: "Donner un rapport négatif à une similitude"
+  notions: [similitudes]
+  explication: "Le rapport d'une similitude est un réel strictement positif : l'homothétie de rapport -2 est une similitude directe de rapport 2 et d'angle π."
+- id: centre-similitude-indirecte
+  libelle: "Chercher le centre de z ↦ a z̄ + b en résolvant ω = aω + b"
+  notions: [similitudes]
+  explication: "Le point fixe d'une similitude indirecte vérifie ω = a ω̄ + b : on pose ω = x + iy et on identifie parties réelle et imaginaire."
+- id: argument-quotient-inverse
+  libelle: "Écrire l'angle (AB, AC) comme arg((b - a)/(c - a))"
+  notions: [complexes-geometrie]
+  explication: "(AB, AC) = arg((c - a)/(b - a)) : le vecteur d'arrivée au numérateur. Inverser le quotient change le signe de l'angle."
+- id: rotation-complexe-sans-recentrer
+  libelle: "Écrire la rotation de centre ω comme z ↦ e^{iθ} z + ω"
+  notions: [complexes-geometrie]
+  explication: "La rotation de centre ω et d'angle θ s'écrit z ↦ ω + e^{iθ}(z - ω). L'expression e^{iθ} z + ω ne fixe pas ω en général."
+- id: diagonales-axes-de-symetrie
+  libelle: "Prendre les diagonales d'un rectangle pour des axes de symétrie"
+  notions: [groupes-isometries-figures]
+  explication: "Les axes de symétrie d'un rectangle non carré sont les médiatrices de ses côtés. Ses diagonales n'en sont pas : la réflexion d'axe (AC) n'envoie pas B sur D."
+- id: isometries-figure-oubli-reflexions
+  libelle: "Oublier les réflexions dans le groupe des isométries d'une figure"
+  notions: [groupes-isometries-figures]
+  explication: "Le groupe des isométries d'un polygone régulier à n côtés a 2n éléments : n rotations (identité comprise) et n réflexions."
+- id: barycentre-poids-total-nul
+  libelle: "Parler du barycentre d'un système de poids total nul"
+  notions: [barycentres]
+  explication: "Le barycentre n'existe que si la somme des poids est non nulle. L'associativité ne s'applique pas à un sous-système de poids total nul."
+- id: barycentre-sans-diviser
+  libelle: "Oublier de diviser par la somme des poids"
+  notions: [barycentres]
+  explication: "OG = (1/Λ) Σ λ_i OA_i, où Λ est la somme des poids. Sans la division, on obtient un vecteur qui dépend de l'origine O."
+- id: affine-confondue-avec-lineaire
+  libelle: "Confondre application affine et application linéaire"
+  notions: [applications-affines]
+  explication: "Une application affine de ℝⁿ dans lui-même s'écrit x ↦ Ax + b ; elle n'est linéaire que si b = 0, c'est-à-dire si elle fixe l'origine."
+- id: affine-conserve-distances
+  libelle: "Croire qu'une application affine conserve distances et angles"
+  notions: [applications-affines]
+  explication: "Une application affine conserve l'alignement, le parallélisme, les barycentres et les rapports de longueurs sur une même droite, mais pas les distances ni les angles (homothétie, projection, affinité)."
