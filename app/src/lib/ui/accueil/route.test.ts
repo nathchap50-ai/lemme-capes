@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { EtapePlanifiee, Plan } from '$lib/types';
-import { construireRoute, ESPACEMENT } from './route';
+import { bornerDecalage, construireRoute, decalageClavier, decalageDepuisEcran, ESPACEMENT, PAS_CLAVIER } from './route';
 
 const etape = (numero: number, debut: string, fin: string, statut: EtapePlanifiee['statut']): EtapePlanifiee => ({
   id: `e${numero}`,
@@ -64,5 +64,37 @@ describe('la route sur la feuille', () => {
     const r = construireRoute(plan(['a-venir', 'a-venir', 'a-venir']), '2026-11-20', '2027-03-16');
     expect(r.courant).toBe(0);
     expect(r.chemins.fait).toBe('');
+  });
+});
+
+describe('se déplacer sur la feuille', () => {
+  const r = construireRoute(plan(['faite', 'en-cours', 'a-venir']), '2026-12-09', '2027-03-16');
+  const ici = r.jalons[r.courant];
+
+  it('suit le geste : tirer vers le bas fait voir plus loin sur la route', () => {
+    const d = decalageDepuisEcran(0, 100);
+    expect(d.y).toBeLessThan(-100);
+    expect(decalageDepuisEcran(50, 0).x).toBe(-50);
+  });
+
+  it('ne laisse pas la vue quitter la feuille', () => {
+    const loin = bornerDecalage(r, { x: 5000, y: -5000 });
+    expect(loin.x).toBe(r.largeur / 2);
+    expect(ici.y + loin.y).toBe(-ESPACEMENT / 2);
+    const avant = bornerDecalage(r, { x: 0, y: 9000 });
+    expect(ici.y + avant.y).toBe(r.hauteur + ESPACEMENT / 2);
+  });
+
+  it('atteint le départ et les écrits', () => {
+    const depart = r.jalons[0];
+    const ecrits = r.jalons.at(-1)!;
+    expect(bornerDecalage(r, { x: 0, y: depart.y - ici.y }).y).toBe(depart.y - ici.y);
+    expect(bornerDecalage(r, { x: 0, y: ecrits.y - ici.y }).y).toBe(ecrits.y - ici.y);
+  });
+
+  it('déplace la vue avec les flèches, et ignore les autres touches', () => {
+    expect(decalageClavier('ArrowUp')).toEqual({ x: 0, y: -PAS_CLAVIER });
+    expect(decalageClavier('ArrowRight')).toEqual({ x: PAS_CLAVIER, y: 0 });
+    expect(decalageClavier('Enter')).toBeNull();
   });
 });

@@ -100,3 +100,55 @@ export function construireRoute(plan: Plan, aujourdhui: Jour, dateEcrits: Jour):
     chemins: { route: trace(0, n - 1), fait: trace(0, courant), avenir: trace(courant, n - 1) }
   };
 }
+
+/* ------------------------------------------------------------------ */
+/* Se déplacer sur la feuille                                          */
+/* ------------------------------------------------------------------ */
+
+/** Inclinaison de la feuille (degrés) : doit suivre `rotateX` dans RouteFeuille.svelte. */
+export const INCLINAISON = 58;
+/** Pas d'un appui sur une flèche du clavier, en pixels de feuille. */
+export const PAS_CLAVIER = 160;
+/** Au-delà de ce déplacement du pointeur (pixels d'écran), un appui devient un glisser, pas un clic. */
+export const SEUIL_GLISSER = 6;
+
+export interface Decalage {
+  x: number;
+  y: number;
+}
+
+/**
+ * Convertit un mouvement à l'écran en déplacement du point regardé sur la feuille.
+ * La feuille suit le geste : tirer vers le bas fait voir plus loin sur la route.
+ * À l'écran, une longueur de la feuille dans le sens de la profondeur est raccourcie par l'inclinaison.
+ */
+export function decalageDepuisEcran(dx: number, dy: number): Decalage {
+  const raccourci = Math.cos((INCLINAISON * Math.PI) / 180);
+  return { x: -dx, y: -dy / raccourci };
+}
+
+/** Garde le point regardé sur la feuille (avec une petite marge au-delà du départ et des écrits). */
+export function bornerDecalage(route: Route, d: Decalage): Decalage {
+  const centre = route.jalons[route.courant];
+  const marge = ESPACEMENT / 2;
+  const x = Math.min(route.largeur / 2, Math.max(-route.largeur / 2, d.x));
+  const yMin = -marge - centre.y;
+  const yMax = route.hauteur + marge - centre.y;
+  return { x: Math.round(x), y: Math.round(Math.min(yMax, Math.max(yMin, d.y))) };
+}
+
+/** Le déplacement d'une flèche du clavier, ou `null` pour une autre touche. */
+export function decalageClavier(touche: string): Decalage | null {
+  switch (touche) {
+    case 'ArrowUp':
+      return { x: 0, y: -PAS_CLAVIER };
+    case 'ArrowDown':
+      return { x: 0, y: PAS_CLAVIER };
+    case 'ArrowLeft':
+      return { x: -PAS_CLAVIER, y: 0 };
+    case 'ArrowRight':
+      return { x: PAS_CLAVIER, y: 0 };
+    default:
+      return null;
+  }
+}

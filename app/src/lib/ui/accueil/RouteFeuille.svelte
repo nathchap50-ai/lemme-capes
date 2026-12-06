@@ -3,11 +3,13 @@
   La carte du parcours s'encre à plat, puis bascule en perspective comme une feuille posée sur un bureau ;
   les panneaux d'étape se dressent, le repère du jour flotte, le fanion des écrits attend au loin.
   Chaque panneau est un bouton : il ouvre le détail de l'étape (ses séances).
+  On se déplace sur la feuille en la faisant glisser (souris, doigt, trackpad), à la molette ou aux flèches
+  du clavier ; `decalage` (lié à la page) mesure l'écart, en pixels de feuille, avec le repère du jour.
 -->
 <script lang="ts">
   import type { Jour, Plan, SeancePrevue } from '$lib/types';
   import Icone from '../Icone.svelte';
-  import type { Jalon, Route } from './route';
+  import { bornerDecalage, decalageClavier, decalageDepuisEcran, SEUIL_GLISSER, type Decalage, type Jalon, type Route } from './route';
   import { sousTitreJalon, titreJalon } from './textesJalon';
 
   let {
@@ -17,6 +19,7 @@
     dateFinEcrits,
     anime = false,
     choisi = null,
+    decalage = $bindable({ x: 0, y: 0 }),
     onchoisir
   }: {
     route: Route;
@@ -26,10 +29,103 @@
     dateFinEcrits: Jour;
     anime?: boolean;
     choisi?: string | null;
+    decalage?: Decalage;
     onchoisir: (j: Jalon) => void;
   } = $props();
 
   const courant = $derived(route.jalons[route.courant]);
+  /** Le point de la feuille placé au centre de la scène. */
+  const vise = $derived({ x: courant.x + decalage.x, y: courant.y + decalage.y });
+
+  let vue = $state<HTMLDivElement>();
+  /** Geste direct (glisser, molette) : la vue suit sans transition. */
+  let direct = $state(false);
+  let glisse = false;
+  let appui: { x: number; y: number; depart: Decalage; id: number } | null = null;
+  let finMolette: ReturnType<typeof setTimeout> | undefined;
+
+  function deplacer(d: Decalage) {
+    decalage = bornerDecalage(route, d);
+  }
+
+  function bas(e: PointerEvent) {
+    if (e.button !== 0) return;
+    appui = { x: e.clientX, y: e.clientY, depart: decalage, id: e.pointerId };
+    glisse = false;
+  }
+
+  function bouge(e: PointerEvent) {
+    if (!appui || e.pointerId !== appui.id) return;
+    const dx = e.clientX - appui.x;
+    const dy = e.clientY - appui.y;
+    if (!glisse) {
+      if (Math.hypot(dx, dy) < SEUIL_GLISSER) return;
+      glisse = true;
+      direct = true;
+      vue?.setPointerCapture(e.pointerId);
+    }
+    const m = decalageDepuisEcran(dx, dy);
+    deplacer({ x: appui.depart.x + m.x, y: appui.depart.y + m.y });
+  }
+
+  function haut(e: PointerEvent) {
+    if (appui?.id !== e.pointerId) return;
+    appui = null;
+    direct = false;
+    // Le clic qui suit un glisser est ignoré (voir `clic`), puis on revient à la normale.
+    setTimeout(() => (glisse = false));
+  }
+
+  function clic(e: MouseEvent) {
+    if (!glisse) return;
+    e.stopPropagation();
+    e.preventDefault();
+  }
+
+  function molette(e: WheelEvent) {
+    e.preventDefault();
+    direct = true;
+    clearTimeout(finMolette);
+    finMolette = setTimeout(() => (direct = false), 200);
+    const m = decalageDepuisEcran(-e.deltaX, -e.deltaY);
+    deplacer({ x: decalage.x + m.x, y: decalage.y + m.y });
+  }
+
+  function touche(e: KeyboardEvent) {
+    if (e.key === 'Home') {
+      e.preventDefault();
+      decalage = { x: 0, y: 0 };
+      return;
+    }
+    const pas = decalageClavier(e.key);
+    if (!pas) return;
+    e.preventDefault();
+    deplacer({ x: decalage.x + pas.x, y: decalage.y + pas.y });
+  }
+
+  /** Au clavier, la vue suit le panneau qui reçoit le focus. */
+  function focus(e: FocusEvent) {
+    const cible = e.target as HTMLElement;
+    if (!cible.matches?.(':focus-visible')) return;
+    const id = cible.closest<HTMLElement>('[data-jalon]')?.dataset.jalon;
+    const j = route.jalons.find((x) => x.id === id);
+    if (!j) return;
+    // Le navigateur a pu faire défiler la scène pour montrer le bouton : on la remet en place.
+    const scene = vue?.parentElement;
+    if (scene) scene.scrollTop = scene.scrollLeft = 0;
+    deplacer({ x: 0, y: j.y - courant.y });
+  }
+
+  // La molette doit pouvoir retenir le défilement de la page : écouteur non passif.
+  $effect(() => {
+    const el = vue;
+    if (!el) return;
+    el.addEventListener('wheel', molette, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', molette);
+      clearTimeout(finMolette);
+    };
+  });
   const ecrits = $derived(route.jalons.at(-1)!);
 
   function etiquette(j: Jalon): string {
@@ -39,16 +135,30 @@
   }
 </script>
 
+<!-- Les panneaux restent les seuls éléments interactifs ; la surface ne fait que recevoir les gestes. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div
+  class="vue"
+  class:direct
+  bind:this={vue}
+  onpointerdown={bas}
+  onpointermove={bouge}
+  onpointerup={haut}
+  onpointercancel={haut}
+  onclickcapture={clic}
+  onkeydown={touche}
+  onfocusin={focus}
+>
 <div
   class="plan"
   class:anime
-  style:left="calc(50% - {courant.x}px)"
-  style:top="calc(53% - {courant.y}px)"
+  style:left="calc(50% - {vise.x}px)"
+  style:top="calc(53% - {vise.y}px)"
   style:width="{route.largeur}px"
   style:height="{route.hauteur}px"
-  style:transform-origin="{courant.x}px {courant.y}px"
+  style:transform-origin="{vise.x}px {vise.y}px"
 >
-  <div class="feuille" style:transform-origin="{courant.x}px {courant.y}px">
+  <div class="feuille" style:transform-origin="{vise.x}px {vise.y}px">
     <svg width={route.largeur} height={route.hauteur} viewBox="0 0 {route.largeur} {route.hauteur}" aria-hidden="true">
       <path d={route.chemins.route} class="chaussee" />
       {#if route.chemins.avenir}<path d={route.chemins.avenir} class="avenir" />{/if}
@@ -130,8 +240,32 @@
     {/each}
   </div>
 </div>
+</div>
 
 <style>
+  .vue {
+    position: absolute;
+    inset: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .vue:active {
+    cursor: grabbing;
+  }
+  .plan {
+    transition:
+      left var(--duree-longue) var(--courbe),
+      top var(--duree-longue) var(--courbe),
+      transform-origin var(--duree-longue) var(--courbe);
+  }
+  .feuille {
+    transition: transform-origin var(--duree-longue) var(--courbe);
+  }
+  .direct .plan,
+  .direct .feuille {
+    transition: none;
+  }
   .plan {
     position: absolute;
     transform: perspective(1100px) rotateX(58deg);

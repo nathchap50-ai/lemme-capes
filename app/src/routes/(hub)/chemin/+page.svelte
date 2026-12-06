@@ -22,6 +22,14 @@
   let rejeu = $state(0);
   let anime = $state(!dejaVue());
   let choisi = $state<Jalon | null>(null);
+  /** Écart entre la vue et le repère du jour (pixels de feuille) ; nul = centré sur aujourd'hui. */
+  let decalage = $state({ x: 0, y: 0 });
+  const deplace = $derived(decalage.x !== 0 || decalage.y !== 0);
+  /** L'indication « glisse la feuille » disparaît dès qu'on s'est déplacé une fois. */
+  let dejaDeplace = $state(false);
+  $effect(() => {
+    if (deplace) dejaDeplace = true;
+  });
 
   function dejaVue(): boolean {
     try {
@@ -40,6 +48,7 @@
 
   function revoir() {
     choisi = null;
+    decalage = { x: 0, y: 0 };
     anime = true;
     rejeu++;
   }
@@ -107,11 +116,15 @@
         dateEcrits={profil.dateEcrits}
         dateFinEcrits={profil.dateFinEcrits}
         {anime}
+        bind:decalage
         choisi={choisi?.id ?? null}
         onchoisir={(j) => (choisi = choisi?.id === j.id ? null : j)}
       />
     {/key}
     <div class="brume" aria-hidden="true"></div>
+    {#if !dejaDeplace}
+      <p class="astuce" class:anime>Fais glisser la feuille pour voir toute la route.</p>
+    {/if}
     {#if choisi}
       <DetailJalon jalon={choisi} plan={app.plan} aujourdhui={app.aujourdhui} onfermer={fermerDetail} />
     {/if}
@@ -126,7 +139,12 @@
             {resume}{courant.type !== 'depart' ? ` · ${sousTitreJalon(courant, profil.dateEcrits, profil.dateFinEcrits)}` : ''}
           {/if}
         </p>
-        <Bouton href="/">Reprendre la route · séance du jour</Bouton>
+        <div class="boutons">
+          {#if deplace}
+            <Bouton variante="secondaire" onclick={() => (decalage = { x: 0, y: 0 })}>Revenir à aujourd'hui</Bouton>
+          {/if}
+          <Bouton href="/">Reprendre la route · séance du jour</Bouton>
+        </div>
       </div>
     {/key}
   </section>
@@ -193,6 +211,28 @@
     pointer-events: auto;
   }
   .pied.anime {
+    animation: apparait 0.6s ease-out both 4.3s;
+  }
+  .boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .astuce {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: var(--encre-douce);
+    background: var(--carte);
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-petit);
+    padding: 6px 12px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .astuce.anime {
     animation: apparait 0.6s ease-out both 4.3s;
   }
   .resume {
