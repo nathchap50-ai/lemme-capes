@@ -60,3 +60,33 @@
   libelle: "Tester les diviseurs d tels que d² < n au lieu de d² ≤ n"
   notions: [algorithmes-arithmetiques]
   explication: "Avec la borne stricte, le diviseur d = p de n = p² n'est jamais testé : 4, 9, 25, 49… sont déclarés premiers."
+
+- id: seuil-renvoie-le-terme
+  libelle: "Renvoyer le terme au lieu du rang dans un algorithme de seuil"
+  notions: [algorithmes-suites]
+  explication: "On cherche le plus petit n tel que u_n dépasse une valeur : la fonction doit renvoyer n, le compteur, et non u."
+
+- id: somme-terme-decale
+  libelle: "Décaler les termes d'une somme (oublier u_0 ou ajouter u_(n+1))"
+  notions: [algorithmes-suites, boucles]
+  explication: "Dans S_n = u_0 + … + u_n, il y a n + 1 termes. Si l'on met u à jour avant de l'ajouter, il faut avoir compté u_0 à l'initialisation (s = u), sinon on l'oublie."
+
+- id: dichotomie-sans-continuite
+  libelle: "Appliquer la dichotomie à une fonction non continue"
+  notions: [dichotomie]
+  explication: "Le changement de signe aux bornes ne suffit pas : pour la fonction égale à −1 sur ]−∞, 0[ et à 1 sur [0, +∞[, la dichotomie sur [−1, 1] converge vers 0, qui n'est pas un zéro."
+
+- id: precision-x-et-f-petit
+  libelle: "Confondre précision sur x et petitesse de f(x)"
+  notions: [dichotomie, methode-de-newton]
+  explication: "Un encadrement de largeur ε du zéro c garantit |x − c| ≤ ε. Que |f(x)| soit petit ne dit rien de |x − c| si f est très plate près de c."
+
+- id: newton-converge-toujours
+  libelle: "Croire que la suite de Newton converge dès qu'elle est définie"
+  notions: [methode-de-newton]
+  explication: "Pour f(x) = x³ − 2x + 2 et x_0 = 0, la suite vaut 0, 1, 0, 1… Les hypothèses (signe de f', convexité, choix de x_0) garantissent la convergence ; sans elles, rien n'est assuré."
+
+- id: euler-mauvais-instant
+  libelle: "Dans la méthode d'Euler, évaluer F à l'instant t_(k+1)"
+  notions: [methode-euler]
+  explication: "Le schéma est y_(k+1) = y_k + h F(t_k, y_k). Dans un programme, y doit être mis à jour avant t, sinon on calcule h F(t_(k+1), y_k)."
