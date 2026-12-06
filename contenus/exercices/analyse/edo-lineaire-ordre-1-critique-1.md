@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 3
 duree: 15
 profils: []
-confusions: [raccord-constantes-egales]
+confusions: [oubli-de-l-intervalle]
 ligne_fautive: 4
 origine: lemme
 relecture: a-relire

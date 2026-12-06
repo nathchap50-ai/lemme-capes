@@ -41,7 +41,7 @@ Le rayon est **un nombre** (réel positif ou $+\infty$), pas un ensemble. Le dis
 
 ## Démonstration
 
-**Lemme d'Abel.** Soit $M$ tel que $|a_n z_0^n| \leq M$ pour tout $n$ (alors $z_0 \neq 0$ dès qu'il existe $z$ avec $|z| < |z_0|$). Pour $|z| < |z_0|$, posons $q = \frac{|z|}{|z_0|} \in [0,1[$ :
+**Lemme d'Abel.** Si $z_0 = 0$, il n'y a aucun $z$ à considérer. Sinon, soit $M$ tel que $|a_n z_0^n| \leq M$ pour tout $n$. Pour $|z| < |z_0|$, posons $q = \frac{|z|}{|z_0|} \in [0,1[$ :
 $$
 |a_n z^n| = |a_n z_0^n|\,q^n \leq M q^n,
 $$

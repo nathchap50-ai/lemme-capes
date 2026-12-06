@@ -4,7 +4,7 @@ notions: [edo-lineaire-ordre-1]
 geste: appliquer
 difficulte: 1
 duree: 2
-confusions: [signe-exponentielle-edo]
+confusions: []
 origine: lemme
 relecture: a-relire
 ---

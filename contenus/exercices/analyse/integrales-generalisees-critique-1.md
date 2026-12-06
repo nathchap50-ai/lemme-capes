@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 2
 duree: 8
 profils: []
-confusions: [integrale-limite-symetrique]
+confusions: []
 ligne_fautive: 3
 origine: lemme
 relecture: a-relire

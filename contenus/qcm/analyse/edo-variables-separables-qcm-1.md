@@ -4,7 +4,7 @@ notions: [edo-variables-separables]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 3
-confusions: [solution-edo-sur-reunion-intervalles, edo-non-lineaire-definie-sur-r]
+confusions: [oubli-de-l-intervalle]
 origine: lemme
 relecture: a-relire
 ---

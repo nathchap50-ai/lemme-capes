@@ -24,7 +24,7 @@ Dans un graphe **orienté**, les arêtes deviennent des arcs $(x, y)$ et l'on pa
 ## Énoncé
 
 1. **Lemme des poignées de main.** La somme des degrés des sommets vaut $2\,|A|$ (chaque arête est comptée deux fois). En conséquence, le nombre de sommets de degré impair est pair.
-2. **Théorème d'Euler.** Un graphe connexe possède une chaîne passant une et une seule fois par chaque arête si et seulement si le nombre de ses sommets de degré impair vaut 0 ou 2 (et une telle chaîne fermée si et seulement s'il vaut 0). Ce résultat n'est pas exigible au lycée mais sert de culture (ponts de Königsberg, 1736).
+2. **Théorème d'Euler.** Un graphe connexe possède une chaîne passant une et une seule fois par chaque arête si et seulement si le nombre de ses sommets de degré impair vaut 0 ou 2 (et une telle chaîne fermée si et seulement s'il vaut 0). Il appartient à la culture du professeur (problème des ponts de Königsberg, 1736) plus qu'aux attendus de l'option.
 
 ## Exemples et contre-exemples
 

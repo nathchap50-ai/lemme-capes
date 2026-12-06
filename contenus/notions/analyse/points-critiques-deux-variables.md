@@ -15,11 +15,15 @@ relecture: a-relire
 
 Soit $U$ un **ouvert** de $\mathbb{R}^2$, $f : U \to \mathbb{R}$ et $a \in U$.
 
-- $f$ admet un **minimum local** en $a$ s'il existe $\rho > 0$ tel que $B(a,\rho) \subset U$ et $f(u) \geq f(a)$ pour tout $u \in B(a,\rho)$ ; il est **strict** si $f(u) > f(a)$ pour $u \neq a$. Même définition pour un maximum local ; un **extremum global** sur $U$ compare $f(a)$ à toutes les valeurs de $f$ sur $U$.
-- Si $f$ est différentiable en $a$ et $\nabla f(a) = 0$, $a$ est un **point critique** de $f$.
-- **Dérivées secondes.** Lorsqu'elles existent, $\dfrac{\partial^2 f}{\partial x^2} = \partial_1(\partial_1 f)$, $\dfrac{\partial^2 f}{\partial y \partial x} = \partial_2(\partial_1 f)$, $\dfrac{\partial^2 f}{\partial x \partial y} = \partial_1(\partial_2 f)$, $\dfrac{\partial^2 f}{\partial y^2} = \partial_2(\partial_2 f)$. $f$ est de **classe $C^2$** sur $U$ si ces quatre fonctions existent et sont continues sur $U$.
-- **Théorème de Schwarz.** Si $f$ est de classe $C^2$ sur $U$, $\dfrac{\partial^2 f}{\partial x \partial y} = \dfrac{\partial^2 f}{\partial y \partial x}$ sur $U$.
-- **Notations de Monge et hessienne.** Pour $f$ de classe $C^2$, on pose
+$f$ admet un **minimum local** en $a$ s'il existe $\rho > 0$ tel que $B(a,\rho) \subset U$ et $f(u) \geq f(a)$ pour tout $u \in B(a,\rho)$ ; il est **strict** si $f(u) > f(a)$ pour $u \neq a$. Même définition pour un maximum local ; un **extremum global** sur $U$ compare $f(a)$ à toutes les valeurs de $f$ sur $U$.
+
+Si $f$ est différentiable en $a$ et $\nabla f(a) = 0$, $a$ est un **point critique** de $f$.
+
+**Dérivées secondes.** Lorsqu'elles existent, $\dfrac{\partial^2 f}{\partial x^2} = \partial_1(\partial_1 f)$, $\dfrac{\partial^2 f}{\partial y \partial x} = \partial_2(\partial_1 f)$, $\dfrac{\partial^2 f}{\partial x \partial y} = \partial_1(\partial_2 f)$, $\dfrac{\partial^2 f}{\partial y^2} = \partial_2(\partial_2 f)$. $f$ est de **classe $C^2$** sur $U$ si ces quatre fonctions existent et sont continues sur $U$.
+
+**Théorème de Schwarz.** Si $f$ est de classe $C^2$ sur $U$, $\dfrac{\partial^2 f}{\partial x \partial y} = \dfrac{\partial^2 f}{\partial y \partial x}$ sur $U$.
+
+**Notations de Monge et hessienne.** Pour $f$ de classe $C^2$, on pose
 $$
 r = \frac{\partial^2 f}{\partial x^2}(a), \quad s = \frac{\partial^2 f}{\partial x \partial y}(a), \quad t = \frac{\partial^2 f}{\partial y^2}(a), \qquad H_f(a) = \begin{pmatrix} r & s \\ s & t \end{pmatrix}.
 $$

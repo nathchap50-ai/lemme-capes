@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 12
 profils: []
-confusions: [integrale-convergente-coupee]
+confusions: []
 reponse: '\frac{\ln 3}{2}'
 origine: lemme
 relecture: a-relire

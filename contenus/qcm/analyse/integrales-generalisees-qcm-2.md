@@ -4,7 +4,7 @@ notions: [integrales-generalisees]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 3
-confusions: [faussement-impropre-borne-infinie]
+confusions: []
 origine: lemme
 relecture: a-relire
 ---

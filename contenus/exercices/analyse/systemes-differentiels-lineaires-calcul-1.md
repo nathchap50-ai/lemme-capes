@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 20
 profils: [capes-ext-bac3-2027]
-confusions: [systeme-sans-vecteurs-propres, changement-inconnue-sens-p]
+confusions: [systeme-sans-vecteurs-propres]
 reponse: 'x(t)=2e^{3t}-e^{2t},\ y(t)=e^{3t}-e^{2t}'
 origine: lemme
 relecture: a-relire

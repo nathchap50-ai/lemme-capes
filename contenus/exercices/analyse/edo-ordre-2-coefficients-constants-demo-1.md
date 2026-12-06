@@ -7,7 +7,7 @@ geste: rediger-preuve
 difficulte: 2
 duree: 20
 profils: []
-confusions: [racine-double-sans-facteur-x]
+confusions: [oubli-facteur-x-ordre-2]
 origine: lemme
 relecture: a-relire
 ---

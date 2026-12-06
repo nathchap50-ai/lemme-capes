@@ -15,16 +15,21 @@ relecture: a-relire
 
 Soit $U$ un ouvert de $\mathbb{R}^2$, $f : U \to \mathbb{R}$ et $a = (a_1,a_2) \in U$. On note $\langle \cdot,\cdot \rangle$ le produit scalaire canonique et $\|\cdot\|$ la norme euclidienne.
 
-- **Dérivées partielles.** $f$ admet une dérivée partielle par rapport à $x$ en $a$ si $\dfrac{f(a_1+t,a_2) - f(a_1,a_2)}{t}$ a une limite finie quand $t \to 0$ ; on la note $\dfrac{\partial f}{\partial x}(a)$ ou $\partial_1 f(a)$. C'est le nombre dérivé en $a_1$ de la fonction partielle $x \mapsto f(x,a_2)$. Même définition pour $\dfrac{\partial f}{\partial y}(a) = \partial_2 f(a)$.
-- **Dérivée selon un vecteur** $v \neq 0$ : $D_vf(a) = \lim\limits_{t \to 0} \dfrac{f(a+tv) - f(a)}{t}$ si elle existe.
-- **Classe $C^1$.** $f$ est de classe $C^1$ sur $U$ si $\partial_1 f$ et $\partial_2 f$ existent en tout point de $U$ et sont continues sur $U$.
-- **Différentiabilité.** $f$ est différentiable en $a$ s'il existe deux réels $p$ et $q$ tels que
+**Dérivées partielles.** $f$ admet une dérivée partielle par rapport à $x$ en $a$ si $\dfrac{f(a_1+t,a_2) - f(a_1,a_2)}{t}$ a une limite finie quand $t \to 0$ ; on la note $\dfrac{\partial f}{\partial x}(a)$ ou $\partial_1 f(a)$. C'est le nombre dérivé en $a_1$ de la fonction partielle $x \mapsto f(x,a_2)$. Même définition pour $\dfrac{\partial f}{\partial y}(a) = \partial_2 f(a)$.
+
+**Dérivée selon un vecteur** $v \neq 0$ : $D_vf(a) = \lim\limits_{t \to 0} \dfrac{f(a+tv) - f(a)}{t}$ si elle existe.
+
+**Classe $C^1$.** $f$ est de classe $C^1$ sur $U$ si $\partial_1 f$ et $\partial_2 f$ existent en tout point de $U$ et sont continues sur $U$.
+
+**Différentiabilité.** $f$ est différentiable en $a$ s'il existe deux réels $p$ et $q$ tels que
 $$
 f(a_1+h, a_2+k) = f(a) + ph + qk + o\big(\|(h,k)\|\big) \quad \text{quand } (h,k) \to (0,0).
 $$
 On a alors $p = \partial_1 f(a)$ et $q = \partial_2 f(a)$. L'application linéaire $(h,k) \mapsto ph + qk$ est la **différentielle** de $f$ en $a$.
-- **Gradient.** $\nabla f(a) = \big(\partial_1 f(a), \partial_2 f(a)\big)$. La différentiabilité s'écrit $f(a+H) = f(a) + \langle \nabla f(a), H\rangle + o(\|H\|)$ : c'est l'**approximation affine** (formule de Taylor à l'ordre 1).
-- **Plan tangent.** Si $f$ est différentiable en $a$, le plan d'équation
+
+**Gradient.** $\nabla f(a) = \big(\partial_1 f(a), \partial_2 f(a)\big)$. La différentiabilité s'écrit $f(a+H) = f(a) + \langle \nabla f(a), H\rangle + o(\|H\|)$ : c'est l'**approximation affine** (formule de Taylor à l'ordre 1).
+
+**Plan tangent.** Si $f$ est différentiable en $a$, le plan d'équation
 $$
 z = f(a) + \partial_1 f(a)(x-a_1) + \partial_2 f(a)(y-a_2)
 $$
@@ -32,14 +37,18 @@ est le plan tangent au graphe de $f$ au point $(a_1,a_2,f(a))$. Un vecteur norma
 
 ## Énoncé
 
-1. **Différentiable implique continue.** Si $f$ est différentiable en $a$, alors $f$ est continue en $a$, admet des dérivées partielles en $a$, et pour tout $v \neq 0$, $D_vf(a) = \langle \nabla f(a), v \rangle$.
-2. **$C^1$ implique différentiable.** Si $f$ est de classe $C^1$ sur l'ouvert $U$, alors $f$ est différentiable en tout point de $U$ (et continue sur $U$).
-3. **Dérivée le long d'une courbe.** Soit $I$ un intervalle et $\gamma = (x,y) : I \to U$ dérivable en $t_0$. Si $f$ est différentiable en $\gamma(t_0)$, alors $f \circ \gamma$ est dérivable en $t_0$ et
+**1. Différentiable implique continue.** Si $f$ est différentiable en $a$, alors $f$ est continue en $a$, admet des dérivées partielles en $a$, et pour tout $v \neq 0$, $D_vf(a) = \langle \nabla f(a), v \rangle$.
+
+**2. $C^1$ implique différentiable.** Si $f$ est de classe $C^1$ sur l'ouvert $U$, alors $f$ est différentiable en tout point de $U$ (et continue sur $U$).
+
+**3. Dérivée le long d'une courbe.** Soit $I$ un intervalle et $\gamma = (x,y) : I \to U$ dérivable en $t_0$. Si $f$ est différentiable en $\gamma(t_0)$, alors $f \circ \gamma$ est dérivable en $t_0$ et
 $$
 (f\circ\gamma)'(t_0) = \partial_1 f(\gamma(t_0))\,x'(t_0) + \partial_2 f(\gamma(t_0))\,y'(t_0) = \langle \nabla f(\gamma(t_0)), \gamma'(t_0) \rangle.
 $$
-4. **Gradient et lignes de niveau.** Soit $f$ de classe $C^1$ sur $U$ et $\gamma : I \to U$ dérivable telle que $f(\gamma(t)) = k$ pour tout $t \in I$. Alors $\langle \nabla f(\gamma(t)), \gamma'(t)\rangle = 0$ : le gradient est **orthogonal** à la ligne de niveau. Si $\nabla f(a) \neq 0$, la tangente en $a$ à la ligne de niveau de $f$ passant par $a$ a pour équation $\partial_1 f(a)(x-a_1) + \partial_2 f(a)(y-a_2) = 0$.
-5. **Plus grande pente.** Si $f$ est différentiable en $a$ et $\nabla f(a) \neq 0$, parmi les vecteurs unitaires $u$, $D_uf(a)$ est maximal pour $u = \dfrac{\nabla f(a)}{\|\nabla f(a)\|}$, et ce maximum vaut $\|\nabla f(a)\|$.
+
+**4. Gradient et lignes de niveau.** Soit $f$ de classe $C^1$ sur $U$ et $\gamma : I \to U$ dérivable telle que $f(\gamma(t)) = k$ pour tout $t \in I$. Alors $\langle \nabla f(\gamma(t)), \gamma'(t)\rangle = 0$ : le gradient est **orthogonal** à la ligne de niveau. Si $\nabla f(a) \neq 0$, la tangente en $a$ à la ligne de niveau de $f$ passant par $a$ a pour équation $\partial_1 f(a)(x-a_1) + \partial_2 f(a)(y-a_2) = 0$.
+
+**5. Plus grande pente.** Si $f$ est différentiable en $a$ et $\nabla f(a) \neq 0$, parmi les vecteurs unitaires $u$, $D_uf(a)$ est maximal pour $u = \dfrac{\nabla f(a)}{\|\nabla f(a)\|}$, et ce maximum vaut $\|\nabla f(a)\|$.
 
 ## Hypothèses à vérifier
 

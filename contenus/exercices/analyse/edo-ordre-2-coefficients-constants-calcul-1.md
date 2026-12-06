@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 20
 profils: []
-confusions: [resonance-ignoree, conditions-initiales-avant-solution-particuliere]
+confusions: [oubli-facteur-x-ordre-2]
 reponse: 'y(x)=e^{2x}-(x+1)e^{x}'
 origine: lemme
 relecture: a-relire

@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 10
 profils: []
-confusions: [resonance-ignoree]
+confusions: [oubli-facteur-x-ordre-2]
 reponse: faux
 origine: lemme
 relecture: a-relire

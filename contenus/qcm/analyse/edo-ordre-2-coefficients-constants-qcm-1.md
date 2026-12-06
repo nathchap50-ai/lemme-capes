@@ -4,7 +4,7 @@ notions: [edo-ordre-2-coefficients-constants]
 geste: appliquer
 difficulte: 1
 duree: 2
-confusions: [racine-double-sans-facteur-x]
+confusions: [oubli-facteur-x-ordre-2]
 origine: lemme
 relecture: a-relire
 ---

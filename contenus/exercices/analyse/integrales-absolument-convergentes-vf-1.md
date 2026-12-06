@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 3
 duree: 10
 profils: []
-confusions: [equivalent-sans-signe-constant]
+confusions: [comparaison-integrale-sans-signe]
 reponse: faux
 origine: lemme
 relecture: a-relire

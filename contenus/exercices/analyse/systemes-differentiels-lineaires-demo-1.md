@@ -7,7 +7,7 @@ geste: rediger-preuve
 difficulte: 3
 duree: 30
 profils: [capes-ext-bac3-2027]
-confusions: [systeme-toujours-diagonalisable]
+confusions: [systeme-sans-vecteurs-propres]
 origine: lemme
 relecture: a-relire
 ---

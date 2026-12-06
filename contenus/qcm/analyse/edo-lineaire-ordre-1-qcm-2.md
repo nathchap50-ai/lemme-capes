@@ -4,7 +4,7 @@ notions: [edo-lineaire-ordre-1]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 3
-confusions: [edo-raccord-oublie]
+confusions: [oubli-de-l-intervalle]
 origine: lemme
 relecture: a-relire
 ---

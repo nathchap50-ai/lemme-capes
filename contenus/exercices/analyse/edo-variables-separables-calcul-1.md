@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 15
 profils: []
-confusions: [solution-edo-sur-reunion-intervalles]
+confusions: [oubli-de-l-intervalle]
 reponse: 'y(x)=\frac{1}{1-x^2}\ \text{sur}\ ]-1,1['
 origine: lemme
 relecture: a-relire

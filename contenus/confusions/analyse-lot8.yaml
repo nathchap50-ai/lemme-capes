@@ -6,87 +6,35 @@
   libelle: « ∫ dt/t^α converge pour α > 1 », quelle que soit la borne impropre
   notions: [integrales-generalisees, integrales-generalisees-positives]
   explication: En +∞, ∫ dt/t^α converge si et seulement si α > 1 ; en 0, si et seulement si α < 1. Ainsi ∫ de 0 à +∞ de dt/t^α ne converge pour aucun α.
-- id: faussement-impropre-borne-infinie
-  libelle: « f tend vers une limite finie à la borne, donc l'intégrale converge », même en +∞
-  notions: [integrales-generalisees]
-  explication: Le prolongement par continuité ne vaut qu'en une borne finie. 1/t tend vers 0 en +∞ et pourtant ∫ de 1 à +∞ de dt/t diverge.
 - id: suite-integrales-integrale-impropre
   libelle: « La limite d'une suite d'intégrales est une intégrale généralisée »
   notions: [integrales-generalisees]
   explication: I_n = ∫ de 0 à 1 de t^n/(1+t²) dt est, pour chaque n, une intégrale sur un segment ; étudier lim I_n ne demande aucune convergence d'intégrale. Le rapport du jury bac+5 2026 relève cette confusion.
-- id: integrale-limite-symetrique
-  libelle: « ∫ de -∞ à +∞ de f = lim ∫ de -x à x de f »
-  notions: [integrales-generalisees]
-  explication: Une intégrale impropre aux deux bornes converge si les deux morceaux convergent séparément. Pour f(t) = t, ∫ de -x à x vaut 0 pour tout x, mais ∫ de 0 à +∞ de t dt diverge.
-- id: integrale-convergente-coupee
-  libelle: « On peut toujours écrire ∫(f + g) = ∫f + ∫g » pour des intégrales généralisées
-  notions: [integrales-generalisees]
-  explication: La linéarité ne vaut qu'entre intégrales convergentes. ∫ de 1 à +∞ de (1/t - 1/(t+1)) dt = ln 2 converge, alors que les deux morceaux divergent.
 - id: comparaison-integrale-sans-signe
-  libelle: « f ≤ g et ∫ g converge, donc ∫ f converge »
-  notions: [integrales-generalisees-positives]
-  explication: Le théorème de comparaison exige 0 ≤ f ≤ g. Sur [1, +∞[, -1 ≤ 1/t² et ∫ dt/t² converge, mais ∫ (-1) dt diverge.
-- id: integrale-converge-donc-f-tend-vers-0
-  libelle: « ∫ de a à +∞ de f converge, donc f tend vers 0 »
-  notions: [integrales-generalisees-positives, integrales-generalisees]
-  explication: C'est faux même pour f continue positive. Des triangles de hauteur 1 et d'aire 1/n² centrés en chaque entier n ≥ 2 donnent une intégrale convergente, avec f(n) = 1. Le résultat devient vrai si l'on sait que f a une limite.
-- id: une-constante-sur-reunion-intervalles
-  libelle: « Les primitives sur R privé de quelques points sont F + c, avec une seule constante »
-  notions: [primitives-fractions-rationnelles]
-  explication: Sur une réunion d'intervalles disjoints, on peut ajouter une constante différente sur chaque intervalle. Pour 2/(x² - 1) sur R privé de -1 et 1, il y a trois constantes indépendantes.
+  libelle: « f ≤ g (ou f ~ g) et ∫ g converge, donc ∫ f converge »
+  notions: [integrales-generalisees-positives, integrales-absolument-convergentes]
+  explication: La comparaison exige 0 ≤ f ≤ g, et le critère des équivalents un signe constant au voisinage de la borne. Sur [1, +∞[, -1 ≤ 1/t² mais ∫ (-1) dt diverge ; sin t / √t et sin t / √t + sin² t / t sont équivalentes en +∞, la première a une intégrale convergente, pas la seconde.
 - id: convergente-donc-absolument-convergente
   libelle: « L'intégrale converge, donc elle est absolument convergente »
   notions: [integrales-absolument-convergentes]
   explication: C'est la réciproque du théorème, et elle est fausse. ∫ de 1 à +∞ de sin t / t dt converge (intégration par parties), mais ∫ de |sin t| / t diverge, car |sin t| ≥ sin² t = (1 - cos 2t)/2.
-- id: equivalent-sans-signe-constant
-  libelle: « f ~ g, donc ∫ f et ∫ g ont même nature », sans condition de signe
-  notions: [integrales-absolument-convergentes, integrales-generalisees-positives]
-  explication: Le critère des équivalents vaut pour des fonctions de signe constant au voisinage de la borne. f(t) = sin t / √t et g(t) = f(t) + sin² t / t sont équivalentes en +∞, mais ∫ f converge et ∫ g diverge.
-- id: signe-exponentielle-edo
-  libelle: « Les solutions de y' + a(x) y = 0 sont λ e^{A(x)} »
-  notions: [edo-lineaire-ordre-1]
-  explication: Pour y' + a(x) y = 0, les solutions sont λ e^{-A(x)} avec A primitive de a ; pour y' = a(x) y, ce sont λ e^{A(x)}. Dériver la solution trouvée lève le doute.
-- id: edo-raccord-oublie
-  libelle: « On divise par le coefficient de y' et on résout sur R »
-  notions: [edo-lineaire-ordre-1]
-  explication: La théorie s'applique sur un intervalle où le coefficient de y' ne s'annule pas. Sur R, il faut résoudre sur chaque intervalle puis étudier le recollement. Le rapport du jury bac+3 2026 le rappelle à propos de (1 - x) y' + y = 0.
-- id: raccord-constantes-egales
-  libelle: « Au point de raccord, les deux constantes sont forcément égales »
-  notions: [edo-lineaire-ordre-1]
-  explication: Le recollement impose seulement continuité, dérivabilité et l'équation au point de raccord. Pour x y' - 2 y = 0, la fonction égale à x² pour x ≥ 0 et à 5x² pour x < 0 est solution sur R.
+- id: integrale-converge-donc-f-tend-vers-0
+  libelle: « ∫ de a à +∞ de f converge, donc f tend vers 0 »
+  notions: [integrales-generalisees-positives, integrales-generalisees]
+  explication: C'est faux même pour f continue positive. Des triangles de hauteur 1 et d'aire 1/n² centrés en chaque entier n ≥ 2 donnent une intégrale convergente, avec f(n) = 1. Le résultat devient vrai si l'on sait que f a une limite.
+- id: oubli-de-l-intervalle
+  libelle: « Primitiver ou résoudre une équation différentielle sans se placer sur un intervalle »
+  notions: [primitives-fractions-rationnelles, edo-lineaire-ordre-1, edo-variables-separables]
+  explication: Les théorèmes valent sur un intervalle. Sur R privé de points, les primitives ont une constante par intervalle. Pour α(x) y' + β(x) y = γ(x), on résout là où α ne s'annule pas, puis on étudie le recollement (le rapport du jury bac+3 2026 le rappelle pour (1 - x) y' + y = 0). Une solution d'un problème de Cauchy est définie sur l'intervalle qui contient le point initial, pas sur une réunion d'intervalles.
 - id: separation-sans-solutions-constantes
   libelle: « On divise par g(y) », sans traiter les zéros de g
   notions: [edo-variables-separables]
   explication: Écrire y'/g(y) = f(x) suppose g(y(x)) ≠ 0. Il faut d'abord chercher les solutions constantes, puis justifier (par exemple par le théorème de Cauchy-Lipschitz si g est C¹) que les autres solutions évitent les zéros de g. Pour y' = 2√|y|, sans régularité de g, des solutions non constantes s'annulent.
-- id: solution-edo-sur-reunion-intervalles
-  libelle: « La solution de y' = y², y(0) = 1 est 1/(1 - x) sur R privé de 1 »
-  notions: [edo-variables-separables, edo-lineaire-ordre-1]
-  explication: Une solution est définie sur un intervalle. Le problème de Cauchy en 0 a pour solution 1/(1 - x) sur ]-∞, 1[ ; le morceau sur ]1, +∞[ est sans rapport avec la condition initiale.
-- id: edo-non-lineaire-definie-sur-r
-  libelle: « Les coefficients sont définis sur R, donc les solutions aussi »
-  notions: [edo-variables-separables]
-  explication: C'est vrai pour une équation linéaire à coefficients continus sur R, faux en général. La solution de y' = 1 + y², y(0) = 0 est tan, définie seulement sur ]-π/2, π/2[.
-- id: racine-double-sans-facteur-x
-  libelle: « Racine double r, donc y = λ e^{rx} »
+- id: oubli-facteur-x-ordre-2
+  libelle: « Racine double r, donc y = λ e^{rx} » ; « la solution particulière a la forme du second membre »
   notions: [edo-ordre-2-coefficients-constants]
-  explication: Pour une racine double r, les solutions de l'équation homogène sont (λx + μ) e^{rx}. Sans le facteur x, on n'a qu'une droite au lieu d'un plan, et on ne peut pas satisfaire deux conditions initiales.
-- id: resonance-ignoree
-  libelle: « La solution particulière a toujours la même forme que le second membre »
-  notions: [edo-ordre-2-coefficients-constants]
-  explication: Si m est racine de l'équation caractéristique, une fonction Q(x) e^{mx} de même degré peut être solution de l'équation homogène. Il faut multiplier par x (racine simple) ou x² (racine double). Pour y'' + y = cos x, une solution particulière est (x/2) sin x.
-- id: conditions-initiales-avant-solution-particuliere
-  libelle: « On détermine les constantes sur la solution homogène, puis on ajoute la solution particulière »
-  notions: [edo-ordre-2-coefficients-constants, edo-lineaire-ordre-1]
-  explication: Les conditions initiales portent sur la solution complète y_p + y_H. Ajouter y_p après coup modifie y(x0) (et y'(x0)).
-- id: changement-inconnue-sens-p
-  libelle: « Si A = P D P⁻¹, on pose Y = P X »
-  notions: [systemes-differentiels-lineaires]
-  explication: Le bon changement est Y = P⁻¹ X (soit X = P Y) ; alors Y' = P⁻¹ A P Y = D Y. Avec Y = P X, on obtient Y' = P A P⁻¹ Y, qui n'est pas diagonal en général.
+  explication: Pour une racine double r, les solutions homogènes sont (λx + μ) e^{rx}. Si m est racine de l'équation caractéristique, on cherche la solution particulière sous la forme x^k Q(x) e^{mx}, k étant la multiplicité de m. Pour y'' + y = cos x, une solution particulière est (x/2) sin x.
 - id: systeme-sans-vecteurs-propres
   libelle: « Valeurs propres λ₁ et λ₂, donc x = c₁ e^{λ₁ t} et y = c₂ e^{λ₂ t} »
   notions: [systemes-differentiels-lineaires]
-  explication: Cela n'est vrai que si A est diagonale. En général, X(t) = c₁ e^{λ₁ t} V₁ + c₂ e^{λ₂ t} V₂, où V₁ et V₂ sont des vecteurs propres ; chaque composante mélange les deux exponentielles.
-- id: systeme-toujours-diagonalisable
-  libelle: « Toute matrice 2 × 2 se diagonalise, on applique la méthode »
-  notions: [systemes-differentiels-lineaires]
-  explication: La matrice de lignes (1, 1) et (0, 1) n'est pas diagonalisable. Pour x' = x + y, y' = y, les solutions font apparaître t e^t, que la méthode par diagonalisation ne peut pas produire.
+  explication: Cela n'est vrai que si A est diagonale. Si A = P D P⁻¹, on pose Y = P⁻¹ X et X(t) = c₁ e^{λ₁ t} V₁ + c₂ e^{λ₂ t} V₂, avec V₁, V₂ vecteurs propres. Si A n'est pas diagonalisable (lignes (1, 1) et (0, 1)), des termes t e^t apparaissent.

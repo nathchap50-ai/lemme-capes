@@ -7,7 +7,7 @@ geste: verifier-hypotheses
 difficulte: 2
 duree: 20
 profils: []
-confusions: [edo-raccord-oublie]
+confusions: [oubli-de-l-intervalle]
 origine: lemme
 relecture: a-relire
 source: "CAPES externe de mathématiques, voie bac+3, première épreuve écrite, exercice 1 (vrai/faux), assertion 7"

@@ -4,7 +4,7 @@ notions: [primitives-fractions-rationnelles]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 3
-confusions: [primitive-hors-intervalle-continuite, une-constante-sur-reunion-intervalles]
+confusions: [primitive-hors-intervalle-continuite, oubli-de-l-intervalle]
 origine: lemme
 relecture: a-relire
 ---

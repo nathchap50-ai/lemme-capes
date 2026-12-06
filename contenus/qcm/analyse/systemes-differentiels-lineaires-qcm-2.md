@@ -5,7 +5,7 @@ geste: verifier-hypotheses
 difficulte: 2
 duree: 2
 profils: [capes-ext-bac3-2027]
-confusions: [changement-inconnue-sens-p]
+confusions: []
 origine: lemme
 relecture: a-relire
 ---

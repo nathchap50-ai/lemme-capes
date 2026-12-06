@@ -7,7 +7,7 @@ geste: appliquer
 difficulte: 2
 duree: 15
 profils: []
-confusions: [signe-exponentielle-edo]
+confusions: []
 reponse: 'y(x)=x^2\ln x-x^2+x'
 origine: lemme
 relecture: a-relire

@@ -28,3 +28,13 @@
   libelle: « La série converge uniformément, donc normalement » (ou « pas normalement, donc pas uniformément »)
   notions: [series-de-fonctions]
   explication: La convergence normale est suffisante, pas nécessaire. La série des (-1)^n/(n + x), n ≥ 1, converge uniformément sur [0, +∞[ (reste majoré par 1/(n+1) par le critère des séries alternées), alors que la norme infinie de son terme vaut 1/n et que la série harmonique diverge.
+
+- id: rayon-ensemble-de-convergence
+  libelle: « Le rayon de convergence est l'intervalle où la série converge » (ou « la série converge sur [-R, R] »)
+  notions: [series-entieres-rayon, series-entieres-regularite]
+  explication: Le rayon est un nombre de [0, +∞], pas un ensemble ; le rapport du jury bac+3 2026 le rappelle. Pour |x| = R, tout est possible - Σ x^n diverge en ±1, Σ x^n/n diverge en 1 et converge en -1, Σ x^n/n² converge en ±1.
+
+- id: dalembert-coefficients-nuls
+  libelle: « D'Alembert sur les coefficients donne le rayon », pour une série lacunaire
+  notions: [series-entieres-rayon]
+  explication: Pour Σ x^{2n}/4^n, les coefficients d'indice impair sont nuls et le quotient a_{n+1}/a_n n'a pas de sens. On applique la règle de d'Alembert à la série numérique Σ |x|^{2n}/4^n, de quotient x²/4 - d'où R = 2, et non 4.
