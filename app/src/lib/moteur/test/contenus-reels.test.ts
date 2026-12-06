@@ -153,6 +153,19 @@ describe('vrais contenus', () => {
     expect(parts.croiser).toBeGreaterThanOrEqual(0.09);
   });
 
+  it('en Croiser et Sujets, fait revenir chaque domaine, l’analyse plus souvent', () => {
+    for (const concours of ['capes-ext-bac5-2027', 'capes-ext-bac3-2027'] as const) {
+      const p = calculerPlan(entree({ concours }));
+      const n = new Map<string, number>();
+      for (const s of Object.values(p.seances)) if (s.phase !== 'decouvrir') n.set(s.domaine, (n.get(s.domaine) ?? 0) + 1);
+      const domaines = new Set(p.etapes.map((et) => et.domaine));
+      // En bac+3, la didactique (poids 0,3, peu de notions) peut ne pas revenir sur une trentaine de séances.
+      for (const d of domaines) if (concours === 'capes-ext-bac5-2027' || d !== 'didactique') expect(n.get(d) ?? 0, `${concours} ${d}`).toBeGreaterThan(0);
+      expect(Math.max(...n.values())).toBe(n.get('analyse'));
+      expect(n.get('analyse')!).toBeLessThan([...n.values()].reduce((a, b) => a + b, 0) / 2);
+    }
+  });
+
   it('calcule le plan dans le budget de performance', () => {
     const e = entree({ concours: 'capes-ext-bac5-2027' });
     calculerPlan(e);

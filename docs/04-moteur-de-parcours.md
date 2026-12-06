@@ -18,7 +18,7 @@ Le moteur répond chaque matin à une question : **quelle séance proposer aujou
 2. *Croiser* (~30 %) : exercices qui mêlent plusieurs chapitres, démonstrations longues, premières questions d'annales.
 3. *Sujets* (~25 %) : annales chronométrées, oraux blancs, reprises ciblées. Une marge de 1 à 2 jours est réservée avant les écrits.
 
-Le temps accordé à chaque domaine est pondéré par son poids dans les épreuves et par les faiblesses mesurées.
+Le temps accordé à chaque domaine est pondéré par son poids dans les épreuves et par les faiblesses mesurées. En Croiser et Sujets, chaque domaine reçoit une part des séances proportionnelle à poids × (1 + faiblesse) × nombre de notions vues ; le jour revient au domaine le plus en retard sur sa part, jamais deux jours de suite le même quand il y a le choix. Tous les domaines reviennent donc, l'analyse plus souvent.
 
 **Micro : la séance du jour.** On assemble 2 à 4 étapes dans le budget de temps, dans cet ordre de priorité :
 

@@ -95,6 +95,8 @@ interface Etat {
   dernierPrincipal: Map<string, Jour>;
   vuesSujets: Set<string>;
   domaineVeille?: Domaine;
+  /** Séances de Croiser et Sujets déjà attribuées à chaque domaine : règle la répartition entre domaines. */
+  parDomaine: Map<Domaine, number>;
   /** Index du dernier jour de Découvrir (passé ou prévu), -1 si aucun. */
   finDecouvrir: number;
   semainesGeste: Set<Jour>;
@@ -108,6 +110,7 @@ function etatInitial(c: Cadre): Etat {
     derniereVue: new Map(),
     dernierPrincipal: new Map(),
     vuesSujets: new Set(),
+    parDomaine: new Map(),
     finDecouvrir: -1,
     semainesGeste: new Set(),
     rangs: { decouvrir: 0, croiser: 0, sujets: 0 },
@@ -163,23 +166,47 @@ function notionDuBilan(c: Cadre, etat: Etat, etape: number): string {
 }
 
 /**
- * Croiser et Sujets : la notion la plus prioritaire du jour. Priorité = poids du domaine ×
- * (1 + faiblesse mesurée) × temps écoulé depuis la dernière fois qu'elle a été au centre d'une séance ; en Sujets, les notions pas
- * encore revues dans la phase passent devant ; on évite deux jours de suite le même domaine.
+ * Croiser et Sujets : d'abord le domaine, puis la notion.
+ * - Domaine : chacun reçoit une part des séances proportionnelle à poids × (1 + faiblesse du domaine)
+ *   × nombre de notions vues ; le jour revient au domaine le plus en retard sur sa part (pas deux jours
+ *   de suite le même, s'il y a le choix). Ainsi tous les domaines reviennent, l'analyse plus souvent.
+ * - Notion, dans ce domaine : (1 + faiblesse mesurée) × temps écoulé depuis la dernière fois qu'elle a
+ *   été au centre d'une séance ; en Sujets, les notions pas encore revues dans la phase passent devant.
  */
 function choisirNotion(c: Cadre, etat: Etat, jour: Jour, phase: IdPhase, exclure?: string): string {
   const { ctx } = c;
   const vues = ctx.ordre.filter((n) => etat.dec.introduites.has(n) && n !== exclure);
   const pool = vues.length ? vues : ctx.ordre.filter((n) => n !== exclure);
-  let meilleure = pool[0] ?? ctx.ordre[0];
-  let score = -Infinity;
+  if (!pool.length) return ctx.ordre[0];
+
+  const notionsPar = new Map<Domaine, string[]>();
   for (const n of pool) {
-    const notion = ctx.notion(n)!;
+    const d = ctx.notion(n)!.domaine;
+    if (!notionsPar.has(d)) notionsPar.set(d, []);
+    notionsPar.get(d)!.push(n);
+  }
+  const parts = new Map([...notionsPar].map(([d, ns]) => [d, ctx.poids(d) * (1 + ctx.faiblesseDomaine(d)) * ns.length]));
+  const somme = [...parts.values()].reduce((a, b) => a + b, 0) || 1;
+  const faites = [...notionsPar.keys()].reduce((t, d) => t + (etat.parDomaine.get(d) ?? 0), 0);
+  let domaine: Domaine | undefined;
+  let retard = -Infinity;
+  for (const [d, part] of parts) {
+    let r = (part / somme) * (faites + 1) - (etat.parDomaine.get(d) ?? 0);
+    if (d === etat.domaineVeille && parts.size > 1) r -= 1;
+    if (r > retard + 1e-9 || (Math.abs(r - retard) <= 1e-9 && part > (parts.get(domaine!) ?? 0))) {
+      retard = r;
+      domaine = d;
+    }
+  }
+
+  const candidates = notionsPar.get(domaine!)!;
+  let meilleure = candidates[0];
+  let score = -Infinity;
+  for (const n of candidates) {
     const v = rotation(etat, n);
     const gap = v ? Math.max(0, ecart(ctx, v, jour)) : 30;
-    let s = ctx.poids(notion.domaine) * (1 + ctx.faiblesse(n)) * (gap / (gap + 7));
+    let s = (1 + ctx.faiblesse(n)) * (gap / (gap + 7));
     if (phase === 'sujets' && !etat.vuesSujets.has(n)) s *= 3;
-    if (notion.domaine === etat.domaineVeille) s *= 0.7;
     if (s > score) {
       score = s;
       meilleure = n;
@@ -266,7 +293,11 @@ function appliquer(c: Cadre, etat: Etat, cmd: Commande, groupe: Groupe | undefin
     else etat.dec.bilans.add(groupe.etape);
   }
   if (cmd.phase === 'decouvrir') etat.finDecouvrir = Math.max(etat.finDecouvrir, i);
-  else etat.rangs[cmd.phase]++;
+  else {
+    etat.rangs[cmd.phase]++;
+    const d = c.ctx.notion(cmd.notion)?.domaine;
+    if (d) etat.parDomaine.set(d, (etat.parDomaine.get(d) ?? 0) + 1);
+  }
   for (const n of [cmd.notion, ...cmd.secondaires]) {
     etat.derniereVue.set(n, cmd.jour);
     etat.dernierPrincipal.set(n, cmd.jour);
