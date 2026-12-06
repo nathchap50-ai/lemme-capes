@@ -259,3 +259,43 @@
   libelle: "Nier une inégalité large en inégalité large"
   notions: [quantificateurs]
   explication: "La négation de u_n ≤ M est u_n > M, et celle de |u_n − ℓ| ≤ ε est |u_n − ℓ| > ε."
+
+- id: racines-unite-oubliees
+  libelle: "Oublier des racines n-ièmes de l'unité (ne garder que les réelles)"
+  notions: [racines-n-iemes-unite]
+  explication: "z^n = 1 a exactement n solutions complexes, les e^(2ikπ/n) pour k de 0 à n − 1. Pour n = 6, il n'y en a que deux réelles, 1 et −1."
+
+- id: racine-n-ieme-sans-2kpi
+  libelle: "Résoudre z^n = re^(iα) en ne gardant que l'argument α/n"
+  notions: [racines-n-iemes-unite]
+  explication: "Les solutions sont r^(1/n) e^(i(α + 2kπ)/n), k de 0 à n − 1. On ajoute 2kπ avant de diviser par n ; ajouter 2kπ à α/n redonne le même nombre."
+
+- id: heredite-pour-tout-n
+  libelle: "« Supposons P(n) vraie pour tout n » dans l'hérédité"
+  notions: [raisonnement-par-recurrence]
+  explication: "C'est supposer ce qu'on veut démontrer. On fixe un entier n ≥ n0 tel que P(n) soit vraie, et on montre P(n + 1) pour cet entier."
+
+- id: heredite-pas-des-le-rang-initial
+  libelle: "Une hérédité qui ne fonctionne qu'à partir d'un certain rang"
+  notions: [raisonnement-par-recurrence]
+  explication: "L'hérédité doit valoir pour tout n ≥ n0, y compris n = n0. Sinon la chaîne est rompue : c'est le paradoxe « tous les chevaux ont la même couleur », où le passage de 1 à 2 échoue."
+
+- id: initialisation-oubliee
+  libelle: "Se contenter de l'hérédité"
+  notions: [raisonnement-par-recurrence]
+  explication: "« 9 divise 10^n + 1 » est héréditaire mais fausse pour tout n. Sans initialisation, l'hérédité ne prouve rien ; et elle propage le vrai, pas le faux."
+
+- id: symetrique-transitive-donc-reflexive
+  libelle: "« Symétrique et transitive, donc réflexive »"
+  notions: [relations-equivalence]
+  explication: "L'argument x R y, y R x donc x R x suppose qu'il existe un y en relation avec x. La relation vide sur un ensemble non vide est symétrique et transitive sans être réflexive."
+
+- id: antisymetrique-non-symetrique
+  libelle: "Confondre antisymétrique et non symétrique"
+  notions: [relations-ordre]
+  explication: "Antisymétrique : x R y et y R x entraînent x = y. L'égalité est symétrique et antisymétrique ; certaines relations ne sont ni l'une ni l'autre."
+
+- id: negation-ordre-partiel
+  libelle: "Nier « x ≼ y » en « y ≼ x » dans un ordre partiel"
+  notions: [relations-ordre]
+  explication: "Dans un ordre partiel, deux éléments peuvent n'être comparables dans aucun sens : {1} ⊄ {2} et {2} ⊄ {1}."
