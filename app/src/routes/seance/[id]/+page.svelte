@@ -7,7 +7,7 @@
 
   const id = $derived(page.params.id ?? '');
   // La séance prévue est lue une fois : le plan est recalculé à chaque tentative, l'avancement fige les étapes.
-  const seance = $derived(Object.values(app.plan.seances).find((s) => s.id === id));
+  const seance = $derived(app.seancePourId(id));
   const titre = $derived(app.avancements[id]?.titre ?? seance?.titre ?? 'Séance');
 </script>
 

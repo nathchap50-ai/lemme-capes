@@ -16,6 +16,8 @@ export type Collection =
   | 'envois'
   | 'documents'
   | 'seances'
+  /** Ajustements du jour (thème changé, séance raccourcie), par id de séance. */
+  | 'seances-ajustees'
   | 'brouillons';
 
 export interface Depot {

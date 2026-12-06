@@ -74,3 +74,20 @@
   --duree: 0ms;
   --duree-longue: 0ms;
 }
+
+/* Ajouts « accueil et chemin » : ombres et teintes de la route sur la feuille (Mon chemin). */
+:root {
+  --bureau: #e4dccb; /* le bureau sous la feuille */
+  --feuille-route: #fbf8f0;
+  --quadrillage-route: #e6dfce;
+  --route: #ece4d3; /* la chaussée, sous le tracé */
+  --bordure-panneau: #cfc6b2;
+  --ombre-feuille: rgb(60 50 30 / 18%);
+  --ombre-sol: rgb(29 43 58 / 18%);
+  --halo-rouge: rgb(180 54 31 / 40%);
+  --halo-rouge-nul: rgb(180 54 31 / 0%);
+  --encre-survol: #2a3d51;
+  /* Animations du chemin (docs/08 § 8.4) */
+  --duree-trace: 1.4s;
+  --duree-bascule: 2.6s;
+}

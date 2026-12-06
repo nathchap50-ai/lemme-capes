@@ -1,85 +1,127 @@
-<!-- Aujourd'hui : « J'ouvre l'application, je sais quoi travailler aujourd'hui. » -->
+<!-- Aujourd'hui : « J'ouvre l'application, je sais quoi travailler aujourd'hui. » (maquette CahierChemin) -->
 <script lang="ts">
   import { app } from '$lib/etat/app.svelte';
-  import { formatLong, formatCourt } from '$lib/outils/dates';
+  import { formatLong } from '$lib/outils/dates';
   import { prochaineSeance } from '$lib/moteur';
   import Bouton from '$lib/ui/Bouton.svelte';
   import CheminEtape from '$lib/ui/accueil/CheminEtape.svelte';
   import Frise from '$lib/ui/accueil/Frise.svelte';
   import Regularite from '$lib/ui/accueil/Regularite.svelte';
+  import SeanceDuJour from '$lib/ui/accueil/SeanceDuJour.svelte';
+  import SuggestionsLibres from '$lib/ui/accueil/SuggestionsLibres.svelte';
+  import { colonneDuJour } from '$lib/ui/accueil/colonne';
+  import { messageAccueil } from '$lib/ui/accueil/etat';
+  import { doitJouerTrace, marquerTraceJoue, mouvement } from '$lib/ui/accueil/mouvement.svelte';
 
   const plan = $derived(app.plan);
-  const seance = $derived(app.seance);
-  const etapeCourante = $derived(
-    plan.etapes.find((e) => e.statut === 'en-cours') ?? plan.etapes.find((e) => e.statut === 'a-venir') ?? plan.etapes.at(-1)
-  );
-  const suivante = $derived(etapeCourante ? plan.etapes.find((e) => e.numero === etapeCourante.numero + 1) : undefined);
   const prochaine = $derived(prochaineSeance(plan, app.aujourdhui));
-  const salut = $derived(app.seanceFaite ? 'Séance faite. Belle journée.' : seance ? "Bonjour, la suite du chemin t'attend." : 'Jour libre aujourd’hui.');
+  const message = $derived(
+    messageAccueil({
+      aujourdhui: app.aujourdhui,
+      dateDebut: app.reglages.dateDebut,
+      dateEcrits: app.profil?.dateEcrits,
+      dateFinEcrits: app.profil?.dateFinEcrits,
+      aSeance: !!app.seance,
+      seanceFaite: app.seanceFaite,
+      ouverturePrecedente: app.ouverturePrecedente,
+      prochaine: prochaine?.jour
+    })
+  );
+  const ecritsPasses = $derived(message.cas === 'jour-ecrits' || message.cas === 'apres-ecrits');
+  const colonne = $derived(ecritsPasses ? null : colonneDuJour(plan, app.aujourdhui));
+
+  // Tracé vivant : une fois, à la première ouverture de la journée (docs/08 § 8.4).
+  const anime = doitJouerTrace(app.ouverturePrecedente, app.aujourdhui) && !mouvement.reduit;
+  marquerTraceJoue(app.aujourdhui);
 </script>
 
 <svelte:head><title>Aujourd'hui · Lemme</title></svelte:head>
 
 <header class="entete">
   <div>
-    <p class="surtitre">{formatLong(app.aujourdhui)}</p>
-    <h1>{salut}</h1>
+    <p class="surtitre date">{formatLong(app.aujourdhui)}</p>
+    <h1>{message.titre}</h1>
+    {#if message.sousTitre}<p class="sous-titre">{message.sousTitre}</p>{/if}
   </div>
-  {#if app.profil}
-    <p class="compte serif"><span>{app.joursAvantEcrits}</span> jours avant les écrits</p>
+  {#if app.profil && app.joursAvantEcrits > 0}
+    <p class="compte serif">
+      <span>{app.joursAvantEcrits}</span>
+      {app.joursAvantEcrits > 1 ? 'jours' : 'jour'} avant les écrits
+    </p>
   {/if}
 </header>
 
-{#if app.profil && plan.phases.length}
-  <Frise phases={plan.phases} debut={app.reglages.dateDebut} dateEcrits={app.profil.dateEcrits} aujourdhui={app.aujourdhui} jalons={plan.phases.slice(1).map((p) => p.debut)} />
+{#if app.profil && plan.phases.length && message.cas !== 'apres-ecrits'}
+  <Frise
+    phases={plan.phases}
+    debut={app.reglages.dateDebut}
+    dateEcrits={app.profil.dateEcrits}
+    aujourdhui={app.aujourdhui}
+    jalons={plan.phases.slice(1).map((p) => p.debut)}
+    {anime}
+  />
 {/if}
 
 <div class="colonnes">
-  {#if etapeCourante}
+  {#if colonne}
     <div class="gauche">
-      <CheminEtape etape={etapeCourante} total={plan.etapes.length} {suivante} minutesAujourdhui={seance?.minutes} />
+      <CheminEtape
+        etape={colonne.etape}
+        surtitre={colonne.surtitre}
+        suite={colonne.suite}
+        minutesAujourdhui={app.seanceFaite ? undefined : app.seance?.minutes}
+        titreAujourdhui={app.seance && app.seancePrevue && app.seance.notionPrincipale !== app.seancePrevue.notionPrincipale ? app.seance.titre : undefined}
+        {anime}
+      />
     </div>
   {/if}
 
   <div class="droite">
-    {#if seance}
-      <section class="seance" aria-labelledby="titre-seance">
-        <p class="surtitre">Séance du jour · {seance.minutes} min</p>
-        <h2 id="titre-seance">{seance.titre}</h2>
-        <p class="discret raison">{seance.raison}</p>
-        <ol>
-          {#each seance.etapes as et, i (i)}
-            <li><span class="minutes serif">{et.minutes} min</span><span><strong>{et.titre}</strong> — {et.detail}</span></li>
-          {/each}
-        </ol>
-        <div class="actions">
-          <Bouton href="/seance/{seance.id}">{app.seanceFaite ? 'Revoir la séance' : 'Commencer'}</Bouton>
-        </div>
-      </section>
+    {#if app.seance && app.seancePrevue}
+      <SeanceDuJour
+        seance={app.seance}
+        prevue={app.seancePrevue}
+        alternatives={app.alternatives}
+        faite={app.seanceFaite}
+        onraccourcir={(m) => app.ajusterSeanceDuJour({ minutes: m })}
+        onchangertheme={(n) => app.ajusterSeanceDuJour({ theme: n })}
+      />
     {:else}
-      <section class="seance">
-        <p class="surtitre">Pas de séance prévue</p>
-        <h2>Repos, ou travail libre.</h2>
-        {#if prochaine}
-          <p class="discret raison">Prochaine séance : {formatCourt(prochaine.jour).toLowerCase()}, {prochaine.titre}.</p>
+      <section class="jour" aria-labelledby="titre-jour">
+        {#if message.cas === 'apres-ecrits'}
+          <p class="surtitre">La suite</p>
+          <h2 id="titre-jour">Préparer les oraux</h2>
+          <p class="discret">Sujets tirés au sort, préparation minutée, questions de jury : tout est dans l'onglet de l'oral.</p>
+          <div class="actions"><Bouton href="/oral">Préparer l'oral</Bouton></div>
+        {:else if message.cas === 'jour-ecrits'}
+          <p class="surtitre">Aujourd'hui</p>
+          <h2 id="titre-jour">Pas de séance</h2>
+          <p class="discret">L'application t'attend après l'épreuve. Rien n'est prévu d'ici là.</p>
+        {:else if message.cas === 'veille-ecrits' || message.cas === 'derniers-jours'}
+          <p class="surtitre">Pas de séance prévue</p>
+          <h2 id="titre-jour">Relire, sans rien ajouter</h2>
+          <p class="discret">Si tu as envie d'ouvrir quelque chose : tes fiches, et les confusions de ton carnet.</p>
+          <div class="actions">
+            <Bouton href="/notions" variante="secondaire">Relire mes fiches</Bouton>
+            <Bouton href="/erreurs" variante="lien">Carnet d'erreurs</Bouton>
+          </div>
+        {:else}
+          <p class="surtitre">Pas de séance prévue</p>
+          <h2 id="titre-jour">{message.cas === 'avant-debut' ? 'Le chemin n’a pas encore commencé' : 'Repos, ou travail libre'}</h2>
+          {#if prochaine}
+            <p class="discret">Prochaine séance : <strong>{prochaine.titre}</strong>, {formatLong(prochaine.jour).toLowerCase()}.</p>
+          {/if}
+          <div class="actions"><Bouton href="/entrainement" variante="secondaire">Entraînement libre</Bouton></div>
         {/if}
-        <div class="actions"><Bouton href="/entrainement" variante="secondaire">Entraînement libre</Bouton></div>
       </section>
     {/if}
 
-    <Regularite cases={app.regularite(4)} />
+    {#if !ecritsPasses}
+      <Regularite cases={app.regularite(4)} aujourdhui={app.aujourdhui} {anime} />
+    {/if}
 
-    {#if app.suggestions.length}
-      <section class="plus" aria-labelledby="titre-plus">
-        <h2 id="titre-plus">Un peu plus de temps ?</h2>
-        <div class="suggestions">
-          {#each app.suggestions as s (s.cible)}
-            <a href="/entrainement?cible={encodeURIComponent(s.cible)}" class="suggestion">
-              <strong>{s.titre}</strong><br /><span class="discret">{s.detail} · {s.minutes} min</span>
-            </a>
-          {/each}
-        </div>
-      </section>
+    {#if message.cas !== 'jour-ecrits' && message.cas !== 'veille-ecrits'}
+      <SuggestionsLibres suggestions={app.suggestions} />
     {/if}
   </div>
 </div>
@@ -92,10 +134,20 @@
     justify-content: space-between;
     gap: 12px;
   }
+  .date {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
   h1 {
     margin-top: 4px;
     font-size: 38px;
     line-height: 1.1;
+  }
+  .sous-titre {
+    margin-top: 6px;
+    color: var(--gris);
+    max-width: 62ch;
   }
   .compte {
     font-size: 20px;
@@ -122,72 +174,27 @@
     flex-direction: column;
     gap: 20px;
   }
-  .seance {
+  .jour {
     background: var(--carte);
     border: 1px solid var(--ligne);
     border-radius: var(--rayon);
     padding: 24px 26px;
     box-shadow: 0 1px 0 var(--ligne);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
-  .seance h2 {
-    margin: 6px 0 4px;
+  .jour h2 {
     font-size: 28px;
   }
-  .raison {
-    margin-bottom: 14px;
-  }
-  .seance ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--ligne-interne);
-  }
-  .seance li {
-    display: flex;
-    gap: 14px;
-    align-items: baseline;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--ligne-interne);
-  }
-  .minutes {
-    font-size: 17px;
-    color: var(--rouge);
-    width: 56px;
-    flex: 0 0 auto;
+  .jour strong {
+    color: var(--encre);
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 12px;
     align-items: center;
-  }
-  .plus {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .plus h2 {
-    font-size: 19px;
-  }
-  .suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .suggestion {
-    flex: 1 1 150px;
-    background: var(--carte);
-    border: 1px solid var(--ligne);
-    border-radius: var(--rayon-moyen);
-    padding: 12px 14px;
-    transition: border-color var(--duree-courte) var(--courbe);
-  }
-  .suggestion:hover {
-    border-color: var(--encre);
-    color: var(--encre);
-  }
-  .suggestion span {
-    font-size: 14px;
   }
 </style>

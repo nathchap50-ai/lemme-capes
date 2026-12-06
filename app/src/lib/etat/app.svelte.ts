@@ -5,6 +5,8 @@
 import { contenus } from '$lib/contenus';
 import { completerReglages, ouvrirDepot, reglagesParDefaut, type Depot } from '$lib/donnees';
 import {
+  ajusterSeance,
+  alternativesTheme,
   calculerPlan,
   calculerProgression,
   noteDepuisTentative,
@@ -17,7 +19,8 @@ import {
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { AvancementSeance, BaseContenus, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, Tentative } from '$lib/types';
+import type { AjustementsSeance, AvancementSeance, BaseContenus, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, Tentative } from '$lib/types';
+import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
 import { identifiant } from '$lib/outils/id';
 
@@ -41,6 +44,8 @@ export class EtatApp {
   erreurs = $state.raw<ErreurCarnet[]>([]);
   /** Séances commencées (collection `seances`), par id de séance : pause, reprise, fin. */
   avancements = $state.raw<Record<string, AvancementSeance>>({});
+  /** Ajustements de séance choisis sur l'accueil, par id de séance (collection `seances-ajustees`). */
+  ajustements = $state.raw<Record<string, AjustementsSeance>>({});
   /** Dernière ouverture avant celle-ci : sert aux animations « une fois par jour » et au retour d'absence. */
   ouverturePrecedente = $state<Jour | undefined>(undefined);
 
@@ -50,11 +55,17 @@ export class EtatApp {
     tentatives: this.tentatives,
     memoire: this.memoire,
     erreurs: this.erreurs,
-    aujourdhui: this.aujourdhui
+    aujourdhui: this.aujourdhui,
+    statutsSeances: Object.fromEntries(Object.values(this.avancements).map((a) => [a.id, a.statut]))
   });
   profil = $derived(profilActif(this.base, this.reglages));
   plan = $derived(calculerPlan(this.entree));
-  seance = $derived(seanceDuJour(this.plan, this.aujourdhui));
+  /** La séance prévue par le moteur pour aujourd'hui, avant tout ajustement. */
+  seancePrevue = $derived(seanceDuJour(this.plan, this.aujourdhui));
+  /** La séance du jour, avec les ajustements choisis (raccourcie, autre thème). */
+  seance = $derived(this.seancePrevue ? this.appliquerAjustements(this.seancePrevue) : null);
+  /** Thèmes proposés par « Changer de thème » pour la séance du jour. */
+  alternatives = $derived(this.seancePrevue ? alternativesTheme(this.entree, this.plan, this.seancePrevue) : []);
   progression = $derived(calculerProgression(this.entree));
   suggestions = $derived(suggestionsLibres(this.entree));
   joursAvantEcrits = $derived(this.profil ? ecartJours(this.aujourdhui, this.profil.dateEcrits) : 0);
@@ -77,12 +88,7 @@ export class EtatApp {
     try {
       this.aujourdhui = jourForce() ?? jourLocal();
       this.depot = depot ?? (await ouvrirDepot());
-      const r = await this.depot.lire<Partial<Reglages>>('reglages', 'courant');
-      this.reglages = r ? completerReglages(r, this.aujourdhui) : reglagesParDefaut(this.aujourdhui);
-      this.tentatives = (await this.depot.tous<Tentative>('tentatives')).sort((a, b) => a.instant.localeCompare(b.instant));
-      this.memoire = Object.fromEntries((await this.depot.tous<EtatMemoire>('memoire')).map((m) => [m.id, m]));
-      this.erreurs = await this.depot.tous<ErreurCarnet>('erreurs');
-      this.avancements = Object.fromEntries((await this.depot.tous<AvancementSeance>('seances')).map((a) => [a.id, a]));
+      await this.charger();
       this.ouverturePrecedente = this.reglages.derniereOuverture;
       if (this.reglages.derniereOuverture !== this.aujourdhui) await this.majReglages({ derniereOuverture: this.aujourdhui });
       this.surveillerMinuit();
@@ -91,6 +97,18 @@ export class EtatApp {
       console.error(e);
       this.erreurChargement = (e as Error).message ?? String(e);
     }
+  }
+
+  /** Lit toutes les données du candidat depuis le dépôt. */
+  private async charger() {
+    if (!this.depot) return;
+    const r = await this.depot.lire<Partial<Reglages>>('reglages', 'courant');
+    this.reglages = r ? completerReglages(r, this.aujourdhui) : reglagesParDefaut(this.aujourdhui);
+    this.tentatives = (await this.depot.tous<Tentative>('tentatives')).sort((a, b) => a.instant.localeCompare(b.instant));
+    this.memoire = Object.fromEntries((await this.depot.tous<EtatMemoire>('memoire')).map((m) => [m.id, m]));
+    this.erreurs = await this.depot.tous<ErreurCarnet>('erreurs');
+    this.ajustements = Object.fromEntries((await this.depot.tous<AjustementsSeance>('seances-ajustees')).map((a) => [a.seanceId, a]));
+    this.avancements = Object.fromEntries((await this.depot.tous<AvancementSeance>('seances')).map((a) => [a.id, a]));
   }
 
   /** Passe au jour suivant si l'app reste ouverte après minuit. */
@@ -184,6 +202,67 @@ export class EtatApp {
 
   async supprimerPhoto(id: string) {
     await this.depot?.supprimer('photos', id);
+  }
+
+  /** Applique à une séance prévue les ajustements enregistrés pour elle (thème, puis durée). */
+  private appliquerAjustements(s: SeancePrevue): SeancePrevue {
+    const a = this.ajustements[s.id];
+    if (!a) return s;
+    let res = s;
+    if (a.theme) res = ajusterSeance(this.entree, res, { type: 'changer-theme', notion: a.theme });
+    if (a.minutes && a.minutes < res.minutes) res = ajusterSeance(this.entree, res, { type: 'raccourcir', minutes: a.minutes });
+    return res;
+  }
+
+  /**
+   * Une séance du plan par son id, avec ses ajustements du jour.
+   * À utiliser par le lecteur de séance pour jouer la version raccourcie ou au thème changé.
+   */
+  seancePourId(id: string): SeancePrevue | undefined {
+    const s = Object.values(this.plan.seances).find((x) => x.id === id);
+    return s ? this.appliquerAjustements(s) : undefined;
+  }
+
+  /**
+   * Modifie les ajustements de la séance du jour. `null` retire un ajustement ;
+   * sans ajustement restant, la séance redevient celle prévue.
+   */
+  async ajusterSeanceDuJour(modifs: { theme?: string | null; minutes?: number | null }) {
+    const s = this.seancePrevue;
+    if (!s) return;
+    const avant = this.ajustements[s.id] ?? { seanceId: s.id, jour: s.jour };
+    const maj: AjustementsSeance = { ...avant };
+    if (modifs.theme !== undefined) {
+      if (modifs.theme === null || modifs.theme === s.notionPrincipale) delete maj.theme;
+      else maj.theme = modifs.theme;
+    }
+    if (modifs.minutes !== undefined) {
+      if (modifs.minutes === null || modifs.minutes >= s.minutes) delete maj.minutes;
+      else maj.minutes = modifs.minutes;
+    }
+    const vide = maj.theme === undefined && maj.minutes === undefined;
+    const suite = { ...this.ajustements };
+    if (vide) delete suite[s.id];
+    else suite[s.id] = maj;
+    this.ajustements = suite;
+    if (vide) await this.depot?.supprimer('seances-ajustees', s.id);
+    else await this.depot?.ecrire('seances-ajustees', s.id, maj);
+  }
+
+  /** Toutes les données du candidat, en texte JSON, pour une sauvegarde dans un fichier. */
+  async exporterDonnees(): Promise<string> {
+    const donnees = this.depot ? await this.depot.exporter() : {};
+    return preparerSauvegarde(donnees, new Date().toISOString());
+  }
+
+  /**
+   * Remplace toutes les données par celles d'une sauvegarde, puis recharge l'état.
+   * Lève une erreur au message lisible si le fichier n'est pas une sauvegarde de Lemme.
+   */
+  async importerDonnees(texte: string) {
+    const donnees = lireSauvegarde(texte);
+    await this.depot?.importer(donnees);
+    await this.charger();
   }
 
   titreNotion = (id: string): string | undefined => this.base.notions.get(id)?.titre;

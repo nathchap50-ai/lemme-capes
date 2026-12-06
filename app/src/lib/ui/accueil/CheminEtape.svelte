@@ -1,53 +1,77 @@
-<!-- La colonne verticale de l'étape en cours : chaque séance est un point du chemin. -->
+<!--
+  La colonne de l'étape en cours (docs/08 § 8.2) : une ligne par séance, avec sa date.
+  Informative, pas navigable : on ne choisit pas sa séance en cliquant sur un point.
+  `anime` : tracé vivant, l'encre relie les points un à un, puis le point du jour respire.
+-->
 <script lang="ts">
   import type { EtapePlanifiee } from '$lib/types';
-  import { LIBELLES_DOMAINES } from '$lib/types';
   import { formatCourt, formatJourMois } from '$lib/outils/dates';
   import PointChemin from '../PointChemin.svelte';
 
   let {
     etape,
-    total,
-    suivante,
-    minutesAujourdhui
-  }: { etape: EtapePlanifiee; total: number; suivante?: EtapePlanifiee; minutesAujourdhui?: number } = $props();
+    surtitre,
+    suite,
+    minutesAujourdhui,
+    titreAujourdhui,
+    anime = false
+  }: {
+    etape: EtapePlanifiee;
+    surtitre: string;
+    suite?: { libelle: string; date: string };
+    minutesAujourdhui?: number;
+    /** Titre de la séance du jour s'il a été changé (« Changer de thème »). */
+    titreAujourdhui?: string;
+    anime?: boolean;
+  } = $props();
 
   const faites = $derived(etape.seances.filter((s) => s.statut === 'faite').length);
+  /** Rythme du tracé : ~3 s en tout, quel que soit le nombre de séances. */
+  const pas = $derived(Math.min(0.5, 2.6 / Math.max(1, etape.seances.length)));
+  const indexJour = $derived(etape.seances.findIndex((s) => s.statut === 'aujourdhui'));
+  const delai = (i: number) => 0.42 + pas * (indexJour >= 0 && i > indexJour ? indexJour + 0.85 * (i - indexJour) : i);
+  const libelle = (s: EtapePlanifiee['seances'][number]) =>
+    s.type === 'revision' ? `Révision : ${s.titre}` : s.type === 'bilan' && !s.titre.startsWith('Bilan') ? `Bilan : ${s.titre}` : s.titre;
 </script>
 
-<section class="etape" aria-labelledby="titre-etape">
-  <p class="surtitre">Étape {etape.numero} sur {total} · {LIBELLES_DOMAINES[etape.domaine]}</p>
+<section class="etape" class:anime aria-labelledby="titre-etape">
+  <p class="surtitre">{surtitre}</p>
   <div class="tete">
     <h2 id="titre-etape">{etape.titre}</h2>
-    <span class="serif compte"><strong>{faites}</strong><span class="discret"> / {etape.seances.length}</span></span>
+    <span class="serif compte" aria-label="{faites} séances faites sur {etape.seances.length}"><strong>{faites}</strong><span class="discret">&nbsp;/ {etape.seances.length}</span></span>
   </div>
   <ol>
     {#each etape.seances as s, i (s.jour)}
       {@const avant = i > 0 ? etape.seances[i - 1].statut : null}
       {@const traitHaut = avant === 'faite' ? 'plein' : 'pointille'}
       {@const traitBas = s.statut === 'faite' ? 'plein' : 'pointille'}
-      <li class:aujourdhui={s.statut === 'aujourdhui'}>
-        <span class="rail">
+      <li class:aujourdhui={s.statut === 'aujourdhui'} style:--d="{delai(i)}s">
+        <span class="rail" aria-hidden="true">
           <span class="trait haut {i === 0 ? 'vide' : traitHaut}"></span>
-          <PointChemin statut={s.statut} forme={s.type === 'bilan' ? 'carre' : 'rond'} />
+          <span class="noeud" class:jour={s.statut === 'aujourdhui'}>
+            <PointChemin statut={s.statut} forme={s.type === 'bilan' ? 'carre' : 'rond'} />
+          </span>
           <span class="trait bas {i === etape.seances.length - 1 ? 'vide' : traitBas}"></span>
         </span>
         {#if s.statut === 'aujourdhui'}
-          <a class="texte courant" href="/seance/{s.seanceId}">
-            <span class="titre">{s.titre}</span>
+          <span class="texte courant">
+            <span class="titre">{titreAujourdhui ?? libelle(s)}</span>
             <span class="date rouge">Aujourd'hui{minutesAujourdhui ? ` · ${minutesAujourdhui} min` : ''}</span>
-          </a>
+          </span>
         {:else}
           <span class="texte" class:futur={s.statut !== 'faite'}>
-            <span class="titre">{s.type === 'revision' ? `Révision : ${s.titre}` : s.titre}</span>
-            <span class="date">{formatCourt(s.jour)}{s.type === 'bilan' ? " · fin de l'étape" : ''}{s.statut === 'manquee' ? ' · reportée' : ''}</span>
+            <span class="titre">{libelle(s)}</span>
+            <span class="date">
+              {formatCourt(s.jour)}{s.type === 'bilan' ? " · fin de l'étape" : ''}{s.statut === 'manquee' ? ' · pas faite' : ''}
+              <span class="visuellement-cache">{s.statut === 'faite' ? ', faite' : s.statut === 'a-venir' ? ', à venir' : ''}</span>
+            </span>
           </span>
         {/if}
       </li>
     {/each}
   </ol>
-  {#if suivante}
-    <p class="suite">Puis <strong>étape {suivante.numero} · {suivante.titre}</strong>, dès le {formatJourMois(suivante.debut)}.</p>
+  {#if suite}
+    <p class="suite">Puis <strong>{suite.libelle}</strong>, dès le {formatJourMois(suite.date)}.</p>
   {/if}
 </section>
 
@@ -86,9 +110,14 @@
     flex-direction: column;
     align-items: center;
   }
+  .noeud {
+    display: inline-flex;
+    border-radius: 50%;
+  }
   .trait {
     width: 0;
     flex: 1 1 auto;
+    transform-origin: top;
   }
   .trait.haut {
     flex: 0 0 6px;
@@ -122,11 +151,6 @@
     padding: 8px 12px;
     background: var(--papier);
     border-radius: var(--rayon-petit);
-    transition: background var(--duree-courte) var(--courbe);
-  }
-  .courant:hover {
-    background: var(--papier-fonce);
-    color: var(--encre);
   }
   .courant .titre {
     font-weight: 700;
@@ -148,5 +172,53 @@
   }
   .suite strong {
     color: var(--encre);
+  }
+
+  /* Tracé vivant (docs/08 § 8.4, animation 1) : point, trait, texte, ligne après ligne. */
+  .anime .noeud {
+    animation: pop 0.45s var(--courbe-ressort) both var(--d);
+  }
+  .anime .trait.haut {
+    animation: trait-y 0.12s ease-out both calc(var(--d) - 0.08s);
+  }
+  .anime .trait.bas {
+    animation: trait-y 0.35s ease-out both calc(var(--d) + 0.18s);
+  }
+  .anime .texte {
+    animation: monte 0.5s ease-out both calc(var(--d) + 0.05s);
+  }
+  .anime .noeud.jour {
+    animation:
+      pop 0.45s var(--courbe-ressort) both var(--d),
+      respire 2.6s ease-in-out 3 calc(var(--d) + 0.8s);
+  }
+  .anime .suite {
+    animation: monte 0.5s ease-out both 3.2s;
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0);
+      opacity: 0;
+    }
+  }
+  @keyframes trait-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes monte {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+  }
+  @keyframes respire {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--halo-rouge);
+    }
+    60% {
+      box-shadow: 0 0 0 12px var(--halo-rouge-nul);
+    }
   }
 </style>
