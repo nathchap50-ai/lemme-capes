@@ -5,9 +5,9 @@
   explication: Le rang N de la convergence simple dépend de x. Pour f_n(x) = n x e^{-nx} sur [0, +∞[, f_n(x) → 0 pour tout x, mais f_n(1/n) = 1/e pour tout n. Un majorant de |f_n(x) - f(x)| qui dépend de x (comme 1/(nx)) ne prouve pas non plus la convergence uniforme.
 
 - id: uniforme-sur-segments-donc-sur-intervalle
-  libelle: « Uniforme sur tout [0, a] avec a < 1, donc uniforme sur [0, 1[ »
-  notions: [convergence-simple-uniforme, regularite-limite-uniforme]
-  explication: x^n converge uniformément vers 0 sur chaque [0, a] (sup = a^n) mais pas sur [0, 1[ (sup = 1). La convergence uniforme passe à une réunion finie d'ensembles, pas à une réunion infinie.
+  libelle: « Uniforme (ou normale) sur tout [0, a] avec a < 1, donc sur [0, 1[ »
+  notions: [convergence-simple-uniforme, regularite-limite-uniforme, series-de-fonctions, series-entieres-regularite]
+  explication: x^n converge uniformément vers 0 sur chaque [0, a] (sup = a^n) mais pas sur [0, 1[ (sup = 1). La convergence uniforme passe à une réunion finie d'ensembles, pas à une réunion infinie. De même, une série entière de rayon R converge normalement sur tout [-r, r] avec r < R, pas forcément sur ]-R, R[ - ce qui suffit pour la continuité et la dérivabilité sur ]-R, R[.
 
 - id: limite-simple-continue
   libelle: « Les f_n sont continues, donc leur limite simple est continue »
@@ -38,3 +38,8 @@
   libelle: « D'Alembert sur les coefficients donne le rayon », pour une série lacunaire
   notions: [series-entieres-rayon]
   explication: Pour Σ x^{2n}/4^n, les coefficients d'indice impair sont nuls et le quotient a_{n+1}/a_n n'a pas de sens. On applique la règle de d'Alembert à la série numérique Σ |x|^{2n}/4^n, de quotient x²/4 - d'où R = 2, et non 4.
+
+- id: dl-confondu-avec-dse
+  libelle: « f a un développement limité à tout ordre en 0, donc elle est somme de sa série de Taylor »
+  notions: [developpements-serie-entiere]
+  explication: x ↦ e^{-1/x²}, prolongée par 0, est de classe C∞ et a en 0 un DL nul à tout ordre ; sa série de Taylor est nulle, alors que f(x) > 0 pour x ≠ 0. Un DL décrit f quand x → 0 à ordre fixé ; un DSE est une égalité à x fixé avec la somme d'une série. Le rapport du jury bac+3 2026 relève la confusion.

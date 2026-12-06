@@ -17,19 +17,19 @@ relecture: a-relire
 
 Soit $I$ une partie non vide de $\mathbb{R}$ (en pratique un intervalle), $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$, $(f_n)_{n \in \mathbb{N}}$ une suite de fonctions de $I$ dans $\mathbb{K}$ et $f : I \to \mathbb{K}$.
 
-- $(f_n)$ **converge simplement** vers $f$ sur $I$ si, pour tout $x \in I$, la suite numérique $(f_n(x))$ converge vers $f(x)$ :
+**Convergence simple.** $(f_n)$ converge simplement vers $f$ sur $I$ si, pour tout $x \in I$, la suite numérique $(f_n(x))$ converge vers $f(x)$ :
 $$
 \forall x \in I,\ \forall \varepsilon > 0,\ \exists N \in \mathbb{N},\ \forall n \geq N,\ |f_n(x) - f(x)| \leq \varepsilon.
 $$
 Le rang $N$ dépend de $\varepsilon$ **et de $x$**. La limite simple, si elle existe, est unique : c'est $x \mapsto \lim f_n(x)$.
 
-- $(f_n)$ **converge uniformément** vers $f$ sur $I$ si
+**Convergence uniforme.** $(f_n)$ converge uniformément vers $f$ sur $I$ si
 $$
 \forall \varepsilon > 0,\ \exists N \in \mathbb{N},\ \forall n \geq N,\ \forall x \in I,\ |f_n(x) - f(x)| \leq \varepsilon.
 $$
 Le même rang $N$ sert pour tous les $x$ de $I$ : seule la place du « $\forall x$ » change.
 
-- **Formulation avec la norme infinie.** On note $\|g\|_{\infty, I} = \sup_{x \in I} |g(x)|$, élément de $[0, +\infty]$. Alors $(f_n)$ converge uniformément vers $f$ sur $I$ si et seulement si $\|f_n - f\|_{\infty, I} \to 0$ (en particulier, $f_n - f$ est bornée sur $I$ à partir d'un certain rang).
+**Formulation avec la norme infinie.** On note $\|g\|_{\infty, I} = \sup_{x \in I} |g(x)|$, élément de $[0, +\infty]$. Alors $(f_n)$ converge uniformément vers $f$ sur $I$ si et seulement si $\|f_n - f\|_{\infty, I} \to 0$ (en particulier, $f_n - f$ est bornée sur $I$ à partir d'un certain rang).
 
 ## Énoncé
 
@@ -39,10 +39,7 @@ Soit $(f_n)$ une suite de fonctions de $I$ dans $\mathbb{K}$ et $f : I \to \math
 2. **Méthode pour prouver la convergence uniforme.** S'il existe une suite réelle $(\alpha_n)$, **indépendante de $x$**, telle que $|f_n(x) - f(x)| \leq \alpha_n$ pour tout $x \in I$ et tout $n$ assez grand, et $\alpha_n \to 0$, alors la convergence est uniforme.
 3. **Critère séquentiel de non-convergence uniforme.** S'il existe une suite $(x_n)$ d'éléments de $I$ telle que $f_n(x_n) - f(x_n)$ ne tende pas vers $0$, alors $(f_n)$ ne converge pas uniformément vers $f$ sur $I$.
 4. **Restriction et réunion finie.** La convergence uniforme sur $I$ entraîne la convergence uniforme sur toute partie $J \subset I$. Si elle a lieu sur $J_1$ et sur $J_2$, elle a lieu sur $J_1 \cup J_2$. Ce n'est plus vrai pour une réunion infinie.
-5. **Critère de Cauchy uniforme.** $(f_n)$ converge uniformément sur $I$ (vers une certaine fonction) si et seulement si
-$$
-\forall \varepsilon > 0,\ \exists N,\ \forall p, q \geq N,\ \forall x \in I,\ |f_p(x) - f_q(x)| \leq \varepsilon.
-$$
+5. **Critère de Cauchy uniforme.** $(f_n)$ converge uniformément sur $I$ (vers une certaine fonction) si et seulement si : pour tout $\varepsilon > 0$, il existe $N$ tel que $|f_p(x) - f_q(x)| \leq \varepsilon$ pour tous $p, q \geq N$ et tout $x \in I$.
 
 ## Hypothèses à vérifier
 
@@ -68,11 +65,8 @@ $$
 - **$f_n(x) = x^n$ sur $[0,1]$.** Limite simple : $f(x) = 0$ si $x \in [0,1[$, $f(1) = 1$. Pas de convergence uniforme sur $[0,1]$ : avec $x_n = 1 - \frac1n$ ($n \geq 1$), $f_n(x_n) - f(x_n) = \left(1 - \frac1n\right)^n \to e^{-1} \neq 0$. Convergence uniforme sur $[0,a]$ pour $0 \leq a < 1$.
 - **$f_n(x) = \frac{x}{n}$ sur $\mathbb{R}$.** Limite simple nulle ; $f_n(n) = 1$, donc pas de convergence uniforme sur $\mathbb{R}$ ; sur $[-A, A]$, $\|f_n\|_\infty = \frac{A}{n} \to 0$.
 - **Une bosse qui se déplace.** $f_n(x) = nx\,e^{-nx}$ sur $[0, +\infty[$ : $f_n(0) = 0$ et, pour $x > 0$, $f_n(x) \to 0$ par croissances comparées. Comme $u \mapsto u e^{-u}$ atteint son maximum $e^{-1}$ en $u = 1$, $\|f_n\|_\infty = f_n\!\left(\frac1n\right) = e^{-1}$ : pas de convergence uniforme sur $[0, +\infty[$. Sur $[a, +\infty[$ avec $a > 0$, pour $n \geq \frac1a$, $f_n$ est décroissante sur $[a, +\infty[ \subset [\frac1n, +\infty[$, donc $\|f_n\|_{\infty,[a,+\infty[} = na\,e^{-na} \to 0$.
-- **Une approximation lisse de la valeur absolue.** $f_n(x) = \sqrt{x^2 + \frac{1}{n^2}}$ ($n \geq 1$) converge uniformément vers $|x|$ sur $\mathbb{R}$ :
-$$
-0 \leq \sqrt{x^2 + \tfrac{1}{n^2}} - |x| = \frac{1/n^2}{\sqrt{x^2 + 1/n^2} + |x|} \leq \frac{1/n^2}{1/n} = \frac1n.
-$$
-Les $f_n$ sont de classe $C^\infty$, la limite n'est pas dérivable en $0$ (voir [[derivation-suites-fonctions]]).
+- **Une approximation lisse de la valeur absolue.** $f_n(x) = \sqrt{x^2 + \frac{1}{n^2}}$ ($n \geq 1$) converge uniformément vers $|x|$ sur $\mathbb{R}$, car $0 \leq \sqrt{x^2 + \frac{1}{n^2}} - |x| = \dfrac{1/n^2}{\sqrt{x^2 + 1/n^2} + |x|} \leq \dfrac{1/n^2}{1/n} = \dfrac1n$.
+  Les $f_n$ sont de classe $C^\infty$, la limite n'est pas dérivable en $0$ (voir [[derivation-suites-fonctions]]).
 
 ## Erreurs classiques
 

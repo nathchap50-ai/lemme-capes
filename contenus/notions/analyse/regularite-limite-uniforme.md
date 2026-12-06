@@ -36,10 +36,7 @@ $$
 ## Hypothèses à vérifier
 
 - **Uniforme, pas seulement simple (continuité).** $f_n(x) = x^n$ est continue sur $[0,1]$ ; la limite simple vaut $0$ sur $[0,1[$ et $1$ en $1$ : elle n'est pas continue en $1$.
-- **Uniforme, pas seulement simple (intégrale).** $f_n(x) = n^2 x (1-x)^n$ sur $[0,1]$ tend simplement vers $0$ ($f_n(0) = f_n(1) = 0$ et, pour $0 < x < 1$, $n^2 (1-x)^n \to 0$ par croissances comparées), mais, avec $u = 1 - x$,
-$$
-\int_0^1 f_n(x)\,\mathrm{d}x = n^2 \int_0^1 (1-u)\,u^n\,\mathrm{d}u = n^2\left(\frac{1}{n+1} - \frac{1}{n+2}\right) = \frac{n^2}{(n+1)(n+2)} \to 1.
-$$
+- **Uniforme, pas seulement simple (intégrale).** $f_n(x) = n^2 x (1-x)^n$ sur $[0,1]$ tend simplement vers $0$ ($f_n(0) = f_n(1) = 0$ et, pour $0 < x < 1$, $n^2 (1-x)^n \to 0$ par croissances comparées), mais, avec $u = 1 - x$, $\int_0^1 f_n(x)\,\mathrm{d}x = n^2 \int_0^1 (1-u)\,u^n\,\mathrm{d}u = n^2\left(\frac{1}{n+1} - \frac{1}{n+2}\right) = \frac{n^2}{(n+1)(n+2)}$, qui tend vers $1$.
 - **Un segment, pas un intervalle quelconque.** Sur $[0, +\infty[$, $f_n(x) = \frac1n e^{-x/n}$ converge uniformément vers $0$ ($\|f_n\|_\infty = \frac1n$), et pourtant $\int_0^{+\infty} f_n(x)\,\mathrm{d}x = 1$ pour tout $n \geq 1$. L'inégalité $\left|\int_a^b (f_n - f)\right| \leq (b-a)\|f_n - f\|_\infty$ demande une longueur finie.
 - **Condition suffisante, pas nécessaire.** $\int_0^1 x^n\,\mathrm{d}x = \frac{1}{n+1} \to 0 = \int_0^1 f$, sans convergence uniforme sur $[0,1]$.
 

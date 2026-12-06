@@ -26,10 +26,7 @@ Soit $I$ un intervalle de $\mathbb{R}$, $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}
 1. **Normale entraîne uniforme.** Si $\sum f_n$ converge normalement sur $I$, alors elle converge absolument en tout point de $I$ et uniformément sur $I$. Les réciproques sont fausses.
 2. **Condition nécessaire.** Si $\sum f_n$ converge uniformément sur $I$, alors $(f_n)$ converge uniformément vers $0$ sur $I$.
 3. **Continuité.** Si les $f_n$ sont continues sur $I$ et si $\sum f_n$ converge uniformément sur tout segment de $I$, la somme $S$ est continue sur $I$.
-4. **Intégration terme à terme.** Si $a < b$, si les $f_n$ sont continues sur $[a,b]$ et si $\sum f_n$ converge uniformément sur $[a,b]$, alors la série $\sum \int_a^b f_n$ converge et
-$$
-\int_a^b \sum_{n=0}^{+\infty} f_n(t)\,\mathrm{d}t = \sum_{n=0}^{+\infty} \int_a^b f_n(t)\,\mathrm{d}t.
-$$
+4. **Intégration terme à terme.** Si $a < b$, si les $f_n$ sont continues sur $[a,b]$ et si $\sum f_n$ converge uniformément sur $[a,b]$, alors la série $\sum \int_a^b f_n$ converge et $\int_a^b \sum_{n=0}^{+\infty} f_n(t)\,\mathrm{d}t = \sum_{n=0}^{+\infty} \int_a^b f_n(t)\,\mathrm{d}t$.
 5. **Dérivation terme à terme.** Si les $f_n$ sont de classe $C^1$ sur $I$, si $\sum f_n$ converge simplement sur $I$ (un point suffit) et si $\sum f_n'$ converge uniformément sur tout segment de $I$, alors $S$ est de classe $C^1$ sur $I$ et $S' = \sum_{n=0}^{+\infty} f_n'$.
 
 ## Hypothèses à vérifier

@@ -27,13 +27,15 @@ Obtenir un majorant de $\left|\sqrt{x^2 + \frac{1}{n^2}} - |x|\right|$ **indépe
 ## Corrigé
 **1.** Pour $n \geq 1$ et $x \in [-1,1]$, posons $f_n(x) = \sqrt{x^2 + \frac{1}{n^2}}$.
 
-- *Régularité.* $x \mapsto x^2 + \frac{1}{n^2}$ est $C^1$ et à valeurs dans $\left[\frac{1}{n^2}, +\infty\right[ \subset \,]0, +\infty[$, où la racine carrée est $C^1$ : $f_n$ est $C^1$ sur $[-1,1]$, avec $f_n'(x) = \dfrac{x}{\sqrt{x^2 + 1/n^2}}$.
-- *Convergence uniforme vers $|x|$.* Pour tout $x$,
+*Régularité.* $x \mapsto x^2 + \frac{1}{n^2}$ est $C^1$ et à valeurs dans $\left[\frac{1}{n^2}, +\infty\right[ \subset \,]0, +\infty[$, où la racine carrée est $C^1$ : $f_n$ est $C^1$ sur $[-1,1]$, avec $f_n'(x) = \dfrac{x}{\sqrt{x^2 + 1/n^2}}$.
+
+*Convergence uniforme vers $|x|$.* Pour tout $x$,
 $$
 0 \leq f_n(x) - |x| = \frac{x^2 + \frac{1}{n^2} - x^2}{\sqrt{x^2 + \frac{1}{n^2}} + |x|} = \frac{1/n^2}{\sqrt{x^2 + \frac{1}{n^2}} + |x|} \leq \frac{1/n^2}{1/n} = \frac1n,
 $$
 car $\sqrt{x^2 + 1/n^2} \geq \frac1n$. Donc $\sup_{[-1,1]} |f_n(x) - |x|| \leq \frac1n \to 0$.
-- *La limite n'est pas dérivable en $0$* : le taux d'accroissement $\frac{|x|}{x}$ vaut $1$ à droite et $-1$ à gauche.
+
+*La limite n'est pas dérivable en $0$* : le taux d'accroissement $\frac{|x|}{x}$ vaut $1$ à droite et $-1$ à gauche.
 
 **2.** L'hypothèse en défaut est la convergence uniforme des dérivées sur $[-1,1]$ (les autres hypothèses sont satisfaites : $f_n$ de classe $C^1$, convergence de $(f_n(0))$). En effet $f_n'(0) = 0$ et, pour $x \neq 0$, $f_n'(x) \to \frac{x}{|x|}$ : la limite simple $g$ des dérivées vaut $-1$ sur $[-1,0[$, $0$ en $0$, $1$ sur $]0,1]$. Elle n'est pas continue, alors que les $f_n'$ le sont : la convergence de $(f_n')$ n'est pas uniforme sur $[-1,1]$.
 

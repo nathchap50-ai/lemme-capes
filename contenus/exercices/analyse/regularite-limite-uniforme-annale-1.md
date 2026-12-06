@@ -44,7 +44,7 @@ Chaque $I_n$ est l'intégrale d'une fonction continue sur un segment : il n'y a 
 
 Les $f_n$ sont continues sur $[0,1]$ et $f$ n'est pas continue en $1$ : si la convergence était uniforme sur $[0,1]$, $f$ serait continue. La convergence n'est donc **pas** uniforme sur $[0,1]$.
 
-**3.** La conclusion du candidat est juste ($\int_0^1 f = 0$ puisque $f$ est nulle sauf en un point), mais la justification est fausse : la question 2 montre que l'hypothèse de convergence uniforme n'est pas satisfaite. Le théorème donne une condition **suffisante** ; ici on obtient l'égalité $\lim I_n = \int_0^1 f$ par un argument direct (l'encadrement de la question 1). Une copie qui invoque le théorème sans vérifier son hypothèse perd les points de la question.
+**3.** La conclusion du candidat est juste ($\int_0^1 f = 0$ puisque $f$ est nulle sauf en un point), mais la justification est fausse : la question 2 montre que l'hypothèse de convergence uniforme n'est pas satisfaite. Le théorème donne une condition **suffisante** ; ici on obtient l'égalité $\lim I_n = \int_0^1 f$ par un argument direct (l'encadrement de la question 1). Invoquer un théorème dont l'hypothèse n'est pas vérifiée ne constitue pas une justification, même quand la conclusion est juste.
 
 ## Erreurs fréquentes
 - Étudier la « convergence de l'intégrale » $I_n$ : le rapport du jury 2026 relève cette confusion entre convergence d'une suite et convergence d'une intégrale généralisée.
