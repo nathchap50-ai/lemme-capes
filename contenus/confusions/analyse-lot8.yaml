@@ -34,3 +34,47 @@
   libelle: « Les primitives sur R privé de quelques points sont F + c, avec une seule constante »
   notions: [primitives-fractions-rationnelles]
   explication: Sur une réunion d'intervalles disjoints, on peut ajouter une constante différente sur chaque intervalle. Pour 2/(x² - 1) sur R privé de -1 et 1, il y a trois constantes indépendantes.
+- id: convergente-donc-absolument-convergente
+  libelle: « L'intégrale converge, donc elle est absolument convergente »
+  notions: [integrales-absolument-convergentes]
+  explication: C'est la réciproque du théorème, et elle est fausse. ∫ de 1 à +∞ de sin t / t dt converge (intégration par parties), mais ∫ de |sin t| / t diverge, car |sin t| ≥ sin² t = (1 - cos 2t)/2.
+- id: equivalent-sans-signe-constant
+  libelle: « f ~ g, donc ∫ f et ∫ g ont même nature », sans condition de signe
+  notions: [integrales-absolument-convergentes, integrales-generalisees-positives]
+  explication: Le critère des équivalents vaut pour des fonctions de signe constant au voisinage de la borne. f(t) = sin t / √t et g(t) = f(t) + sin² t / t sont équivalentes en +∞, mais ∫ f converge et ∫ g diverge.
+- id: signe-exponentielle-edo
+  libelle: « Les solutions de y' + a(x) y = 0 sont λ e^{A(x)} »
+  notions: [edo-lineaire-ordre-1]
+  explication: Pour y' + a(x) y = 0, les solutions sont λ e^{-A(x)} avec A primitive de a ; pour y' = a(x) y, ce sont λ e^{A(x)}. Dériver la solution trouvée lève le doute.
+- id: edo-raccord-oublie
+  libelle: « On divise par le coefficient de y' et on résout sur R »
+  notions: [edo-lineaire-ordre-1]
+  explication: La théorie s'applique sur un intervalle où le coefficient de y' ne s'annule pas. Sur R, il faut résoudre sur chaque intervalle puis étudier le recollement. Le rapport du jury bac+3 2026 le rappelle à propos de (1 - x) y' + y = 0.
+- id: raccord-constantes-egales
+  libelle: « Au point de raccord, les deux constantes sont forcément égales »
+  notions: [edo-lineaire-ordre-1]
+  explication: Le recollement impose seulement continuité, dérivabilité et l'équation au point de raccord. Pour x y' - 2 y = 0, la fonction égale à x² pour x ≥ 0 et à 5x² pour x < 0 est solution sur R.
+- id: separation-sans-solutions-constantes
+  libelle: « On divise par g(y) », sans traiter les zéros de g
+  notions: [edo-variables-separables]
+  explication: Écrire y'/g(y) = f(x) suppose g(y(x)) ≠ 0. Il faut d'abord chercher les solutions constantes, puis justifier (par exemple par le théorème de Cauchy-Lipschitz si g est C¹) que les autres solutions évitent les zéros de g. Pour y' = 2√|y|, sans régularité de g, des solutions non constantes s'annulent.
+- id: solution-edo-sur-reunion-intervalles
+  libelle: « La solution de y' = y², y(0) = 1 est 1/(1 - x) sur R privé de 1 »
+  notions: [edo-variables-separables, edo-lineaire-ordre-1]
+  explication: Une solution est définie sur un intervalle. Le problème de Cauchy en 0 a pour solution 1/(1 - x) sur ]-∞, 1[ ; le morceau sur ]1, +∞[ est sans rapport avec la condition initiale.
+- id: edo-non-lineaire-definie-sur-r
+  libelle: « Les coefficients sont définis sur R, donc les solutions aussi »
+  notions: [edo-variables-separables]
+  explication: C'est vrai pour une équation linéaire à coefficients continus sur R, faux en général. La solution de y' = 1 + y², y(0) = 0 est tan, définie seulement sur ]-π/2, π/2[.
+- id: racine-double-sans-facteur-x
+  libelle: « Racine double r, donc y = λ e^{rx} »
+  notions: [edo-ordre-2-coefficients-constants]
+  explication: Pour une racine double r, les solutions de l'équation homogène sont (λx + μ) e^{rx}. Sans le facteur x, on n'a qu'une droite au lieu d'un plan, et on ne peut pas satisfaire deux conditions initiales.
+- id: resonance-ignoree
+  libelle: « La solution particulière a toujours la même forme que le second membre »
+  notions: [edo-ordre-2-coefficients-constants]
+  explication: Si m est racine de l'équation caractéristique, une fonction Q(x) e^{mx} de même degré peut être solution de l'équation homogène. Il faut multiplier par x (racine simple) ou x² (racine double). Pour y'' + y = cos x, une solution particulière est (x/2) sin x.
+- id: conditions-initiales-avant-solution-particuliere
+  libelle: « On détermine les constantes sur la solution homogène, puis on ajoute la solution particulière »
+  notions: [edo-ordre-2-coefficients-constants, edo-lineaire-ordre-1]
+  explication: Les conditions initiales portent sur la solution complète y_p + y_H. Ajouter y_p après coup modifie y(x0) (et y'(x0)).

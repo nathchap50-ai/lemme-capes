@@ -1,0 +1,25 @@
+# Confusions classiques : suites et séries de fonctions, séries entières.
+- id: convergence-simple-donc-uniforme
+  libelle: « Pour chaque x, f_n(x) tend vers f(x), donc la convergence est uniforme »
+  notions: [convergence-simple-uniforme]
+  explication: Le rang N de la convergence simple dépend de x. Pour f_n(x) = n x e^{-nx} sur [0, +∞[, f_n(x) → 0 pour tout x, mais f_n(1/n) = 1/e pour tout n. Un majorant de |f_n(x) - f(x)| qui dépend de x (comme 1/(nx)) ne prouve pas non plus la convergence uniforme.
+
+- id: uniforme-sur-segments-donc-sur-intervalle
+  libelle: « Uniforme sur tout [0, a] avec a < 1, donc uniforme sur [0, 1[ »
+  notions: [convergence-simple-uniforme, regularite-limite-uniforme]
+  explication: x^n converge uniformément vers 0 sur chaque [0, a] (sup = a^n) mais pas sur [0, 1[ (sup = 1). La convergence uniforme passe à une réunion finie d'ensembles, pas à une réunion infinie.
+
+- id: limite-simple-continue
+  libelle: « Les f_n sont continues, donc leur limite simple est continue »
+  notions: [regularite-limite-uniforme, series-de-fonctions]
+  explication: x^n est continue sur [0, 1] et sa limite simple vaut 0 sur [0, 1[ et 1 en 1. Il faut la convergence uniforme, au moins sur tout segment. C'est l'erreur de Cauchy (1821), réfutée par Abel avec la série des (-1)^{n+1} sin(nx)/n.
+
+- id: integrale-limite-simple
+  libelle: « f_n → f simplement, donc l'intégrale de f_n tend vers l'intégrale de f »
+  notions: [regularite-limite-uniforme, series-de-fonctions]
+  explication: f_n(x) = n² x (1 - x)^n tend simplement vers 0 sur [0, 1], mais son intégrale vaut n²/((n+1)(n+2)) et tend vers 1. Le théorème d'interversion demande des fonctions continues et une convergence uniforme sur un segment.
+
+- id: uniforme-donc-derivee-converge
+  libelle: « f_n → f uniformément, donc f est dérivable et f' = lim f_n' »
+  notions: [derivation-suites-fonctions, series-de-fonctions]
+  explication: √(x² + 1/n²) tend uniformément vers |x|, non dérivable en 0 ; sin(nx)/n tend uniformément vers 0 alors que cos(nπ) = (-1)^n diverge. Le théorème de dérivation demande la convergence uniforme des dérivées sur tout segment, plus la convergence de (f_n) en un point.

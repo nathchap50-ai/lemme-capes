@@ -1,0 +1,25 @@
+# Confusions classiques : fonctions de deux variables, courbes polaires, longueur d'un arc.
+- id: continuite-partielle-donc-continuite
+  libelle: « Les fonctions partielles sont continues, donc f est continue »
+  notions: [fonctions-deux-variables]
+  explication: f(x,y) = xy/(x²+y²), f(0,0) = 0, a des fonctions partielles nulles en (0,0), mais f(t,t) = 1/2 pour t ≠ 0, donc f n'est pas continue en (0,0).
+
+- id: limite-le-long-des-droites
+  libelle: « Même limite le long de toutes les droites, donc f a une limite »
+  notions: [fonctions-deux-variables]
+  explication: f(x,y) = x²y/(x⁴+y²) tend vers 0 le long de toute droite passant par l'origine, mais vaut 1/2 sur la parabole y = x². Les chemins particuliers peuvent seulement prouver l'absence de limite.
+
+- id: majoration-polaire-dependant-de-theta
+  libelle: « Pour chaque θ, f(r cos θ, r sin θ) tend vers 0, donc f tend vers 0 »
+  notions: [fonctions-deux-variables]
+  explication: La méthode des coordonnées polaires exige une majoration par g(r), indépendante de θ, avec g(r) → 0. Pour x²y/(x⁴+y²), la limite à θ fixé est nulle pour tout θ, et pourtant f n'a pas de limite en (0,0).
+
+- id: derivees-partielles-donc-continue
+  libelle: « f admet des dérivées partielles en a, donc f est continue en a »
+  notions: [derivees-partielles-gradient]
+  explication: f(x,y) = xy/(x²+y²), f(0,0) = 0, a des dérivées partielles nulles en (0,0) car f est nulle sur les axes, mais f(t,t) = 1/2 pour t ≠ 0. C'est la différentiabilité, pas l'existence des dérivées partielles, qui entraîne la continuité.
+
+- id: gradient-tangent-ligne-niveau
+  libelle: « Le gradient est tangent à la ligne de niveau »
+  notions: [derivees-partielles-gradient]
+  explication: Si γ paramètre la ligne de niveau, f(γ(t)) est constant, donc ⟨∇f(γ(t)), γ'(t)⟩ = 0 ; le gradient est donc orthogonal à la ligne de niveau et indique la direction de plus forte croissance.

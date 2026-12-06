@@ -38,3 +38,13 @@
   libelle: "« 1 puissance l'infini, ça fait 1 »"
   notions: [puissances-croissances-comparees]
   explication: "1^∞ est une forme indéterminée : (1 + 1/x)^x tend vers e, pas vers 1. On écrit u^v = e^(v ln u) et l'on étudie le produit v ln u."
+
+- id: cos-egal-oubli-oppose
+  libelle: "« cos a = cos b, donc a = b à 2π près »"
+  notions: [fonctions-trigonometriques]
+  explication: "cos a = cos b équivaut à a ≡ b ou a ≡ −b [2π] ; de même sin a = sin b équivaut à a ≡ b ou a ≡ π − b [2π]. En oubliant la seconde famille, on perd x = π/2 dans cos(3x) = cos x."
+
+- id: reciproque-trigo-composee-identite
+  libelle: "« arcsin(sin x) = x pour tout x »"
+  notions: [fonctions-trigonometriques-reciproques]
+  explication: "arcsin renvoie l'unique antécédent dans [−π/2, π/2] : arcsin(sin(3π/4)) = π/4. De même arccos(cos x) = x seulement sur [0, π], et deux réels de même tangente ne sont pas forcément égaux (formule d'addition de arctan fausse si ab > 1)."
