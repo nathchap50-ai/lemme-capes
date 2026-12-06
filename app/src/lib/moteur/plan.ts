@@ -33,8 +33,22 @@ export interface Cadre {
   decoupe: DecoupagePhases;
   croiserMin: number;
   creneaux: Creneau[];
+  /** Poids d'une notion de chaque étape (domaine × faiblesse), pour le survol. */
+  poidsParNotion: number[];
   parSeanceMax: number;
   importance: (notion: string) => number;
+}
+
+/** Au-delà de quelques notions, on donne le nombre plutôt que la liste (l'écran peut la déplier). */
+export function messageSurvol(titres: string[]): string {
+  const n = titres.length;
+  const quoi = n > 1 ? `${n} notions seront vues` : 'une notion sera vue';
+  const liste = n <= 8 ? ` : ${titres.join(', ')}` : '';
+  return (
+    `Le temps restant ne suffit pas pour tout voir en détail. Chaque étape garde au moins une séance, mais ${quoi} en survol, ` +
+    `sans séance dédiée (fiche et cartes en entraînement libre)${liste}. Restent en séance d'abord les notions dont d'autres dépendent ` +
+    `et celles qui pèsent le plus aux écrits. Plus de temps par jour, ou des jours de travail en plus, réduit cette liste.`
+  );
 }
 
 export function preparerCadre(e: EntreeMoteur, jourReference: Jour = e.aujourdhui): Cadre | undefined {
@@ -42,8 +56,9 @@ export function preparerCadre(e: EntreeMoteur, jourReference: Jour = e.aujourdhu
   if (!ctx || ctx.etapes.length === 0) return undefined;
   const fin = dernierJourPlanifie(ctx.profil);
   const jours = joursDeSeance(e.reglages, e.reglages.dateDebut, fin);
-  const decoupe = decouperPhases(jours.length, besoinMinimal(ctx.etapes));
-  const poidsEtapes = ctx.etapes.map((et) => et.notions.length * ctx.poids(et.domaine) * (1 + ctx.faiblesseDomaine(et.domaine)));
+  const decoupe = decouperPhases(jours.length, besoinMinimal(ctx.etapes, nouveautesMaxParSeance(e.reglages.minutesParJour)), ctx.etapes.filter((et) => et.notions.length > 0).length);
+  const poidsParNotion = ctx.etapes.map((et) => ctx.poids(et.domaine) * (1 + ctx.faiblesseDomaine(et.domaine)));
+  const poidsEtapes = ctx.etapes.map((et, i) => et.notions.length * poidsParNotion[i]);
   return {
     ctx,
     jours,
@@ -52,6 +67,7 @@ export function preparerCadre(e: EntreeMoteur, jourReference: Jour = e.aujourdhu
     decoupe,
     croiserMin: jours.length - decoupe.decouvrirMax - decoupe.sujetsMin,
     creneaux: creneauxIdeaux(ctx.etapes, decoupe.decouvrir, poidsEtapes),
+    poidsParNotion,
     parSeanceMax: nouveautesMaxParSeance(e.reglages.minutesParJour),
     importance: (n) => {
       const notion = ctx.notion(n);
@@ -64,7 +80,11 @@ export function preparerCadre(e: EntreeMoteur, jourReference: Jour = e.aujourdhu
 function debutSujets(c: Cadre, finDecouvrir: number): number {
   const n = c.jours.length;
   const ideal = n - c.decoupe.sujets;
-  return Math.min(n - c.decoupe.sujetsMin, Math.max(ideal, finDecouvrir + 1 + c.croiserMin));
+  const d = c.decoupe;
+  const prevu = Math.min(n - d.sujetsMin, Math.max(ideal, finDecouvrir + 1 + c.croiserMin));
+  // Découvrir allongée pour garder un jour par étape : Croiser cède jusqu'à son plancher,
+  // puis Sujets jusqu'au sien ; Sujets ne commence jamais avant la fin de Découvrir.
+  return Math.max(finDecouvrir + 1, prevu, Math.min(n - d.sujetsPlancher, finDecouvrir + 1 + d.croiserPlancher));
 }
 
 interface Etat {
@@ -358,14 +378,16 @@ export function calculerPlan(e: EntreeMoteur): Plan {
   };
   const groupeDuJour = (jour: Jour, specials: number): Groupe | undefined => {
     const i = c.index.get(jour)!;
-    if (i > c.decoupe.decouvrirMax - 1) return undefined;
+    if (i > c.decoupe.decouvrirLimite - 1) return undefined;
     const r = planifierDecouvrir(
       c.creneaux,
       etat.dec,
       Math.max(0, c.decoupe.decouvrir - i - specials),
       Math.max(0, c.decoupe.decouvrirMax - i - specials),
       c.parSeanceMax,
-      c.importance
+      c.importance,
+      c.poidsParNotion,
+      Math.max(0, c.decoupe.decouvrirLimite - i - specials)
     );
     return r.groupes[0];
   };
@@ -445,7 +467,9 @@ export function calculerPlan(e: EntreeMoteur): Plan {
       Math.max(0, c.decoupe.decouvrir - i0 - (special ? 1 : 0)),
       Math.max(0, c.decoupe.decouvrirMax - i0 - (special ? 1 : 0)),
       c.parSeanceMax,
-      c.importance
+      c.importance,
+      c.poidsParNotion,
+      Math.max(0, c.decoupe.decouvrirLimite - i0 - (special ? 1 : 0))
     );
     survol = ajustement.survol;
     const groupes = [...ajustement.groupes];
@@ -463,7 +487,7 @@ export function calculerPlan(e: EntreeMoteur): Plan {
       const jour = jours[i];
       let budget = budgetDu(jour);
       const sp = i === i0 ? special : undefined;
-      const enDecouvrir = i <= c.decoupe.decouvrirMax - 1;
+      const enDecouvrir = i <= c.decoupe.decouvrirLimite - 1;
       const groupe = !sp && enDecouvrir ? groupes.shift() : undefined;
       const cmd = commandePour(c, etat, jour, budget, groupe, sp, enDecouvrir && groupes.length > 0);
 
@@ -539,13 +563,7 @@ export function calculerPlan(e: EntreeMoteur): Plan {
 
   const plan: Plan = { calculeLe: aujourdhui, dateCible: ctx.profil.dateEcrits, phases, etapes, seances, retention: retentionDuCadre(c, aujourdhui) };
   if (survol.length) {
-    const titres = survol.map((id) => ctx.notion(id)?.titre ?? id);
-    plan.survol = {
-      notions: survol,
-      message:
-        `Le temps restant ne suffit plus pour tout voir en détail. ${titres.length > 1 ? `Ces ${titres.length} notions seront vues` : 'Cette notion sera vue'} en survol, ` +
-        `sans séance dédiée (fiche et cartes en entraînement libre) : ${titres.join(', ')}. Ce sont celles qui pèsent le moins aux écrits.`
-    };
+    plan.survol = { notions: survol, message: messageSurvol(survol.map((id) => ctx.notion(id)?.titre ?? id)) };
   }
   const r = rappelChoix(e.base, e.reglages, aujourdhui);
   if (r) plan.rappelChoix = r;
