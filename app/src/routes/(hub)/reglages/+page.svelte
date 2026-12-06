@@ -137,6 +137,10 @@
       <h2 id="t-concours">Concours</h2>
       <p class="aide">Changer de concours garde tout ce que tu as fait : seul le chemin à venir est recalculé.</p>
       <ChoixConcours {profils} bind:concours bind:cafep nom="concours-reglages" />
+      <div class="refaire">
+        <Bouton variante="lien" onclick={() => goto('/diagnostic')}>{app.reglages.diagnostic === 'fait' ? 'Refaire le diagnostic de niveau' : 'Faire le diagnostic de niveau'}</Bouton>
+        <span class="discret petit">Une dizaine de questions : les notions que tu maîtrises passent en révision.</span>
+      </div>
     </section>
 
     <section id="temps" aria-labelledby="t-temps">

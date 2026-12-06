@@ -87,7 +87,7 @@
       diagnostic,
       miseEnRouteTerminee: true
     });
-    goto('/', { replaceState: true });
+    goto(diagnostic === 'a-faire' ? '/diagnostic' : '/', { replaceState: true });
   }
   const statutPoint = (i: number) => (i < etape ? 'faite' : i === etape ? 'aujourdhui' : 'a-venir') as 'faite' | 'aujourdhui' | 'a-venir';
 </script>
@@ -152,18 +152,20 @@
       <section class="principal etroit" aria-labelledby="titre-etape">
         <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Ton niveau</h1>
         <p class="intro">
-          Un court diagnostic d'une dizaine de minutes permettra bientôt de placer les premières notions selon ce que tu sais déjà.
-          Il n'est pas encore prêt : pour l'instant, le chemin part du début, et les premières séances te remettront en jambes.
+          Un court diagnostic d'une dizaine de minutes place les premières notions selon ce que tu sais déjà : celles que tu maîtrises
+          seront reprises en révision plutôt qu'en découverte. Tu pourras aussi le faire plus tard, depuis les réglages.
         </p>
-        <div class="options">
-          <div class="option actif">
+        <div class="options" role="radiogroup" aria-labelledby="titre-etape">
+          <label class="option" class:actif={diagnostic !== 'a-faire'}>
+            <input type="radio" name="diagnostic" checked={diagnostic !== 'a-faire'} onchange={() => (diagnostic = r.diagnostic === 'fait' ? 'fait' : 'ignore')} />
             <span class="rond" aria-hidden="true"><span></span></span>
             <span><strong>Commencer directement</strong><br /><span class="discret">Le chemin suit l'ordre des notions.</span></span>
-          </div>
-          <div class="option indisponible" aria-disabled="true">
+          </label>
+          <label class="option" class:actif={diagnostic === 'a-faire'}>
+            <input type="radio" name="diagnostic" checked={diagnostic === 'a-faire'} onchange={() => (diagnostic = 'a-faire')} />
             <span class="rond" aria-hidden="true"><span></span></span>
-            <span><strong>Faire le diagnostic</strong><br /><span class="discret">Plus tard : il sera proposé dans les réglages quand il sera prêt.</span></span>
-          </div>
+            <span><strong>Faire le diagnostic</strong><br /><span class="discret">Une dizaine de questions, juste après cet écran.</span></span>
+          </label>
         </div>
       </section>
     {:else}
@@ -384,10 +386,18 @@
     border: 2px solid var(--encre);
     padding: 17px 19px;
   }
-  .option.indisponible {
-    background: transparent;
-    border-style: dashed;
-    color: var(--gris);
+  label.option {
+    cursor: pointer;
+  }
+  .option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .option:has(input:focus-visible) {
+    outline: 2px solid var(--rouge);
+    outline-offset: 2px;
   }
   .rond {
     flex: 0 0 22px;
@@ -398,9 +408,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  .indisponible .rond {
-    border-color: var(--crayon);
   }
   .rond span {
     width: 10px;
