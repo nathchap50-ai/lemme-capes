@@ -244,13 +244,20 @@ export function composerSerie(base: BaseContenus, filtres: FiltresSerie, tentati
   const ordre: Activite[] = [];
   while ([...files.values()].some((f) => f.length)) for (const f of files.values()) if (f.length) ordre.push(f.shift()!);
 
+  // Dans une série mêlant les types, les cartes ne prennent pas plus du tiers du temps
+  // (sinon, avec une carte par notion, une série de domaine ne serait faite que de cartes).
+  const melange = ordre.some((a) => a.type !== 'flashcard');
+  const plafondCartes = melange ? Math.max(1.5, filtres.minutes / 3) : Infinity;
   const res: Activite[] = [];
   let temps = 0;
+  let tempsCartes = 0;
   for (const a of ordre) {
     const d = dureeActivite(a);
     if (temps + d > filtres.minutes + 0.01) continue;
+    if (a.type === 'flashcard' && tempsCartes + d > plafondCartes + 0.01) continue;
     res.push(a);
     temps += d;
+    if (a.type === 'flashcard') tempsCartes += d;
   }
   if (res.length === 0 && ordre.length) res.push(ordre[0]);
   return [...res.filter((a) => a.type === 'flashcard'), ...res.filter((a) => a.type !== 'flashcard')].map((a) => a.id);

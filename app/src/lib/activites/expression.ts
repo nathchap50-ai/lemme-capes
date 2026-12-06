@@ -8,6 +8,7 @@
  */
 
 import { versLatex } from '$lib/clavier/naturel';
+import { comparerCollections } from './collections';
 
 export type Verdict = 'juste' | 'faux' | 'indetermine';
 
@@ -353,6 +354,11 @@ export function comparerExpressions(saisie: string, attendue: string): Verdict {
  * à la réponse attendue : on lit la saisie telle quelle, puis sa traduction en LaTeX si elle n'est pas lisible.
  */
 export function comparerSaisie(saisie: string, attendue: string): Verdict {
+  const composee = comparerCollections(saisie, attendue, (x, y) => {
+    const v = comparerExpressions(x, y);
+    return v === 'indetermine' ? comparerExpressions(versLatex(x), y) : v;
+  });
+  if (composee) return composee;
   const brut = comparerExpressions(saisie, attendue);
   return brut === 'indetermine' ? comparerExpressions(versLatex(saisie), attendue) : brut;
 }

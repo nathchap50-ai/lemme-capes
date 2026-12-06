@@ -49,8 +49,6 @@
         element={elements[position]}
         ctx={{ contexte: 'libre' }}
         ontermine={suivant}
-        position={position + 1}
-        total={elements.length}
         libelleSuite={position === elements.length - 1 ? 'Terminer la série' : 'Suivante'}
       />
     {/key}

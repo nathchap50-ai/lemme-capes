@@ -117,6 +117,15 @@ describe('entraînement libre', () => {
     expect(duree).toBeLessThanOrEqual(10);
   });
 
+  it('ne remplit pas une série mêlée de cartes seulement', () => {
+    const s = composerSerie(base, { minutes: 6 }, []);
+    const cartes = s.filter((id) => base.activites.get(id)!.type === 'flashcard');
+    expect(cartes.length * 0.75).toBeLessThanOrEqual(2 + 0.01);
+    expect(s.some((id) => base.activites.get(id)!.type !== 'flashcard')).toBe(true);
+    const seulementCartes = composerSerie(base, { types: ['flashcard'], minutes: 6 }, []);
+    expect(seulementCartes.length).toBeGreaterThan(cartes.length);
+  });
+
   it('filtre par type et passe les activités déjà faites après les nouvelles', () => {
     const s = composerSerie(base, { types: ['qcm'], minutes: 30 }, [tentative({ activiteId: 'qcm-simple' })]);
     expect(s).toEqual(['qcm-multi', 'qcm-simple']);
