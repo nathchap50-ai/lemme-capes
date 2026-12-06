@@ -162,6 +162,13 @@
     flex-wrap: wrap;
     gap: 28px;
     align-items: flex-start;
+    container-type: inline-size;
+  }
+  /* Sur une seule colonne (écran étroit), la séance du jour passe avant le chemin. */
+  @container (max-width: 747px) {
+    .droite {
+      order: -1;
+    }
   }
   .gauche {
     flex: 0 1 360px;
