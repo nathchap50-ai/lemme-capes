@@ -1,5 +1,5 @@
 <!--
-  Flashcard : recto, « Voir la réponse » (Espace), puis auto-évaluation sur 4 niveaux (touches 1 à 4),
+  Flashcard : recto avec une consigne (chercher avant de retourner), « Voir la réponse » (Espace), puis auto-évaluation sur 4 niveaux (touches 1 à 4),
   traduite en note FSRS par l'appelant. Sous chaque niveau, le délai avant le prochain retour de la carte.
 -->
 <script lang="ts">
@@ -90,6 +90,7 @@
 
   <footer class="pied">
     {#if !retournee}
+      <p class="consigne">Cherche la réponse de tête ou sur ta feuille, puis retourne la carte.</p>
       <button type="button" class="voir" onclick={retourner}>
         Voir la réponse <kbd>Espace</kbd>
       </button>
@@ -169,6 +170,11 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+  }
+  .consigne {
+    text-align: center;
+    color: var(--gris);
+    font-size: 14px;
   }
   .voir {
     align-self: center;

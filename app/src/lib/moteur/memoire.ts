@@ -53,10 +53,14 @@ function midi(jour: Jour): Date {
 function carteDepuis(etat: EtatMemoire | undefined, jour: Jour): Card {
   if (etat?.fsrs) {
     const c = etat.fsrs as Record<string, unknown>;
+    // Une révision datée après le jour (horloge reculée, sauvegarde d'un autre ordinateur) ferait
+    // échouer FSRS sur un écart négatif : on la ramène au jour même.
+    const derniere = c.last_review ? new Date(c.last_review as string) : undefined;
+    const maintenant = midi(jour);
     return {
       ...(c as unknown as Card),
       due: new Date(c.due as string),
-      last_review: c.last_review ? new Date(c.last_review as string) : undefined
+      last_review: derniere && derniere > maintenant ? maintenant : derniere
     };
   }
   return createEmptyCard(midi(jour));

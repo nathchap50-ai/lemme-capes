@@ -114,4 +114,10 @@ describe('mémoire', () => {
     expect(m3.echeance <= max && m3.echeance > m2.echeance).toBe(true);
     expect(reviser(m2, 'x', 'oublie', m2.echeance).oublis).toBe(1);
   });
+
+  it('accepte une dernière révision datée après le jour (horloge reculée, sauvegarde venue d’ailleurs)', () => {
+    const m1 = reviser(undefined, 'x', 'bien', '2027-01-20');
+    const m2 = reviser(m1, 'x', 'bien', '2026-12-16');
+    expect(m2.echeance > '2026-12-16').toBe(true);
+  });
 });
