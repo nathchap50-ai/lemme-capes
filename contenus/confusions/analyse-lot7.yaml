@@ -5,11 +5,6 @@
   notions: [integrale-segment, inegalites-integrales-valeur-moyenne]
   explication: Il faut que la fonction soit continue et de signe constant. L'intégrale de sin sur [0, 2π] est nulle ; la fonction valant 1 en 0 et 0 ailleurs sur [0, 1] est positive, d'intégrale nulle, mais n'est pas continue.
 
-- id: integrer-inegalite-bornes-inversees
-  libelle: « On intègre une inégalité sans regarder l'ordre des bornes »
-  notions: [integrale-segment, inegalites-integrales-valeur-moyenne]
-  explication: La croissance de l'intégrale demande a ≤ b. Si a > b, l'inégalité change de sens. Ainsi 1 > 0 mais l'intégrale de 1 entre 1 et 0 vaut -1.
-
 - id: somme-de-n-termes-tendant-vers-zero
   libelle: « Chaque terme tend vers 0, donc la somme des n termes tend vers 0 »
   notions: [sommes-de-riemann]
@@ -25,45 +20,25 @@
   notions: [theoreme-fondamental-analyse, primitives-usuelles]
   explication: Sur un intervalle, les primitives d'une fonction continue sont les F + c. Une propriété vraie pour l'une (être impaire, s'annuler en 0) peut être fausse pour une autre. Toute primitive d'une fonction paire n'est pas impaire.
 
-- id: borne-variable-sans-derivee
-  libelle: « La dérivée de x ↦ ∫ de a à u(x) de f est f(u(x)) »
-  notions: [theoreme-fondamental-analyse]
-  explication: C'est une composée F∘u, de dérivée u'(x) f(u(x)). Pour la borne x², la dérivée de x ↦ ∫ de 0 à x² de cos est 2x cos(x²).
-
 - id: primitive-hors-intervalle-continuite
-  libelle: « ∫ de a à b de f = G(b) - G(a), même si f n'est pas continue sur [a, b] »
+  libelle: « Les résultats sur les primitives valent sans intervalle ni continuité »
   notions: [theoreme-fondamental-analyse, primitives-usuelles]
-  explication: La formule demande f continue sur tout le segment. Le calcul formel de l'intégrale de 1/x² entre -1 et 1 donne -2, valeur négative pour une fonction positive.
-
-- id: derivee-nulle-hors-intervalle
-  libelle: « Dérivée nulle, donc fonction constante », sur une réunion d'intervalles
-  notions: [theoreme-fondamental-analyse]
-  explication: Le résultat vaut sur un intervalle. Sur R*, arctan x + arctan(1/x) vaut π/2 pour x > 0 et -π/2 pour x < 0.
+  explication: La formule ∫ de a à b de f = G(b) - G(a) demande f continue sur tout [a, b] ; le calcul formel de l'intégrale de 1/x² entre -1 et 1 donne -2, valeur négative pour une fonction positive. « Dérivée nulle donc constante » demande un intervalle ; sur R*, arctan x + arctan(1/x) vaut π/2 pour x > 0 et -π/2 pour x < 0.
 
 - id: primitive-sans-derivee-interieure
-  libelle: « Une primitive de u^n est u^(n+1)/(n+1) », sans le facteur u'
-  notions: [primitives-usuelles]
-  explication: Les règles u'u^n, u'/u, u'e^u demandent le facteur u'. La dérivée de sin³/3 est sin² cos, pas sin² ; une primitive de 1/(x²+2x+2) n'est pas ln(x²+2x+2). Le rapport du jury bac+3 2026 relève l'erreur sur sin².
+  libelle: « J'oublie le facteur u' » (primitive d'une composée, dérivée d'une intégrale à borne variable)
+  notions: [primitives-usuelles, theoreme-fondamental-analyse]
+  explication: Les règles u'u^n, u'/u, u'e^u demandent le facteur u' ; la dérivée de sin³/3 est sin² cos, pas sin² (erreur relevée par le jury bac+3 2026). Dans l'autre sens, x ↦ ∫ de 0 à u(x) de f a pour dérivée u'(x) f(u(x)).
 
 - id: ipp-sans-verifier-c1
   libelle: « J'intègre par parties sans vérifier les hypothèses »
   notions: [integration-par-parties]
   explication: La formule demande u et v de classe C¹ sur le segment. Les rapports du jury 2025 et bac+5 2026 sanctionnent l'oubli de cette vérification. Sur un intervalle ouvert ou non borné, il faut en plus contrôler la limite du crochet.
 
-- id: ipp-erreur-de-signe
-  libelle: « ∫ u'v = [uv] + ∫ uv' »
-  notions: [integration-par-parties]
-  explication: Le terme restant est soustrait, car (uv)' = u'v + uv'. Pour ∫ de 0 à 1 de t eᵗ, le bon signe donne 1, le mauvais 2e - 1.
-
-- id: changement-variable-incomplet
-  libelle: « Changer de variable sans changer les bornes ou sans le facteur φ'(t) »
+- id: changement-variable-mal-pose
+  libelle: "« Changement de variable mal posé (bornes, facteur φ'(t), φ non C¹) »"
   notions: [changement-de-variable]
-  explication: Avec x = φ(t), il faut remplacer f(x) par f(φ(t)), dx par φ'(t) dt, et les bornes a, b par α, β tels que φ(α) = a et φ(β) = b.
-
-- id: changement-variable-non-c1
-  libelle: « Il suffit que φ soit correcte aux bornes »
-  notions: [changement-de-variable]
-  explication: φ doit être de classe C¹ sur tout le segment [α, β]. Poser x = 1/t dans l'intégrale de 1/(1+x²) sur [-1, 1] donne I = -I, alors que I = π/2.
+  explication: Avec x = φ(t), on remplace f(x) par f(φ(t)), dx par φ'(t) dt et les bornes par α, β tels que φ(α) = a, φ(β) = b ; φ doit être de classe C¹ sur tout [α, β]. Poser x = 1/t dans l'intégrale de 1/(1+x²) sur [-1, 1] donne I = -I, alors que I = π/2.
 
 - id: valeur-moyenne-moyenne-des-extremites
   libelle: « La valeur moyenne de f sur [a, b] est (f(a) + f(b))/2 »
@@ -73,9 +48,4 @@
 - id: majoration-erreur-sans-regularite
   libelle: « J'applique une majoration d'erreur sans vérifier la régularité, ou avec f'' en un point »
   notions: [methodes-approchees-integrales]
-  explication: La majoration des rectangles demande f de classe C¹ et M₁ = max |f'| sur tout [a, b] ; celle des trapèzes demande f de classe C² et M₂ = max |f''|. Pour √x sur [0, 1], M₁ n'existe pas.
-
-- id: ordre-erreur-rectangles-trapezes
-  libelle: « Rectangles et trapèzes ont des erreurs du même ordre »
-  notions: [methodes-approchees-integrales]
-  explication: La majoration est en (b-a)²M₁/(2n) pour les rectangles et en (b-a)³M₂/(12n²) pour les trapèzes. Pour ln 2 à 10⁻³ près, elles garantissent la précision avec 501 et 13 intervalles respectivement.
+  explication: La majoration des rectangles, (b-a)²M₁/(2n), demande f de classe C¹ et M₁ = max |f'| sur tout [a, b] ; celle des trapèzes, (b-a)³M₂/(12n²), demande f de classe C² et M₂ = max |f''|. Pour √x sur [0, 1], M₁ n'existe pas.
