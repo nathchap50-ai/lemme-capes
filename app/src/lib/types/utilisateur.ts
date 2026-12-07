@@ -28,6 +28,15 @@ export interface Reglages {
   miseEnRouteTerminee: boolean;
   /** Sauvegardes (Réglages › Mes données). Absent = aucun réglage particulier. */
   sauvegarde?: ReglagesSauvegarde;
+  /** Chemin principal (id d'un chemin du profil). Absent = le chemin général. */
+  cheminPrincipal?: string;
+  /**
+   * Temps de travail par semaine, en minutes (mise en route). Avec `minutesParJour` (durée d'une séance),
+   * il donne le rythme prévu. Absent = une séance par jour travaillé.
+   */
+  minutesParSemaine?: number;
+  /** Positionnement : étapes validées d'un coup (ids d'étapes du parcours), qui ne reviennent qu'en révision. */
+  positionnement?: { etapesValidees: string[]; le: Jour };
 }
 
 export interface ReglagesSauvegarde {

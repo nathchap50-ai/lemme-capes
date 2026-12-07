@@ -2,8 +2,9 @@
  * Périmètre du plan : profil préparé, notions couvertes, ordre des étapes et des notions.
  * Profil « indécis » : socle commun aux deux voies, avec un rappel de choisir avant fin janvier (docs/02).
  */
-import type { BaseContenus, EtapeParcours, Jour, Notion, Parcours, ProfilEpreuves, Reglages } from '$lib/types';
+import type { BaseContenus, DefinitionChemin, EtapeParcours, Jour, Notion, Parcours, ProfilEpreuves, Reglages } from '$lib/types';
 import { ecartJours, formatJourMois } from '$lib/outils/dates';
+import { cheminsDuProfil, choisirChemin } from './chemins';
 
 /** Profil préparé ; « indécis » = profil bac+5 restreint au socle commun (mêmes dates d'écrits). */
 export function profilActif(base: BaseContenus, reglages: Reglages): ProfilEpreuves | undefined {
@@ -55,17 +56,30 @@ export function ordonnerParPrerequis(ids: string[], notions: Map<string, Notion>
   return res;
 }
 
-/** Étapes du parcours limitées au périmètre, notions dans l'ordre des prérequis ; étapes vides retirées. */
-export function etapesDuPerimetre(base: BaseContenus, reglages: Reglages): EtapeParcours[] {
-  const parcours = parcoursActif(base, reglages);
-  if (!parcours) return [];
+/** Le chemin calculé : celui demandé, sinon le chemin principal des réglages, sinon le chemin par défaut. */
+export function cheminActif(base: BaseContenus, reglages: Reglages, id?: string): DefinitionChemin | undefined {
+  const profil = profilActif(base, reglages);
+  return profil ? choisirChemin(cheminsDuProfil(base, profil), reglages, id) : undefined;
+}
+
+/**
+ * Étapes du chemin limitées au périmètre, notions dans l'ordre des prérequis ; étapes vides retirées.
+ * Les bases du collège et du lycée (réputées acquises) n'ont pas de séance, sauf dans un chemin
+ * « enseigner », où elles reviennent sous l'angle de leur enseignement.
+ */
+export function etapesDuPerimetre(base: BaseContenus, reglages: Reglages, chemin?: string): EtapeParcours[] {
+  const profil = profilActif(base, reglages);
+  if (!profil) return [];
+  const tous = cheminsDuProfil(base, profil);
+  const def = choisirChemin(tous, reglages, chemin);
+  const bases = new Set(def.angle === 'enseigner' ? [] : tous.bases);
   const garde = filtrePerimetre(base, reglages);
   const vues = new Set<string>();
   const res: EtapeParcours[] = [];
-  for (const et of parcours.etapes) {
+  for (const et of def.etapes) {
     const ids = et.notions.filter((id) => {
       const n = base.notions.get(id);
-      if (!n || !garde(n) || vues.has(id)) return false;
+      if (!n || !garde(n) || vues.has(id) || bases.has(id)) return false;
       vues.add(id);
       return true;
     });

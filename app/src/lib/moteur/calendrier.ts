@@ -144,3 +144,37 @@ export function decouperPhases(n: number, besoinDecouvrir = 0, etapesMin = 0): D
     sujetsMin
   };
 }
+
+// ————————————————————————————————————————————— Séances sans date : le calendrier comme repère
+
+/**
+ * Séances par semaine prévues d'après le temps déclaré : temps par semaine ÷ durée d'une séance,
+ * ou, sans temps par semaine, une séance par jour travaillé.
+ */
+export function seancesParSemainePrevues(reglages: Reglages): number {
+  if (reglages.minutesParSemaine && reglages.minutesParJour > 0) return Math.max(0.5, reglages.minutesParSemaine / reglages.minutesParJour);
+  return Math.max(1, reglages.joursTravailles.length);
+}
+
+/** Séances prévues par jour travaillé (1 quand le temps par semaine n'est pas donné). */
+export function seancesParJourTravaille(reglages: Reglages): number {
+  return seancesParSemainePrevues(reglages) / Math.max(1, reglages.joursTravailles.length);
+}
+
+/** Séances que le temps déclaré permet entre `debut` et `fin` inclus (pauses et semaines allégées comprises). */
+export function capaciteSeances(reglages: Reglages, debut: Jour, fin: Jour): number {
+  return Math.round(joursDeSeance(reglages, debut, fin).length * seancesParJourTravaille(reglages));
+}
+
+/**
+ * Jours de repère des `nombre` prochaines séances : la première est disponible aujourd'hui, les suivantes
+ * suivent le rythme prévu sur les jours de travail, resserré s'il le faut pour finir avant `fin`.
+ * Ce ne sont que des repères (projection des révisions, frise) : on peut en faire plusieurs le même jour.
+ */
+export function joursDeRepere(reglages: Reglages, aujourdhui: Jour, fin: Jour, nombre: number): Jour[] {
+  if (nombre <= 0) return [];
+  const jours = joursDeSeance(reglages, aujourdhui, fin);
+  if (jours[0] !== aujourdhui) jours.unshift(aujourdhui);
+  const rythme = Math.max(seancesParJourTravaille(reglages), nombre / jours.length);
+  return Array.from({ length: nombre }, (_, j) => jours[Math.min(jours.length - 1, Math.floor(j / rythme))]);
+}

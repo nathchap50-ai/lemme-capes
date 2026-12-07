@@ -8,6 +8,7 @@ La validité de tout le dossier est vérifiée par `app/src/lib/contenus/validit
 |---|---|---|
 | `profils/<id>.yaml` | Un concours : dates, épreuves, périmètre, poids des domaines | YAML |
 | `parcours/<idProfil>.yaml` | L'ordre des étapes du chemin pour ce profil | YAML |
+| `chemins/<idProfil>.yaml` | Les chemins proposés (général, écrit 1…), les bases acquises, les rappels, la rubrique « Le concours » | YAML |
 | `notions/<domaine>/<id>.md` | Une fiche par notion : le cœur du graphe | Markdown |
 | `cartes/<domaine>/<notion>.md` | Les flashcards d'une notion | Markdown |
 | `qcm/<domaine>/<id>.md` | Un QCM | Markdown |
@@ -152,6 +153,26 @@ relecture: a-relire
 ## Profil, parcours, confusions (YAML)
 
 Voir `profils/capes-ext-bac5-2027.yaml` et `parcours/capes-ext-bac5-2027.yaml`. Une notion ne figure que dans une seule étape d'un parcours.
+
+Les chemins (`chemins/capes-ext-bac5-2027.yaml`) s'appuient sur le parcours :
+
+```yaml
+profil: capes-ext-bac5-2027
+bases: [nombres-relatifs, …]          # acquises : pas de découverte (sauf chemins « enseigner »)
+rappels: [suites-generalites, …]      # lycée utile au concours : rappel court, puis niveau concours
+a_consulter: [rediger-copie, …]        # rubrique « Le concours »
+chemins:
+  - id: ecrit-1                        # pas d'id en forme de date
+    titre: "Écrit 1 : l'épreuve disciplinaire"
+    description: …
+    epreuves: [ecrit-disciplinaire]
+    etapes: parcours                   # toutes les étapes du parcours, ou une liste (ids ou étapes écrites sur place)
+    sans_domaines: [didactique]        # facultatif
+    ajouter: [{ id, titre, domaine, notions }]   # facultatif : étapes ajoutées à la fin
+    angle: enseigner                   # facultatif
+    annales: ecrit-disciplinaire       # facultatif : les sujets officiels de cette épreuve ferment le chemin
+    par_defaut: true                   # un seul chemin par défaut
+```
 
 ```yaml
 # confusions/analyse.yaml

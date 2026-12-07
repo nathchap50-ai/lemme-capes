@@ -19,6 +19,13 @@ export interface EntreeMoteur {
    * une tentative rattachée à la séance suffit.
    */
   statutsSeances?: Record<string, 'en-cours' | 'terminee'>;
+  /**
+   * Début, fin (instants ISO) et jour des séances suivies dans le lecteur, par id : ordonnent les séances
+   * sans date, dont plusieurs peuvent être faites le même jour. Sans horaires, les tentatives en tiennent lieu.
+   */
+  horairesSeances?: Record<string, { debut?: string; fin?: string; jour?: Jour }>;
+  /** Chemin à calculer (id d'un chemin du profil). Absent : le chemin principal des réglages. */
+  chemin?: string;
 }
 
 /** Note de révision, sur l'échelle FSRS. */

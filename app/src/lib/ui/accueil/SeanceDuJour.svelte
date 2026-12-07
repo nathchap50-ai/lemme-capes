@@ -1,6 +1,7 @@
 <!--
-  La séance du jour (docs/03 § 3.1) : une seule action principale, « Commencer »,
-  et deux ajustements, « Raccourcir » et « Changer de thème », valables pour la journée.
+  La prochaine séance du chemin principal (docs/03 § 3.1) : une seule action principale, « Commencer »
+  (ou « Reprendre » si elle est en pause), et deux ajustements, « Raccourcir » et « Changer de thème »,
+  valables pour cette séance. Les séances sont numérotées, sans date imposée.
 -->
 <script lang="ts">
   import { tick } from 'svelte';
@@ -12,6 +13,8 @@
     prevue,
     alternatives = [],
     faite = false,
+    total,
+    chemin,
     onraccourcir,
     onchangertheme
   }: {
@@ -21,6 +24,10 @@
     prevue: SeancePrevue;
     alternatives?: AlternativeTheme[];
     faite?: boolean;
+    /** Nombre de séances du chemin (« Séance 12 sur 64 »). */
+    total?: number;
+    /** Titre du chemin principal, quand le profil en propose plusieurs. */
+    chemin?: string;
     onraccourcir: (minutes: number | null) => void;
     onchangertheme: (notion: string | null) => void;
   } = $props();
@@ -32,6 +39,7 @@
   let panneau = $state<HTMLElement>();
 
   const durees = $derived(DUREES.filter((d) => d < prevue.minutes));
+  const enPause = $derived(seance.statut === 'en-cours');
   const raccourcie = $derived(seance.minutes < prevue.minutes);
   const themeChange = $derived(seance.notionPrincipale !== prevue.notionPrincipale);
   /** Ce que la version courte laisse de côté, étape par étape. */
@@ -70,10 +78,10 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <section class="seance" aria-labelledby="titre-seance" onkeydown={fermer}>
   <p class="surtitre">
-    {#if faite}Séance du jour · faite{:else}Séance du jour · {seance.minutes} min{/if}
+    {chemin ? `${chemin} · ` : ''}{seance.numero ? `Séance ${seance.numero}${total ? ` sur ${total}` : ''}` : 'Prochaine séance'} · {faite ? 'faite' : enPause ? 'en pause' : `${seance.minutes} min`}
   </p>
   <h2 id="titre-seance">{seance.titre}</h2>
-  <p class="raison">{themeChange ? 'Thème choisi pour aujourd’hui.' : prevue.raison}</p>
+  <p class="raison">{themeChange ? 'Thème choisi pour cette séance ; le chemin reprend ensuite.' : prevue.raison}</p>
   <ol>
     {#each seance.etapes as et, i (i)}
       <li><span class="minutes serif">{et.minutes} min</span><span><strong>{et.titre}</strong> — {et.detail}</span></li>
@@ -89,7 +97,7 @@
     {#if faite}
       <Bouton href="/seance/{seance.id}/fin" variante="secondaire">Revoir le bilan</Bouton>
     {:else}
-      <Bouton href="/seance/{seance.id}">Commencer</Bouton>
+      <Bouton href="/seance/{seance.id}">{enPause ? 'Reprendre' : 'Commencer'}</Bouton>
       {#if durees.length || raccourcie}
         <Bouton variante="secondaire" id="bouton-raccourcir" aria-expanded={ouvert === 'raccourcir'} aria-controls="panneau-ajustement" onclick={() => basculer('raccourcir')}>Raccourcir</Bouton>
       {/if}
@@ -101,7 +109,7 @@
 
   {#if ouvert === 'raccourcir'}
     <div class="panneau" id="panneau-ajustement" bind:this={panneau} role="group" aria-labelledby="titre-raccourcir">
-      <p id="titre-raccourcir" class="question">Combien de temps as-tu aujourd'hui ?</p>
+      <p id="titre-raccourcir" class="question">Combien de temps as-tu pour cette séance ?</p>
       <div class="durees">
         {#each durees as d (d)}
           <Bouton variante="pastille" actif={seance.minutes === d && raccourcie} onclick={() => choisirDuree(d)}>{d} min</Bouton>
@@ -114,7 +122,7 @@
     </div>
   {:else if ouvert === 'theme'}
     <div class="panneau" id="panneau-ajustement" bind:this={panneau} role="group" aria-labelledby="titre-theme">
-      <p id="titre-theme" class="question">Travailler autre chose aujourd'hui</p>
+      <p id="titre-theme" class="question">Travailler autre chose dans cette séance</p>
       <ul class="themes">
         {#each alternatives as a (a.notion)}
           <li>

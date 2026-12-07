@@ -1,13 +1,14 @@
 <!--
   Fin de séance (docs/08 § 8.4, animation 4 ; maquettes AnimFin et CahierFin).
   Le trait rejoint le point du jour, qui se remplit d'encre ; la coche se trace, puis la case de la semaine se colore.
-  Le lecteur de séance arrive ici quand une séance se termine.
+  Le lecteur de séance arrive ici quand une séance se termine. Si l'on a du temps, la séance suivante
+  du chemin est prête : « Continuer : séance N+1 » (on peut en enchaîner plusieurs le même jour).
 -->
 <script lang="ts">
   import { page } from '$app/state';
   import { app } from '$lib/etat/app.svelte';
   import { estJourTravaille } from '$lib/moteur';
-  import { ajouterJours, ecartJours, formatJourMois, lundiDe, nomJour } from '$lib/outils/dates';
+  import { ajouterJours, formatJourMois, lundiDe } from '$lib/outils/dates';
   import Bouton from '$lib/ui/Bouton.svelte';
   import { resumeFin } from '$lib/ui/accueil/fin';
 
@@ -22,7 +23,7 @@
     const joursTravailles = Array.from({ length: 7 }, (_, i) => ajouterJours(lundi, i)).filter((j) => estJourTravaille(app.reglages, j));
     return resumeFin({
       seance,
-      plan: app.plan,
+      plan: app.planDuChemin(app.cheminDeSeance(id)),
       tentatives: app.tentatives,
       erreurs: app.erreurs,
       memoire: app.memoire,
@@ -41,12 +42,8 @@
     return { points: resume.points.slice(debut, debut + 7), debut };
   });
 
-  function quand(j: string): string {
-    if (!seance) return '';
-    const d = ecartJours(seance.jour, j);
-    if (d === 1) return 'demain';
-    return d < 7 ? nomJour(j) : `le ${formatJourMois(j)}`;
-  }
+  /** La séance suivante du chemin, avec ses ajustements : elle est disponible tout de suite. */
+  const suivante = $derived(seance ? app.seanceApres(id) : null);
 
   const suite = $derived(app.suggestions[0]);
   const nomCourt = (t: string) => t.replace(/^(Révision|Bilan) : /, '');
@@ -69,7 +66,7 @@
           style:grid-template-columns="repeat({fenetre.points.length}, minmax(0, 1fr))"
           aria-label="{resume.libelleChemin}, dont celle d'aujourd'hui"
         >
-          {#each fenetre.points as p, i (p.jour)}
+          {#each fenetre.points as p, i (p.seanceId ?? i)}
             {@const k = fenetre.debut + i}
             {@const ici = k === resume.index}
             {@const fait = p.statut === 'faite' || ici}
@@ -91,7 +88,7 @@
                 <span class="trait {i === fenetre.points.length - 1 ? 'vide' : fait && k < resume.index ? 'plein' : 'pointille'}"></span>
               </span>
               <span class="nom">{nomCourt(p.titre)}</span>
-              {#if ici}<span class="quand">aujourd'hui</span>{:else if demain}<span class="quand prochain">{quand(p.jour)}</span>{/if}
+              {#if ici}<span class="quand">{p.numero ? `séance ${p.numero}` : "aujourd'hui"}</span>{:else if demain}<span class="quand prochain">ensuite</span>{/if}
             </li>
           {/each}
         </ol>
@@ -100,7 +97,7 @@
       <div class="tete">
         <h1 class="monte" style:--d="1.3s">Séance terminée.</h1>
         <p class="monte" style:--d="1.45s">
-          {resume.libelleChemin}{#if resume.prochain}{' · '}prochain point : <strong>{nomCourt(resume.prochain.titre)}, {quand(resume.prochain.jour)}</strong>{/if}
+          {resume.libelleChemin}{#if resume.prochain}{' · '}ensuite : <strong>{resume.prochain.numero ? `séance ${resume.prochain.numero}, ` : ''}{nomCourt(resume.prochain.titre)}</strong>{/if}
         </p>
       </div>
 
@@ -151,15 +148,29 @@
 
       <div class="actions monte" style:--d="2.35s">
         <Bouton href="/">Terminer pour aujourd'hui</Bouton>
-        {#if suite}
+        {#if suivante}
+          <Bouton href="/seance/{suivante.id}" variante="secondaire">
+            Continuer : séance {suivante.numero ?? ''}{suivante.numero ? '' : 'suivante'}<span class="duree"> · {suivante.minutes} min</span>
+          </Bouton>
+        {:else if suite}
           <Bouton href="/entrainement?cible={encodeURIComponent(suite.cible)}" variante="secondaire">Encore {suite.minutes} min : {suite.titre.toLowerCase()}</Bouton>
         {/if}
       </div>
+      {#if suivante}
+        <p class="discret note monte" style:--d="2.45s">La suivante est prête si tu as encore du temps : « {suivante.titre} ». Elle ne refait pas les révisions d'aujourd'hui.</p>
+      {/if}
     </div>
   {/if}
 </main>
 
 <style>
+  .duree {
+    font-weight: 400;
+  }
+  .note {
+    margin-top: -14px;
+    text-align: center;
+  }
   main {
     min-height: 100vh;
     display: flex;

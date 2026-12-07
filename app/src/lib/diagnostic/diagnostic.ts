@@ -1,15 +1,24 @@
 /**
- * Diagnostic de niveau (mise en route, docs/03) : une dizaine de QCM courts tirés des premières
- * étapes du chemin. Une réponse juste place la notion comme déjà vue : le chemin la reprend en
- * révision plutôt qu'en découverte. Une réponse fausse, ou « Je ne sais pas », n'est pas enregistrée :
- * rien ne compte contre la candidate avant d'avoir travaillé.
+ * Positionnement (mise en route, docs/03 et docs/04 § 4.2) : des QCM de niveau concours (difficulté 2
+ * ou plus) sur les premières étapes du chemin principal, deux par étape. Une étape dont les deux
+ * réponses sont justes est validée d'un coup : elle ne revient plus qu'en révision. Une réponse fausse,
+ * ou « Je ne sais pas », n'est pas enregistrée : rien ne compte contre la candidate avant d'avoir travaillé.
+ * Les bases du collège et du lycée ne sont pas interrogées (elles sont tenues pour acquises), ni la
+ * didactique, sauf dans un chemin qui l'enseigne.
  */
 import type { BaseContenus, EtapeParcours, Qcm, Reglages } from '$lib/types';
 import { activitesDe } from '$lib/contenus/base';
-import { etapesDuPerimetre, profilActif } from '$lib/moteur/perimetre';
+import { cheminActif, etapesDuPerimetre, profilActif } from '$lib/moteur/perimetre';
 import { resultatQcm } from '$lib/activites/logique';
 
-export const NOMBRE_QUESTIONS = 10;
+/** Étapes interrogées au plus (deux questions chacune). */
+export const NOMBRE_ETAPES = 6;
+/** Questions par étape ; toutes justes pour valider l'étape. */
+export const QUESTIONS_PAR_ETAPE = 2;
+/** @deprecated Ancien diagnostic (une question par notion) ; gardé pour les anciens imports. */
+export const NOMBRE_QUESTIONS = NOMBRE_ETAPES * QUESTIONS_PAR_ETAPE;
+/** Difficulté minimale d'une question : le niveau du concours, pas un calcul de collège. */
+export const DIFFICULTE_MIN = 2;
 
 export interface QuestionDiagnostic {
   qcm: Qcm;
@@ -20,58 +29,87 @@ export interface QuestionDiagnostic {
 /** Réponse donnée : les choix cochés, ou `null` pour « Je ne sais pas ». */
 export type ReponseDiagnostic = number[] | null;
 
-/** QCM utilisables pour une notion : courts et pas trop difficiles, les plus simples d'abord. */
+/** QCM de niveau concours pour une notion, les plus proches de la difficulté 2 d'abord. */
 function qcmDe(base: BaseContenus, notion: string, profil?: string): Qcm[] {
   return activitesDe(base, notion, profil)
-    .filter((a): a is Qcm => a.type === 'qcm' && a.difficulte <= 2)
+    .filter((a): a is Qcm => a.type === 'qcm' && a.difficulte >= DIFFICULTE_MIN)
     .sort((a, b) => a.difficulte - b.difficulte || a.id.localeCompare(b.id));
 }
 
 /**
- * Choisit les questions, dans l'ordre du chemin : une par étape (la première notion de l'étape qui
- * a un QCM), puis, s'il en manque, une deuxième notion par étape, et ainsi de suite.
+ * Deux questions pour une étape : sur deux notions différentes si possible (les premières de l'étape
+ * qui ont un QCM de niveau), sinon deux QCM de la même notion. `null` si l'étape n'en a pas assez.
  */
-export function questionsDiagnostic(base: BaseContenus, reglages: Reglages, nombre = NOMBRE_QUESTIONS): QuestionDiagnostic[] {
-  const profil = profilActif(base, reglages)?.id;
-  const etapes = etapesDuPerimetre(base, reglages);
-  const candidates = etapes.map((etape) =>
-    etape.notions.flatMap((notion) => {
-      const q = qcmDe(base, notion, profil)[0];
-      return q ? [{ qcm: q, notion, etape }] : [];
-    })
-  );
+function questionsEtape(base: BaseContenus, etape: EtapeParcours, profil?: string): QuestionDiagnostic[] | null {
+  const parNotion = etape.notions.map((notion) => ({ notion, qcm: qcmDe(base, notion, profil) })).filter((x) => x.qcm.length);
   const res: QuestionDiagnostic[] = [];
-  for (let rang = 0; res.length < nombre; rang++) {
+  const pris = new Set<string>();
+  for (let rang = 0; res.length < QUESTIONS_PAR_ETAPE; rang++) {
     let ajout = false;
-    for (const liste of candidates) {
-      if (res.length >= nombre) break;
-      if (liste[rang]) {
-        res.push(liste[rang]);
+    for (const x of parNotion) {
+      if (res.length >= QUESTIONS_PAR_ETAPE) break;
+      const q = x.qcm[rang];
+      if (q && !pris.has(q.id)) {
+        res.push({ qcm: q, notion: x.notion, etape });
+        pris.add(q.id);
         ajout = true;
       }
     }
     if (!ajout) break;
   }
-  // Remet les questions dans l'ordre du chemin (étape, puis notion).
-  const rangEtape = new Map(etapes.map((e, i) => [e.id, i]));
-  const rangNotion = (q: QuestionDiagnostic) => q.etape.notions.indexOf(q.notion);
-  return res.sort((a, b) => rangEtape.get(a.etape.id)! - rangEtape.get(b.etape.id)! || rangNotion(a) - rangNotion(b));
+  return res.length === QUESTIONS_PAR_ETAPE ? res : null;
+}
+
+/**
+ * Choisit les questions dans l'ordre du chemin principal : deux par étape, sur les premières étapes
+ * qui en ont (sans les étapes déjà validées), au plus `nombreEtapes`.
+ */
+export function questionsDiagnostic(base: BaseContenus, reglages: Reglages, nombreEtapes = NOMBRE_ETAPES): QuestionDiagnostic[] {
+  const profil = profilActif(base, reglages)?.id;
+  const dejaValidees = new Set(reglages.positionnement?.etapesValidees ?? []);
+  // Les connaissances mathématiques d'abord ; la didactique ne se « place » que dans un chemin qui l'enseigne.
+  const enseigner = cheminActif(base, reglages)?.angle === 'enseigner';
+  const res: QuestionDiagnostic[] = [];
+  let etapes = 0;
+  for (const etape of etapesDuPerimetre(base, reglages)) {
+    if (etapes >= nombreEtapes) break;
+    if (dejaValidees.has(etape.id) || (etape.domaine === 'didactique' && !enseigner)) continue;
+    const qs = questionsEtape(base, etape, profil);
+    if (!qs) continue;
+    res.push(...qs);
+    etapes++;
+  }
+  return res;
 }
 
 export interface BilanDiagnostic {
-  /** Questions réussies : leurs notions sont placées comme déjà vues. */
+  /** Étapes validées : toutes leurs questions justes. */
+  etapesValidees: EtapeParcours[];
+  /** Étapes à parcourir normalement (au moins une réponse fausse ou passée). */
+  etapesAParcourir: EtapeParcours[];
+  /** Questions justes (toutes étapes). */
   reussies: QuestionDiagnostic[];
-  /** Questions manquées ou passées : leurs notions seront découvertes normalement. */
+  /** Questions manquées ou passées. */
   aDecouvrir: QuestionDiagnostic[];
 }
 
 export function bilanDiagnostic(questions: QuestionDiagnostic[], reponses: ReponseDiagnostic[]): BilanDiagnostic {
   const reussies: QuestionDiagnostic[] = [];
   const aDecouvrir: QuestionDiagnostic[] = [];
+  const etapes = new Map<string, { etape: EtapeParcours; ok: boolean }>();
   questions.forEach((q, i) => {
     const r = reponses[i];
-    if (r && r.length && resultatQcm(q.qcm, r) === 'reussi') reussies.push(q);
-    else aDecouvrir.push(q);
+    const juste = !!r && r.length > 0 && resultatQcm(q.qcm, r) === 'reussi';
+    (juste ? reussies : aDecouvrir).push(q);
+    const et = etapes.get(q.etape.id) ?? { etape: q.etape, ok: true };
+    et.ok &&= juste;
+    etapes.set(q.etape.id, et);
   });
-  return { reussies, aDecouvrir };
+  const liste = [...etapes.values()];
+  return {
+    etapesValidees: liste.filter((x) => x.ok).map((x) => x.etape),
+    etapesAParcourir: liste.filter((x) => !x.ok).map((x) => x.etape),
+    reussies,
+    aDecouvrir
+  };
 }

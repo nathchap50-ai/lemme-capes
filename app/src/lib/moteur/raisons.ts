@@ -31,6 +31,12 @@ export const raisons = {
     if (secondaires === 0) return base;
     return `${base} ${secondaires === 1 ? 'Une autre fiche courte suit' : `${secondaires} autres fiches courtes suivent`} pour tenir le calendrier.`;
   },
+  rappel(etape: string): string {
+    return `Notion du lycée de l'étape « ${etape} » : un rappel court, puis le niveau concours.`;
+  },
+  sujetOfficiel(): string {
+    return 'Fin du chemin : un sujet officiel, question après question, en temps limité.';
+  },
   revision(vueIlYa: number | undefined, etape: string): string {
     if (vueIlYa != null && vueIlYa > 0) return `Vue il y a ${pluriel(vueIlYa, 'jour')} : révision prévue.`;
     return `Révision de l'étape « ${etape} » avant son bilan.`;
@@ -68,10 +74,10 @@ export const raisons = {
     return `Plusieurs échecs sur « ${titre} » : un exemple plus simple avant d'avancer.`;
   },
   themeChoisi(): string {
-    return 'Thème choisi aujourd’hui ; le plan reprend demain.';
+    return 'Thème choisi pour cette séance ; le chemin reprend ensuite.';
   },
   raccourcie(minutes: number): string {
-    return `Version courte : ${minutes} min. Le reste revient les jours suivants.`;
+    return `Version courte : ${minutes} min. Le reste revient dans les séances suivantes.`;
   },
   allegee(): string {
     return 'Semaine allégée : les révisions passent avant les nouveautés.';

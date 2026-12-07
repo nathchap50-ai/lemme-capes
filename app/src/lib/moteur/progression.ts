@@ -120,7 +120,7 @@ function justifier(d: Detail): JustificationNiveau | undefined {
 
 
 export function calculerProgression(e: EntreeMoteur): Progression {
-  const h = indexerHistorique(e.tentatives, e.statutsSeances);
+  const h = indexerHistorique(e.tentatives, e.statutsSeances, e.horairesSeances);
   const dansPerimetre = filtrePerimetre(e.base, e.reglages);
   const notions: Record<string, NiveauMaitrise> = {};
   const preuves: Record<string, string> = {};
@@ -249,11 +249,12 @@ function confusionsDepassees(e: EntreeMoteur, tri: Tentative[]): Progression['co
 
 /**
  * Une case par jour sur `semaines` semaines, se terminant avec la semaine en cours.
- * `faite` : séance faite ; `libre` : seulement de l'entraînement libre ; `manquee` : séance prévue non faite ;
- * `repos` : pas de séance prévue ; `a-venir` : séance prévue plus tard.
+ * `faite` : au moins une séance faite (n'importe quel chemin) ; `libre` : seulement de l'entraînement libre ;
+ * `repos` : rien ce jour-là ; `a-venir` : jour de travail prévu plus tard.
+ * Les séances n'ont plus de date : un jour sans travail ne compte jamais comme « manqué ».
  */
 export function regularite(e: EntreeMoteur, semaines = 12): CaseRegularite[] {
-  const h = indexerHistorique(e.tentatives, e.statutsSeances);
+  const h = indexerHistorique(e.tentatives, e.statutsSeances, e.horairesSeances);
   const debut = ajouterJours(lundiDe(e.aujourdhui), -7 * (semaines - 1));
   const res: CaseRegularite[] = [];
   for (let i = 0; i < semaines * 7; i++) {
@@ -264,7 +265,7 @@ export function regularite(e: EntreeMoteur, semaines = 12): CaseRegularite[] {
     else if (h.parJour.has(jour)) etat = 'libre';
     else if (jour === e.aujourdhui) etat = 'aujourdhui';
     else if (jour > e.aujourdhui) etat = prevu ? 'a-venir' : 'repos';
-    else etat = prevu ? 'manquee' : 'repos';
+    else etat = 'repos';
     res.push({ jour, etat });
   }
   return res;

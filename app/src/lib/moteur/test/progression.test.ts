@@ -88,14 +88,14 @@ describe('progression', () => {
 });
 
 describe('régularité', () => {
-  it('donne une case par jour : faite, libre, manquée, repos, à venir', () => {
+  it('donne une case par jour : faite, libre, repos, à venir (jamais « manquée »)', () => {
     const ts = [t('extremum-vf', '2026-12-07'), t('extremum-calcul', '2026-12-09', { contexte: 'libre', seanceId: undefined })];
     const r = regularite(entree(base, { aujourdhui: '2026-12-10', tentatives: ts }), 2);
     expect(r).toHaveLength(14);
     const etat = Object.fromEntries(r.map((c) => [c.jour, c.etat]));
     expect(etat['2026-12-04']).toBe('repos'); // avant le début
     expect(etat['2026-12-07']).toBe('faite');
-    expect(etat['2026-12-08']).toBe('manquee');
+    expect(etat['2026-12-08']).toBe('repos'); // jour de travail sans séance : rien ne compte contre
     expect(etat['2026-12-09']).toBe('libre');
     expect(etat['2026-12-10']).toBe('aujourdhui');
     expect(etat['2026-12-11']).toBe('a-venir');

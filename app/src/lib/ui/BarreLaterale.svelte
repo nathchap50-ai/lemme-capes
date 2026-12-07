@@ -13,7 +13,8 @@
     { href: '/oral', libelle: "Préparer l'oral", icone: 'oral' },
     { href: '/notions', libelle: 'Cours et notions', icone: 'notions' },
     { href: '/erreurs', libelle: "Carnet d'erreurs", icone: 'erreurs' },
-    { href: '/progression', libelle: 'Progression', icone: 'progression' }
+    { href: '/progression', libelle: 'Progression', icone: 'progression' },
+    { href: '/concours', libelle: 'Le concours', icone: 'livre' }
   ];
 
   /** « Mes échanges » n'apparaît qu'avec un assistant choisi, ou s'il reste des conversations. */

@@ -1,24 +1,22 @@
 # Ordre des étapes du chemin, CAPES externe de mathématiques voie master (bac+5), session 2027.
 # Préparation de décembre à mars : prérequis d'abord, domaines alternés.
+# La première étape regroupe les bases du collège et du lycée : réputées acquises, elles n'ont pas de séance
+# de découverte (voir `contenus/chemins/`) ; elles restent en tête pour l'ordre des prérequis.
 # Fichier généré depuis la liste maîtresse des notions ; une notion n'apparaît que dans une étape.
 profil: capes-ext-bac5-2027
 etapes:
+  - id: bases-college-lycee
+    titre: "Bases du collège et du lycée (acquises)"
+    domaine: nombres-ensembles
+    notions: [nombres-relatifs, fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, angles-paralleles-triangle, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, perimetres-aires-volumes, solides-espace, equations-inequations, reperage, fonctions-affines-lineaires, variables-affectation, instructions-conditionnelles, boucles, scratch-college, tableur, representations-donnees]
   - id: logique-raisonnement
     titre: "Logique, raisonnement, relations"
     domaine: nombres-ensembles
     notions: [logique-connecteurs, quantificateurs, negation-contraposee, types-de-raisonnement, raisonnement-par-recurrence, ensembles-operations, relations-equivalence, relations-ordre]
-  - id: concours-attendus
-    titre: "Le concours : épreuves et attentes"
-    domaine: didactique
-    notions: [rediger-copie, programmes-et-cycles, competences-mathematiques, entretien-parcours, valeurs-republique, mises-en-situation]
-  - id: calcul-numerique
-    titre: "Calcul : fractions, puissances, proportionnalité"
-    domaine: nombres-ensembles
-    notions: [nombres-relatifs, fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, valeur-absolue-intervalles]
   - id: nombres-reels
     titre: "Des entiers aux réels"
     domaine: nombres-ensembles
-    notions: [entiers-naturels, construction-z-q, corps-des-reels, borne-superieure, propriete-archimede-partie-entiere, densite-dans-r, nombres-decimaux-approximations, nombres-irrationnels]
+    notions: [entiers-naturels, construction-z-q, corps-des-reels, borne-superieure, propriete-archimede-partie-entiere, densite-dans-r, nombres-decimaux-approximations, nombres-irrationnels, valeur-absolue-intervalles]
   - id: suites-limites
     titre: "Suites et limites"
     domaine: analyse
@@ -26,7 +24,7 @@ etapes:
   - id: equations-divisibilite
     titre: "Équations, divisibilité, nombres premiers"
     domaine: arithmetique-algebre
-    notions: [equations-inequations, trinome-second-degre, divisibilite-division-euclidienne, criteres-divisibilite, nombres-premiers, decomposition-facteurs-premiers]
+    notions: [trinome-second-degre, divisibilite-division-euclidienne, criteres-divisibilite, nombres-premiers, decomposition-facteurs-premiers]
   - id: applications-denombrement
     titre: "Applications et dénombrement"
     domaine: nombres-ensembles
@@ -40,9 +38,9 @@ etapes:
     domaine: algebre-lineaire
     notions: [systemes-lineaires, pivot-de-gauss, calcul-matriciel, matrices-inversibles, transposition, graphes-et-matrices]
   - id: geometrie-college
-    titre: "Géométrie du collège"
+    titre: "Géométrie du triangle et du cercle"
     domaine: geometrie
-    notions: [angles-paralleles-triangle, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, droites-remarquables-triangle, angle-inscrit-angle-au-centre, perimetres-aires-volumes, solides-espace]
+    notions: [droites-remarquables-triangle, angle-inscrit-angle-au-centre]
   - id: derivation
     titre: "Dérivation"
     domaine: analyse
@@ -54,7 +52,7 @@ etapes:
   - id: eleves-sequence
     titre: "Erreurs d'élèves, activités, séquence"
     domaine: didactique
-    notions: [erreurs-et-obstacles, analyser-production-eleve, remediation-differenciation, activites-et-problemes, trace-ecrite, evaluation, concevoir-sequence, epreuve-ecrite-appliquee]
+    notions: [programmes-et-cycles, competences-mathematiques, erreurs-et-obstacles, analyser-production-eleve, remediation-differenciation, activites-et-problemes, trace-ecrite, evaluation, concevoir-sequence, epreuve-ecrite-appliquee]
   - id: complexes
     titre: "Nombres complexes"
     domaine: nombres-ensembles
@@ -62,7 +60,7 @@ etapes:
   - id: fonctions-usuelles
     titre: "Fonctions usuelles"
     domaine: analyse
-    notions: [fonctions-affines-lineaires, fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
+    notions: [fonction-exponentielle, fonction-logarithme, puissances-croissances-comparees, fonctions-trigonometriques, fonctions-trigonometriques-reciproques, fonctions-hyperboliques]
   - id: probabilites-finies
     titre: "Probabilités sur un univers fini"
     domaine: probabilites-statistiques
@@ -74,15 +72,15 @@ etapes:
   - id: geometrie-reperee
     titre: "Géométrie repérée du plan"
     domaine: geometrie
-    notions: [vecteurs-plan, reperage, equations-droites, alignement-intersection, produit-scalaire-plan, cercle-equation, relations-metriques-triangle]
+    notions: [vecteurs-plan, equations-droites, alignement-intersection, produit-scalaire-plan, cercle-equation, relations-metriques-triangle]
   - id: derivees-convexite
     titre: "Dérivées successives, convexité, courbes"
     domaine: analyse
     notions: [limite-de-la-derivee, derivees-successives, fonctions-valeurs-complexes, convexite, inegalites-convexite, courbes-parametrees]
   - id: algorithmique-bases
-    titre: "Algorithmique : les bases"
+    titre: "Algorithmique : Python"
     domaine: algorithmique
-    notions: [variables-affectation, instructions-conditionnelles, boucles, fonctions-python, listes-python, scratch-college, tableur]
+    notions: [fonctions-python, listes-python]
   - id: integration
     titre: "Intégration sur un segment"
     domaine: analyse
@@ -107,6 +105,10 @@ etapes:
     titre: "La leçon"
     domaine: didactique
     notions: [lecon-plan, lecon-developpement, lecon-echange, automatismes, histoire-des-mathematiques, outils-numeriques, liens-autres-disciplines]
+  - id: entretien
+    titre: "L'entretien"
+    domaine: didactique
+    notions: [entretien-parcours, valeurs-republique, mises-en-situation]
   - id: analyse-asymptotique
     titre: "Analyse asymptotique et Taylor"
     domaine: analyse
@@ -126,7 +128,7 @@ etapes:
   - id: statistiques
     titre: "Statistique descriptive et échantillonnage"
     domaine: probabilites-statistiques
-    notions: [statistique-position, statistique-dispersion, representations-donnees, series-deux-variables, moindres-carres, echantillonnage]
+    notions: [statistique-position, statistique-dispersion, series-deux-variables, moindres-carres, echantillonnage]
   - id: polynomes
     titre: "Polynômes"
     domaine: arithmetique-algebre

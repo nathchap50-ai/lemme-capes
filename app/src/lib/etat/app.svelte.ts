@@ -7,19 +7,24 @@ import { completerReglages, ouvrirDepot, reglagesParDefaut, type Depot } from '$
 import {
   ajusterSeance,
   alternativesTheme,
+  apercuChemins,
   calculerPlan,
+  cheminsDisponibles,
+  idCheminPrincipal,
+  jourDeSeanceDatee,
+  lireIdSeance,
+  seanceSuivante,
   calculerProgression,
   noteDepuisTentative,
   optionsRevision,
   profilActif,
   regularite,
   reviser,
-  seanceDuJour,
   suggestionsLibres,
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { AjustementsSeance, AvancementSeance, BaseContenus, Conversation, DocumentPerso, EnregistrementOral, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
+import type { AjustementsSeance, AvancementSeance, BaseContenus, Conversation, DocumentPerso, EnregistrementOral, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Plan, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
 import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
 import { ecrireCopieDuJour, INTERVALLE_COPIE_MS, rappelSauvegarde, restaurerFichiers, type SauvegardeChoisie } from '$lib/donnees/copies';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
@@ -70,22 +75,34 @@ export class EtatApp {
     memoire: this.memoire,
     erreurs: this.erreurs,
     aujourdhui: this.aujourdhui,
-    statutsSeances: Object.fromEntries(Object.values(this.avancements).map((a) => [a.id, a.statut]))
+    statutsSeances: Object.fromEntries(Object.values(this.avancements).map((a) => [a.id, a.statut])),
+    // Début et fin réels des séances : ils ordonnent les séances enchaînées le même jour.
+    horairesSeances: Object.fromEntries(
+      Object.values(this.avancements).map((a) => [a.id, { debut: a.commenceeLe, jour: a.jour, ...(a.termineeLe ? { fin: a.termineeLe } : {}) }])
+    )
   });
   profil = $derived(profilActif(this.base, this.reglages));
+  /** Plan du chemin principal. */
   plan = $derived(calculerPlan(this.entree));
-  /** La séance prévue par le moteur pour aujourd'hui, avant tout ajustement. */
-  seancePrevue = $derived(seanceDuJour(this.plan, this.aujourdhui));
-  /** La séance du jour, avec les ajustements choisis (raccourcie, autre thème). */
+  /** Id du chemin principal effectif. */
+  cheminPrincipal = $derived(idCheminPrincipal(this.base, this.reglages));
+  /** Chemins proposés pour le concours choisi. */
+  cheminsProposes = $derived(cheminsDisponibles(this.base, this.reglages));
+  /** Tous les chemins avec leur avancement (calculé à la demande : l'accueil seulement). */
+  chemins = $derived(apercuChemins(this.entree, this.plan));
+  /** La prochaine séance du chemin principal, avant tout ajustement (disponible tout de suite). */
+  seancePrevue = $derived(this.plan.prochaine ?? null);
+  /** La prochaine séance, avec les ajustements choisis (raccourcie, autre thème). */
   seance = $derived(this.seancePrevue ? this.appliquerAjustements(this.seancePrevue) : null);
-  /** Thèmes proposés par « Changer de thème » pour la séance du jour. */
+  /** Thèmes proposés par « Changer de thème » pour la prochaine séance. */
   alternatives = $derived(this.seancePrevue ? alternativesTheme(this.entree, this.plan, this.seancePrevue) : []);
   progression = $derived(calculerProgression(this.entree));
   suggestions = $derived(suggestionsLibres(this.entree));
   joursAvantEcrits = $derived(this.profil ? ecartJours(this.aujourdhui, this.profil.dateEcrits) : 0);
   /**
-   * La séance du jour a-t-elle été terminée ? Si un avancement existe, il fait foi
+   * La prochaine séance a-t-elle été terminée ? Si un avancement existe, il fait foi
    * (une séance commencée puis mise en pause n'est pas faite) ; sinon, une tentative suffit.
+   * Une séance finie laisse aussitôt place à la suivante : c'est surtout un garde-fou.
    */
   seanceFaite = $derived.by(() => {
     if (!this.seance) return false;
@@ -93,6 +110,43 @@ export class EtatApp {
     if (a) return a.statut === 'terminee';
     return this.tentatives.some((t) => t.seanceId === this.seance!.id);
   });
+  /** Séances terminées aujourd'hui (tous chemins), de la plus ancienne à la plus récente. */
+  faitesAujourdhui = $derived(
+    Object.values(this.avancements)
+      .filter((a) => a.statut === 'terminee' && a.jour === this.aujourdhui)
+      .sort((a, b) => (a.termineeLe ?? '').localeCompare(b.termineeLe ?? ''))
+  );
+
+  /** Plans des autres chemins, recalculés seulement quand l'entrée change. */
+  private plansChemins = new WeakMap<EntreeMoteur, Map<string, Plan>>();
+
+  /** Plan d'un chemin du profil (le principal si `id` est absent ou est le principal). */
+  planDuChemin(id?: string): Plan {
+    if (!id || id === this.cheminPrincipal) return this.plan;
+    let parChemin = this.plansChemins.get(this.entree);
+    if (!parChemin) this.plansChemins.set(this.entree, (parChemin = new Map()));
+    let p = parChemin.get(id);
+    if (!p) parChemin.set(id, (p = calculerPlan({ ...this.entree, chemin: id })));
+    return p;
+  }
+
+  /** Chemin d'une séance d'après son id (une séance datée d'avant les chemins appartient au chemin par défaut). */
+  cheminDeSeance(id: string): string | undefined {
+    if (jourDeSeanceDatee(id)) return this.cheminsProposes[0]?.id;
+    return lireIdSeance(id)?.chemin;
+  }
+
+  /** Passe à un autre chemin principal : il reprend là où il en était. */
+  async changerChemin(id: string) {
+    if (id === this.cheminPrincipal || !this.cheminsProposes.some((c) => c.id === id)) return;
+    await this.majReglages({ cheminPrincipal: id });
+  }
+
+  /** Séance qui suit `id` dans son chemin (bouton « Continuer : séance N+1 »), avec ses ajustements. */
+  seanceApres(id: string): SeancePrevue | null {
+    const s = seanceSuivante(this.planDuChemin(this.cheminDeSeance(id)), id);
+    return s ? this.appliquerAjustements(s) : null;
+  }
 
   regularite(semaines = 12) {
     return regularite(this.entree, semaines);
@@ -358,7 +412,8 @@ export class EtatApp {
    * À utiliser par le lecteur de séance pour jouer la version raccourcie ou au thème changé.
    */
   seancePourId(id: string): SeancePrevue | undefined {
-    const s = Object.values(this.plan.seances).find((x) => x.id === id);
+    const chercher = (p: Plan) => (p.suite ?? []).find((x) => x.id === id) ?? Object.values(p.seances).find((x) => x.id === id);
+    const s = chercher(this.plan) ?? chercher(this.planDuChemin(this.cheminDeSeance(id)));
     return s ? this.appliquerAjustements(s) : undefined;
   }
 

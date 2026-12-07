@@ -14,7 +14,7 @@ const cartesDues = (jour: Jour, notions: string[]): Record<string, EtatMemoire> 
   );
 const e = entree(base, { aujourdhui: JOUR, tentatives: historique, memoire: cartesDues(JOUR, ['derivabilite', 'extremum', 'rolle']) });
 const plan = calculerPlan(e);
-const seance = plan.seances[JOUR];
+const seance = plan.prochaine!;
 const ids = (s: typeof seance) => s.etapes.flatMap((x) => x.activites);
 
 describe('raccourcir', () => {
@@ -22,7 +22,7 @@ describe('raccourcir', () => {
     const courte = ajusterSeance(e, seance, { type: 'raccourcir', minutes: 15 });
     expect(courte.minutes).toBeLessThanOrEqual(15);
     expect(courte.notionPrincipale).toBe(seance.notionPrincipale);
-    expect(courte.raison).toBe('Version courte : 15 min. Le reste revient les jours suivants.');
+    expect(courte.raison).toBe('Version courte : 15 min. Le reste revient dans les séances suivantes.');
     // Le cœur (premier exercice de la notion) est gardé, les révisions ne dépassent pas 40 %.
     expect(ids(courte).some((id) => base.activites.get(id)?.notions.includes(seance.notionPrincipale) && base.activites.get(id)?.type !== 'flashcard')).toBe(true);
     const rev = courte.etapes.filter((x) => x.type === 'rappel').reduce((s, x) => s + x.minutes, 0);
@@ -34,7 +34,7 @@ describe('raccourcir', () => {
   });
 
   it('garde la fiche d’une nouveauté', () => {
-    const premier = calculerPlan(entree(base)).seances['2026-12-07'];
+    const premier = calculerPlan(entree(base)).prochaine!;
     const courte = ajusterSeance(entree(base), premier, { type: 'raccourcir', minutes: 10 });
     expect(courte.etapes[0]).toMatchObject({ type: 'nouveaute', activites: ['notion:derivabilite'] });
     expect(courte.minutes).toBeLessThanOrEqual(10);
@@ -65,7 +65,7 @@ describe('changer de thème', () => {
     expect(alt.length).toBeLessThanOrEqual(3);
     expect(new Set(alt.map((a) => a.notion)).size).toBe(alt.length);
     expect(alt.map((a) => a.notion)).not.toContain(seance.notionPrincipale);
-    expect(alt[0]).toMatchObject({ notion: 'convexite', raison: 'Prochaine notion du parcours : ses prérequis sont vus.' });
+    expect(alt[0]).toMatchObject({ notion: 'proba-cond', raison: 'Prochaine notion du parcours : ses prérequis sont vus.' });
     for (const a of alt) expect(a.raison.length).toBeGreaterThan(5);
   });
 
@@ -89,7 +89,7 @@ describe('alléger la semaine', () => {
   });
 
   it('garde la nouveauté quand rien n’est encore vu', () => {
-    const premier = calculerPlan(entree(base)).seances['2026-12-07'];
+    const premier = calculerPlan(entree(base)).prochaine!;
     const s = ajusterSeance(entree(base), premier, { type: 'alleger-semaine', facteur: 0.5 });
     expect(s.type).toBe('nouveaute');
   });

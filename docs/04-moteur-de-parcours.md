@@ -1,11 +1,15 @@
 # 4. Moteur de parcours
 
-Le moteur répond chaque matin à une question : **quelle séance proposer aujourd'hui, et pourquoi ?**
+Le moteur répond à une question : **quelle est la prochaine séance de mon chemin, et pourquoi ?**
+
+Le moteur est fait de fonctions pures (`app/src/lib/moteur/`) : une seule entrée (`EntreeMoteur`), aucun accès aux données ni à l'interface.
 
 ## 4.1 Entrées
 
 - Le **profil d'épreuves** : date cible, périmètre de notions, coefficients.
-- Les **disponibilités** : jours, durée par jour, pauses, jours fériés, dates bloquées.
+- Le **chemin** suivi (§ 4.2 bis) et le **temps par semaine** (ou, à défaut, les jours et la durée par jour).
+- Les **disponibilités** : jours, durée par jour, pauses, jours fériés, dates bloquées. Elles ne servent plus qu'à placer les **repères** du rythme conseillé.
+- Le **positionnement** de la mise en route : les étapes déjà validées.
 - Le **graphe de notions** : prérequis et liens « ouvre sur ».
 - L'**historique des tentatives** (§ 4.4).
 - L'**état de mémoire** de chaque élément révisable (cartes, notions), calculé par l'algorithme de répétition espacée.
@@ -28,6 +32,26 @@ Le temps accordé à chaque domaine est pondéré par son poids dans les épreuv
 4. une **activité de geste** (rédaction, oral) si la semaine en manque.
 
 La séance garde **une seule notion principale**, pour que son titre reste lisible.
+
+## 4.2 bis Chemins et séances numérotées
+
+**Les chemins.** Un profil propose plusieurs chemins (`contenus/chemins/<profil>.yaml`, format dans `contenus/README.md`). En bac+5 : *Chemin général* (par défaut), *Écrit 1*, *Écrit 2*, *Oral 1 : la leçon*, *Oral 2 : l'entretien*. En bac+3, un seul chemin général. Chaque chemin est une suite d'étapes (celles du parcours, filtrées ou complétées), ses épreuves visées et, s'il y a lieu, un angle « enseigner » et des sujets officiels qui le ferment.
+
+- **Une notion travaillée dans un chemin compte dans tous** : historique, mémoire (FSRS), progression et erreurs sont communs. Changer de chemin reprend là où il en était.
+- **Bases du collège et du lycée** (`bases`) : réputées acquises, sans séance de découverte. Elles reviennent dans l'écrit 2 sous l'angle « Enseigner la notion », et en exercices quand une démonstration les mobilise.
+- **Lycée utile au concours** (`rappels`) : un « Rappel de cours » de 5 minutes par fiche, puis des démonstrations et exercices de niveau concours.
+- **À consulter** (`a_consulter`) : la rubrique « Le concours » (épreuves, attentes du jury, rédaction de la copie). Rien de cela n'occupe les séances quotidiennes, sauf la copie qui ferme l'écrit 1.
+- **Écrit 1** : les mathématiques sans la didactique ni les activités propres à l'enseignement (analyse de productions, oral) ; il se termine par les exercices croisés puis par les **sujets officiels de l'écrit 1 en temps limité**, découpés en séances. Les chemins d'oral n'ont pas de question d'annale d'écrit ; une question d'annale n'apparaît que dans un chemin qui vise son épreuve.
+
+**Séances numérotées, sans date.** Le plan est une suite `séance 1, 2, 3…` propre au chemin (`seance-<chemin>-<n>`). Le moteur rejoue les séances faites (leur contenu reste celui qu'elles avaient), puis projette les suivantes. Une séance n'est jamais « manquée » : si la candidate ne travaille pas, la prochaine attend.
+
+- **Enchaîner** : après une séance, « Continuer : séance N+1 » propose la suivante le jour même. Les révisions déjà faites ce jour-là ne reviennent pas dans la séance enchaînée.
+- **Calendrier = repère** : les jours de travail (jours, pauses, fériés) jusqu'aux écrits servent de repères. Le **rythme conseillé** est le nombre de séances par semaine qui permet de finir avant les écrits ; l'accueil dit l'avance ou le retard global, sans culpabiliser. La longueur du chemin est le minimum entre ce que le temps permet et ce que le chemin demande.
+- **Anciennes séances datées** (`seance-AAAA-MM-JJ`) : elles appartiennent au chemin général et restent faites ; la numérotation les reprend dans l'ordre.
+
+**Positionnement (mise en route).** Deux QCM de niveau concours (difficulté ≥ 2) par étape, sur les premières étapes du chemin principal (hors bases, hors didactique sauf chemin « enseigner »). Une étape dont les deux réponses sont justes est **validée** : elle ne revient qu'en révision (ses notions entrent dans la mémoire). Une réponse fausse n'est pas enregistrée.
+
+**Niveau de départ.** Une notion jamais abordée commence à la difficulté 2 (niveau concours) ; la difficulté 1 reste pour la remédiation.
 
 ## 4.3 Répétition espacée
 
@@ -65,7 +89,7 @@ Un « Acquis » redescend à « En cours » après un échec sur la même notion
 
 ## 4.6 Réorganisation
 
-- **Séance non faite** : son contenu repasse dans la file. Les révisions passent avant les nouveautés et on ne double jamais la charge du lendemain (plafond : 1,3 fois le budget).
+- **Séance non faite** : rien n'est perdu, elle reste la prochaine. Les révisions arrivées à échéance passent avant les nouveautés et la charge d'une séance reste plafonnée (1,3 fois le budget).
 - **Absence de N jours** : 1 séance de reprise (rappels ciblés), puis une montée progressive (60 %, 80 %, 100 % du budget). Si le retard devient irréaliste, l'app propose explicitement de survoler certaines notions et dit lesquelles.
 - **Difficulté** : après 2 échecs sur une notion, la prochaine étape propose dans l'ordre une autre explication, un exemple plus simple, puis le prérequis le plus faible du graphe.
 - **Changement de profil** : l'historique est conservé et le plan futur recalculé.

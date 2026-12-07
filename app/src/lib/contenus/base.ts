@@ -13,6 +13,7 @@ import {
   analyserQcm
 } from './analyse';
 import { analyserAnnale, analyserRapport, indexerAnnales } from './annales';
+import { lireChemins, resoudreChemins, type CheminsBruts } from './chemins';
 import { liensDuTexte } from './source';
 
 /** Fichiers ignorés : documentation du dossier, brouillons. */
@@ -35,6 +36,7 @@ export function construireBase(fichiers: Record<string, string>): BaseContenus {
     rapports: new Map()
   };
   const av = base.avertissements;
+  const chemins: CheminsBruts[] = [];
 
   const ajouterActivite = (a: Activite) => {
     if (base.activites.has(a.id)) av.push(`${a.chemin} : id d'activité en double « ${a.id} ».`);
@@ -111,6 +113,12 @@ export function construireBase(fichiers: Record<string, string>): BaseContenus {
         if (r.valeur) base.rapports!.set(r.valeur.id, r.valeur);
         break;
       }
+      case 'chemins': {
+        const r = lireChemins(chemin, source);
+        av.push(...r.avertissements);
+        if (r.valeur) chemins.push(r.valeur);
+        break;
+      }
       default:
         // programme, sujets zéro… : documents de référence lus ailleurs.
         break;
@@ -120,6 +128,7 @@ export function construireBase(fichiers: Record<string, string>): BaseContenus {
   indexer(base);
   verifier(base);
   indexerAnnales(base);
+  base.chemins = resoudreChemins(base, chemins);
   return base;
 }
 

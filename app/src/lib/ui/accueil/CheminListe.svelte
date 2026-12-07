@@ -9,29 +9,24 @@
   import Icone from '../Icone.svelte';
   import SeancesJalon from './SeancesJalon.svelte';
   import type { Route } from './route';
-  import { DESCRIPTIONS_PHASES, datesEcrits, seancesDePhase } from './textesJalon';
+  import { DESCRIPTIONS_PHASES, datesEcrits, pointsDeSeances, seancesDePhase, statutPhase } from './textesJalon';
 
   let { plan, route, aujourdhui, dateEcrits, dateFinEcrits }: { plan: Plan; route: Route; aujourdhui: Jour; dateEcrits: Jour; dateFinEcrits: Jour } = $props();
 
   const statutDe = (id: string) => route.jalons.find((j) => j.id === id)?.statut ?? 'a-venir';
   const point = (s: 'faite' | 'courante' | 'a-venir') => (s === 'courante' ? 'aujourdhui' : s);
   function pointsDePhase(debut: Jour, fin: Jour): Point[] {
-    return seancesDePhase(plan, { id: 'croiser', titre: '', debut, fin }).map((s) => ({
-      jour: s.jour,
-      titre: s.titre,
-      type: 'revision',
-      statut: s.statut === 'faite' ? 'faite' : s.jour === aujourdhui ? 'aujourdhui' : s.jour < aujourdhui ? 'manquee' : 'a-venir',
-      seanceId: s.id
-    }));
+    const phase = plan.phases.find((p) => p.debut === debut && p.fin === fin) ?? { id: 'croiser' as const, titre: '', debut, fin };
+    return pointsDeSeances(plan, seancesDePhase(plan, phase));
   }
 </script>
 
 <ol class="chemin" aria-label="Le chemin jusqu'aux écrits, en liste">
   {#each plan.phases as p (p.id)}
-    {@const statutPhase = p.id === 'decouvrir' ? (p.fin < aujourdhui ? 'faite' : p.debut <= aujourdhui ? 'courante' : 'a-venir') : statutDe(`phase-${p.id}`)}
+    {@const statutP = p.id === 'decouvrir' ? statutPhase(plan, p.id) : statutDe(`phase-${p.id}`)}
     <li class="phase">
       <div class="entete-phase">
-        <PointChemin statut={point(statutPhase)} forme="carre" />
+        <PointChemin statut={point(statutP)} forme="carre" />
         <div>
           <h2>{p.titre}</h2>
           <p class="discret">Du {formatJourMois(p.debut)} au {formatJourMois(p.fin)}. {DESCRIPTIONS_PHASES[p.id]}</p>
@@ -61,7 +56,7 @@
       {:else}
         {@const pts = pointsDePhase(p.debut, p.fin)}
         {#if pts.length}
-          <details class="details-phase" open={statutPhase === 'courante'}>
+          <details class="details-phase" open={statutP === 'courante'}>
             <summary>Les {pts.length} séances de la phase</summary>
             <SeancesJalon seances={pts} />
           </details>

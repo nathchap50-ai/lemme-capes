@@ -36,6 +36,8 @@ export interface PointChemin {
   type: 'nouveaute' | 'revision' | 'bilan' | 'reprise';
   statut: 'faite' | 'aujourdhui' | 'a-venir' | 'manquee';
   seanceId?: string;
+  /** Numéro de la séance dans le chemin (1, 2, 3…). `aujourdhui` désigne alors la prochaine séance à faire. */
+  numero?: number;
 }
 
 export type TypeEtapeSeance = 'rappel' | 'nouveaute' | 'exercice' | 'reprise' | 'revision' | 'bilan';
@@ -77,6 +79,12 @@ export interface SeancePrevue {
   notionsSecondaires?: string[];
   /** Ce qu'un ajustement a retiré de la séance : reporté aux jours suivants. */
   reporte?: EtapeSeance[];
+  /** Numéro de la séance dans son chemin (séances sans date : 1, 2, 3…). `jour` est alors le jour fait, ou un repère. */
+  numero?: number;
+  /** Chemin auquel appartient la séance. */
+  chemin?: string;
+  /** Séance tirée d'un sujet officiel en temps limité : id du sujet (`Annale.id`), pour proposer aussi le sujet entier. */
+  annale?: string;
 }
 
 export interface Plan {
@@ -94,6 +102,48 @@ export interface Plan {
   retour?: { absenceJours: number; jourReprise: Jour; paliers: { jour: Jour; facteur: number }[] };
   /** Rétention visée par la répétition espacée (abaissée si la charge dépasse le budget). */
   retention?: number;
+  /** Chemin calculé (id), quand le profil en propose plusieurs. */
+  chemin?: string;
+  /** Toutes les séances du chemin, numérotées : faites, puis la prochaine, puis les suivantes (dates de repère). */
+  suite?: SeancePrevue[];
+  /** La prochaine séance à faire, disponible tout de suite, quel que soit le jour. */
+  prochaine?: SeancePrevue;
+  /** Avancement et rythme conseillé (le calendrier n'est qu'un repère). */
+  rythme?: RythmeChemin;
+}
+
+/** Le calendrier comme repère : où en est le chemin, et à quel rythme le finir avant les écrits. */
+export interface RythmeChemin {
+  /** Séances faites dans ce chemin. */
+  faites: number;
+  /** Séances du chemin en tout. */
+  total: number;
+  /** Séances par semaine prévues d'après le temps déclaré. */
+  prevuesParSemaine: number;
+  /** Séances par semaine pour finir le chemin avant les écrits, à partir d'aujourd'hui. */
+  conseilleesParSemaine: number;
+  /** Séances qu'on aurait faites à ce jour en suivant le rythme prévu depuis le début. */
+  attendues: number;
+  /** Avance (positif) ou retard (négatif), en séances. */
+  ecart: number;
+  /** Fin estimée au rythme prévu. */
+  finEstimee?: Jour;
+  /** Semaines (décimales) d'ici le dernier jour de travail avant les écrits. */
+  semainesRestantes: number;
+}
+
+/** Un chemin du profil et son avancement (liste « Les autres chemins », choix du chemin principal). */
+export interface ApercuChemin {
+  id: string;
+  titre: string;
+  description: string;
+  faites: number;
+  total: number;
+  /** Étape où en est le chemin (titre), s'il y en a une. */
+  etape?: string;
+  /** Titre de la prochaine séance. */
+  prochaine?: string;
+  principal: boolean;
 }
 
 /** Ajustements demandés par le candidat sur la séance du jour. */

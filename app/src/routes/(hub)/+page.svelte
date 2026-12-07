@@ -1,9 +1,13 @@
-<!-- Aujourd'hui : « J'ouvre l'application, je sais quoi travailler aujourd'hui. » (maquette CahierChemin) -->
+<!--
+  Aujourd'hui : « J'ouvre l'application, je sais quoi travailler aujourd'hui. » (maquette CahierChemin)
+  La prochaine séance du chemin principal est toujours disponible ; les autres chemins se choisissent
+  dans « Changer de chemin », sans séance mise en avant.
+-->
 <script lang="ts">
   import { app } from '$lib/etat/app.svelte';
   import { formatLong } from '$lib/outils/dates';
-  import { prochaineSeance } from '$lib/moteur';
   import Bouton from '$lib/ui/Bouton.svelte';
+  import Chemins from '$lib/ui/accueil/Chemins.svelte';
   import CheminEtape from '$lib/ui/accueil/CheminEtape.svelte';
   import Frise from '$lib/ui/accueil/Frise.svelte';
   import Regularite from '$lib/ui/accueil/Regularite.svelte';
@@ -14,7 +18,8 @@
   import { doitJouerTrace, marquerTraceJoue, mouvement } from '$lib/ui/accueil/mouvement.svelte';
 
   const plan = $derived(app.plan);
-  const prochaine = $derived(prochaineSeance(plan, app.aujourdhui));
+  /** Titre du chemin principal, seulement si le concours en propose plusieurs. */
+  const titreChemin = $derived(app.cheminsProposes.length > 1 ? app.cheminsProposes.find((c) => c.id === app.cheminPrincipal)?.titre : undefined);
   const message = $derived(
     messageAccueil({
       aujourdhui: app.aujourdhui,
@@ -22,9 +27,8 @@
       dateEcrits: app.profil?.dateEcrits,
       dateFinEcrits: app.profil?.dateFinEcrits,
       aSeance: !!app.seance,
-      seanceFaite: app.seanceFaite,
-      ouverturePrecedente: app.ouverturePrecedente,
-      prochaine: prochaine?.jour
+      seanceFaite: app.seanceFaite || app.faitesAujourdhui.length > 0,
+      ouverturePrecedente: app.ouverturePrecedente
     })
   );
   const ecritsPasses = $derived(message.cas === 'jour-ecrits' || message.cas === 'apres-ecrits');
@@ -83,6 +87,8 @@
         prevue={app.seancePrevue}
         alternatives={app.alternatives}
         faite={app.seanceFaite}
+        total={plan.rythme?.total}
+        chemin={titreChemin}
         onraccourcir={(m) => app.ajusterSeanceDuJour({ minutes: m })}
         onchangertheme={(n) => app.ajusterSeanceDuJour({ theme: n })}
       />
@@ -107,13 +113,14 @@
           </div>
         {:else}
           <p class="surtitre">Pas de séance prévue</p>
-          <h2 id="titre-jour">{message.cas === 'avant-debut' ? 'Le chemin n’a pas encore commencé' : 'Repos, ou travail libre'}</h2>
-          {#if prochaine}
-            <p class="discret">Prochaine séance : <strong>{prochaine.titre}</strong>, {formatLong(prochaine.jour).toLowerCase()}.</p>
-          {/if}
+          <h2 id="titre-jour">{message.cas === 'avant-debut' ? 'Le chemin n’a pas encore commencé' : 'Travail libre'}</h2>
           <div class="actions"><Bouton href="/entrainement" variante="secondaire">Entraînement libre</Bouton></div>
         {/if}
       </section>
+    {/if}
+
+    {#if !ecritsPasses && app.profil}
+      <Chemins chemins={app.chemins} rythme={plan.rythme} onchanger={(id) => app.changerChemin(id)} />
     {/if}
 
     {#if !ecritsPasses}
@@ -193,9 +200,6 @@
   }
   .jour h2 {
     font-size: 28px;
-  }
-  .jour strong {
-    color: var(--encre);
   }
   .actions {
     display: flex;

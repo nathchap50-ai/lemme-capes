@@ -1,6 +1,7 @@
 <!--
-  Diagnostic de niveau (plein écran) : une dizaine de QCM courts, sans correction au fil de l'eau.
-  Rien n'est enregistré avant la fin ; seules les réponses justes placent une notion comme déjà vue.
+  Positionnement (plein écran) : deux QCM de niveau concours sur chacune des premières étapes du chemin
+  principal, sans correction au fil de l'eau. Rien n'est enregistré avant la fin ; une étape dont les deux
+  réponses sont justes est validée d'un coup (elle ne revient qu'en révision), le reste ne compte pas.
 -->
 <script lang="ts">
   import { goto } from '$app/navigation';
@@ -25,6 +26,7 @@
   let enregistrement = $state(false);
   let titre = $state<HTMLElement>();
 
+  const nombreEtapes = new Set(questions.map((q) => q.etape.id)).size;
   const question = $derived(questions[indice]);
   const multiple = $derived(question ? qcmMultiple(question.qcm) : false);
 
@@ -57,7 +59,10 @@
   async function terminer() {
     enregistrement = true;
     const b = bilanDiagnostic(questions, reponses);
+    const validees = new Set(b.etapesValidees.map((e) => e.id));
+    // Seules les étapes validées comptent : leurs réponses justes, et leurs notions en révision espacée.
     for (const q of b.reussies) {
+      if (!validees.has(q.etape.id)) continue;
       await app.enregistrerTentative({
         activiteId: q.qcm.id,
         notions: q.qcm.notions,
@@ -70,7 +75,12 @@
         reponse: { choix: reponses[questions.indexOf(q)] ?? [] }
       });
     }
-    await app.majReglages({ diagnostic: 'fait' });
+    for (const et of b.etapesValidees) for (const n of et.notions) if (!app.memoire[`notion:${n}`]) await app.reviserElement(`notion:${n}`, 'bien');
+    const avant = app.reglages.positionnement?.etapesValidees ?? [];
+    await app.majReglages({
+      diagnostic: 'fait',
+      positionnement: { etapesValidees: [...new Set([...avant, ...validees])], le: app.aujourdhui }
+    });
     bilan = b;
     enregistrement = false;
     phase = 'bilan';
@@ -81,7 +91,7 @@
   const bonnes = (i: number) => questions[i].qcm.choix.filter((c) => c.correct);
 </script>
 
-<svelte:head><title>Diagnostic · Lemme</title></svelte:head>
+<svelte:head><title>Positionnement · Lemme</title></svelte:head>
 
 <div class="ecran">
   <header class="barre">
@@ -98,21 +108,21 @@
   <main class="contenu quadrille">
     {#if questions.length === 0}
       <section class="carte">
-        <h1>Pas encore de diagnostic pour ce concours</h1>
-        <p class="discret">Les questions ne sont pas encore rédigées pour le début de ce chemin. Ton chemin part du début.</p>
+        <h1>Pas de positionnement pour ce chemin</h1>
+        <p class="discret">Les questions de niveau concours ne sont pas encore rédigées pour le début de ce chemin. Il part du début.</p>
         <Bouton href="/">Revenir à aujourd'hui</Bouton>
       </section>
     {:else if phase === 'accueil'}
       <section class="carte">
-        <p class="surtitre">Ton niveau · environ {questions.length} minutes</p>
-        <h1 tabindex="-1" bind:this={titre}>Un court diagnostic</h1>
+        <p class="surtitre">Ton niveau · environ {questions.length * 2} minutes</p>
+        <h1 tabindex="-1" bind:this={titre}>Te placer sur le chemin</h1>
         <p>
-          {questions.length} questions sur les premières étapes de ton chemin. Réponds sans chercher longtemps, comme tu le ferais de mémoire.
-          « Je ne sais pas » est une bonne réponse quand c'est le cas.
+          {questions.length} questions de niveau concours, deux pour chacune des {nombreEtapes} premières étapes de ton chemin. Réponds comme le jour
+          de l'épreuve, sans chercher trop longtemps. « Je ne sais pas » est une bonne réponse quand c'est le cas.
         </p>
         <p class="discret">
-          Pas de correction au fil des questions : tu verras le bilan à la fin. Une réponse juste place la notion comme déjà vue, et le chemin
-          la reprendra en révision plutôt qu'en découverte. Le reste ne compte pas contre toi.
+          Pas de correction au fil des questions : tu verras le bilan à la fin. Une étape dont les deux réponses sont justes est validée : le
+          chemin la passe et ne la reprend qu'en révision. Une erreur ne compte pas contre toi, l'étape se fait simplement en séance.
         </p>
         <div class="actions">
           <Bouton onclick={commencer}>Commencer</Bouton>
@@ -147,22 +157,27 @@
       </article>
     {:else if phase === 'bilan' && bilan}
       <section class="carte">
-        <p class="surtitre">Diagnostic terminé</p>
+        <p class="surtitre">Positionnement terminé</p>
         <h1 tabindex="-1" bind:this={titre}>
-          {bilan.reussies.length} réponse{bilan.reussies.length > 1 ? 's' : ''} juste{bilan.reussies.length > 1 ? 's' : ''} sur {questions.length}
+          {#if bilan.etapesValidees.length}
+            {bilan.etapesValidees.length} étape{bilan.etapesValidees.length > 1 ? 's' : ''} validée{bilan.etapesValidees.length > 1 ? 's' : ''} sur {nombreEtapes}
+          {:else}
+            Ton chemin part du début
+          {/if}
         </h1>
-        {#if bilan.reussies.length}
+        <p class="discret">{bilan.reussies.length} réponse{bilan.reussies.length > 1 ? 's' : ''} juste{bilan.reussies.length > 1 ? 's' : ''} sur {questions.length}.</p>
+        {#if bilan.etapesValidees.length}
           <h2>Déjà en place</h2>
-          <p class="discret">Ces notions seront reprises en révision plutôt qu'en découverte.</p>
+          <p class="discret">Ces étapes sont passées : elles reviendront seulement en révision.</p>
           <ul class="liste">
-            {#each bilan.reussies as q (q.notion)}<li><PointChemin statut="faite" taille={16} /><a href="/notions/{q.notion}">{app.titreNotion(q.notion) ?? q.notion}</a></li>{/each}
+            {#each bilan.etapesValidees as et (et.id)}<li><PointChemin statut="faite" taille={16} />{et.titre}</li>{/each}
           </ul>
         {/if}
-        {#if bilan.aDecouvrir.length}
-          <h2>À découvrir</h2>
-          <p class="discret">Le chemin les présentera dans l'ordre, avec la fiche et des exercices.</p>
+        {#if bilan.etapesAParcourir.length}
+          <h2>À travailler en séance</h2>
+          <p class="discret">Le chemin les reprend dans l'ordre, au niveau du concours.</p>
           <ul class="liste">
-            {#each bilan.aDecouvrir as q (q.notion)}<li><PointChemin statut="a-venir" taille={16} /><a href="/notions/{q.notion}">{app.titreNotion(q.notion) ?? q.notion}</a></li>{/each}
+            {#each bilan.etapesAParcourir as et (et.id)}<li><PointChemin statut="a-venir" taille={16} />{et.titre}</li>{/each}
           </ul>
         {/if}
         <details class="corrections">
@@ -180,7 +195,7 @@
           </ol>
         </details>
         <div class="actions">
-          <Bouton onclick={() => goto('/', { replaceState: true })}>Voir ma séance du jour</Bouton>
+          <Bouton onclick={() => goto('/', { replaceState: true })}>Voir ma prochaine séance</Bouton>
         </div>
       </section>
     {/if}

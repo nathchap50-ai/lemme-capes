@@ -61,10 +61,13 @@ export function repartir(total: number, poids: number[]): number[] {
   return res;
 }
 
-/** Nombre de jours d'une Découvrir sans révision, à `parSeance` notions par séance (un bilan par étape). */
+/** Une étape d'une seule notion n'a pas de bilan : la séance de la notion en tient lieu. */
+export const aUnBilan = (et: EtapeParcours): boolean => et.notions.length > 1;
+
+/** Nombre de séances d'une Découvrir sans révision, à `parSeance` notions par séance (un bilan par étape). */
 export function besoinMinimal(etapes: EtapeParcours[], parSeance = 1): number {
   const k = Math.max(1, parSeance);
-  return etapes.reduce((s, et) => s + Math.ceil(et.notions.length / k) + 1, 0);
+  return etapes.reduce((s, et) => s + Math.ceil(et.notions.length / k) + (aUnBilan(et) ? 1 : 0), 0);
 }
 
 /** Créneaux du plan idéal pour `jours` jours de Découvrir. */
@@ -82,7 +85,7 @@ export function creneauxIdeaux(etapes: EtapeParcours[], jours: number, poidsEtap
       const apres = cumul(j + 1) - cumul(j);
       for (let r = 0; r < apres; r++) res.push({ type: 'revision', etape: i, rang: rang++ });
     });
-    res.push({ type: 'bilan', etape: i });
+    if (aUnBilan(et)) res.push({ type: 'bilan', etape: i });
   });
   return res;
 }
