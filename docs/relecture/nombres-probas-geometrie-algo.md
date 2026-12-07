@@ -81,3 +81,17 @@ Légende des types de problème : **ordre** (s'appuie sur une notion postérieur
 | racines-n-iemes-unite | `racines-n-iemes-unite-vf-1` | **ordre** : seconde preuve par les relations coefficients-racines (étape « Polynômes ») | Présentée comme remarque « pour plus tard », avec lien | `exercices/nombres-ensembles/racines-n-iemes-unite-vf-1.md` |
 | racines-n-iemes-unite | 3 QCM, calcul, critique, démonstration, cartes | RAS ($\cos\frac{2\pi}{5}$, $z^3 = 8i$ vérifiés) | — | — |
 | second-degre-complexe | 3 QCM, calcul, critique, vrai-faux, cartes | RAS (discriminants et racines recalculés) | — | — |
+
+### Étape « Probabilités sur un univers fini »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| experience-aleatoire | 3 QCM, calcul, vrai-faux, cartes | RAS | — | — |
+| espaces-probabilises-finis | 3 QCM, calcul, contre-exemple, vrai-faux, démonstration, cartes | RAS | — | — |
+| equiprobabilite | `equiprobabilite-qcm-2` | **exactitude** : le distracteur « avec remise » valait $\frac{54}{125}$ alors que $3\times\left(\frac{4}{10}\right)^2\times\frac{6}{10}=\frac{36}{125}$ ($\frac{54}{125}$ correspond à deux noires) | Valeur corrigée | `qcm/probabilites-statistiques/equiprobabilite-qcm-2.md` |
+| equiprobabilite | 2 autres QCM, calcul, critique, vrai-faux, cartes | RAS ($\frac{351}{3596}$, $\frac{1}{7192}$, $\frac{671}{1296}$ vérifiés) | — | — |
+| probabilites-conditionnelles | 3 QCM, calcul, critique, vrai-faux, cartes | RAS | — | — |
+| arbres-ponderes | 2 QCM, calcul, critique, vrai-faux, cartes | RAS. Niveau lycée (difficulté 1 cohérente) ; gardé, c'est l'outil attendu à l'oral et en exercice | — | — |
+| probabilites-totales | 2 QCM, calcul, critique, démonstration, cartes | RAS ($\frac{21}{128}$, $\frac{11}{24}$ vérifiés) | — | — |
+| formule-de-bayes | 2 QCM, calcul, critique, vrai-faux, cartes | RAS ($\frac{10}{21}$, $\frac56$, $\frac{1}{2{,}999\,999}$ vérifiés) | — | — |
+| independance-evenements | 3 QCM, calcul, contre-exemple, démonstration, vrai-faux, cartes | RAS (contre-exemples sur $\llbracket 1,8\rrbracket$ et deux lancers vérifiés ; $0{,}846$) | — | — |
