@@ -225,3 +225,17 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | loi-exponentielle | `loi-exponentielle-vf-1` | **exactitude** : « $P(M\leq t)\leq P(X\leq t)$ » pour le minimum $M$, alors que $(M\leq t)$ est une réunion | $P(M\leq t)\leq P(X\leq t)+P(Y\leq t)=0$ | `exercices/probabilites-statistiques/loi-exponentielle-vf-1.md` |
 | loi-exponentielle | `loi-exponentielle-calcul-1` | **niveau** : résolution de $e^{-\lambda m}=\frac12$ | Ajout : simulation par inversion, et pourquoi `1 - random()` ; `utilise: [loi-uniforme-continue, simulation-aleatoire]` ; titre, difficulté 2 | `exercices/probabilites-statistiques/loi-exponentielle-calcul-1.md` |
 | loi-exponentielle | démonstration, 2 QCM, cartes | RAS | — | — |
+
+### Étape « Espaces euclidiens »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| produit-scalaire-abstrait | `produit-scalaire-abstrait-calcul-1` | **niveau** : trois intégrales de polynômes | Ajout : matrice de Gram de $(1,X,X^2)$ (matrice de Hilbert), inversibilité par le caractère défini, calcul matriciel d'un produit scalaire ; titre, difficulté 2 | `exercices/geometrie/produit-scalaire-abstrait-calcul-1.md` |
+| produit-scalaire-abstrait | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| cauchy-schwarz | toutes (calcul, critique, démonstration, 2 QCM, cartes) | RAS (contre-exemple $\frac16>\frac{1}{16}$ vérifié) | — | — |
+| bases-orthonormees | `bases-orthonormees-calcul-1` | **niveau** : coordonnées dans une base donnée | Ajout : Gram-Schmidt sur $\mathbb{R}_2[X]$ pour $\int_{-1}^1PQ$ (polynômes de Legendre) ; titre, difficulté 2 | `exercices/geometrie/bases-orthonormees-calcul-1.md` |
+| bases-orthonormees | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| projections-orthogonales | `projections-orthogonales-calcul-1` | **niveau** : projection sur une droite de fonctions | Ajout : projection de $t^2$ sur les fonctions affines, $t-\frac16$, distance $\frac{1}{6\sqrt5}$, lien avec les moindres carrés ; titre | `exercices/geometrie/projections-orthogonales-calcul-1.md` |
+| projections-orthogonales | critique, démonstration, 2 QCM, cartes | RAS | — | — |
+| orientation-produit-vectoriel | `orientation-produit-vectoriel-calcul-1` | **niveau** : un produit vectoriel | Ajout : volume du tétraèdre par le produit mixte, distance de $O$ au plan, vérifiée par l'équation ; `utilise: [produit-scalaire-espace]` ; titre | `exercices/geometrie/orientation-produit-vectoriel-calcul-1.md` |
+| orientation-produit-vectoriel | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
