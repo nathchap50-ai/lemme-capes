@@ -14,7 +14,7 @@ L'axiome de la borne supérieure. $\{x \in \mathbb{Q} \mid x^2 < 2\}$ est non vi
 Si $z \geq 0$, $xz \leq yz$ ; si $z \leq 0$, $xz \geq yz$. Sans connaître le signe de $z$, on ne peut rien dire.
 
 ## Passer à l'inverse dans une inégalité {#inverse}
-Si $0 < x \leq y$, alors $0 < \frac{1}{y} \leq \frac{1}{x}$. Il faut deux nombres de même signe strict : $-1 \leq 1$ mais $\frac{1}{-1} \leq \frac{1}{1}$.
+Si $0 < x \leq y$, alors $0 < \frac{1}{y} \leq \frac{1}{x}$. Il faut deux nombres de même signe strict : $-1 \leq 1$, et pourtant $\frac{1}{1} \leq \frac{1}{-1}$ est faux.
 
 ## Pourquoi $1 > 0$ dans un corps ordonné ? {#un-positif}
 Tout carré est positif (si $x \geq 0$, $x \cdot x \geq 0$ ; si $x \leq 0$, $-x \geq 0$ et $x^2 = (-x)^2 \geq 0$). Donc $1 = 1^2 \geq 0$, et $1 \neq 0$.

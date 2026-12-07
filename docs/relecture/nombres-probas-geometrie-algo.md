@@ -37,3 +37,19 @@ Légende des types de problème : **ordre** (s'appuie sur une notion postérieur
 | relations-equivalence | `relations-equivalence-ce-1` | **ordre** : s'appuie sur la compatibilité des congruences et le petit théorème de Fermat | Preuve autonome par factorisation de $a'^b - a^b$ ; la remarque sur Fermat est signalée « pour plus tard », avec lien | `exercices/nombres-ensembles/relations-equivalence-ce-1.md` |
 | relations-ordre | `relations-ordre-ce-1` | **rédaction** : « un élément contenant les deux autres » pour une partie à deux éléments | « contenant l'autre » | `exercices/nombres-ensembles/relations-ordre-ce-1.md` |
 | relations-ordre | autres, cartes | RAS (`qcm-2` utilise PGCD et PPCM, bases du collège) | — | — |
+
+### Étape « Des entiers aux réels »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| entiers-naturels | 3 QCM, 2 démonstrations, vrai-faux, cartes | RAS | — | — |
+| construction-z-q | 3 QCM, critique, démonstration, vrai-faux, cartes | RAS (produit de classes de `qcm-3` recalculé) | — | — |
+| corps-des-reels | carte `inverse` | **rédaction** : « $-1 \leq 1$ mais $\frac{1}{-1} \leq \frac{1}{1}$ » ne montre pas l'inégalité qui échoue | « et pourtant $\frac{1}{1} \leq \frac{1}{-1}$ est faux » | `cartes/nombres-ensembles/corps-des-reels.md` |
+| corps-des-reels | 3 QCM, contre-exemple, démonstration, vrai-faux | RAS (calculs de `ce-1` vérifiés) | — | — |
+| borne-superieure | 3 QCM, calcul, démonstration, vrai-faux, cartes | RAS (la convergence de suites utilisée est celle du lycée) | — | — |
+| propriete-archimede-partie-entiere | `propriete-archimede-partie-entiere-calcul-1` | **niveau** : compter les multiples de 7 jusqu'à 1000, calcul de collège | Question ajoutée : plus grande puissance de 7 divisant $1000!$ (formule de Legendre, $e = 164$) ; difficulté 1 → 2 ; `reponse` mise à jour | `exercices/nombres-ensembles/propriete-archimede-partie-entiere-calcul-1.md` |
+| propriete-archimede-partie-entiere | autres, cartes | RAS | — | — |
+| densite-dans-r | 3 QCM, calcul, démonstration, vrai-faux, cartes | RAS ($\lfloor 101\sqrt{2} \rfloor = 142$ vérifié) | — | — |
+| nombres-decimaux-approximations | `nombres-decimaux-approximations-demo-1` | **ordre** : le sens direct utilise le lemme de Gauss (étape « PGCD, Bézout, Gauss ») | Preuve par l'unicité de la décomposition en facteurs premiers (base du collège) ; le lemme de Gauss reste en variante, avec lien ; indice 3 et étape clé ajustés | `exercices/nombres-ensembles/nombres-decimaux-approximations-demo-1.md` |
+| nombres-decimaux-approximations | autres, cartes | RAS ($\frac{47}{22}$ vérifié ; $0{,}999\ldots = 1$ par la somme géométrique du lycée) | — | — |
+| nombres-irrationnels | 2 QCM, calcul, critique, démonstration, cartes | RAS (factorisation de $2X^3 + X^2 + X - 1$ vérifiée ; le théorème des racines rationnelles est énoncé dans la fiche) | — | — |
