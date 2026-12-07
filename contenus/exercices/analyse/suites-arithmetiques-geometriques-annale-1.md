@@ -2,7 +2,8 @@
 id: suites-arithmetiques-geometriques-annale-1
 type: annale-question
 titre: "Inégalité de Bernoulli et limite de q puissance n"
-notions: [suites-arithmetiques-geometriques, limite-suite]
+notions: [comparaison-gendarmes, suites-arithmetiques-geometriques]
+utilise: [limite-suite]
 geste: rediger-preuve
 difficulte: 2
 duree: 30

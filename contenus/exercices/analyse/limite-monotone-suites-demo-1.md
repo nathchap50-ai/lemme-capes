@@ -40,7 +40,7 @@ et $S_1 = 1 < 2$. La suite est croissante et majorée par $2$ : d'après le thé
 
 **3.** $H_{2n} - H_n = \displaystyle\sum_{k=n+1}^{2n} \frac1k$ compte $n$ termes, chacun supérieur ou égal à $\frac{1}{2n}$. Donc $H_{2n} - H_n \geq n \times \frac{1}{2n} = \frac12$.
 
-**4.** $(H_n)$ est croissante. Si elle était majorée, elle convergerait vers un réel $L$ ; alors $(H_{2n})$ convergerait aussi vers $L$, et $H_{2n} - H_n \to 0$, ce qui contredit $H_{2n} - H_n \geq \frac12$. Donc $(H_n)$ n'est pas majorée et, étant croissante, elle tend vers $+\infty$.
+**4.** $(H_n)$ est croissante. Si elle était majorée, elle convergerait vers un réel $L$ ; alors $(H_{2n})$ convergerait aussi vers $L$ (si $|H_n - L| \leq \varepsilon$ pour $n \geq N$, c'est vrai en particulier pour l'indice $2n \geq N$), et $H_{2n} - H_n \to 0$, ce qui contredit $H_{2n} - H_n \geq \frac12$. Donc $(H_n)$ n'est pas majorée et, étant croissante, elle tend vers $+\infty$.
 
 *Variante sans suite extraite* : par récurrence, $H_{2^m} \geq 1 + \frac m2$ pour tout $m \in \mathbb{N}$, donc $(H_n)$ n'est pas majorée.
 

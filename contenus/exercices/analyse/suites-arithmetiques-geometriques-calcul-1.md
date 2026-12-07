@@ -1,44 +1,59 @@
 ---
 id: suites-arithmetiques-geometriques-calcul-1
 type: calcul
-titre: "Deux sommes qui ne commencent pas à 0"
+titre: "La somme des k q^k"
 notions: [suites-arithmetiques-geometriques]
 geste: appliquer
-difficulte: 1
-duree: 10
+difficulte: 2
+duree: 15
 profils: []
 confusions: [somme-geometrique-mal-appliquee]
-reponse: 'S = 2501 \text{ et } T = 6120'
+reponse: 'S_n = \frac{q - (n+1)q^{n+1} + n\,q^{n+2}}{(1-q)^2} \text{ et } \sum_{k=1}^{n} k\,2^k = (n-1)\,2^{n+1} + 2'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Calcule
-$$
-S = \sum_{k=10}^{50} (2k+1) \qquad\text{et}\qquad T = \sum_{k=3}^{10} 3 \times 2^k.
-$$
+Soit $q$ un réel et $n \in \mathbb{N}$. On pose $S_n = \displaystyle\sum_{k=0}^{n} k\,q^k$.
+
+1. Calcule $S_n$ lorsque $q = 1$.
+2. On suppose $q \neq 1$. En calculant $S_n - q\,S_n$, donne une expression de $S_n$ sans signe somme.
+3. En déduire $\displaystyle\sum_{k=1}^{n} k\,2^k$, et vérifie le résultat pour $n = 1$ et $n = 2$.
 
 ## Indices
-1. Commence par compter les termes de chaque somme.
-2. $S$ est une somme de termes consécutifs d'une suite arithmétique : premier et dernier terme suffisent.
-3. Pour $T$, mets $3 \times 2^3$ en facteur pour te ramener à une somme qui commence à $2^0$.
+1. Pour $q = 1$, c'est la somme des premiers entiers.
+2. Écris $q\,S_n = \sum_{k=1}^{n+1} (k-1)\,q^k$ en décalant l'indice.
+3. Dans la différence, les coefficients $k - (k-1)$ valent $1$ : il reste une somme géométrique qui commence à $k = 1$, et un terme isolé.
 
 ## Étape clé
-Le nombre de termes d'une somme $\sum_{k=p}^{n}$ est $n - p + 1$, pas $n - p$.
+Le décalage d'indice : $q\,S_n = \sum_{k=0}^{n} k\,q^{k+1} = \sum_{k=1}^{n+1} (k-1)\,q^k$, puis le décompte exact des termes qui restent.
 
 ## Corrigé
-**Somme $S$.** La suite $(2k+1)$ est arithmétique de raison $2$. La somme compte $50 - 10 + 1 = 41$ termes, le premier vaut $21$ et le dernier $101$. Donc
+**1.** Si $q = 1$, $S_n = \sum_{k=0}^{n} k = \dfrac{n(n+1)}{2}$.
+
+**2.** Avec $j = k+1$ :
 $$
-S = 41 \times \frac{21 + 101}{2} = 41 \times 61 = 2501.
+q\,S_n = \sum_{k=0}^{n} k\,q^{k+1} = \sum_{j=1}^{n+1} (j-1)\,q^{j}.
+$$
+Le terme d'indice $0$ de $S_n$ est nul, donc
+$$
+S_n - q\,S_n = \sum_{k=1}^{n} \big(k - (k-1)\big) q^k - n\,q^{n+1} = \sum_{k=1}^{n} q^k - n\,q^{n+1} = q\,\frac{1 - q^{n}}{1-q} - n\,q^{n+1},
+$$
+la somme géométrique comptant $n$ termes et $q \neq 1$. En divisant par $1 - q \neq 0$ :
+$$
+S_n = \frac{q(1-q^n) - n\,q^{n+1}(1-q)}{(1-q)^2} = \frac{q - (n+1)\,q^{n+1} + n\,q^{n+2}}{(1-q)^2}.
 $$
 
-**Somme $T$.** Elle compte $10 - 3 + 1 = 8$ termes, de raison $2 \neq 1$ :
+**3.** Pour $q = 2$, $(1-q)^2 = 1$ et
 $$
-T = 3 \times 2^3 \sum_{j=0}^{7} 2^j = 24 \times \frac{2^8 - 1}{2 - 1} = 24 \times 255 = 6120.
+\sum_{k=1}^{n} k\,2^k = S_n = 2 - (n+1)\,2^{n+1} + n\,2^{n+2} = 2 + 2^{n+1}\big(2n - (n+1)\big) = (n-1)\,2^{n+1} + 2.
 $$
-Contrôle : $\sum_{k=3}^{10} 2^k = \sum_{k=0}^{10} 2^k - \sum_{k=0}^{2} 2^k = (2^{11} - 1) - 7 = 2040$, et $3 \times 2040 = 6120$.
+Vérification : pour $n = 1$, $1 \times 2 = 2$ et $(1-1)\,2^2 + 2 = 2$ ; pour $n = 2$, $2 + 2 \times 4 = 10$ et $1 \times 2^3 + 2 = 10$.
+
+*Autre méthode.* Pour $q \neq 1$, $S_n = q\,f'(q)$ où $f(x) = \sum_{k=0}^{n} x^k = \dfrac{1 - x^{n+1}}{1-x}$ ; dériver ce quotient redonne le même résultat.
 
 ## Erreurs fréquentes
-- Compter $40$ termes dans $S$ ou $7$ dans $T$.
-- Appliquer $\frac{1 - q^{n+1}}{1 - q}$ avec $n = 10$ sans retirer les termes d'indice $0$, $1$, $2$.
+- Se tromper dans le décalage d'indice et obtenir $n\,q^{n}$ au lieu de $n\,q^{n+1}$.
+- Compter $n+1$ termes dans $\sum_{k=1}^{n} q^k$ : il y en a $n$, et la somme vaut $q\,\frac{1-q^n}{1-q}$.
+- Oublier le cas $q = 1$, où l'on ne peut pas diviser par $1 - q$.
+- Ne pas contrôler la formule sur une petite valeur de $n$ : c'est le moyen le plus sûr de repérer une erreur d'exposant.
