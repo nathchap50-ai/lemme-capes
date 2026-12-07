@@ -1,55 +1,52 @@
 ---
 id: series-alternees-critique-1
 type: critique
-titre: "Une décroissance déduite d'un équivalent"
+titre: "ln 2 = 0 ? Séparer une série semi-convergente"
 notions: [series-alternees]
+utilise: [comparaison-serie-integrale]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 15
-profils: [capes-ext-bac3-2027]
-confusions: [alternee-sans-decroissance]
-ligne_fautive: 4
+profils: []
+confusions: []
+ligne_fautive: 2
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Un candidat étudie la série $\sum_{n\geq2}\dfrac{(-1)^n}{\sqrt n+(-1)^n}$. Repère la ligne fausse, explique pourquoi, puis détermine la vraie nature de la série.
+Un candidat « calcule » la somme $S = \displaystyle\sum_{n=1}^{+\infty} \frac{(-1)^{n+1}}{n}$. Repère la première ligne fausse, explique pourquoi, puis calcule $S$ correctement à partir des sommes partielles.
 
 ## Raisonnement
-1. Pour $n\geq2$, $\sqrt n+(-1)^n\geq\sqrt2-1>0$, donc $u_n=(-1)^na_n$ avec $a_n=\frac{1}{\sqrt n+(-1)^n}>0$.
-2. Comme $\sqrt n+(-1)^n\to+\infty$, on a $a_n\to0$.
-3. De plus $a_n\sim\frac{1}{\sqrt n}$.
-4. La suite $\left(\frac1{\sqrt n}\right)$ est décroissante, donc $(a_n)$ est décroissante à partir d'un certain rang.
-5. D'après le critère spécial des séries alternées, $\sum u_n$ converge.
+1. La série converge par le critère spécial des séries alternées : $\left(\frac1n\right)$ décroît vers $0$.
+2. En séparant les termes d'indice impair et d'indice pair, $S = \displaystyle\sum_{k=1}^{+\infty} \frac{1}{2k-1} - \sum_{k=1}^{+\infty} \frac{1}{2k}$.
+3. Or $\displaystyle\sum_{k=1}^{+\infty} \frac{1}{2k-1} = \sum_{n=1}^{+\infty} \frac1n - \sum_{k=1}^{+\infty} \frac{1}{2k}$.
+4. Donc $S = \displaystyle\sum_{n=1}^{+\infty} \frac1n - 2\sum_{k=1}^{+\infty} \frac{1}{2k} = \sum_{n=1}^{+\infty} \frac1n - \sum_{k=1}^{+\infty} \frac1k = 0$.
 
 ## Indices
-1. Compare $a_{2m}$ et $a_{2m+1}$ pour $m\geq1$.
-2. Un équivalent renseigne-t-il sur la monotonie ?
-3. Calcule $u_n-\frac{(-1)^n}{\sqrt n}$ en réduisant au même dénominateur.
+1. Les séries $\sum \frac{1}{2k-1}$ et $\sum \frac{1}{2k}$ convergent-elles ?
+2. Le critère spécial donne un encadrement de $S$ par deux sommes partielles consécutives : la conclusion est-elle plausible ?
+3. Écris $S_{2N}$ à l'aide des sommes harmoniques $H_m = \sum_{n=1}^{m} \frac1n$, et utilise $H_m - \ln m \to \gamma$.
 
 ## Étape clé
-Un équivalent décrit le comportement de $a_n$ à un facteur $1+o(1)$ près ; ce facteur peut osciller et détruire la monotonie.
+La linéarité ne s'applique qu'à des séries convergentes ; on ne manipule donc que des sommes **finies** : $S_{2N} = H_{2N} - H_N$, qui tend vers $\ln 2$.
 
 ## Corrigé
-Les lignes 1 à 3 sont justes : pour la ligne 3, $\frac{a_n}{1/\sqrt n}=\frac{\sqrt n}{\sqrt n+(-1)^n}=\frac{1}{1+(-1)^n/\sqrt n}\to1$.
+**La ligne 2 est la première fausse.** La ligne 1 est juste. La ligne 2 écrit $S$ comme différence de deux séries, $\sum \frac{1}{2k-1}$ et $\sum \frac{1}{2k}$, qui **divergent** toutes deux (termes positifs équivalents à $\frac{1}{2k}$). La règle $\sum (u_n - v_n) = \sum u_n - \sum v_n$ suppose les deux séries convergentes : ici elle produit une forme $\infty - \infty$, et les lignes 3 et 4 calculent avec des sommes infinies comme si c'étaient des nombres.
 
-**La ligne 4 est fausse.** Être équivalent à une suite décroissante n'entraîne pas la décroissance. Ici, pour $m\geq1$,
+La conclusion est d'ailleurs impossible : le critère spécial donne $S_2 \leq S \leq S_1$, soit $\frac12 \leq S \leq 1$.
 
+**Calcul correct.** Notons $S_m = \sum_{n=1}^{m} \frac{(-1)^{n+1}}{n}$ et $H_m = \sum_{n=1}^{m} \frac1n$. Sur des sommes finies, la séparation est légitime :
 $$
-a_{2m}=\frac{1}{\sqrt{2m}+1}\qquad\text{et}\qquad a_{2m+1}=\frac{1}{\sqrt{2m+1}-1},
+S_{2N} = \sum_{n=1}^{2N} \frac1n - 2\sum_{k=1}^{N} \frac{1}{2k} = H_{2N} - H_N .
 $$
-
-et $\sqrt{2m+1}-1<\sqrt{2m}+1$ (car $\sqrt{2m+1}-\sqrt{2m}\leq1<2$), donc $a_{2m+1}>a_{2m}$ : la suite $(a_n)$ n'est décroissante à partir d'aucun rang. La ligne 5 n'est donc pas justifiée.
-
-**Vraie nature.** Pour $n\geq2$,
-
+Comme $H_m - \ln m \to \gamma$ (comparaison série-intégrale),
 $$
-u_n-\frac{(-1)^n}{\sqrt n}=(-1)^n\,\frac{\sqrt n-\sqrt n-(-1)^n}{\sqrt n\left(\sqrt n+(-1)^n\right)}=-\frac{1}{n+(-1)^n\sqrt n}.
+S_{2N} = (H_{2N} - \ln(2N)) - (H_N - \ln N) + \ln 2 \xrightarrow[N\to+\infty]{} \gamma - \gamma + \ln 2 = \ln 2 .
 $$
-
-Posons $w_n=\frac{1}{n+(-1)^n\sqrt n}$. Pour $n\geq2$, $n+(-1)^n\sqrt n\geq n-\sqrt n>0$, donc $w_n>0$, et $w_n\sim\frac1n$. La série $\sum w_n$ est à termes positifs et diverge par comparaison avec la série harmonique. La série $\sum\frac{(-1)^n}{\sqrt n}$ converge par le critère spécial ($\frac1{\sqrt n}$ décroît vers $0$). Donc $\sum u_n=\sum\left(\frac{(-1)^n}{\sqrt n}-w_n\right)$ diverge, comme somme d'une série convergente et d'une série divergente.
+Et $S_{2N+1} = S_{2N} + \frac{1}{2N+1} \to \ln 2$. Les deux suites extraites $(S_{2N})$ et $(S_{2N+1})$ ont la même limite, donc $S = \ln 2$.
 
 ## Erreurs fréquentes
-- Accepter la ligne 4 car « asymptotiquement, $a_n$ se comporte comme $\frac{1}{\sqrt n}$ ».
-- Corriger en utilisant $u_n\sim\frac{(-1)^n}{\sqrt n}$ pour conclure à la convergence : les équivalents ne s'appliquent pas à des termes de signe variable.
+- Accuser seulement la ligne 4 : l'erreur est commise dès la ligne 2.
+- Croire que « regrouper » ou « séparer » des termes est toujours permis : regrouper des termes consécutifs d'une série convergente est permis, séparer une série en deux séries divergentes ne l'est pas.
+- Conclure $S = \ln 2$ à partir de $S_{2N} \to \ln 2$ seulement, sans traiter les sommes partielles d'indice impair (ou sans invoquer la convergence de la ligne 1).

@@ -451,3 +451,57 @@ La première réécriture de l'étape « Séries numériques » (bosses de haute
 | `exercices/…/developpements-serie-entiere-calcul-1.md` | niveau | $\frac{1}{x^2 - 5x + 6}$ : même modèle que l'exemple de la fiche. | Réécrit : $\ln(1 + x + x^2) = \ln(1 - x^3) - \ln(1 - x)$, coefficients $\frac1n$ ou $-\frac2n$, $R = 1$. |
 
 `ce-1` ($e^{-1/x^2}$) est l'exemple de la fiche, mais la fiche ne fait que l'énoncer et l'exercice en demande la preuve complète : conservé. `annale-2` (dérangements) utilise le critère des séries alternées.
+
+### Notions du seul parcours bac+3
+
+Ordre de `capes-ext-bac3-2027.yaml`. Pour ces notions, l'ordre de référence est celui du parcours bac+3.
+
+#### continuite-uniforme
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/continuite-uniforme-demo-1.md` | niveau | Racine carrée uniformément continue et non lipschitzienne : exemple de la fiche, cartes `#racine` et `#lipschitz`, `qcm-1`. | Réécrit : continue sur $[0,+\infty[$ avec limite finie ⇒ uniformément continue (Heine sur $[0, A+1]$, chevauchement) ; application à $\frac{\sin(x^3)}{1+x}$, uniformément continue et non lipschitzienne (par des suites, sans dérivée). |
+| `exercices/…/continuite-uniforme-vf-1.md` | niveau | $\sin(x^2)$ continue bornée non uniformément continue : exemple de la fiche. | Réécrit : une fonction uniformément continue sur $\mathbb{R}$ vérifie $\lvert f(x)\rvert \leq a\lvert x\rvert + b$ (vrai) ; conséquence pour $x^2$. |
+
+Les deux réécritures évitent les dérivées : dans le parcours bac+3, la notion est dans l'étape « continuité », avant `derivabilite`. La fiche, elle, cite déjà `[[accroissements-finis]]` pour les fonctions à dérivée bornée (dépendance postérieure, laissée en cas ouvert : la phrase est une remarque). `critique-1` (preuve fautive de Heine) : conservée.
+
+#### series-alternees
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/series-alternees-ce-1.md` | niveau | $\frac{(-1)^n}{\sqrt n} + \frac1n$ : exemple de la fiche, cartes `#sans-decroissance` et `#equivalent`, `qcm-1`. | Réécrit : série alternée convergente, non absolument, avec $(a_n)$ décroissante à partir d'aucun rang ($a_n = \frac1n + \frac{(-1)^n}{n^{3/2}}$) ; la décroissance est suffisante, pas nécessaire. |
+| `exercices/…/series-alternees-critique-1.md` | niveau | $\frac{(-1)^n}{\sqrt n + (-1)^n}$ : dernier exemple de la fiche et `qcm-3`. | Réécrit : « $\ln 2 = 0$ » en séparant $\sum \frac{(-1)^{n+1}}{n}$ en deux séries divergentes (ligne 2) ; calcul correct par $S_{2N} = H_{2N} - H_N$. `utilise: [comparaison-serie-integrale]`. |
+
+`calcul-1` (valeur approchée de $\frac1e$) : simple, mais il demande le rang et le sens de l'approximation ; conservé.
+
+#### systemes-differentiels-lineaires
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/systemes-differentiels-lineaires-vf-1.md` | niveau | $x' = -2y$, $y' = 2x$ : exemple de rotation de la fiche (carte `#rotation`), avec un facteur 2. | Réécrit : valeurs propres de partie réelle nulle n'entraînent pas des solutions bornées (contre-exemple nilpotent) ; caractérisation exacte en dimension 2. |
+
+#### fonctions-deux-variables
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/fonctions-deux-variables-ce-1.md` | niveau | $\frac{x^2y}{x^4+y^2}$ : exemple de la fiche, carte `#droites`, `qcm-2`. | Réécrit : $\frac{x^3y}{x^6+y^2}$, limite nulle le long des droites **et** des paraboles $y = cx^2$, valeur $\frac12$ sur $y = x^3$. Difficulté 3. |
+| `exercices/…/fonctions-deux-variables-critique-1.md` | niveau | Même fonction, même erreur (majoration polaire dépendant de $\theta$) que la fiche et `qcm-3`. | Réécrit : $\frac{xy^2}{x^2+y^4}$, inégalité $y^2 \leq y^4$ appliquée près de $0$ (ligne 4). |
+| `exercices/…/fonctions-deux-variables-vf-1.md` | niveau | $\frac{xy}{x^2+y^2}$ séparément continue : exemple de la fiche, carte `#partielles`, `qcm-1`. | Réécrit : une fonction continue qui tend vers $+\infty$ à l'infini atteint un minimum (vrai) ; application à $x^4 + y^4 - 4xy$. |
+
+#### derivees-partielles-gradient
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/derivees-partielles-gradient-calcul-1.md` | niveau | Calcul direct de gradient et de plan tangent, difficulté 1. | Réécrit : gradient en coordonnées polaires ($\|\nabla f\|^2 = g_r^2 + \frac{1}{r^2}g_\theta^2$), application à $\arctan\frac yx$. Difficulté 2. |
+| `exercices/…/derivees-partielles-gradient-ce-1.md` | niveau | $\frac{xy}{x^2+y^2}$ : premier exemple de la fiche et carte `#partielles-continuite`. | Réécrit : $\frac{x^3y}{x^4+y^2}$, continue, toutes dérivées directionnelles nulles, non différentiable. Difficulté 3. |
+
+`demo-1` et `annale-1` : conservées.
+
+#### points-critiques-deux-variables
+Rien à corriger : `calcul-1` ($x^3 + y^3 - 3xy$), `critique-1` (cas douteux tranché à tort) et `annale-1` ne recopient pas la fiche.
+
+#### courbes-polaires
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/courbes-polaires-vf-1.md` | niveau | $\rho = \cos\theta$ et $\rho$ négatif : exemple de la fiche, carte `#rho-negatif`, `qcm-1` (difficulté 1). | Réécrit : $\lvert\rho\rvert \to +\infty$ n'entraîne pas d'asymptote ($\rho = \frac{1}{\theta^2}$, branche parabolique ; aucune droite n'est asymptote). |
+
+#### longueur-arc
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/longueur-arc-calcul-1.md` | niveau | Arche de cycloïde : exemple de la fiche et carte `#cycloide`. | Réécrit : spirale logarithmique $\rho = e^{-k\theta}$, infinité de tours en longueur finie $\frac{\sqrt{1+k^2}}{k}$ ; comparaison avec la spirale hyperbolique. `utilise: [integrales-generalisees]`. |
+| `exercices/…/longueur-arc-critique-1.md` | niveau | Cardioïde de longueur nulle (valeur absolue oubliée) : fiche, carte `#cardioide` ; difficulté 1. | Réécrit : invariance par changement de paramètre appliquée à $\varphi(u) = u^2$, non bijectif ; la longueur vaut $4\pi$. |

@@ -1,36 +1,46 @@
 ---
 id: courbes-polaires-vf-1
 type: vrai-faux
-titre: "Où se trouve le cercle ρ = cos θ ?"
+titre: "ρ tend vers l'infini : y a-t-il toujours une asymptote ?"
 notions: [courbes-polaires]
 geste: verifier-hypotheses
-difficulte: 1
-duree: 8
-profils: [capes-ext-bac3-2027]
-confusions: [polaire-rho-positif]
+difficulte: 2
+duree: 15
+profils: []
+confusions: []
 reponse: faux
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-On note $\mathcal{C}$ l'ensemble des points $M(\theta) = O + \cos\theta\,\vec u(\theta)$ pour $\theta \in [0,\pi]$, où $\vec u(\theta) = \cos\theta\,\vec\imath + \sin\theta\,\vec\jmath$.
+Soit $\rho$ continue sur $]0, \theta_1[$ et $\mathcal{C}$ la courbe d'équation polaire $\rho = \rho(\theta)$.
 
-Assertion : « $\mathcal{C}$ est contenu dans le demi-plan $y \geq 0$, puisque $\sin\theta \geq 0$ pour tout $\theta \in [0,\pi]$. » Vrai ou faux ? Justifie, puis décris $\mathcal{C}$.
+Assertion : « si $\lvert\rho(\theta)\rvert \to +\infty$ quand $\theta \to 0^+$, alors $\mathcal{C}$ admet une asymptote quand $\theta \to 0^+$ ». Vrai ou faux ? Justifie.
 
 ## Indices
-1. Écris les coordonnées $x(\theta)$ et $y(\theta)$ de $M(\theta)$.
-2. Quel est le signe de $\cos\theta$ pour $\theta \in \,]\frac\pi2, \pi[$ ?
-3. Calcule $M(\frac{3\pi}{4})$.
+1. Compare avec la spirale hyperbolique $\rho = \frac1\theta$ de la fiche : que vaut $Y(\theta) = \rho(\theta)\sin\theta$ ?
+2. Essaie $\rho = \frac{1}{\theta^2}$.
+3. Pour montrer qu'aucune droite n'est asymptote, distingue les droites horizontales des autres.
 
 ## Étape clé
-Voir que $y(\theta) = \cos\theta\sin\theta$ fait intervenir le signe de $\rho = \cos\theta$, et pas seulement celui de $\sin\theta$.
+La direction asymptotique est celle de $\vec u(0) = \vec\imath$ ; une asymptote ne pourrait être qu'horizontale, et il faudrait que $y(\theta) = \rho(\theta)\sin\theta$ ait une limite finie. Pour $\rho = \frac{1}{\theta^2}$, $y(\theta) \sim \frac1\theta \to +\infty$.
 
 ## Corrigé
-**L'assertion est fausse.** $x(\theta) = \cos^2\theta$ et $y(\theta) = \cos\theta\sin\theta = \frac12\sin(2\theta)$. Pour $\theta = \frac{3\pi}4$ : $\cos\theta = -\frac{\sqrt2}2$, $\sin\theta = \frac{\sqrt2}2$, donc $M(\frac{3\pi}{4}) = (\frac12, -\frac12)$, qui n'est pas dans le demi-plan $y \geq 0$. L'argument « $\sin\theta \geq 0$ » oublie que $\rho(\theta) = \cos\theta$ est négatif sur $]\frac\pi2, \pi[$ : le point est alors sur la demi-droite d'angle $\theta + \pi$, sous l'axe des abscisses.
+**Faux.** Soit $\rho(\theta) = \dfrac{1}{\theta^2}$ sur $\left]0, \frac\pi2\right[$. Alors $\rho(\theta) \to +\infty$ quand $\theta \to 0^+$, et
+$$
+x(\theta) = \frac{\cos\theta}{\theta^2} \to +\infty, \qquad y(\theta) = \frac{\sin\theta}{\theta^2} \to +\infty, \qquad \frac{y(\theta)}{x(\theta)} = \tan\theta \to 0 .
+$$
+**Aucune droite n'est asymptote.** Soit $D$ une droite d'équation $ax + by = c$, avec $(a,b) \neq (0,0)$. La distance de $M(\theta)$ à $D$ vaut $\dfrac{\lvert ax(\theta) + by(\theta) - c\rvert}{\sqrt{a^2+b^2}}$.
 
-**Description de $\mathcal{C}$.** Pour tout $\theta$, $x^2 + y^2 = \cos^2\theta = x$, donc $M(\theta)$ est sur le cercle $\Gamma$ de centre $(\frac12, 0)$ et de rayon $\frac12$. Réciproquement, $(x(\theta), y(\theta)) = \left(\frac{1+\cos 2\theta}{2}, \frac{\sin 2\theta}{2}\right)$ et $2\theta$ décrit $[0, 2\pi]$ : on obtient tout le cercle $\Gamma$. Donc $\mathcal{C} = \Gamma$ ; la moitié $y < 0$ correspond à $\theta \in \,]\frac\pi2, \pi[$.
+- Si $a \neq 0$ : $ax + by = x(\theta)\,(a + b\tan\theta)$, et $a + b\tan\theta \to a \neq 0$, donc $\lvert ax + by\rvert \to +\infty$.
+- Si $a = 0$ : $D$ est horizontale, d'équation $y = \frac cb$, et $\lvert y(\theta) - \frac cb\rvert \to +\infty$.
+
+Dans les deux cas, la distance tend vers $+\infty$ et non vers $0$. La courbe a une **branche parabolique** de direction $(Ox)$ : elle s'éloigne dans la direction de $\vec\imath$ tout en s'écartant indéfiniment de toute droite horizontale.
+
+**Ce qui est vrai.** Si, de plus, $Y(\theta) = \rho(\theta)\sin(\theta - \theta_0)$ a une limite finie $\ell$ (ici avec $\theta_0 = 0$), la droite $Y = \ell$ est asymptote. Pour $\rho = \frac1\theta$, $Y = \frac{\sin\theta}{\theta} \to 1$ : asymptote $y = 1$. Pour $\rho = \frac{1}{\theta^2}$, $Y = \frac{\sin\theta}{\theta^2} \to +\infty$.
 
 ## Erreurs fréquentes
-- Restreindre l'étude aux $\theta$ tels que $\cos\theta \geq 0$ et ne tracer qu'un demi-cercle.
-- Montrer l'inclusion $\mathcal{C} \subset \Gamma$ sans la réciproque.
+- Confondre direction asymptotique et asymptote : la première existe dès que $\lvert\rho\rvert \to +\infty$ en $\theta_0$, la seconde demande une limite finie de $Y$.
+- Ne tester que les droites horizontales sans justifier que les autres sont exclues.
+- Conclure que $y \to +\infty$ empêche toute asymptote sans regarder les droites non horizontales.

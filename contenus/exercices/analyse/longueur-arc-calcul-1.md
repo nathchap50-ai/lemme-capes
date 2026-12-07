@@ -1,50 +1,49 @@
 ---
 id: longueur-arc-calcul-1
 type: calcul
-titre: "Longueur d'une arche de cycloïde"
-notions: [longueur-arc]
+titre: "Une spirale qui tourne une infinité de fois en longueur finie"
+notions: [longueur-arc, courbes-polaires]
+utilise: [integrales-generalisees]
 geste: appliquer
 difficulte: 2
-duree: 15
-profils: [capes-ext-bac3-2027]
-confusions: [longueur-sans-valeur-absolue]
-reponse: '8R'
+duree: 20
+profils: []
+confusions: []
+reponse: '\lim_{T\to+\infty} L(T) = \frac{\sqrt{1+k^2}}{k}'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Soit $R > 0$. La cycloïde est la trajectoire d'un point d'un cercle de rayon $R$ qui roule sans glisser sur l'axe des abscisses ; elle est paramétrée par
-$$
-x(t) = R(t - \sin t), \qquad y(t) = R(1 - \cos t), \qquad t \in \mathbb{R}.
-$$
-1. Calcule $\|\gamma'(t)\|$ pour $t \in [0,2\pi]$, sous une forme sans racine carrée.
-2. Calcule l'abscisse curviligne $s(t)$ d'origine $0$ pour $t \in [0,2\pi]$.
-3. En déduire la longueur $L$ d'une arche ($t \in [0, 2\pi]$) et comparer $L$ à la distance entre ses extrémités.
+Soit $k > 0$ et la spirale logarithmique d'équation polaire $\rho = e^{-k\theta}$, $\theta \geq 0$.
+
+1. Montre que, quand $\theta$ décrit $[0, +\infty[$, la spirale fait une infinité de tours autour de $O$ et que $M(\theta) \to O$.
+2. Pour $T > 0$, calcule la longueur $L(T)$ de l'arc correspondant à $\theta \in [0, T]$, puis la limite de $L(T)$ quand $T \to +\infty$.
+3. Compare avec la spirale hyperbolique $\rho = \frac1\theta$, $\theta \in [1, T]$ : la longueur reste-t-elle bornée quand $T \to +\infty$ ?
 
 ## Indices
-1. Développe $(1-\cos t)^2 + \sin^2 t$.
-2. $1 - \cos t = 2\sin^2\frac t2$.
-3. Avant d'enlever la racine carrée, vérifie le signe de $\sin\frac t2$ sur $[0,2\pi]$.
+1. Pour une courbe polaire, $\|\gamma'(\theta)\| = \sqrt{\rho^2 + \rho'^2}$.
+2. Pour la question 3, minore $\sqrt{\rho^2 + \rho'^2}$ par $\lvert\rho\rvert$.
 
 ## Étape clé
-Passer de $\sqrt{4R^2\sin^2\frac t2}$ à $2R\sin\frac t2$ : c'est légitime parce que $\frac t2 \in [0,\pi]$, où le sinus est positif.
+$\sqrt{\rho^2 + \rho'^2} = \sqrt{1+k^2}\,e^{-k\theta}$ est intégrable sur $[0, +\infty[$ : la longueur totale est finie, bien que l'angle $\theta$ tende vers $+\infty$.
 
 ## Corrigé
-**1.** $x'(t) = R(1-\cos t)$ et $y'(t) = R\sin t$, donc
-$$
-x'(t)^2 + y'(t)^2 = R^2\big(1 - 2\cos t + \cos^2 t + \sin^2 t\big) = 2R^2(1-\cos t) = 4R^2\sin^2\frac t2.
-$$
-Pour $t \in [0,2\pi]$, $\frac t2 \in [0,\pi]$ et $\sin\frac t2 \geq 0$, d'où $\|\gamma'(t)\| = 2R\sin\frac t2$.
+**1.** $M(\theta) = e^{-k\theta}\vec u(\theta)$ : l'angle polaire $\theta$ tend vers $+\infty$, donc la demi-droite $[OM(\theta))$ fait une infinité de tours, et $OM(\theta) = e^{-k\theta} \to 0$.
 
-**2.** Pour $t \in [0,2\pi]$ :
+**2.** $\rho$ est de classe $C^1$, $\rho' = -k e^{-k\theta}$, donc $\sqrt{\rho^2 + \rho'^2} = \sqrt{1 + k^2}\,e^{-k\theta}$ et
 $$
-s(t) = \int_0^t 2R\sin\frac u2\,du = \left[-4R\cos\frac u2\right]_0^t = 4R\left(1 - \cos\frac t2\right) = 8R\sin^2\frac t4.
+L(T) = \int_0^T \sqrt{1+k^2}\,e^{-k\theta}\,\mathrm{d}\theta = \frac{\sqrt{1+k^2}}{k}\left(1 - e^{-kT}\right) \xrightarrow[T\to+\infty]{} \frac{\sqrt{1+k^2}}{k} .
 $$
+Pour $k = 1$, la longueur totale vaut $\sqrt2$. La distance de $M(0) = (1, 0)$ au point limite $O$ vaut $1 \leq \frac{\sqrt{1+k^2}}{k}$, comme l'impose l'inégalité « corde $\leq$ arc ».
 
-**3.** $L = s(2\pi) = 4R(1 - \cos\pi) = 8R$. Les extrémités sont $\gamma(0) = (0,0)$ et $\gamma(2\pi) = (2\pi R, 0)$, à distance $2\pi R \approx 6{,}28R$. On a bien $2\pi R \leq 8R$, conformément à l'inégalité « corde $\leq$ arc ».
+**3.** Pour $\rho = \frac1\theta$ sur $[1, T]$, $\sqrt{\rho^2 + \rho'^2} \geq \lvert\rho\rvert = \frac1\theta$, donc
+$$
+L(T) \geq \int_1^T \frac{\mathrm{d}\theta}{\theta} = \ln T \xrightarrow[T\to+\infty]{} +\infty .
+$$
+Les deux spirales s'enroulent autour de $O$ en faisant une infinité de tours, mais seule la spirale logarithmique a une longueur totale finie : son rayon décroît assez vite (exponentiellement) pour que la somme des longueurs des tours converge.
 
 ## Erreurs fréquentes
-- Écrire $\|\gamma'(t)\| = 2R\sin\frac t2$ sur un intervalle où $\sin\frac t2$ change de signe, par exemple $[0,4\pi]$ : on trouverait $0$ pour deux arches.
-- Se tromper dans la primitive : une primitive de $\sin\frac u2$ est $-2\cos\frac u2$, pas $-\frac12\cos\frac u2$.
-- Oublier le facteur $R$ dans $x'$ et $y'$.
+- Oublier $\rho'$ dans l'intégrande et trouver $\frac1k$.
+- Croire qu'une infinité de tours impose une longueur infinie.
+- Pour la spirale hyperbolique, calculer exactement $\int \sqrt{\frac{1}{\theta^2} + \frac{1}{\theta^4}}$ alors qu'une minoration suffit.

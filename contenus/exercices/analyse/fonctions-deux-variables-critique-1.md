@@ -1,47 +1,45 @@
 ---
 id: fonctions-deux-variables-critique-1
 type: critique
-titre: "Une majoration polaire qui dépend de l'angle"
+titre: "Une inégalité appliquée à contresens"
 notions: [fonctions-deux-variables]
 geste: verifier-hypotheses
 difficulte: 2
-duree: 12
-profils: [capes-ext-bac3-2027]
-confusions: [majoration-polaire-dependant-de-theta]
-ligne_fautive: 6
+duree: 15
+profils: []
+confusions: [limite-le-long-des-droites]
+ligne_fautive: 4
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-On pose $f(x,y) = \dfrac{x^2y}{x^4+y^2}$ pour $(x,y) \neq (0,0)$ et $f(0,0) = 0$. Un candidat rédige la preuve ci-dessous de la continuité de $f$ en $(0,0)$. Trouve la ligne fautive, explique l'erreur et donne la conclusion correcte.
+On pose $f(x,y) = \dfrac{xy^2}{x^2 + y^4}$ pour $(x,y) \neq (0,0)$ et $f(0,0) = 0$. Un candidat rédige la preuve ci-dessous de la continuité de $f$ en $(0,0)$. Trouve la ligne fautive, explique l'erreur et donne la conclusion correcte.
 
 ## Raisonnement
-1. $f$ est continue sur $\mathbb{R}^2 \setminus \{(0,0)\}$ comme quotient de fonctions polynomiales dont le dénominateur ne s'annule pas.
-2. Pour $r > 0$ et $\theta \in \mathbb{R}$, $f(r\cos\theta, r\sin\theta) = \dfrac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta + \sin^2\theta}$.
-3. Si $\sin\theta = 0$, cette quantité est nulle.
-4. Si $\sin\theta \neq 0$, le dénominateur est supérieur ou égal à $\sin^2\theta$ et le numérateur est majoré en valeur absolue par $r|\sin\theta|$, donc $|f(r\cos\theta, r\sin\theta)| \leq \dfrac{r}{|\sin\theta|}$.
-5. Dans les deux cas, $f(r\cos\theta, r\sin\theta) \to 0$ quand $r \to 0$.
-6. Donc $f$ tend vers $0$ en $(0,0)$, et $f$ est continue en $(0,0)$.
+1. $f$ est continue sur $\mathbb{R}^2 \setminus \{(0,0)\}$ comme quotient de fonctions polynomiales dont le dénominateur ne s'y annule pas.
+2. Pour tous réels $u$ et $v$, $\lvert uv\rvert \leq \frac12(u^2 + v^2)$.
+3. Pour $(x,y) \neq (0,0)$, on écrit $\lvert f(x,y)\rvert = \lvert y\rvert \cdot \dfrac{\lvert xy\rvert}{x^2 + y^4}$.
+4. Par la ligne 2, $\lvert xy\rvert \leq \frac12(x^2 + y^2) \leq \frac12(x^2 + y^4)$, donc $\dfrac{\lvert xy\rvert}{x^2 + y^4} \leq \dfrac12$.
+5. Ainsi $\lvert f(x,y)\rvert \leq \dfrac{\lvert y\rvert}{2} \leq \dfrac12\|(x,y)\|$, qui tend vers $0$ : $f$ est continue en $(0,0)$.
 
 ## Indices
-1. Les lignes 1 à 5 sont-elles des calculs justes ? Vérifie-les une par une.
-2. Que dit exactement la ligne 5 : une limite pour chaque $\theta$ fixé, ou une majoration valable pour tous les $\theta$ à la fois ?
-3. Que vaut $f(x,x^2)$ ?
+1. Compare $y^2$ et $y^4$ quand $\lvert y\rvert < 1$.
+2. Calcule $f$ le long des droites $y = mx$, puis le long de la courbe $x = y^2$.
 
 ## Étape clé
-Comprendre que la majoration $\frac{r}{|\sin\theta|}$ n'est pas bornée quand $\theta$ s'approche de $0$ : on ne peut pas choisir un $\eta$ qui convienne pour tous les angles.
+Près de l'origine, $y^4 \leq y^2$ : la ligne 4 inverse l'inégalité au moment précis où l'on étudie $(x,y)$ petit. Le long de $x = y^2$, $f$ vaut $\frac12$.
 
 ## Corrigé
-Les lignes 1 à 5 sont justes : en ligne 2, $x^2y = r^3\cos^2\theta\sin\theta$ et $x^4 + y^2 = r^2(r^2\cos^4\theta + \sin^2\theta)$ ; en ligne 4, $|\cos^2\theta\sin\theta| \leq |\sin\theta|$.
+Les lignes 1 à 3 sont justes, ainsi que la première inégalité de la ligne 4.
 
-**La ligne 6 est fausse.** La ligne 5 établit seulement que, pour chaque $\theta$ fixé, $f$ tend vers $0$ le long de la demi-droite d'angle $\theta$. La méthode des coordonnées polaires exige une majoration $|f(r\cos\theta, r\sin\theta)| \leq g(r)$ **indépendante de $\theta$**, avec $g(r) \to 0$. Ici, $\frac{r}{|\sin\theta|}$ n'est majorée par aucune quantité de ce type : pour $r$ fixé, elle n'est pas bornée quand $\sin\theta \to 0$.
+**La ligne 4 est fausse.** L'inégalité $x^2 + y^2 \leq x^2 + y^4$ équivaut à $y^2 \leq y^4$, c'est-à-dire $y = 0$ ou $\lvert y\rvert \geq 1$. Au voisinage de $(0,0)$, c'est l'inégalité contraire qui est vraie. Et le quotient $\frac{\lvert xy\rvert}{x^2 + y^4}$ n'est pas borné : en $(y^2, y)$, il vaut $\frac{\lvert y\rvert^3}{2y^4} = \frac{1}{2\lvert y\rvert}$.
 
-**Conclusion correcte : $f$ n'est pas continue en $(0,0)$.** Pour $x \neq 0$, $f(x,x^2) = \dfrac{x^4}{2x^4} = \dfrac12$. La suite $(\frac1n, \frac1{n^2})$ tend vers $(0,0)$ et l'image vaut $\frac12 \neq f(0,0)$.
+**Conclusion correcte : $f$ n'est pas continue en $(0,0)$.** Pour $y \neq 0$, $f(y^2, y) = \dfrac{y^4}{2y^4} = \dfrac12$. La suite $\left(\frac{1}{n^2}, \frac1n\right)$ tend vers $(0,0)$ et ses images valent $\frac12 \neq f(0,0)$.
 
-Le long de la parabole, l'angle polaire du point $(x,x^2)$ tend vers $0$ quand $x \to 0^+$ : c'est précisément la zone où la majoration de la ligne 4 se dégrade.
+La conclusion du candidat semblait plausible : le long de toute droite $y = mx$, $f(x, mx) = \dfrac{m^2x}{1 + m^4x^2} \to 0$, et $f(0,y) = 0$. Mais la ligne 2, appliquée correctement avec $u = x$ et $v = y^2$, donne seulement $\lvert f\rvert \leq \frac12$ : $f$ est bornée, sans limite en $(0,0)$.
 
 ## Erreurs fréquentes
-- Désigner la ligne 4 comme fausse : l'inégalité y est juste, c'est son usage qui ne l'est pas.
-- Corriger en « majorant » $\frac{1}{|\sin\theta|}$ par $1$ : l'inégalité est dans le mauvais sens.
-- Conclure à la discontinuité sans donner de chemin explicite.
+- Accuser la ligne 2 : c'est l'inégalité $(\lvert u\rvert - \lvert v\rvert)^2 \geq 0$, toujours vraie.
+- Accuser la ligne 5 : elle découle correctement de la ligne 4.
+- Conclure à la continuité parce que $f$ tend vers $0$ le long de toutes les droites.
