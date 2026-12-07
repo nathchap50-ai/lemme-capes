@@ -15,7 +15,15 @@ Aucun fichier, `id` d'activité ou ancre de carte n'a été renommé.
 
 ## Décompte
 
-DECOMPTE
+- **Relu** : 117 fiches, 117 fichiers de cartes, 650 activités (290 QCM, 360 exercices) des quatre domaines, et les confusions associées.
+- **Modifié** : 79 activités (76 exercices, 3 QCM), 3 fiches, 2 fichiers de cartes, 1 fichier de confusions ; `utilise:` ajouté à 21 activités.
+- **Par type de problème** (une ligne du tableau peut en cumuler plusieurs) :
+  - **niveau** : 57 lignes. C'est de loin le défaut le plus fréquent : un exercice de calcul de difficulté 1 réduit à une application directe (calcul de collège, formule de terminale). Correction type : la question existante devient la question 1, une question 2 de niveau concours la prolonge ; titre, `difficulte`, `duree` et `reponse` mis à jour.
+  - **ordre** : 13 lignes (congruences, lemme de Gauss, produit matriciel, déterminant, Bienaymé-Tchebychev, relations coefficients-racines… utilisés avant leur étape). Corrigés par rattachement à une notion plus tardive, par une preuve autonome ou en retirant la notion secondaire superflue.
+  - **exactitude** : 4 (distracteur mal calculé, repère $p\pm\frac1{\sqrt n}$ appliqué à tort, inégalité fausse sur le minimum de deux exponentielles, phrase fausse sur les parties infinies de $\mathbb N$).
+  - **cours** : 3 (contraposée, différence symétrique, arctangente utilisées sans être définies à cet endroit).
+  - **rédaction** : 5 ; **doublon** : 1 ; **titre** : ajusté avec chaque correction de niveau.
+- **Tests** : `validite.test.ts` passe sans avertissement ; `npm run check` : 0 erreur. `ordre.test.ts` échoue encore sur 31 cas, tous dans les autres domaines (liste ci-dessous) ; aucun dans les quatre domaines relus, pour les deux parcours.
 
 ## Détail par notion
 
@@ -309,3 +317,19 @@ Même principe que pour le calcul : les démonstrations, contre-exemples, critiq
 | barycentres | `barycentres-calcul-1` | **niveau** : coordonnées d'un barycentre (lycée) | Ajout : relation de Leibniz démontrée, ligne de niveau $2MA^2+3MB^2-MC^2=19$, cercle de centre $G$ et de rayon $3$ ; titre, difficulté 2 | `exercices/geometrie/barycentres-calcul-1.md` |
 | barycentres | critique, démonstration, 2 QCM, cartes | RAS | — | — |
 | applications-affines | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS (point fixe $(4,-3)$ vérifié) | — | — |
+
+## Cas relevés dans les autres domaines (non corrigés)
+
+Signalés par `ordre.test.ts`, hors du périmètre de cette relecture :
+
+- `algebre-lineaire` : `base-incomplete-demo-1` et `transposition-demo-1` (s'appuient sur `somme-directe`), `transposition-demo-2` (`rang-matrice`).
+- `analyse` : `edo-variables-separables-critique-1` (`primitives-fractions-rationnelles`).
+- `arithmetique-algebre` : `anneaux-corps-vf-1` (`anneaux-z-nz`), `criteres-divisibilite-demo-1` (`congruences`), `groupe-racines-unite-calcul-1` (`relations-coefficients-racines`), `decomposition-facteurs-premiers-qcm-2` (`pgcd-ppcm`).
+- `didactique` : `analyser-production-eleve-prod-5` et `prod-6`, `concevoir-sequence-prod-1`, `lecon-plan-lecon-2` (`dichotomie`), `mises-en-situation-entretien-1` et `entretien-5`, `oral-exercice-notion-oral-1` (`theoreme-bezout`, `lemme-de-gauss`, `algorithme-euclide`, bac+3), `oral-exercice-notion-oral-2` (`theoreme-valeurs-intermediaires`, `dichotomie`, bac+3). Pour la didactique, la question est plutôt la place des étapes de didactique dans le parcours.
+
+## Cas ouverts
+
+- **Références officielles non vérifiées** (les PDF ne sont pas dans le dépôt) : « item 28 vrai-faux 2025 » (`instructions-conditionnelles`), « rapport du jury bac+5 2026 p. 35 » (`boucles`, `algorithmes-suites`), « écrit 2 bac+5 2026 partie 2 B » (`tableur`), « écrit 1 bac+5 2026 q23 g » (`fonctions-python`), « rapport du jury 2025 p. 31 » (Héron, `algorithmes-suites`), « écrit 2 bac+5 2025 » (`methode-de-newton`), « rapport du jury bac+3 2026 » (somme de fractions, `fractions-et-rationnels`), vrai-faux n° 1 et n° 2 de l'épreuve 1 bac+5 2026 (`valeur-absolue-intervalles`, `pourcentages-taux-evolution`). À contrôler sur `sources-officielles/`.
+- **Fiches qui renvoient à une notion plus tardive** (le test ne lit pas les fiches) : `echantillonnage` énonce Bienaymé-Tchebychev, `simulation-aleatoire` cite la loi des grands nombres ; `relations-metriques-triangle`, `constructions-geometriques` et `produit-scalaire-plan` s'appuient sur des notions de `geometrie-college`, placée plus tard dans le chemin écrit 1 que dans le parcours. Si l'ordre « chemin écrit 1 » devient l'ordre du parcours, il faudra déplacer `calcul-numerique` et `geometrie-college` dans `contenus/parcours/`, ce qui n'a pas été fait ici.
+- **Étapes de rappel** (`calcul-numerique`, `geometrie-college`) : les QCM et vrai-faux rapides de difficulté 1 ont été gardés, car ils correspondent au format du vrai-faux de l'épreuve 1 ; à rediscuter si l'on veut que toute activité soit de niveau concours.
+
