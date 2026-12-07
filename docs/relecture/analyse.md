@@ -249,3 +249,39 @@ Rien à corriger.
 | Fichier | Type | Problème | Décision |
 |---|---|---|---|
 | `exercices/…/inegalites-integrales-valeur-moyenne-demo-1.md` | ordre | Dernière ligne : $J_n \sim \frac{1}{2n}$. | Remplacée par $2n\,J_n \to 1$. |
+
+### Étape « Récurrences et équations différentielles »
+
+#### suites-arithmetico-geometriques
+Rien à corriger. Niveau terminale assumé (premier contact avec $u_{n+1} = f(u_n)$) ; `critique-1` et `qcm-2` ciblent le passage à la limite sans convergence établie.
+
+#### suites-recurrentes
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/suites-recurrentes-critique-1.md` | niveau | « Suite croissante donc convergente » pour $u_{n+1} = 3u_n - 2$, difficulté 1 : même erreur que `suites-arithmetico-geometriques-critique-1`, `qcm-2` et `suites-recurrentes-qcm-2`, sur une suite arithmético-géométrique. | Réécrit : $u_{n+1} = \frac{1}{1+u_n}$, ligne fausse « $f$ décroissante donc $(u_n)$ décroissante » ; correction par intervalle stable $[\frac12, 1]$ et contraction ($\lvert f'\rvert \leq \frac49$). Confusion `f-monotone-donc-suite-monotone`, difficulté 2. La mention de source (annale bac+3 2026, « situation analogue ») est retirée, l'exercice n'ayant plus de rapport avec elle. |
+
+#### suites-recurrentes-lineaires-ordre-2
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/suites-recurrentes-lineaires-ordre-2.md` | ordre | $F_n \sim \frac{\varphi^n}{\sqrt5}$ (équivalent). | Remplacé par $F_n - \frac{\varphi^n}{\sqrt5} \to 0$ ($F_n$ est l'entier le plus proche). |
+
+#### suites-complexes
+Rien à corriger.
+
+#### edo-lineaire-ordre-1
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/edo-lineaire-ordre-1-calcul-1.md` | niveau | Reprenait mot pour mot l'exemple « variation de la constante » de la fiche ($y' - \frac yx = x\ln x$). | Réécrit : $(1-x^2)y' - xy = 1$ sur $]-1,1[$, $y(0) = 0$, solution $\frac{\arcsin x}{\sqrt{1-x^2}}$. `utilise: [fonctions-trigonometriques-reciproques]`, nouveau titre. |
+
+Les QCM de difficulté 1 (`qcm-1`, `qcm-3`) sont des rappels : conservés.
+
+#### edo-variables-separables
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/edo-variables-separables-critique-1.md` | ordre | `notions` citait `primitives-fractions-rationnelles` (étape « Intégrales généralisées »). | Retiré : la décomposition $\frac{1}{y(1-y)} = \frac1y + \frac1{1-y}$ se vérifie directement et figure dans la fiche. |
+
+#### edo-ordre-2-coefficients-constants
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/edo-ordre-2-coefficients-constants-calcul-1.md` | niveau | Reprenait l'exemple « second membre résonant » de la fiche ($y'' - 3y' + 2y = e^x$). | Réécrit : $y'' - 2y' + y = e^x + \cos x$, $y(0) = y'(0) = 0$ (racine double, $k = 2$, superposition). Nouveau titre, nouvelle réponse. |
+| `exercices/…/edo-ordre-2-coefficients-constants-vf-1.md` | niveau | « Les solutions de $y'' + y = \cos x$ sont bornées » : réponse écrite dans la fiche (« Résonance pure ») et dans la carte `#resonance`. | Réécrit : « toutes les solutions de $y'' + by' + cy = 0$ tendent vers $0$ en $+\infty$ si et seulement si $b > 0$ et $c > 0$ » (vrai), preuve par cas sur $\Delta$. Difficulté 3, geste `rediger-preuve`. |

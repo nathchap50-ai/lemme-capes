@@ -1,51 +1,51 @@
 ---
 id: suites-recurrentes-critique-1
 type: critique
-titre: "Une suite croissante qui « converge » vers 1"
+titre: "Fonction décroissante, suite « décroissante »"
 notions: [suites-recurrentes]
 geste: verifier-hypotheses
-difficulte: 1
-duree: 10
+difficulte: 2
+duree: 15
 profils: []
-confusions: [passage-limite-sans-convergence]
-ligne_fautive: 4
+confusions: [f-monotone-donc-suite-monotone]
+ligne_fautive: 2
 origine: lemme
 relecture: a-relire
-source: "CAPES externe de mathématiques (bac+3), épreuve d'admissibilité 2, partie 1, exercice 3 (situation analogue, réécrite)"
-session: 2026
-url: https://www.devenirenseignant.gouv.fr/media/19734/download
-page: 3
 ---
 
 ## Énoncé
-On considère la suite définie par $u_0 = 2$ et $u_{n+1} = 3u_n - 2$ pour tout $n \in \mathbb{N}$. Un candidat étudie sa convergence. Trouve la ligne fausse de son raisonnement, puis rédige une étude correcte.
+On considère la suite définie par $u_0 = 1$ et $u_{n+1} = \dfrac{1}{1 + u_n}$ pour tout $n \in \mathbb{N}$. Un candidat étudie sa convergence. Trouve la ligne fausse de son raisonnement, puis rédige une étude correcte.
 
 ## Raisonnement
-1. Montrons par récurrence que $u_n \geq 1$ pour tout $n \in \mathbb{N}$ : on a $u_0 = 2 \geq 1$.
-2. Si $u_n \geq 1$ pour un entier $n$, alors $u_{n+1} = 3u_n - 2 \geq 3 - 2 = 1$. Donc $u_n \geq 1$ pour tout $n$.
-3. Pour tout $n$, $u_{n+1} - u_n = 2u_n - 2 \geq 0$, donc $(u_n)$ est croissante.
-4. Une suite croissante converge ; on note $\ell$ sa limite.
-5. Par continuité de $x \mapsto 3x - 2$ en $\ell$, on a $\ell = 3\ell - 2$, donc $\ell = 1$.
-6. La suite $(u_n)$ converge vers $1$.
+1. Soit $f : x \mapsto \frac{1}{1+x}$. Pour $x \in [0, 1]$, $f(x) \in \left[\frac12, 1\right] \subset [0, 1]$ ; comme $u_0 \in [0, 1]$, on a $u_n \in [0, 1]$ pour tout $n$.
+2. La fonction $f$ est décroissante sur $[0, 1]$, donc la suite $(u_n)$ est décroissante.
+3. Décroissante et minorée par $0$, la suite converge vers un réel $\ell \in [0, 1]$.
+4. Par continuité de $f$ en $\ell$, $\ell = \frac{1}{1+\ell}$, soit $\ell^2 + \ell - 1 = 0$ ; comme $\ell \geq 0$, $\ell = \frac{\sqrt5 - 1}{2}$.
 
 ## Indices
-1. Une suite croissante converge-t-elle toujours ?
-2. La conclusion est-elle compatible avec $u_0 = 2$ et la croissance de la suite ?
-3. Étudie la suite $(u_n - 1)$.
+1. Calcule $u_0$, $u_1$, $u_2$, $u_3$.
+2. Que dit la fiche sur les suites $u_{n+1} = f(u_n)$ quand $f$ est décroissante ?
+3. Cherche un intervalle stable sur lequel $|f'|$ est majoré par une constante strictement inférieure à $1$.
 
 ## Étape clé
-Le théorème de la limite monotone exige une suite croissante **et majorée**.
+Remplacer l'argument de monotonie, faux, par une contraction : sur l'intervalle stable $\left[\frac12, 1\right]$, $|f'(x)| = \frac{1}{(1+x)^2} \leq \frac49$.
 
 ## Corrigé
-**La ligne 4 est fausse.** Une suite croissante converge si elle est majorée ; sinon elle tend vers $+\infty$. Aucune majoration n'a été établie. Les lignes 1 à 3 sont correctes, et les lignes 5 et 6 ne valent que si la suite converge.
+**La ligne 2 est fausse.** La monotonie de $f$ ne se transmet pas ainsi à la suite. Quand $f$ est décroissante, $f \circ f$ est croissante : ce sont les suites $(u_{2n})$ et $(u_{2n+1})$ qui sont monotones, de sens contraires. Ici $u_0 = 1$, $u_1 = \frac12$, $u_2 = \frac23$, $u_3 = \frac35$ : la suite n'est pas monotone. La ligne 1 est juste, les lignes 3 et 4 reposent sur la ligne 2. La conclusion se trouve être vraie, mais elle n'est pas démontrée.
 
-D'ailleurs la conclusion est absurde : la suite est croissante, donc $u_n \geq u_0 = 2$ pour tout $n$, et une limite éventuelle vérifierait $\ell \geq 2$, ce qui exclut $\ell = 1$.
+**Étude correcte.** Posons $J = \left[\frac12, 1\right]$.
 
-**Étude correcte.** Posons $w_n = u_n - 1$. Alors $w_{n+1} = 3u_n - 2 - 1 = 3(u_n - 1) = 3w_n$, donc $(w_n)$ est géométrique de raison $3$ et $w_n = 3^n w_0 = 3^n$. Ainsi $u_n = 1 + 3^n$, et comme $3^n \to +\infty$, la suite $(u_n)$ diverge vers $+\infty$.
+- *Stabilité.* $f$ est décroissante sur $J$, $f\left(\frac12\right) = \frac23$ et $f(1) = \frac12$, donc $f(J) = \left[\frac12, \frac23\right] \subset J$. Comme $u_0 = 1 \in J$, on a $u_n \in J$ pour tout $n$.
+- *Point fixe.* $\ell = \frac{\sqrt5 - 1}{2} \approx 0{,}618$ appartient à $J$ et vérifie $\ell^2 + \ell = 1$, donc $f(\ell) = \ell$.
+- *Contraction.* $f$ est dérivable sur $J$ avec $|f'(x)| = \frac{1}{(1+x)^2} \leq \frac{1}{(3/2)^2} = \frac49$. Par l'inégalité des accroissements finis, $|f(x) - f(y)| \leq \frac49|x - y|$ pour $x, y \in J$, d'où
+$$
+|u_{n+1} - \ell| = |f(u_n) - f(\ell)| \leq \frac49\,|u_n - \ell|, \qquad\text{puis}\qquad |u_n - \ell| \leq \left(\frac49\right)^n |u_0 - \ell| .
+$$
+Comme $0 < \frac49 < 1$, $u_n \to \ell = \frac{\sqrt5 - 1}{2}$.
 
-Variante sans formule explicite : si $(u_n)$ convergeait vers $\ell$, la ligne 5 donnerait $\ell = 1$, alors que $\ell \geq 2$ par croissance ; contradiction. La suite, croissante et non convergente, n'est donc pas majorée et tend vers $+\infty$.
+**Remarque.** Les termes sont les quotients $\frac{F_{n+1}}{F_{n+2}}$ de nombres de Fibonacci consécutifs ($1, \frac12, \frac23, \frac35, \frac58, \dots$), alternativement au-dessus et au-dessous de $\ell$.
 
 ## Erreurs fréquentes
-- Repérer la faute à la ligne 5 (« on ne peut pas utiliser la continuité ») : la continuité est bien là, c'est la convergence qui manque.
-- Corriger en « montrant » une majoration qui n'existe pas.
-- Ne pas voir que la suite est arithmético-géométrique et admet une forme explicite, ce que le jury regrette dans son rapport 2026.
+- Accuser la ligne 3 ou la ligne 4 : elles sont correctes **si** la suite est décroissante.
+- Corriger en écrivant « $f$ décroissante, donc $(u_n)$ croissante » : c'est la même erreur.
+- Majorer $|f'|$ sur $[0, 1]$ : on obtient seulement $|f'| \leq 1$, ce qui ne permet pas de conclure ; il faut se placer sur l'intervalle stable $\left[\frac12, 1\right]$.

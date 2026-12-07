@@ -2,7 +2,7 @@
 id: edo-variables-separables-critique-1
 type: critique
 titre: "Équation logistique au-dessus de l'équilibre"
-notions: [edo-variables-separables, primitives-fractions-rationnelles]
+notions: [edo-variables-separables]
 geste: verifier-hypotheses
 difficulte: 3
 duree: 20

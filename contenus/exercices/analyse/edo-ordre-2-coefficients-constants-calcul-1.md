@@ -1,14 +1,14 @@
 ---
 id: edo-ordre-2-coefficients-constants-calcul-1
 type: calcul
-titre: "Second membre résonant et conditions initiales"
+titre: "Racine double et deux seconds membres"
 notions: [edo-ordre-2-coefficients-constants]
 geste: appliquer
 difficulte: 2
-duree: 20
+duree: 25
 profils: []
 confusions: [oubli-facteur-x-ordre-2]
-reponse: 'y(x)=e^{2x}-(x+1)e^{x}'
+reponse: 'y(x)=\frac{x(x+1)}{2}e^{x}-\frac{\sin x}{2}'
 origine: lemme
 relecture: a-relire
 ---
@@ -17,39 +17,52 @@ relecture: a-relire
 Détermine l'unique solution sur $\mathbb{R}$ du problème
 
 $$
-y'' - 3y' + 2y = e^x, \qquad y(0) = 0, \qquad y'(0) = 0 .
+y'' - 2y' + y = e^x + \cos x, \qquad y(0) = 0, \qquad y'(0) = 0 .
 $$
 
 ## Indices
-1. Résous l'équation homogène : quelles sont les racines de $r^2 - 3r + 2$ ?
-2. Le second membre est $e^{1\cdot x}$ et $1$ est racine : cherche une solution particulière $Axe^x$.
-3. Écris la solution générale, **puis** impose les deux conditions initiales.
+1. Résous l'équation homogène : $r^2 - 2r + 1$ a une racine double.
+2. Principe de superposition : cherche séparément une solution particulière pour $e^x$ et pour $\cos x$.
+3. Pour $e^x$ : $1$ est racine **double**, cherche $Ax^2e^x$. Pour $\cos x$ : $i$ n'est pas racine, cherche $A\cos x + B\sin x$.
+4. Écris la solution générale, **puis** impose les deux conditions initiales.
 
 ## Étape clé
-Reconnaître la résonance ($1$ est racine simple) et chercher $Axe^x$ au lieu de $Ae^x$.
+Pour le second membre $e^x$, la multiplicité de $1$ comme racine vaut $2$ : la solution particulière est $\frac{x^2}{2}e^x$. Le calcul se fait vite en posant $y = u\,e^x$, qui transforme $y'' - 2y' + y$ en $u''e^x$.
 
 ## Corrigé
-**Équation homogène.** $r^2 - 3r + 2 = (r-1)(r-2)$ : racines $1$ et $2$. Les solutions sont les $x \mapsto \lambda e^x + \mu e^{2x}$.
+**Équation homogène.** $r^2 - 2r + 1 = (r-1)^2$ : racine double $1$. Les solutions sont les $x \mapsto (\lambda x + \mu)e^x$.
 
-**Solution particulière.** $Ae^x$ est solution de l'équation homogène, elle ne peut pas convenir. On cherche $y_p(x) = Axe^x$ : $y_p'(x) = A(x+1)e^x$, $y_p''(x) = A(x+2)e^x$, et
-
-$$
-y_p'' - 3y_p' + 2y_p = A\bigl((x+2) - 3(x+1) + 2x\bigr)e^x = -Ae^x .
-$$
-
-Donc $A = -1$ et $y_p(x) = -xe^x$.
-
-**Solution générale** : $y(x) = \lambda e^x + \mu e^{2x} - xe^x$, de dérivée $y'(x) = \lambda e^x + 2\mu e^{2x} - (x+1)e^x$.
-
-**Conditions initiales.** $y(0) = \lambda + \mu = 0$ et $y'(0) = \lambda + 2\mu - 1 = 0$. On obtient $\mu = 1$ et $\lambda = -1$, d'où
+**Second membre $e^x$.** Pour $y = u\,e^x$ avec $u$ deux fois dérivable, $y' = (u' + u)e^x$ et $y'' = (u'' + 2u' + u)e^x$, donc
 
 $$
-y(x) = e^{2x} - e^x - xe^x = e^{2x} - (x+1)e^x .
+y'' - 2y' + y = \bigl(u'' + 2u' + u - 2u' - 2u + u\bigr)e^x = u''e^x .
 $$
 
-**Vérification.** $y(0) = 1 - 1 = 0$ ; $y'(x) = 2e^{2x} - (x+2)e^x$, donc $y'(0) = 0$ ; $y''(x) = 4e^{2x} - (x+3)e^x$ et $y'' - 3y' + 2y = (4 - 6 + 2)e^{2x} + \bigl(-(x+3) + 3(x+2) - 2(x+1)\bigr)e^x = e^x$.
+Il suffit que $u'' = 1$ : on prend $u(x) = \frac{x^2}{2}$, d'où $y_1(x) = \frac{x^2}{2}e^x$. (C'est la forme $x^2Q(x)e^x$ avec $Q$ constant, attendue pour une racine double.)
+
+**Second membre $\cos x$.** $\pm i$ ne sont pas racines ; pour $y_2 = A\cos x + B\sin x$,
+
+$$
+y_2'' - 2y_2' + y_2 = (-A\cos x - B\sin x) - 2(-A\sin x + B\cos x) + (A\cos x + B\sin x) = -2B\cos x + 2A\sin x .
+$$
+
+Il faut $-2B = 1$ et $2A = 0$ : $y_2(x) = -\frac{\sin x}{2}$.
+
+**Solution générale** (superposition) : $y(x) = (\lambda x + \mu)e^x + \frac{x^2}{2}e^x - \frac{\sin x}{2}$, de dérivée
+
+$$
+y'(x) = \Bigl(\lambda x + \lambda + \mu + \frac{x^2}{2} + x\Bigr)e^x - \frac{\cos x}{2} .
+$$
+
+**Conditions initiales.** $y(0) = \mu = 0$ et $y'(0) = \lambda + \mu - \frac12 = 0$, donc $\lambda = \frac12$ :
+
+$$
+y(x) = \frac{x(x+1)}{2}\,e^x - \frac{\sin x}{2} .
+$$
+
+**Vérification.** Avec $u(x) = \frac{x^2 + x}{2}$, $u'' = 1$, donc la partie $u\,e^x$ donne $e^x$, et la partie $-\frac{\sin x}{2}$ donne $\cos x$. De plus $y(0) = 0$ et $y'(0) = \frac12 - \frac12 = 0$.
 
 ## Erreurs fréquentes
-- Chercher $Ae^x$ et aboutir à « $0 = e^x$ », puis abandonner.
-- Imposer $y(0) = 0$ et $y'(0) = 0$ à $\lambda e^x + \mu e^{2x}$ (on trouve $\lambda = \mu = 0$), puis ajouter $-xe^x$ : la fonction obtenue a une dérivée $-1$ en $0$.
-- Se tromper dans la dérivée de $-xe^x$ : c'est $-(x+1)e^x$.
+- Chercher $Axe^x$ pour le second membre $e^x$ : $xe^x$ est solution de l'équation homogène (racine double), on aboutit à « $0 = e^x$ ».
+- Imposer les conditions initiales à la seule solution homogène, puis ajouter les solutions particulières.
+- Oublier l'une des deux solutions particulières en appliquant la superposition.
