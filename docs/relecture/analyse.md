@@ -285,3 +285,52 @@ Les QCM de difficulté 1 (`qcm-1`, `qcm-3`) sont des rappels : conservés.
 |---|---|---|---|
 | `exercices/…/edo-ordre-2-coefficients-constants-calcul-1.md` | niveau | Reprenait l'exemple « second membre résonant » de la fiche ($y'' - 3y' + 2y = e^x$). | Réécrit : $y'' - 2y' + y = e^x + \cos x$, $y(0) = y'(0) = 0$ (racine double, $k = 2$, superposition). Nouveau titre, nouvelle réponse. |
 | `exercices/…/edo-ordre-2-coefficients-constants-vf-1.md` | niveau | « Les solutions de $y'' + y = \cos x$ sont bornées » : réponse écrite dans la fiche (« Résonance pure ») et dans la carte `#resonance`. | Réécrit : « toutes les solutions de $y'' + by' + cy = 0$ tendent vers $0$ en $+\infty$ si et seulement si $b > 0$ et $c > 0$ » (vrai), preuve par cas sur $\Delta$. Difficulté 3, geste `rediger-preuve`. |
+
+### Étape « Analyse asymptotique »
+
+#### relations-comparaison
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/relations-comparaison-ce-1.md` | niveau | Reprenait l'exemple de la fiche ($n^{(-1)^n}$ et $1$) ; la conclusion laissait croire que l'incomparabilité tient à l'oscillation. | Réécrit : deux suites **croissantes** incomparables ($v_n = n$, $u_n$ en escalier sur les blocs $[2^{2^k}, 2^{2^{k+1}}[$). Nouveau titre, difficulté 3. |
+
+#### equivalents-usuels
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/equivalents-usuels-critique-1.md` | niveau, ordre | $\tan x - \sin x$ : quatrième occurrence (fiche, carte `#difference`, `qcm-1`) ; « autre méthode » par les DL (lien `[[dl-usuels]]`, notion postérieure). | Réécrit : $\lim \frac{\ln \cos 2x}{\ln \cos x}$, ligne fautive « on compose $\cos 2x \sim \cos x$ par $\ln$ » (limite $1$). Réponse $4$, confusion `composer-un-equivalent`. |
+| `exercices/…/equivalents-usuels-calcul-1.md` | niveau | $\left(\cos\frac1n\right)^{n^2}$ : identique à la carte `#un-puissance-infini`. | Réécrit : $\left(\frac{\ln(n+1)}{\ln n}\right)^{n\ln n} \to e$ (deux substitutions). Difficulté 3. |
+| `qcm/…/equivalents-usuels-qcm-1.md` | ordre | Un retour citait le DL de $\tan$ avec $o(x^3)$. | Formulé sans DL. |
+| `cartes/analyse/equivalents-usuels.md` (`#harmonique`) | ordre | « comparaison série-intégrale » (étape « Séries numériques »). | Remplacé par l'intégration de $\frac1{k+1} \leq \frac1t \leq \frac1k$ ; ancre inchangée. |
+
+#### formule-taylor-young
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/formule-taylor-young-vf-1.md` | ordre | Porte sur « DL d'ordre 2 ⇒ deux fois dérivable », avec `developpements-limites` (notion suivante) en entête. | `notions: [developpements-limites, formule-taylor-young]` : l'activité est rattachée à la fiche des DL. |
+
+#### developpements-limites
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/developpements-limites-critique-1.md` | niveau | $e^{\cos x}$ : cinquième occurrence (fiche deux fois, cartes `#composition` et `#exemple-composition`, `qcm-1`). | Réécrit : $\lim\left(\frac1x - \frac{1}{\ln(1+x)}\right)$, ligne fautive « $o\left(\frac1x\right)$ tend vers $0$ ». Réponse $-\frac12$, confusion `o-un-egal-zero`. |
+| `exercices/…/developpements-limites-ce-1.md` | niveau, ordre | Fonction plate $e^{-1/x^2}$ : exemple et carte de la fiche ; la conclusion parlait de série entière. | Réécrit : $f = e^{-1/x^2}\mathbf{1}_{\mathbb{Q}}$, DL nuls à tout ordre en $0$, continue en aucun point de $\mathbb{R}^*$, donc pas deux fois dérivable en $0$. `utilise: [densite-dans-r, caracterisation-sequentielle]`, confusion `dl-donc-derivable`. |
+
+#### dl-usuels
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/dl-usuels.md` | ordre | « Un DL n'est pas une série… la série diverge » (étape « Séries numériques »). | Reformulé avec les sommes $S_n(2)$ : $\lvert S_n(2) - S_{n-1}(2)\rvert = \frac{2^n}{n} \to +\infty$. |
+| `exercices/…/dl-usuels-calcul-1.md` | niveau | DL$_5$ de $\arcsin$ : exemple de la fiche, mot pour mot. | Réécrit : DL$_2$ de $(1+x)^{1/x}$ (composition après mise en facteur de $e$), puis $n^2\left(\left(1+\frac1n\right)^n - e + \frac{e}{2n}\right) \to \frac{11e}{24}$. |
+| `exercices/…/dl-usuels-vf-1.md` | niveau, ordre | Même contenu que le point « Un DL n'est pas une série » de la fiche, rédigé avec les séries. | Réécrit : position de $\sqrt{1+2x} - \ln(1+x)$ par rapport à sa tangente en $0$ ; le terme d'ordre $2$ est nul, il faut l'ordre $3$ (point d'inflexion). Réponse « faux ». |
+
+#### applications-dl
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `qcm/…/applications-dl-qcm-1.md` | niveau | $\frac{\sin x - x\cos x}{x^3}$ : exemple de la fiche. | Remplacé par $\lim \frac{x - \sin x}{\tan x - x} = \frac12$. |
+| `exercices/…/applications-dl-critique-1.md` | niveau | Asymptote de $\sqrt{x^2+x+1}$ : quatrième occurrence (fiche, carte `#exemple-asymptote`, `qcm-3`). | Réécrit avec $(x+1)e^{1/x}$ : même erreur ($x\cdot o(1) = o(1)$), asymptote $y = x + 2$, courbe au-dessus. |
+
+`calcul-1` ($\frac{1}{\sin^2 x} - \frac{1}{x^2}$) et `calcul-2` (asymptote de $x^2\ln(1+\frac1x)$ en $\pm\infty$) sont conservés.
+
+#### taylor-reste-integral
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/taylor-reste-integral.md` | ordre | « Série exponentielle », $e^x = \sum_{k=0}^{+\infty}\frac{x^k}{k!}$. | Reformulé : les sommes $\sum_{k=0}^n \frac{x^k}{k!}$ tendent vers $e^x$ à $x$ fixé. |
+| `exercices/…/taylor-reste-integral-calcul-1.md` | niveau | « Combien de termes pour approcher $e$ ? » : exemple de la fiche et carte `#calcul-e`, même réponse. | Réécrit : approcher $\ln\frac32$ à $10^{-3}$ par Taylor-Lagrange ($n = 7$, majoration non optimale), comparaison avec $\ln 2$ ($n = 999$). |
+
+**Cas ouvert.** `taylor-reste-integral-annale-1` cite, dans « Erreurs fréquentes », la confusion entre DL et développement en série entière relevée par le jury : conservé (citation du rapport), bien que la notion soit postérieure.

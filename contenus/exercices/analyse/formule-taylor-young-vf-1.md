@@ -2,7 +2,7 @@
 id: formule-taylor-young-vf-1
 type: vrai-faux
 titre: "Développement limité d'ordre 2 et dérivée seconde"
-notions: [formule-taylor-young, developpements-limites]
+notions: [developpements-limites, formule-taylor-young]
 geste: verifier-hypotheses
 difficulte: 3
 duree: 10

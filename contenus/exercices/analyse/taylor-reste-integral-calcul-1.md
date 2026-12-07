@@ -1,50 +1,49 @@
 ---
 id: taylor-reste-integral-calcul-1
 type: calcul
-titre: "Combien de termes pour approcher e ?"
+titre: "Combien de termes pour approcher ln(3/2) ?"
 notions: [taylor-reste-integral]
 geste: appliquer
 difficulte: 2
-duree: 15
+duree: 20
 profils: []
 confusions: [taylor-young-global]
-reponse: 'n = 6'
+reponse: 'n = 7'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-On note $S_n = \sum_{k=0}^{n} \frac{1}{k!}$.
+Pour $n \geq 1$ et $x \geq 0$, on note $T_n(x) = \sum_{k=1}^{n} (-1)^{k-1}\frac{x^k}{k}$.
 
-1. À l'aide de l'inégalité de Taylor-Lagrange appliquée à $\exp$ entre $0$ et $1$, montre que $0 \leq e - S_n \leq \dfrac{3}{(n+1)!}$.
-2. Détermine le plus petit entier $n$ pour lequel cette majoration garantit $e - S_n \leq 10^{-3}$.
-3. Pourquoi la formule de Taylor-Young ne permettrait-elle pas de répondre ?
+1. À l'aide de l'inégalité de Taylor-Lagrange appliquée à $g : t \mapsto \ln(1+t)$ entre $0$ et $x$, montre que, pour tout $x \geq 0$, $\lvert\ln(1+x) - T_n(x)\rvert \leq \dfrac{x^{n+1}}{n+1}$.
+2. Détermine le plus petit entier $n$ pour lequel cette majoration garantit $\left\lvert\ln\frac32 - T_n\!\left(\frac12\right)\right\rvert \leq 10^{-3}$.
+3. Avec la même majoration, combien de termes faudrait-il pour approcher $\ln 2 = \ln(1+1)$ à $10^{-3}$ près ? Commente.
 
 ## Indices
-1. $\exp$ est de classe $\mathcal{C}^\infty$ et toutes ses dérivées sont égales à $\exp$.
-2. Sur $[0, 1]$, majore $e^t$ par $e$, puis $e$ par $3$.
-3. Pour la positivité, regarde le signe du reste intégral.
-4. Calcule les factorielles successives jusqu'à dépasser $3000$.
+1. Calcule $g^{(k)}(t)$ pour $k \geq 1$ : une récurrence donne $g^{(k)}(t) = (-1)^{k-1}\frac{(k-1)!}{(1+t)^k}$.
+2. Pour $t \geq 0$, majore $\lvert g^{(n+1)}(t)\rvert$ par une constante, puis simplifie $\frac{n!}{(n+1)!}$.
+3. Pour la question 2, il faut $(n+1)\,2^{n+1} \geq 1000$.
 
 ## Étape clé
-La majoration $|f^{(n+1)}| \leq M$ doit valoir sur tout le segment $[0, 1]$ ; ici $M = e \leq 3$, et il faut ensuite résoudre $(n+1)! \geq 3000$.
+Le majorant $M = n!$ de $\lvert g^{(n+1)}\rvert$ vaut sur tout $[0, x]$ parce que $1 + t \geq 1$ ; la factorielle se simplifie alors avec celle de Taylor-Lagrange, et il reste $\frac{x^{n+1}}{n+1}$.
 
 ## Corrigé
-**1.** $\exp$ est de classe $\mathcal{C}^{n+1}$ sur $\mathbb{R}$ et $\exp^{(k)} = \exp$, donc $\exp^{(k)}(0) = 1$. La formule de Taylor avec reste intégral entre $0$ et $1$ donne
+**1.** $g$ est de classe $\mathcal{C}^\infty$ sur $]-1, +\infty[$. Par récurrence, $g^{(k)}(t) = (-1)^{k-1}\frac{(k-1)!}{(1+t)^k}$ pour $k \geq 1$ : c'est vrai pour $k = 1$, et dériver $(1+t)^{-k}$ donne $-k(1+t)^{-k-1}$. Donc $g(0) = 0$, $\frac{g^{(k)}(0)}{k!} = \frac{(-1)^{k-1}}{k}$, et le polynôme de Taylor de $g$ en $0$ à l'ordre $n$ est $T_n$.
+
+Pour $t \in [0, x]$, $1 + t \geq 1$, donc $\lvert g^{(n+1)}(t)\rvert = \frac{n!}{(1+t)^{n+1}} \leq n!$. L'inégalité de Taylor-Lagrange avec $M = n!$ donne
 
 $$
-e = S_n + \int_0^1 \frac{(1-t)^n}{n!}e^t\,\mathrm{d}t.
+\lvert\ln(1+x) - T_n(x)\rvert \leq n!\,\frac{x^{n+1}}{(n+1)!} = \frac{x^{n+1}}{n+1} .
 $$
 
-Le reste est l'intégrale d'une fonction positive sur $[0,1]$ : $e - S_n \geq 0$. Sur $[0, 1]$, $0 < e^t \leq e \leq 3$, donc l'inégalité de Taylor-Lagrange avec $M = 3$ donne $e - S_n \leq \frac{3 \cdot 1^{n+1}}{(n+1)!} = \frac{3}{(n+1)!}$.
+**2.** Pour $x = \frac12$, la majoration vaut $\frac{1}{(n+1)\,2^{n+1}}$. Il faut $(n+1)\,2^{n+1} \geq 1000$. Or $7 \cdot 2^7 = 896 < 1000$ et $8 \cdot 2^8 = 2048 \geq 1000$ ; la quantité $(n+1)2^{n+1}$ étant croissante en $n$, le plus petit entier est $n = 7$.
 
-**2.** On cherche le plus petit $n$ tel que $\frac{3}{(n+1)!} \leq 10^{-3}$, c'est-à-dire $(n+1)! \geq 3000$. Or $5! = 120$, $6! = 720$ et $7! = 5040$. La suite des factorielles étant croissante, la condition équivaut à $n + 1 \geq 7$ : le plus petit entier est $n = 6$.
+Contrôle : $T_7\!\left(\frac12\right) = \frac12 - \frac18 + \frac1{24} - \frac1{64} + \frac1{160} - \frac1{384} + \frac1{896} \approx 0{,}40580$ et $\ln\frac32 \approx 0{,}40547$ : l'erreur, environ $3{,}4 \times 10^{-4}$, est bien inférieure à $10^{-3}$. (En fait $T_6\!\left(\frac12\right) \approx 0{,}40469$ suffit déjà, avec une erreur d'environ $7{,}8 \times 10^{-4}$ : la majoration garantit le résultat, elle n'est pas optimale.)
 
-Contrôle : $S_6 = 1 + 1 + \frac12 + \frac16 + \frac1{24} + \frac1{120} + \frac1{720} = \frac{1957}{720} \approx 2{,}71806$, et $e \approx 2{,}71828$, d'où une erreur d'environ $2{,}3 \times 10^{-4}$. Pour $n = 5$, $S_5 = \frac{163}{60} \approx 2{,}71667$ et l'erreur, environ $1{,}6 \times 10^{-3}$, dépasse $10^{-3}$.
-
-**3.** Taylor-Young dit seulement que $e^x - \sum_{k=0}^n \frac{x^k}{k!} = o(x^n)$ **quand $x \to 0$**. Elle ne fournit aucune majoration en $x = 1$, ni en aucun point fixé.
+**3.** Pour $x = 1$, la majoration vaut $\frac{1}{n+1}$ ; il faut $n + 1 \geq 1000$, soit $n = 999$ termes. La convergence est beaucoup plus lente car $x^{n+1}$ ne décroît plus : la méthode est efficace pour $x$ petit, pas pour $x = 1$. Pour approcher $\ln 2$, mieux vaut écrire $\ln 2 = 2\ln\frac32 - \ln\frac98$ et utiliser $x = \frac12$ et $x = \frac18$.
 
 ## Erreurs fréquentes
-- Utiliser $M = 1$ (la valeur de $e^t$ en $0$) au lieu d'un majorant sur tout $[0,1]$.
-- Confondre $n$ et $n+1$ : la condition porte sur $(n+1)!$, la réponse est $n = 6$ (sept termes, de $k = 0$ à $k = 6$).
-- Majorer $e$ par $e$ lui-même : on cherche à l'approcher, il faut un majorant connu comme $3$.
+- Majorer $\lvert g^{(n+1)}(t)\rvert$ par sa valeur en $t = x$ au lieu d'un majorant sur tout $[0, x]$ : ici le maximum est atteint en $t = 0$.
+- Oublier que la somme commence à $k = 1$ et décaler $n$ d'une unité.
+- Conclure que $n = 7$ est le plus petit $n$ tel que l'erreur **réelle** soit inférieure à $10^{-3}$ : la question porte sur ce que garantit la majoration.
