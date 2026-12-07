@@ -402,3 +402,52 @@ Rien à corriger. `calcul-1` et `annale-1` sont simples mais complets ; `vf-1` r
 
 #### Retour sur `comparaison-serie-integrale-ce-1`
 La première réécriture de l'étape « Séries numériques » (bosses de hauteur $n$) reprenait la construction de `integrales-generalisees-positives-ce-1`. Elle utilise maintenant des bosses de hauteur $\frac1n$ : fonction de limite nulle, intégrale convergente, série $\sum g(n)$ divergente.
+
+### Étape « Suites et séries de fonctions »
+
+#### convergence-simple-uniforme
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/convergence-simple-uniforme-critique-1.md` | niveau | Bosse $nx\,e^{-nx}$ : exemple de la fiche, de la carte `#bosse` et de `qcm-3`. | Réécrit : $x^n(1-x)$ sur $[0,1]$. Le candidat déduit à tort la non-convergence uniforme de celle de $x^n$ (ligne 4) ; en fait $\sup = \left(\frac{n}{n+1}\right)^n\frac{1}{n+1} \to 0$. |
+| `exercices/…/convergence-simple-uniforme-vf-1.md` | niveau | $x^n$ sur $[0,a]$ et sur $[0,1[$ : fiche, carte `#reunion` et `qcm-1` (difficulté 1). | Réécrit : produit de deux suites uniformément convergentes (faux sur $\mathbb{R}$ avec $x + \frac1n$, vrai pour des limites bornées). |
+
+#### regularite-limite-uniforme
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/regularite-limite-uniforme-ce-1.md` | niveau | $n^3x(1-x)^n$ : l'exemple $n^2x(1-x)^n$ de la fiche et de la carte `#ce-integrale`, multiplié par $n$. | Réécrit : théorème de la double limite en $+\infty$, où la convergence uniforme sur les segments ne suffit pas ($\frac{x}{x+n}$). Confusion `uniforme-sur-segments-donc-sur-intervalle`. |
+
+`demo-1`, `annale-1` et les QCM : conservés.
+
+#### derivation-suites-fonctions
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/derivation-suites-fonctions-ce-1.md` | niveau | $\sqrt{x^2 + 1/n^2}$ : exemple de la fiche, de la carte `#ce-racine` et de la fiche `convergence-simple-uniforme`. | Réécrit : polynômes $P_{n+1} = P_n + \frac{x^2 - P_n^2}{2}$ qui convergent uniformément vers $\lvert x\rvert$ sur $[-1,1]$ (borne $\frac{2}{n+1}$). `utilise: [suites-recurrentes]`, difficulté 3. |
+| `exercices/…/derivation-suites-fonctions-vf-1.md` | niveau | $\frac{x}{1+n^2x^2}$ : exemple de la fiche et de la carte `#ce-bosse`. | Réécrit : dérivées uniformément convergentes sur $\mathbb{R}$ sans convergence uniforme des fonctions ($\frac xn$) ; vrai sur un intervalle borné. |
+
+#### series-de-fonctions
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/series-de-fonctions-calcul-1.md` | niveau | $\sum \frac{x^2}{(1+x^2)^n}$ : exemple de la fiche et de la carte `#somme-discontinue`. | Réécrit : $\int_0^1 x^{-x}\,\mathrm{d}x = \sum_{k \geq 1} k^{-k}$ (convergence normale, intégration terme à terme, $\int_0^{+\infty} u^n e^{-u} = n!$). `utilise: [taylor-reste-integral, integrales-generalisees-positives]`. |
+| `exercices/…/series-de-fonctions-vf-1.md` | niveau, ordre | $\sum \frac{(-1)^n}{n+x}$ : exemple de la fiche, de la carte `#cu-pas-cn` et de `qcm-1`, et qui repose sur `series-alternees` (hors parcours bac+5). | Réécrit : somme continue sans intégration terme à terme (série télescopique de $g_n = nx\,e^{-nx^2}$). |
+
+`demo-1` (fonction $\zeta$) développe en preuve complète un exemple de la fiche : conservée.
+
+#### series-entieres-rayon
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/series-entieres-rayon-critique-1.md` | niveau | D'Alembert sur une série lacunaire : même erreur que l'exemple de la fiche, la carte `#lacunaire` et `qcm-2`. | Réécrit : $c_n = n!\left(e - \sum_{k \leq n}\frac{1}{k!}\right)$ ; la ligne fautive prend le rayon d'une différence pour le minimum des rayons ($0$), alors que $R = 1$. `utilise: [taylor-reste-integral]`, difficulté 3. |
+| `exercices/…/series-entieres-rayon-vf-1.md` | niveau | Semi-convergence en $1$ ⇒ rayon $1$ : « conséquence utile » énoncée et prouvée dans la fiche. | Réécrit : rayon de $\sum a_nb_nx^n$ ; on a $R \geq R_aR_b$, sans égalité en général. |
+
+`calcul-1` utilise le critère des séries alternées en $-\frac13$ (voir le cas ouvert sur `series-alternees`).
+
+#### series-entieres-regularite
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/series-entieres-regularite-calcul-1.md` | niveau | $\sum \frac{(n+1)(n+2)}{2^n} = 16$ : même méthode que l'exemple de la fiche ($\sum \frac{n^2}{2^n}$), que `qcm-2` et que `series-reference-calcul-1`. | Réécrit : $\sum \frac{x^n}{n(n+1)}$ sur $[-1,1]$ ; valeur en $-1$ ($1 - 2\ln 2$) par continuité au bord grâce à la convergence normale. Difficulté 3. |
+
+#### developpements-serie-entiere
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/developpements-serie-entiere-calcul-1.md` | niveau | $\frac{1}{x^2 - 5x + 6}$ : même modèle que l'exemple de la fiche. | Réécrit : $\ln(1 + x + x^2) = \ln(1 - x^3) - \ln(1 - x)$, coefficients $\frac1n$ ou $-\frac2n$, $R = 1$. |
+
+`ce-1` ($e^{-1/x^2}$) est l'exemple de la fiche, mais la fiche ne fait que l'énoncer et l'exercice en demande la preuve complète : conservé. `annale-2` (dérangements) utilise le critère des séries alternées.

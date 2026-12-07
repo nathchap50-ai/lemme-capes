@@ -1,40 +1,44 @@
 ---
 id: convergence-simple-uniforme-vf-1
 type: vrai-faux
-titre: "Uniforme sur chaque [0,a], donc sur [0,1[ ?"
+titre: "Produit de deux suites uniformément convergentes"
 notions: [convergence-simple-uniforme]
 geste: verifier-hypotheses
-difficulte: 1
-duree: 8
+difficulte: 2
+duree: 15
 profils: []
-confusions: [uniforme-sur-segments-donc-sur-intervalle]
+confusions: []
 reponse: faux
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Soit $(f_n)$ une suite de fonctions de $[0,1[$ dans $\mathbb{R}$. L'assertion suivante est-elle vraie ou fausse ? Justifie.
+Soit $I$ un intervalle de $\mathbb{R}$, $(f_n)$ et $(g_n)$ deux suites de fonctions de $I$ dans $\mathbb{R}$ qui convergent uniformément sur $I$ vers $f$ et $g$ respectivement. L'assertion suivante est-elle vraie ou fausse ? Justifie.
 
-« Si, pour tout $a \in [0,1[$, $(f_n)$ converge uniformément vers la fonction nulle sur $[0,a]$, alors $(f_n)$ converge uniformément vers la fonction nulle sur $[0,1[$. »
+« La suite $(f_n g_n)$ converge uniformément vers $fg$ sur $I$. »
 
 ## Indices
-1. Pense à la suite de fonctions la plus simple qui tend vers $0$ sur $[0,1[$.
-2. Pour $f_n(x) = x^n$, calcule $\sup_{[0,a]} f_n$ puis $\sup_{[0,1[} f_n$.
+1. Écris $f_n g_n - fg = (f_n - f)\,g_n + f\,(g_n - g)$.
+2. Que faut-il savoir sur $f$ et $g_n$ pour majorer chaque terme indépendamment de $x$ ?
+3. Cherche un contre-exemple sur $\mathbb{R}$ avec des fonctions non bornées, par exemple $f_n(x) = x + \frac1n$.
 
 ## Étape clé
-Le rang $N$ obtenu sur $[0,a]$ dépend de $a$ ; il n'y a aucune raison d'en trouver un qui convienne pour tous les $a < 1$ à la fois.
+La décomposition $f_n g_n - fg = (f_n - f)g_n + f(g_n - g)$ montre que tout repose sur le caractère borné de $f$ et de $g$ ; sur $\mathbb{R}$, $f_n = g_n = x + \frac1n$ fournit un contre-exemple.
 
 ## Corrigé
-**Faux.** Soit $f_n(x) = x^n$ sur $[0,1[$.
+**Faux.** Sur $I = \mathbb{R}$, posons $f_n(x) = g_n(x) = x + \frac1n$ et $f(x) = g(x) = x$.
 
-- Pour $a \in [0,1[$, $f_n$ est croissante et positive sur $[0,a]$, donc $\sup_{[0,a]} |f_n| = a^n \to 0$ : la convergence vers $0$ est uniforme sur $[0,a]$.
-- Sur $[0,1[$, pour tout $n$, $\sup_{[0,1[} x^n = 1$, puisque $x^n \leq 1$ et $x^n \to 1$ quand $x \to 1^-$. Ce sup ne tend pas vers $0$ : la convergence n'est pas uniforme sur $[0,1[$.
+- $\lvert f_n(x) - f(x)\rvert = \frac1n$ pour tout $x$ : la convergence de $(f_n)$ et de $(g_n)$ est uniforme sur $\mathbb{R}$.
+- $f_n(x)g_n(x) - x^2 = \frac{2x}{n} + \frac{1}{n^2}$. Pour $x_n = n$, cette différence vaut $2 + \frac{1}{n^2} \geq 2$ : elle ne tend pas vers $0$, donc $(f_n g_n)$ ne converge pas uniformément vers $x \mapsto x^2$ sur $\mathbb{R}$. Elle converge pourtant simplement.
 
-On peut aussi utiliser une suite : $x_n = 1 - \frac1n$ ($n \geq 1$) donne $f_n(x_n) = \left(1 - \frac1n\right)^n = \exp\!\left(n \ln\!\left(1 - \frac1n\right)\right) \to e^{-1} \neq 0$.
-
-Ce qui est vrai : la convergence uniforme sur deux ensembles entraîne la convergence uniforme sur leur réunion (et donc sur une réunion finie), pas sur une réunion infinie.
+**Ce qui est vrai : si $f$ et $g$ sont bornées sur $I$**, la conclusion est juste. Notons $\|\cdot\|$ la norme infinie sur $I$. Pour $n$ assez grand, $\|g_n - g\| \leq 1$, donc $g_n$ est bornée et $\|g_n\| \leq \|g\| + 1$. Alors
+$$
+\|f_n g_n - fg\| \leq \|f_n - f\|\,\|g_n\| + \|f\|\,\|g_n - g\| \leq \|f_n - f\|\,(\|g\| + 1) + \|f\|\,\|g_n - g\| \xrightarrow[n\to+\infty]{} 0 .
+$$
+En particulier, dans le contre-exemple, la convergence de $(f_n g_n)$ est uniforme sur tout segment $[-A, A]$.
 
 ## Erreurs fréquentes
-- Répondre « vrai » en raisonnant « tout $x$ de $[0,1[$ est dans un $[0,a]$ » : cela ne prouve que la convergence simple.
-- Proposer $x^n$ sans calculer les deux sup.
+- Écrire $\|f_n g_n - fg\| \leq \|f_n - f\|\,\|g_n\| + \|f\|\,\|g_n - g\|$ sans vérifier que $\|f\|$ et $\|g_n\|$ sont finis.
+- Croire que des fonctions uniformément convergentes sont automatiquement bornées : $f_n - f$ l'est à partir d'un certain rang, pas $f_n$.
+- Donner un contre-exemple qui ne converge même pas uniformément au départ.

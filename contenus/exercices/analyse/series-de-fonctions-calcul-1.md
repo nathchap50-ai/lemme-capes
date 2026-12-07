@@ -1,54 +1,57 @@
 ---
 id: series-de-fonctions-calcul-1
 type: calcul
-titre: "Une somme de fonctions continues discontinue"
+titre: "Intégrale de x^(−x) sur [0,1] et série des k^(−k)"
 notions: [series-de-fonctions]
+utilise: [taylor-reste-integral, integrales-generalisees-positives]
 geste: appliquer
-difficulte: 2
-duree: 20
+difficulte: 3
+duree: 30
 profils: []
-confusions: [limite-simple-continue]
-reponse: 'S(x) = 1 \text{ si } x \neq 0, \quad S(0) = 0'
+confusions: []
+reponse: '\int_0^1 x^{-x}\,\mathrm{d}x = \sum_{k=1}^{+\infty} \frac{1}{k^k}'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Pour $n \geq 1$ et $x \in \mathbb{R}$, on pose $f_n(x) = \dfrac{x^2}{(1 + x^2)^n}$.
+On prolonge $x \mapsto x\ln x$ par continuité en $0$ par la valeur $0$, et on pose $x^{-x} = e^{-x\ln x}$ pour $x \in \,]0,1]$, prolongé par $1$ en $0$.
 
-1. Montre que $\sum_{n \geq 1} f_n$ converge simplement sur $\mathbb{R}$ et calcule sa somme $S(x)$.
-2. La convergence est-elle uniforme sur $\mathbb{R}$ ?
-3. Soit $a > 0$. Montre que la série converge normalement sur $D_a = \{x \in \mathbb{R} : |x| \geq a\}$.
+1. Montre que, pour tout $x \in [0,1]$, $x^{-x} = \displaystyle\sum_{n=0}^{+\infty} \frac{(-x\ln x)^n}{n!}$, et que cette série de fonctions converge normalement sur $[0,1]$.
+2. Pour $n \in \mathbb{N}$, calcule $\displaystyle\int_0^1 (-x\ln x)^n\,\mathrm{d}x$.
+3. Exprime $\displaystyle\int_0^1 x^{-x}\,\mathrm{d}x$ comme la somme d'une série numérique.
 
 ## Indices
-1. À $x \neq 0$ fixé, reconnais une série géométrique, qui commence au rang $1$.
-2. Les $f_n$ sont continues ; et $S$ ?
-3. Pour la question 3, $f_n(x)$ est une fonction de $t = x^2$ ; étudie $t \mapsto \frac{t}{(1+t)^n}$ sur $[a^2, +\infty[$ pour $n$ assez grand.
+1. Étudie $\varphi(x) = -x\ln x$ sur $]0,1]$ : son maximum vaut $\frac1e$.
+2. Pour tout réel $y$, $e^y = \sum_{n \geq 0} \frac{y^n}{n!}$ (formule de Taylor avec reste intégral).
+3. Pour le calcul d'intégrale, pose $x = e^{-t}$, puis $u = (n+1)t$, et reconnais $\int_0^{+\infty} u^n e^{-u}\,\mathrm{d}u = n!$.
 
 ## Étape clé
-Remarquer que la somme est discontinue en $0$ et en déduire, par contraposée du théorème de continuité, l'absence de convergence uniforme.
+Le terme $\frac{(-x\ln x)^n}{n!}$ est majoré sur $[0,1]$ par $\frac{e^{-n}}{n!}$, indépendant de $x$ : la convergence normale sur le segment $[0,1]$ autorise l'intégration terme à terme, et $\int_0^1 (-x\ln x)^n\,\mathrm{d}x = \frac{n!}{(n+1)^{n+1}}$.
 
 ## Corrigé
-**1.** Si $x = 0$, tous les termes sont nuls et $S(0) = 0$. Si $x \neq 0$, $q = \frac{1}{1 + x^2} \in \,]0,1[$ et $f_n(x) = x^2 q^n$ : série géométrique convergente, de somme
-$$
-S(x) = x^2 \sum_{n=1}^{+\infty} q^n = x^2 \cdot \frac{q}{1 - q} = x^2 \cdot \frac{1}{x^2} = 1,
-$$
-car $\frac{q}{1-q} = \frac{1/(1+x^2)}{x^2/(1+x^2)} = \frac{1}{x^2}$. Ainsi $S(x) = 1$ pour $x \neq 0$ et $S(0) = 0$.
+**1.** Posons $\varphi(x) = -x\ln x$ pour $x \in \,]0,1]$ et $\varphi(0) = 0$ ; $\varphi$ est continue sur $[0,1]$ (croissances comparées en $0$). Sur $]0,1]$, $\varphi'(x) = -\ln x - 1$ s'annule en $\frac1e$ : $\varphi$ croît sur $\left[0, \frac1e\right]$, décroît ensuite, et $0 \leq \varphi \leq \varphi\!\left(\frac1e\right) = \frac1e$ sur $[0,1]$.
 
-**2.** Les $f_n$ sont continues sur $\mathbb{R}$. Si la convergence était uniforme sur $\mathbb{R}$, $S$ serait continue ; or $S(x) \to 1 \neq 0 = S(0)$ quand $x \to 0$. La convergence n'est donc pas uniforme sur $\mathbb{R}$, ni sur aucun intervalle contenant $0$ et non réduit à un point.
+Pour tout réel $y$, $e^y = \sum_{n=0}^{+\infty} \frac{y^n}{n!}$ (le reste intégral de la formule de Taylor tend vers $0$). Avec $y = \varphi(x)$, on obtient $x^{-x} = e^{\varphi(x)} = \sum_{n=0}^{+\infty} \frac{\varphi(x)^n}{n!}$ pour tout $x \in [0,1]$ (en $0$, les deux membres valent $1$).
 
-**3.** Pour $t \geq 0$ et $n \geq 2$, posons $\varphi_n(t) = \dfrac{t}{(1+t)^n}$, de sorte que $f_n(x) = \varphi_n(x^2)$. Alors
+Chaque $f_n = \frac{\varphi^n}{n!}$ est continue sur $[0,1]$ et $\|f_n\|_{\infty,[0,1]} = \frac{e^{-n}}{n!}$. La série $\sum \frac{e^{-n}}{n!}$ converge (de somme $e^{1/e}$) : la convergence est normale, donc uniforme, sur $[0,1]$.
+
+**2.** Pour $n = 0$, l'intégrale vaut $1$. Pour $n \geq 1$, la fonction $x \mapsto \varphi(x)^n$ est continue sur $[0,1]$. Le changement de variable $x = e^{-t}$, bijection de classe $C^1$ strictement décroissante de $]0, +\infty[$ sur $]0,1[$, donne, avec $\varphi(e^{-t}) = t e^{-t}$ et $\mathrm{d}x = -e^{-t}\,\mathrm{d}t$,
 $$
-\varphi_n'(t) = \frac{(1+t) - nt}{(1+t)^{n+1}} = \frac{1 - (n-1)t}{(1+t)^{n+1}},
+\int_0^1 \varphi(x)^n\,\mathrm{d}x = \int_0^{+\infty} t^n e^{-nt}\,e^{-t}\,\mathrm{d}t = \int_0^{+\infty} t^n e^{-(n+1)t}\,\mathrm{d}t ,
 $$
-négative pour $t \geq \frac{1}{n-1}$. Si $n \geq 1 + \frac{1}{a^2}$, alors $\frac{1}{n-1} \leq a^2$, $\varphi_n$ décroît sur $[a^2, +\infty[$, et
+la nouvelle intégrale étant convergente puisque la première l'est (fonction continue sur un segment). Avec $u = (n+1)t$ :
 $$
-\|f_n\|_{\infty, D_a} = \varphi_n(a^2) = \frac{a^2}{(1 + a^2)^n}.
+\int_0^1 (-x\ln x)^n\,\mathrm{d}x = \frac{1}{(n+1)^{n+1}} \int_0^{+\infty} u^n e^{-u}\,\mathrm{d}u = \frac{n!}{(n+1)^{n+1}} ,
 $$
-C'est, à partir d'un certain rang, le terme général d'une série géométrique de raison $\frac{1}{1+a^2} \in \,]0,1[$. Les premiers termes sont finis, puisque $0 \leq f_n(x) \leq \frac{x^2}{1+x^2} \leq 1$ pour $n \geq 1$. Donc $\sum \|f_n\|_{\infty, D_a}$ converge : la série converge normalement sur $D_a$. On retrouve que $S$ est continue sur $D_a$ (elle y est constante égale à $1$).
+formule encore valable pour $n = 0$. (On a utilisé $\int_0^{+\infty} u^n e^{-u}\,\mathrm{d}u = n!$, qui s'obtient par intégrations par parties successives.)
+
+**3.** La série converge uniformément sur le segment $[0,1]$ et ses termes sont continus : on peut intégrer terme à terme.
+$$
+\int_0^1 x^{-x}\,\mathrm{d}x = \sum_{n=0}^{+\infty} \frac{1}{n!} \cdot \frac{n!}{(n+1)^{n+1}} = \sum_{n=0}^{+\infty} \frac{1}{(n+1)^{n+1}} = \sum_{k=1}^{+\infty} \frac{1}{k^k} \approx 1{,}2913 .
+$$
 
 ## Erreurs fréquentes
-- Oublier le cas $x = 0$, où la raison vaut $1$ et la formule géométrique ne s'applique pas.
-- Écrire la somme géométrique à partir du rang $0$ ($\frac{1}{1-q}$) alors que la série commence au rang $1$.
-- Déclarer la convergence uniforme sur $\mathbb{R}$ « parce que la série géométrique converge ».
-- Majorer $f_n(x)$ par une expression qui dépend encore de $x$.
+- Majorer $\lvert x\ln x\rvert$ par $1$ au lieu de $\frac1e$ : la convergence normale reste vraie (série $\sum \frac{1}{n!}$), mais il faut le justifier.
+- Intégrer terme à terme sans citer la convergence uniforme sur le segment.
+- Oublier le facteur $e^{-t}$ venant de $\mathrm{d}x$, d'où $\frac{n!}{n^{n+1}}$ au lieu de $\frac{n!}{(n+1)^{n+1}}$.
