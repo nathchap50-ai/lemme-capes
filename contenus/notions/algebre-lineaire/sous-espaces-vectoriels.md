@@ -24,14 +24,15 @@ Alors $F$, muni des lois induites, est lui-même un $\mathbb{K}$-espace vectorie
 - Toute intersection (finie ou non) de sous-espaces vectoriels de $E$ est un sous-espace vectoriel de $E$.
 - La réunion de deux sous-espaces $F$ et $G$ est un sous-espace si et seulement si $F\subset G$ ou $G\subset F$.
 - Pour une partie $A$ de $E$, le sous-espace engendré $\operatorname{Vect}(A)$ est le plus petit sous-espace contenant $A$ : c'est l'ensemble des combinaisons linéaires (finies) d'éléments de $A$, et $\operatorname{Vect}(\varnothing)=\{0_E\}$.
-- Le noyau et l'image d'une application linéaire sont des sous-espaces ([[noyau-image]]).
+- Pour deux sous-espaces $F$ et $G$, la **somme** $F+G=\{x+y,\ x\in F,\ y\in G\}$ est un sous-espace : c'est $\operatorname{Vect}(F\cup G)$, le plus petit sous-espace contenant $F$ et $G$ (étudiée à l'étape « Applications linéaires », [[somme-directe]]).
+- Plus loin, le noyau et l'image d'une application linéaire fourniront d'autres sous-espaces ([[noyau-image]]).
 
 ## Exemples et contre-exemples
 
-- L'ensemble des solutions d'un système linéaire **homogène** à $p$ inconnues est un sous-espace de $\mathbb{K}^p$ ; $\mathbb{K}_n[X]$ est un sous-espace de $\mathbb{K}[X]$ ; les suites convergentes forment un sous-espace de $\mathbb{R}^{\mathbb{N}}$.
+- L'ensemble des solutions d'un système linéaire **homogène** à $p$ inconnues est un sous-espace de $\mathbb{K}^p$ ; les fonctions polynomiales de degré au plus $n$ forment un sous-espace de $\mathcal{F}(\mathbb{R},\mathbb{R})$ ; les suites convergentes forment un sous-espace de $\mathbb{R}^{\mathbb{N}}$.
 - $\{(x,y)\in\mathbb{R}^2,\ x+y=1\}$ n'est pas un sous-espace : il ne contient pas $(0,0)$.
 - $\{(x,y)\in\mathbb{R}^2,\ xy=0\}$ (réunion des deux axes) contient $0$ et est stable par multiplication par un scalaire, mais pas par addition : $(1,0)+(0,1)=(1,1)$.
-- L'ensemble des polynômes de degré **exactement** $n\geq 1$ n'est pas un sous-espace : il ne contient pas $0$, et $X^n+(1-X^n)=1$ est de degré $0$.
+- L'ensemble des fonctions polynomiales de degré **exactement** $n\geq 1$ n'est pas un sous-espace : il ne contient pas $0$, et $x^n+(1-x^n)=1$ est de degré $0$.
 
 ## Erreurs classiques
 

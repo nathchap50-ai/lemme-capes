@@ -8,7 +8,7 @@ relecture: a-relire
 Soit $E$ de dimension finie, $\mathcal{L}$ une famille libre et $\mathcal{G}$ une famille génératrice de $E$. On peut compléter $\mathcal{L}$ par des vecteurs **choisis parmi ceux de** $\mathcal{G}$ pour obtenir une base de $E$.
 
 ## Trois conséquences du théorème {#consequences}
-Toute famille libre se complète en une base ; de toute famille génératrice finie on extrait une base ; tout sous-espace de $E$ admet un supplémentaire.
+Toute famille libre se complète en une base ; de toute famille génératrice finie on extrait une base ; et, on le verra avec la somme directe, tout sous-espace de $E$ admet un supplémentaire.
 
 ## Combien de vecteurs faut-il ajouter à une famille libre de $p$ vecteurs ? {#combien}
 Exactement $\dim E-p$, puisque toutes les bases de $E$ ont $\dim E$ éléments.

@@ -20,11 +20,11 @@ Idée de preuve : parmi les familles libres formées de $\mathcal{L}$ et de vect
 Conséquences :
 - toute famille libre de $E$ se complète en une base de $E$ ;
 - de toute famille génératrice finie on peut extraire une base (cas $\mathcal{L}$ vide) ;
-- tout sous-espace $F$ de $E$ admet un supplémentaire : on complète une base de $F$ en une base de $E$, les vecteurs ajoutés engendrent un supplémentaire ([[somme-directe]]).
+- plus loin : tout sous-espace $F$ de $E$ admet un supplémentaire ; on complète une base de $F$ en une base de $E$, et les vecteurs ajoutés engendrent un supplémentaire ([[somme-directe]]).
 
 ## Exemples et contre-exemples
 
-- Dans $\mathbb{R}^3$, on complète $\big((1,1,0)\big)$ avec des vecteurs de la base canonique : $\big((1,1,0),(1,0,0),(0,0,1)\big)$ convient, son déterminant valant $-1$. En revanche $\big((1,1,0),(1,0,0),(0,1,0)\big)$ n'est pas une base, car $(0,1,0)=(1,1,0)-(1,0,0)$ : chaque ajout doit être vérifié.
+- Dans $\mathbb{R}^3$, on complète $\big((1,1,0)\big)$ avec des vecteurs de la base canonique : $\big((1,1,0),(1,0,0),(0,0,1)\big)$ convient : $a(1,1,0)+b(1,0,0)+c(0,0,1)=0$ donne $c=0$, $a=0$ (deuxième coordonnée), puis $b=0$. En revanche $\big((1,1,0),(1,0,0),(0,1,0)\big)$ n'est pas une base, car $(0,1,0)=(1,1,0)-(1,0,0)$ : chaque ajout doit être vérifié.
 - La complétion n'est pas unique : $\big((1,1,0),(0,1,0),(0,0,1)\big)$ convient aussi.
 
 ## Erreurs classiques

@@ -75,3 +75,29 @@ Problème dominant : les fiches et activités de cette étape, placée **avant**
 | theoreme-bezout | `qcm/…/theoreme-bezout-qcm-3.md` | N | `difficulte: 3` pour une combinaison linéaire directe. | `difficulte: 2`. |
 | lemme-de-gauss | `exercices/…/lemme-de-gauss-demo-1.md` | O | Polynômes formels ($X^3 - X - 1$) avant l'étape « Polynômes ». | Reformulé avec une équation polynomiale réelle (niveau lycée) ; mathématiques inchangées. |
 | equations-diophantiennes | toutes | — | Rien à corriger : solutions et contre-exemples vérifiés. | — |
+
+### Étape « Espaces vectoriels »
+
+Problème dominant : les **polynômes formels** ($\mathbb{K}[X]$, $\mathbb{K}_n[X]$, divisibilité par $X - a$, intégrité de $\mathbb{R}[X]$) étaient utilisés partout, alors que l'étape « Polynômes » vient bien plus tard. Décision : travailler dans l'espace $\mathcal{P}_n$ des **fonctions polynomiales** réelles de degré au plus $n$ (connu du lycée), de dimension $n+1$ grâce au critère des degrés distincts ; $\mathbb{K}_n[X]$ n'apparaît plus qu'en renvoi. Second problème : formes linéaires, noyaux, hyperplans, supplémentaires et déterminants dans les justifications.
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| espaces-vectoriels | fiche, carte `#axiomes` | O | « $(E,+)$ groupe commutatif » : les groupes viennent plus tard. | Axiomes de $+$ écrits en clair ; « groupe » en renvoi. |
+| espaces-vectoriels | fiche, carte `#methode` | O | $\mathbb{K}[X]$, $\mathbb{K}_n[X]$ comme espaces de référence. | Retirés de la liste (mentionnés pour l'étape « Polynômes »). |
+| espaces-vectoriels | carte `#dimension-c` | O | Dimension et base (notion postérieure de l'étape). | Verso justifié par le nombre de coordonnées, renvoi à `bases-dimension`. |
+| espaces-vectoriels | `qcm/…/espaces-vectoriels-qcm-1.md` | O | Polynômes de degré exactement 2. | Fonctions polynomiales. |
+| sous-espaces-vectoriels | fiche | O, E | $\mathbb{K}_n[X]$ ; $F + G$ utilisé (QCM 3, erreurs classiques) sans définition. | Exemples en fonctions polynomiales ; définition de $F + G = \operatorname{Vect}(F \cup G)$ ajoutée. |
+| sous-espaces-vectoriels | `qcm/…/sous-espaces-vectoriels-qcm-1.md` | O | « Noyau d'une forme linéaire ». | « Solutions d'une équation linéaire homogène ». |
+| sous-espaces-vectoriels | `exercices/…/sous-espaces-vectoriels-vf-1.md` | O | Déterminant. | Remplacé par $ad - bc$. |
+| familles-generatrices | fiche, carte `#kx` | O | $\mathbb{K}_n[X]$, $\mathbb{K}[X]$. | Fonctions polynomiales (recto de la carte ajusté, ancre inchangée). |
+| familles-generatrices | `exercices/…/familles-generatrices-demo-1.md` | O, T | Puissances de $X - a$ dans $\mathbb{K}_n[X]$ ; remarque sur dimension et Taylor. | Réécrit avec les fonctions $x \mapsto (x-a)^j$ dans $\mathcal{P}_n$ ; remarque en renvoi ; titre ajusté. |
+| familles-libres | fiche, carte `#degres` | O | Polynômes de degrés distincts. | Fonctions polynomiales (recto ajusté). |
+| familles-libres | `qcm/…/familles-libres-qcm-3.md` | O | Justification par un déterminant $3 \times 3$. | Justification par le système (somme et différences des équations). |
+| familles-libres | `exercices/…/familles-libres-critique-1.md`, `…-vf-1.md` | O | « Rang 2 », dimension. | Reformulé ; dimension en renvoi. |
+| bases-dimension | fiche, cartes `#dimensions-usuelles`, `#evaluation` | O | $\dim \mathbb{K}_n[X]$, noyau d'une forme linéaire. | $\mathcal{P}_n$ introduit dans la fiche avec $\dim \mathcal{P}_n = n + 1$ ; carte `#evaluation` justifiée par les coordonnées dans $((x-a)^j)$. |
+| bases-dimension | `qcm/…/bases-dimension-qcm-1.md`, `…-qcm-2.md` | O | $\mathbb{K}_n[X]$, hyperplan noyau d'une forme linéaire. | $\mathcal{P}_n$ ; dimension 3 justifiée par une équation sur les coefficients. |
+| bases-dimension | `exercices/…/bases-dimension-calcul-1.md` | O | (cas déjà repéré) $\mathbb{R}_3[X]$, factorisation par $X^2 - 1$, noyaux d'applications linéaires. | Réécrit dans $\mathcal{P}_3$ : système sur les coefficients, base $(1 - x^2, x - x^3)$, même réponse ($\dim F = 2$). |
+| bases-dimension | `exercices/…/bases-dimension-demo-1.md` | O | (cas déjà repéré) Bernstein dans $\mathbb{R}_n[X]$, intégrité de $\mathbb{R}[X]$. | Réécrit dans $\mathcal{P}_n$ : division par $x^m$ pour $x \neq 0$ puis passage à la limite (continuité). |
+| base-incomplete | fiche, carte `#consequences`, `qcm/…/base-incomplete-qcm-2.md` | O | Existence d'un supplémentaire (somme directe, étape suivante) ; déterminant dans un exemple. | Supplémentaire en renvoi ; choix du QCM remplacé par l'extraction d'une base ; liberté vérifiée à la main. |
+| base-incomplete | `exercices/…/base-incomplete-calcul-1.md` | O | $\mathbb{R}_3[X]$. | $\mathcal{P}_3$. |
+| base-incomplete | `exercices/…/base-incomplete-demo-1.md` | O | Supplémentaires et somme directe (étape suivante) ; déterminant. | Rattaché à `somme-directe` (puis `base-incomplete`) ; non-colinéarité vérifiée à la main. |

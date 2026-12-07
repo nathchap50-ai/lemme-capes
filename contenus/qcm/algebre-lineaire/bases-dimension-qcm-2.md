@@ -10,14 +10,14 @@ relecture: a-relire
 ---
 
 ## Question
-On considère dans $\mathbb{R}_2[X]$ la famille $(1+X,\ X+X^2,\ 1+X^2)$. Quelle justification est correcte ?
+On note $\mathcal{P}_2$ l'espace des fonctions polynomiales réelles de degré au plus $2$ (de dimension $3$). On y considère les fonctions $x\mapsto 1+x$, $x\mapsto x+x^2$, $x\mapsto 1+x^2$. Quelle justification est correcte ?
 
 ## Choix
-- [x] C'est une base, car elle est libre et compte $3=\dim\mathbb{R}_2[X]$ éléments.
-  > Juste : si $a(1+X)+b(X+X^2)+c(1+X^2)=0$, alors $a+c=a+b=b+c=0$, d'où $a=b=c=0$. Libre et de bon cardinal : c'est une base.
-- [ ] Ce n'est pas une base, car elle ne contient pas de polynôme constant.
-  > Faux : une base de $\mathbb{R}_2[X]$ n'a pas à contenir de constante ; ici $1=\frac12\big((1+X)-(X+X^2)+(1+X^2)\big)$.
-- [ ] Elle est libre, mais il reste à montrer qu'elle engendre $\mathbb{R}_2[X]$ pour conclure.
+- [x] C'est une base, car elle est libre et compte $3=\dim\mathcal{P}_2$ éléments.
+  > Juste : si $a(1+x)+b(x+x^2)+c(1+x^2)=0$ pour tout $x$, l'identification des coefficients (liberté de $1,x,x^2$) donne $a+c=a+b=b+c=0$, d'où $a=b=c=0$. Libre et de bon cardinal : c'est une base.
+- [ ] Ce n'est pas une base, car elle ne contient pas de fonction constante.
+  > Faux : une base de $\mathcal{P}_2$ n'a pas à contenir de constante ; ici $1=\frac12\big((1+x)-(x+x^2)+(1+x^2)\big)$.
+- [ ] Elle est libre, mais il reste à montrer qu'elle engendre $\mathcal{P}_2$ pour conclure.
   > Faux : en dimension $3$, une famille libre de $3$ vecteurs est automatiquement génératrice.
-- [ ] C'est une base, car ses polynômes sont de degrés deux à deux distincts.
-  > Faux : $X+X^2$ et $1+X^2$ sont tous deux de degré $2$ ; le critère des degrés distincts ne s'applique pas.
+- [ ] C'est une base, car ses fonctions sont de degrés deux à deux distincts.
+  > Faux : $x\mapsto x+x^2$ et $x\mapsto 1+x^2$ sont toutes deux de degré $2$ ; le critère des degrés distincts ne s'applique pas.

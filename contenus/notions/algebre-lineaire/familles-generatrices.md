@@ -28,9 +28,9 @@ La famille est **génératrice** de $E$ si $\operatorname{Vect}(x_1,\dots,x_n)=E
 
 ## Exemples et contre-exemples
 
-- $(1,X,\dots,X^n)$ engendre $\mathbb{K}_n[X]$.
+- Les fonctions $x\mapsto 1, x, \dots, x^n$ engendrent l'espace des fonctions polynomiales de degré au plus $n$ (à l'étape « Polynômes » : $(1,X,\dots,X^n)$ engendre $\mathbb{K}_n[X]$).
 - $\big((1,0),(0,1),(1,1)\big)$ engendre $\mathbb{R}^2$ mais n'est pas libre : $(1,1)=(1,0)+(0,1)$.
-- $\mathbb{K}[X]$ n'admet aucune famille génératrice finie : les combinaisons d'une famille finie de polynômes ont un degré borné.
+- L'espace des fonctions polynomiales réelles n'admet aucune famille génératrice finie : les combinaisons d'une famille finie de fonctions polynomiales ont un degré borné.
 
 ## Erreurs classiques
 

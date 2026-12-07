@@ -24,12 +24,12 @@ Vrai ou faux : l'ensemble des matrices **non inversibles** de $\mathcal{M}_2(\ma
 Les deux premières conditions sont remplies ; c'est la stabilité par addition qui échoue.
 
 ## Corrigé
-**Faux.** L'ensemble contient bien la matrice nulle et il est stable par multiplication par un scalaire ($\det(\lambda A)=\lambda^2\det A=0$ si $\det A=0$). Mais il n'est pas stable par addition :
+**Faux.** L'ensemble contient bien la matrice nulle et il est stable par multiplication par un scalaire (pour $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $\lambda A$ donne $(\lambda a)(\lambda d)-(\lambda b)(\lambda c)=\lambda^2(ad-bc)$, nul si $ad-bc=0$). Mais il n'est pas stable par addition :
 $$
 \begin{pmatrix}1&0\\0&0\end{pmatrix}+\begin{pmatrix}0&0\\0&1\end{pmatrix}=I_2,
 $$
-les deux matrices de gauche sont de déterminant nul et $I_2$ est inversible.
+les deux matrices de gauche vérifient $ad-bc=0$ et $I_2$ est inversible.
 
 ## Erreurs fréquentes
 - S'arrêter après avoir vérifié la présence de $0$ et la stabilité par multiplication par un scalaire.
-- Croire que $\det$ est additif : $\det(A+B)\neq\det A+\det B$ en général.
+- Croire que $A\mapsto ad-bc$ est additive : elle vaut $0$ pour chacune des deux matrices ci-dessus et $1$ pour leur somme $I_2$.

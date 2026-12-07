@@ -14,7 +14,7 @@ Lesquelles de ces parties de $\mathbb{R}^3$ sont des sous-espaces vectoriels ?
 
 ## Choix
 - [x] $\{(x,y,z),\ x+2y-z=0\}$
-  > Juste : c'est le noyau de la forme linéaire $(x,y,z)\mapsto x+2y-z$, un plan vectoriel.
+  > Juste : c'est l'ensemble des solutions d'une équation linéaire homogène ; il contient $0$ et est stable par combinaison linéaire. C'est un plan vectoriel.
 - [x] $\{(x,y,z),\ x=0 \text{ et } y=0\}$
   > Juste : c'est l'axe des $z$, intersection de deux plans vectoriels.
 - [ ] $\{(x,y,z),\ x+y+z=1\}$

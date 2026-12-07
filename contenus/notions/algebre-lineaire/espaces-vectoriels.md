@@ -14,7 +14,7 @@ relecture: a-relire
 ## Définition
 
 Soit $\mathbb{K}=\mathbb{R}$ ou $\mathbb{C}$. Un **$\mathbb{K}$-espace vectoriel** est un ensemble $E$ muni
-- d'une loi interne $+$ telle que $(E,+)$ soit un groupe commutatif (d'élément neutre $0_E$, le vecteur nul) ;
+- d'une loi interne $+$, associative et commutative, admettant un élément neutre $0_E$ (le **vecteur nul**) et pour laquelle tout $x\in E$ a un opposé $-x$ (on dira plus loin que $(E,+)$ est un groupe commutatif, voir [[groupes-sous-groupes]]) ;
 - d'une loi externe $\mathbb{K}\times E\to E$, $(\lambda,x)\mapsto \lambda x$, vérifiant pour tous $\lambda,\mu\in\mathbb{K}$ et $x,y\in E$ :
   $\lambda(x+y)=\lambda x+\lambda y$, $(\lambda+\mu)x=\lambda x+\mu x$, $\lambda(\mu x)=(\lambda\mu)x$ et $1\cdot x=x$.
 
@@ -25,9 +25,9 @@ $$
 
 ## Exemples et contre-exemples
 
-- Espaces de référence : $\mathbb{K}^n$, $\mathcal{M}_{n,p}(\mathbb{K})$, $\mathbb{K}[X]$, $\mathbb{K}_n[X]$, l'ensemble $\mathbb{K}^{\mathbb{N}}$ des suites, l'ensemble $\mathcal{F}(X,\mathbb{K})$ des fonctions d'un ensemble $X$ dans $\mathbb{K}$. La plupart des autres s'obtiennent comme [[sous-espaces-vectoriels]] de ceux-là.
+- Espaces de référence : $\mathbb{K}^n$, $\mathcal{M}_{n,p}(\mathbb{K})$, l'ensemble $\mathbb{K}^{\mathbb{N}}$ des suites, l'ensemble $\mathcal{F}(X,\mathbb{K})$ des fonctions d'un ensemble $X$ dans $\mathbb{K}$ (et, à l'étape « Polynômes », $\mathbb{K}[X]$ et $\mathbb{K}_n[X]$). La plupart des autres s'obtiennent comme [[sous-espaces-vectoriels]] de ceux-là.
 - $\mathbb{C}$ est à la fois un $\mathbb{C}$-espace vectoriel et un $\mathbb{R}$-espace vectoriel : le corps fait partie de la structure.
-- Exemple moins attendu : $\mathbb{R}_+^*$ muni de $x\oplus y=xy$ et $\lambda\cdot x=x^{\lambda}$ est un $\mathbb{R}$-espace vectoriel, de vecteur nul $1$ ($\ln$ est un isomorphisme vers $\mathbb{R}$).
+- Exemple moins attendu : $\mathbb{R}_+^*$ muni de $x\oplus y=xy$ et $\lambda\cdot x=x^{\lambda}$ est un $\mathbb{R}$-espace vectoriel, de vecteur nul $1$ ($\ln$ transforme $\oplus$ en $+$ et $\cdot$ en produit : on dira plus loin que c'est un isomorphisme vers $\mathbb{R}$).
 - Contre-exemple : $\mathbb{R}_+$ avec les lois usuelles n'en est pas un ($1$ n'a pas d'opposé dans $\mathbb{R}_+$).
 
 ## Erreurs classiques
