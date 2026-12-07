@@ -32,7 +32,7 @@ $$
 $$
 Le produit vaut $1$ si $n$ est impair et $-1$ si $n$ est pair.
 
-On peut aussi le voir avec les relations entre coefficients et racines : $z^n - 1 = \prod_{k=0}^{n-1} (z - \omega^k)$, et le terme constant donne $(-1)^n \prod \omega^k = -1$.
+Pour plus tard, on peut aussi le voir avec les [[relations-coefficients-racines|relations entre coefficients et racines]] : $z^n - 1 = \prod_{k=0}^{n-1} (z - \omega^k)$, et le terme constant donne $(-1)^n \prod \omega^k = -1$.
 
 ## Erreurs fréquentes
 - Conclure à partir de $n = 1$ ou $n = 3$ seulement.

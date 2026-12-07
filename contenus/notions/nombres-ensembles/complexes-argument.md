@@ -32,7 +32,7 @@ Ces formules découlent des formules d'addition du cosinus et du sinus, ou de l'
 
 - $1 + i = \sqrt{2}\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$.
 - $-2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)$ n'est pas une forme trigonométrique (le facteur est négatif) : ce nombre vaut $2\left(\cos\frac{4\pi}{3} + i\sin\frac{4\pi}{3}\right)$.
-- Pour $a + ib$ avec $a < 0$, l'argument n'est pas $\arctan\frac{b}{a}$ : $\arg(-1 - i) \equiv -\frac{3\pi}{4}$, alors que $\arctan 1 = \frac{\pi}{4}$.
+- Pour $a + ib$ avec $a < 0$, l'argument n'est pas $\arctan\frac{b}{a}$ ($\arctan$ est la réciproque de la tangente restreinte à $\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[$, voir [[fonctions-trigonometriques-reciproques]]) : $\arg(-1 - i) \equiv -\frac{3\pi}{4}$, alors que $\arctan 1 = \frac{\pi}{4}$.
 - Triangle équilatéral direct $ABC$ : $\frac{z_C - z_A}{z_B - z_A} = \cos\frac{\pi}{3} + i\sin\frac{\pi}{3}$ (épreuve 1 bac+5 2026, théorème de Lucas).
 
 ## Erreurs classiques

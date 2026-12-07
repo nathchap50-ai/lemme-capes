@@ -67,3 +67,17 @@ Légende des types de problème : **ordre** (s'appuie sur une notion postérieur
 | formule-du-binome | `formule-du-binome-ce-1`, `formule-du-binome-qcm-2` | **ordre** : portent sur le produit matriciel (et les matrices symétriques), vus à l'étape « Systèmes linéaires et calcul matriciel » | Rattachés à `calcul-matriciel` (notion principale), `formule-du-binome` en seconde notion ; `utilise: [transposition]` pour le QCM | `exercices/probabilites-statistiques/formule-du-binome-ce-1.md`, `qcm/probabilites-statistiques/formule-du-binome-qcm-2.md` |
 | formule-du-binome | `formule-du-binome-vf-1` | **cours** : différence symétrique $\Delta$ non définie dans les fiches | Définie dans le corrigé | `exercices/probabilites-statistiques/formule-du-binome-vf-1.md` |
 | formule-du-binome | qcm-1, calcul, démonstration, cartes | RAS ($S = 32\,896$ vérifié). La carte `non-commutation` garde l'exemple matriciel, qui figure dans la fiche | — | — |
+
+### Étape « Nombres complexes »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| complexes-forme-algebrique | 3 QCM, calcul, critique, démonstration, cartes | RAS | — | — |
+| complexes-module-conjugue | 3 QCM, calcul, démonstration, vrai-faux, cartes | RAS | — | — |
+| complexes-argument | fiche (et `complexes-argument-critique-1`, carte `arctan`) | **cours** : l'arctangente est utilisée sans être définie ; elle n'est vue qu'à l'étape « Fonctions usuelles » | Fiche complétée d'une parenthèse qui la définit, avec lien vers `fonctions-trigonometriques-reciproques` | `notions/nombres-ensembles/complexes-argument.md` |
+| complexes-argument | 3 QCM, calcul, vrai-faux | RAS ($\cos\frac{7\pi}{12}$, $(1+i)^{10}$ vérifiés) | — | — |
+| exponentielle-complexe | 3 QCM, calcul, critique, vrai-faux, cartes | RAS (le logarithme réel du calcul est une base du lycée) | — | — |
+| trigonometrie-par-les-complexes | 3 QCM, calcul, critique, 2 démonstrations, cartes | RAS (linéarisations de $\cos^4$, $\sin^3$ vérifiées ; l'intégrale de `calcul-1` est du niveau terminale) | — | — |
+| racines-n-iemes-unite | `racines-n-iemes-unite-vf-1` | **ordre** : seconde preuve par les relations coefficients-racines (étape « Polynômes ») | Présentée comme remarque « pour plus tard », avec lien | `exercices/nombres-ensembles/racines-n-iemes-unite-vf-1.md` |
+| racines-n-iemes-unite | 3 QCM, calcul, critique, démonstration, cartes | RAS ($\cos\frac{2\pi}{5}$, $z^3 = 8i$ vérifiés) | — | — |
+| second-degre-complexe | 3 QCM, calcul, critique, vrai-faux, cartes | RAS (discriminants et racines recalculés) | — | — |
