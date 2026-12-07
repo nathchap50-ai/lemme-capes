@@ -32,8 +32,8 @@ Propriétés du rang : $\operatorname{rg} f\leq\min(\dim E,\dim F)$ ; $\operator
 
 ## Exemples et contre-exemples
 
-- **Interpolation.** Pour $a_0,\dots,a_n$ réels deux à deux distincts, $\varphi:\mathbb{R}_n[X]\to\mathbb{R}^{n+1}$, $P\mapsto\big(P(a_0),\dots,P(a_n)\big)$ est injective (un polynôme de degré au plus $n$ ayant $n+1$ racines est nul), donc bijective puisque les dimensions valent $n+1$ : c'est l'existence et l'unicité du polynôme d'[[interpolation-lagrange|interpolation de Lagrange]].
-- En dimension infinie, le corollaire tombe : la dérivation sur $\mathbb{K}[X]$ est surjective et non injective.
+- **Interpolation.** Pour $a_0,\dots,a_n$ réels deux à deux distincts, $\varphi:\mathcal{P}_n\to\mathbb{R}^{n+1}$, $p\mapsto\big(p(a_0),\dots,p(a_n)\big)$, où $\mathcal{P}_n$ est l'espace des fonctions polynomiales de degré au plus $n$, est injective (une fonction polynomiale de degré au plus $n$ qui s'annule en $n+1$ points est nulle, résultat de lycée repris dans [[racines-multiplicite]]), donc bijective puisque les dimensions valent $n+1$ : c'est l'existence et l'unicité du polynôme d'[[interpolation-lagrange|interpolation de Lagrange]], étudié plus loin.
+- En dimension infinie, le corollaire tombe : la dérivation sur $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ est surjective et non injective ; $f\mapsto\big(x\mapsto\int_0^x f\big)$ est injective et non surjective.
 - $f:(x,y)\mapsto(y,0)$ sur $\mathbb{R}^2$ : $\dim\operatorname{Ker} f+\operatorname{rg} f=1+1=2$, mais $\operatorname{Ker} f=\operatorname{Im} f$.
 
 ## Erreurs classiques

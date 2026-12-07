@@ -16,7 +16,7 @@ relecture: a-relire
 ## Énoncé
 Dans $\mathbb{R}^3$, soient $P=\{(x,y,z),\ x+y+z=0\}$ et $D=\operatorname{Vect}\big((1,0,0)\big)$.
 1. Montre que $\mathbb{R}^3=P\oplus D$.
-2. Donne la matrice dans la base canonique de la projection $p$ sur $P$ parallèlement à $D$, et celle de la symétrie $s$ par rapport à $P$ parallèlement à $D$.
+2. Soit $p$ la projection sur $P$ parallèlement à $D$, et $s$ la symétrie par rapport à $P$ parallèlement à $D$. Donne les matrices $A$ et $B$ telles que $p(v)=Av$ et $s(v)=Bv$ pour tout $v\in\mathbb{R}^3$ (vecteurs écrits en colonnes).
 
 ## Indices
 1. Pour $v=(x,y,z)$, cherche $t$ tel que $v-t(1,0,0)\in P$.
@@ -32,13 +32,13 @@ La condition $(x-t)+y+z=0$ donne $t=x+y+z$.
 $$
 p(v)=w=(x-t,\ y,\ z)=(-y-z,\ y,\ z).
 $$
-Matrice de $p$ (colonnes $p(e_1)=(0,0,0)$, $p(e_2)=(-1,1,0)$, $p(e_3)=(-1,0,1)$) :
+Les colonnes de $A$ sont les images des vecteurs de la base canonique, $p(e_1)=(0,0,0)$, $p(e_2)=(-1,1,0)$, $p(e_3)=(-1,0,1)$ :
 $$
 \begin{pmatrix}0&-1&-1\\0&1&0\\0&0&1\end{pmatrix}.
 $$
-**Vérifications.** $p(-y-z,y,z)=(-y-z,y,z)$, donc $p\circ p=p$ ; $p(1,0,0)=0$ ; la trace vaut $2=\dim P$.
+**Vérifications.** $p(-y-z,y,z)=(-y-z,y,z)$, donc $p\circ p=p$ ; $p(1,0,0)=0$.
 
-**Symétrie.** $s=2p-\mathrm{id}$ a pour matrice
+**Symétrie.** $s=2p-\mathrm{id}$, donc $B=2A-I_3$ :
 $$
 \begin{pmatrix}-1&-2&-2\\0&1&0\\0&0&1\end{pmatrix},
 $$

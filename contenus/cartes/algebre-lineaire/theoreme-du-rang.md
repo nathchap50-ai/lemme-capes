@@ -14,7 +14,7 @@ Que l'espace de **départ** $E$ soit de dimension finie ; $F$ peut être quelcon
 $f$ injective $\iff$ $f$ surjective $\iff$ $f$ bijective. C'est le cas de tout endomorphisme d'un espace de dimension finie.
 
 ## Le corollaire est-il vrai en dimension infinie ? {#dimension-infinie}
-Non : sur $\mathbb{R}[X]$, $P\mapsto P'$ est surjective non injective, et $P\mapsto XP$ est injective non surjective.
+Non : sur $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$, $f\mapsto f'$ est surjective non injective, et $f\mapsto\big(x\mapsto\int_0^x f\big)$ est injective non surjective (son image ne contient que des fonctions nulles en $0$).
 
 ## Le théorème du rang donne-t-il $E=\operatorname{Ker} f\oplus\operatorname{Im} f$ ? {#pas-supplementaires}
 Non : pour $f(x,y)=(y,0)$, $\operatorname{Ker} f=\operatorname{Im} f$. Il ne donne que l'égalité des dimensions.

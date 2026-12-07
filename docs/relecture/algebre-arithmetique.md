@@ -101,3 +101,26 @@ Problème dominant : les **polynômes formels** ($\mathbb{K}[X]$, $\mathbb{K}_n[
 | base-incomplete | fiche, carte `#consequences`, `qcm/…/base-incomplete-qcm-2.md` | O | Existence d'un supplémentaire (somme directe, étape suivante) ; déterminant dans un exemple. | Supplémentaire en renvoi ; choix du QCM remplacé par l'extraction d'une base ; liberté vérifiée à la main. |
 | base-incomplete | `exercices/…/base-incomplete-calcul-1.md` | O | $\mathbb{R}_3[X]$. | $\mathcal{P}_3$. |
 | base-incomplete | `exercices/…/base-incomplete-demo-1.md` | O | Supplémentaires et somme directe (étape suivante) ; déterminant. | Rattaché à `somme-directe` (puis `base-incomplete`) ; non-colinéarité vérifiée à la main. |
+
+### Étape « Applications linéaires »
+
+Problèmes dominants : exemples de dimension infinie pris dans $\mathbb{K}[X]$ (dérivation, multiplication par $X$) avant l'étape « Polynômes », remplacés par la dérivation et la prise de primitive sur $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ ; usages anticipés du théorème du rang, des formes linéaires et des matrices d'endomorphismes. Calculs vérifiés : aucune erreur.
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| somme-directe | `exercices/…/somme-directe-calcul-1.md` | O | « Noyau d'une forme linéaire ». | Plan justifié par deux vecteurs générateurs non colinéaires. |
+| somme-directe | `exercices/…/somme-directe-vf-1.md` | O | « $G$ et $H$ sont isomorphes » (isomorphisme vu ensuite). | Phrase retirée. |
+| formule-grassmann | fiche, carte `#preuve` | O | Preuve par le théorème du rang ; « hyperplans ». | Présentée comme « plus loin » ; hyperplans remplacés par « sous-espaces de dimension $n-1$ ». |
+| formule-grassmann | `exercices/…/formule-grassmann-demo-1.md` | O | Repose sur noyau, isomorphisme, théorème du rang. | Rattaché à `theoreme-du-rang` (puis `formule-grassmann`). |
+| applications-lineaires | fiche | O | « Groupe $GL(E)$ » ; dérivation sur $\mathbb{K}[X]$. | Groupe en renvoi ; dérivation de $\mathcal{C}^1$ dans $\mathcal{C}^0$. |
+| applications-lineaires | `qcm/…/applications-lineaires-qcm-1.md` | O | $P\mapsto P'$ sur $\mathbb{R}[X]$. | $f\mapsto f'$ de $\mathcal{C}^1$ dans $\mathcal{C}^0$. |
+| applications-lineaires | `qcm/…/applications-lineaires-qcm-2.md` | O | Choix « symétrie par rapport à $\mathbb{R}$ parallèlement à $i\mathbb{R}$ » (notion de la fin de l'étape). | Remplacé par « automorphisme du $\mathbb{R}$-espace $\mathbb{C}$ ». |
+| noyau-image | fiche, `qcm/…/noyau-image-qcm-2.md` | O | Dérivation sur $\mathbb{K}[X]$, restriction à $\mathbb{R}_n[X]$. | Dérivation sur $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$, restriction à $\mathcal{P}_n$. |
+| noyau-image | `qcm/…/noyau-image-qcm-1.md` | O | Non-injectivité de $\mathbb{R}^3\to\mathbb{R}^2$ affirmée (théorème du rang, notion suivante). | Justifiée par trois images liées dans $\mathbb{R}^2$. |
+| noyau-image | `exercices/…/noyau-image-calcul-1.md`, `…-vf-1.md` | O | Théorème du rang invoqué. | Retiré (le calcul direct suffit). |
+| theoreme-du-rang | fiche, carte `#dimension-infinie`, `qcm/…/theoreme-du-rang-qcm-3.md` | O | $\mathbb{R}_n[X]$, $\mathbb{K}[X]$, $P\mapsto XP$. | $\mathcal{P}_n$ ; dérivation et primitive $f\mapsto\int_0^x f$ sur $\mathcal{C}^\infty$. |
+| theoreme-du-rang | `exercices/…/theoreme-du-rang-ce-1.md` | O | Questions 2 et 3 posées dans $\mathbb{R}[X]$. | Posées dans $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ avec primitive et dérivation. |
+| theoreme-du-rang | `exercices/…/theoreme-du-rang-calcul-1.md` | O | $\mathbb{R}_3[X]$ et divisibilité par $(X-1)^2$. | $\mathcal{P}_3$ ; appartenance au noyau vérifiée par le calcul ; réponse inchangée. |
+| homotheties-projections-symetries | fiche, carte `#matrices` | O | Matrices d'endomorphismes (étape « Matrices et déterminants »). | Images d'une base adaptée ; matrices diagonales en renvoi (ancre conservée). |
+| homotheties-projections-symetries | `exercices/…/homotheties-projections-symetries-calcul-1.md` | O | « Matrice dans la base canonique », trace. | Demande la matrice $A$ telle que $p(v)=Av$ (calcul matriciel) ; vérification par la trace retirée. |
+| formes-lineaires-hyperplans | fiche | O | Exemples par la trace et les polynômes de Lagrange. | Signalés « plus loin ». |

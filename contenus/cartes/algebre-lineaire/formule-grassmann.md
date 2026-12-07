@@ -20,4 +20,4 @@ $\dim(F\cap G)\geq\dim F+\dim G-n$, car $\dim(F+G)\leq n$.
 Pas d'inclusion-exclusion : pour trois droites distinctes de $\mathbb{R}^2$, $\dim(F+G+H)=2$, alors que la formule « à la Poincaré » donnerait $3$.
 
 ## Idée de la preuve {#preuve}
-On complète une base de $F\cap G$ en une base de $F$ et en une base de $G$ ; la réunion des trois morceaux est une base de $F+G$. Autre voie : théorème du rang appliqué à $(x,y)\mapsto x+y$ sur $F\times G$.
+On complète une base de $F\cap G$ en une base de $F$ et en une base de $G$ ; la réunion des trois morceaux est une base de $F+G$. Plus tard, autre voie : théorème du rang appliqué à $(x,y)\mapsto x+y$ sur $F\times G$.

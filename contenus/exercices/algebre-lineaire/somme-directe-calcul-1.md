@@ -26,7 +26,7 @@ Dans $\mathbb{R}^3$, soient $F=\{(x,y,z),\ x+y+z=0\}$ et $G=\operatorname{Vect}\
 Écrire la condition « $u-t(1,1,1)\in F$ » : $(1-t)+(2-t)+(6-t)=0$.
 
 ## Corrigé
-**1.** $F$ est un plan (noyau d'une forme linéaire non nulle), $G$ une droite. Si $t(1,1,1)\in F$, alors $3t=0$, donc $t=0$ : $F\cap G=\{0\}$. Comme $\dim F+\dim G=3$, $\mathbb{R}^3=F\oplus G$.
+**1.** $F$ est un plan : $x=-y-z$, donc $F=\operatorname{Vect}\big((-1,1,0),(-1,0,1)\big)$, avec deux vecteurs non colinéaires ; $G$ est une droite. Si $t(1,1,1)\in F$, alors $3t=0$, donc $t=0$ : $F\cap G=\{0\}$. Comme $\dim F+\dim G=3$, $\mathbb{R}^3=F\oplus G$.
 
 **2.** On cherche $t$ tel que $u-t(1,1,1)\in F$ : $(1-t)+(2-t)+(6-t)=9-3t=0$, donc $t=3$. D'où
 $$

@@ -24,7 +24,7 @@ Soit $f\in\mathcal{L}(E,F)$. Le **noyau** de $f$ est $\operatorname{Ker} f=\{x\i
 
 ## Exemples et contre-exemples
 
-- Dérivation $D:P\mapsto P'$ sur $\mathbb{K}[X]$ : $\operatorname{Ker} D$ est l'ensemble des polynômes constants, et $\operatorname{Im} D=\mathbb{K}[X]$. $D$ est surjective sans être injective, ce qui n'arrive pas pour un endomorphisme en dimension finie ([[theoreme-du-rang]]).
+- Dérivation $D:f\mapsto f'$ sur $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ : $\operatorname{Ker} D$ est l'ensemble des fonctions constantes, et $\operatorname{Im} D=\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ (toute fonction $g$ de classe $\mathcal{C}^\infty$ est la dérivée de $x\mapsto\int_0^x g$). $D$ est surjective sans être injective, ce qui n'arrive pas pour un endomorphisme en dimension finie ([[theoreme-du-rang]]).
 - $f:(x,y)\mapsto(y,0)$ sur $\mathbb{R}^2$ : $\operatorname{Ker} f=\operatorname{Im} f=\operatorname{Vect}\big((1,0)\big)$. Noyau et image ne sont donc pas toujours en somme directe.
 - Pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$, $\operatorname{Ker} A$ est l'ensemble des solutions de $AX=0$ et $\operatorname{Im} A$ est engendrée par les colonnes de $A$.
 

@@ -2,7 +2,7 @@
 id: formule-grassmann-demo-1
 type: demonstration
 titre: "Grassmann par le théorème du rang"
-notions: [formule-grassmann, theoreme-du-rang]
+notions: [theoreme-du-rang, formule-grassmann]
 geste: rediger-preuve
 difficulte: 2
 duree: 20

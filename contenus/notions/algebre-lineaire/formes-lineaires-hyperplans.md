@@ -28,9 +28,9 @@ On suppose $\dim E=n\geq 1$.
 
 ## Exemples et contre-exemples
 
-- La [[trace]] est une forme linéaire non nulle sur $\mathcal{M}_n(\mathbb{K})$ ; son noyau est un hyperplan, de dimension $n^2-1$.
+- Plus loin : la [[trace]] est une forme linéaire non nulle sur $\mathcal{M}_n(\mathbb{K})$ ; son noyau est un hyperplan, de dimension $n^2-1$.
 - Dans $\mathbb{R}^3$, $\{(x,y,z),\ x+y+z=0\}$ est un plan vectoriel, donc un hyperplan. En revanche, $\{x+y+z=1\}$ ne contient pas $0$ : c'est un hyperplan **affine**, pas un sous-espace.
-- Si $a_0,\dots,a_n$ sont des réels deux à deux distincts et si $(L_0,\dots,L_n)$ sont les polynômes de Lagrange associés, les formes $P\mapsto P(a_i)$ vérifient $L_j(a_i)=\delta_{ij}$. Elles forment donc la base duale de $(L_0,\dots,L_n)$ dans $\mathbb{R}_n[X]^*$, et $P=\sum_{i=0}^{n}P(a_i)L_i$ ([[interpolation-lagrange]]).
+- Plus loin, avec les polynômes : si $a_0,\dots,a_n$ sont des réels deux à deux distincts et si $(L_0,\dots,L_n)$ sont les polynômes de Lagrange associés, les formes $P\mapsto P(a_i)$ vérifient $L_j(a_i)=\delta_{ij}$. Elles forment donc la base duale de $(L_0,\dots,L_n)$ dans $\mathbb{R}_n[X]^*$, et $P=\sum_{i=0}^{n}P(a_i)L_i$ ([[interpolation-lagrange]]).
 - $e_i^*$ dépend de toute la base, pas seulement de $e_i$. Dans $\mathbb{R}^2$, avec la base canonique on a $e_1^*(x,y)=x$. Avec la base $(e_1,e_1+e_2)$, on a $(x,y)=(x-y)e_1+y(e_1+e_2)$, donc la première forme duale est $(x,y)\mapsto x-y$, alors que le premier vecteur n'a pas changé.
 
 ## Erreurs classiques

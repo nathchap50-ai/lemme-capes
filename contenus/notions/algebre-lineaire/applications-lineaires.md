@@ -17,7 +17,7 @@ Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Une application $f:E\to 
 $$
 \forall x,y\in E,\ \forall\lambda\in\mathbb{K},\quad f(\lambda x+y)=\lambda f(x)+f(y).
 $$
-On note $\mathcal{L}(E,F)$ leur ensemble, $\mathcal{L}(E)$ si $F=E$ (**endomorphismes**). Une application linéaire bijective est un **isomorphisme** ; un endomorphisme bijectif est un **automorphisme**, et ils forment le groupe $GL(E)$. Une **forme linéaire** est un élément de $\mathcal{L}(E,\mathbb{K})$.
+On note $\mathcal{L}(E,F)$ leur ensemble, $\mathcal{L}(E)$ si $F=E$ (**endomorphismes**). Une application linéaire bijective est un **isomorphisme** ; un endomorphisme bijectif est un **automorphisme** ; on note $GL(E)$ leur ensemble (c'est un groupe pour la composition, voir plus loin [[groupes-sous-groupes]]). Une **forme linéaire** est un élément de $\mathcal{L}(E,\mathbb{K})$.
 
 ## Énoncé
 
@@ -28,7 +28,7 @@ On note $\mathcal{L}(E,F)$ leur ensemble, $\mathcal{L}(E)$ si $F=E$ (**endomorph
 
 ## Exemples et contre-exemples
 
-- La dérivation $P\mapsto P'$ sur $\mathbb{K}[X]$, l'application $X\mapsto AX$ de $\mathcal{M}_{p,1}(\mathbb{K})$ dans $\mathcal{M}_{n,1}(\mathbb{K})$ pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$, l'intégration $f\mapsto\int_a^b f$ sur les fonctions continues sur $[a,b]$ (forme linéaire).
+- La dérivation $f\mapsto f'$ de $\mathcal{C}^1(\mathbb{R},\mathbb{R})$ dans $\mathcal{C}^0(\mathbb{R},\mathbb{R})$, l'application $X\mapsto AX$ de $\mathcal{M}_{p,1}(\mathbb{K})$ dans $\mathcal{M}_{n,1}(\mathbb{K})$ pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$, l'intégration $f\mapsto\int_a^b f$ sur les fonctions continues sur $[a,b]$ (forme linéaire).
 - $x\mapsto x+1$ sur $\mathbb{R}$ n'est pas linéaire ($f(0)=1$) : c'est une fonction affine ([[applications-affines]]).
 - $x\mapsto x^2$ sur $\mathbb{R}$ vérifie $f(0)=0$ sans être linéaire : $f(2)=4\neq 2f(1)$.
 - La conjugaison $z\mapsto\bar z$ est $\mathbb{R}$-linéaire mais pas $\mathbb{C}$-linéaire : $\overline{i\cdot 1}=-i\neq i\cdot\bar 1$.

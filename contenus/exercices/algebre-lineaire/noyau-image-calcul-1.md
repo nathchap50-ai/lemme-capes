@@ -35,7 +35,7 @@ $$
 $$
 Vérification : $A\,(1,-1,1)^{\top}=(1-2+1,\ -1+1,\ 1-3+2)^{\top}=0$.
 
-**Image.** Elle est engendrée par les colonnes $c_1=(1,0,1)$, $c_2=(2,1,3)$, $c_3=(1,1,2)$, et $c_3=c_2-c_1$. Comme $c_1$ et $c_2$ ne sont pas colinéaires, $(c_1,c_2)$ est une base de $\operatorname{Im} f$, qui est un plan (en accord avec le théorème du rang : $3-1=2$).
+**Image.** Elle est engendrée par les colonnes $c_1=(1,0,1)$, $c_2=(2,1,3)$, $c_3=(1,1,2)$, et $c_3=c_2-c_1$. Comme $c_1$ et $c_2$ ne sont pas colinéaires, $(c_1,c_2)$ est une base de $\operatorname{Im} f$, qui est un plan.
 
 Si $Y=AX$, la relation $L_3=L_1+L_2$ donne $y_3=y_1+y_2$. Donc $\operatorname{Im} f$ est contenue dans le plan d'équation $y_1+y_2-y_3=0$, et lui est égale par égalité des dimensions. Vérification : $1+0-1=0$ et $2+1-3=0$.
 

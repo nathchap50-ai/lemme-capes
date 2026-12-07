@@ -26,7 +26,7 @@ On ne « simplifie » pas par $F$ : seule la dimension est commune à tous les s
 ## Corrigé
 **Faux.** Dans $\mathbb{R}^2$, prenons $F=\operatorname{Vect}\big((1,0)\big)$, $G=\operatorname{Vect}\big((0,1)\big)$, $H=\operatorname{Vect}\big((1,1)\big)$. Comme $(0,1)\notin F$ et $(1,1)\notin F$, on a $F\cap G=F\cap H=\{0\}$, et les dimensions valent $1+1=2$ : $\mathbb{R}^2=F\oplus G=F\oplus H$. Pourtant $G\neq H$.
 
-Ce qui est vrai en dimension finie : $\dim G=\dim H=\dim E-\dim F$, et $G$ et $H$ sont isomorphes.
+Ce qui est vrai en dimension finie : $\dim G=\dim H=\dim E-\dim F$.
 
 ## Erreurs fréquentes
 - Raisonner comme dans un groupe, en « simplifiant » par $F$.

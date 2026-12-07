@@ -17,7 +17,7 @@ On considère $c:\mathbb{C}\to\mathbb{C}$, $z\mapsto\bar z$. Quelles affirmation
   > Juste : pour $\lambda\in\mathbb{R}$, $\overline{\lambda z+w}=\lambda\bar z+\bar w$.
 - [ ] $c$ est $\mathbb{C}$-linéaire.
   > Faux : $c(i\cdot 1)=-i$ alors que $i\cdot c(1)=i$.
-- [x] $c$ est une symétrie du $\mathbb{R}$-espace vectoriel $\mathbb{C}$.
-  > Juste : $c\circ c=\mathrm{id}$ ; c'est la symétrie par rapport à $\mathbb{R}$ parallèlement à $i\mathbb{R}$.
+- [x] $c$ est un automorphisme du $\mathbb{R}$-espace vectoriel $\mathbb{C}$.
+  > Juste : elle est $\mathbb{R}$-linéaire et bijective, puisque $c\circ c=\mathrm{id}$ (elle est sa propre réciproque).
 - [ ] $c$ n'est pas linéaire, puisqu'elle n'est pas $\mathbb{C}$-linéaire.
   > Faux : la linéarité dépend du corps choisi ; sur $\mathbb{R}$, elle l'est.
