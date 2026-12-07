@@ -33,7 +33,7 @@ Pour $h$ petit, $f(a+h) \approx f(a) + f'(a)h$, et l'erreur est négligeable dev
 $$
 |f(x) - t(x)| \leq |f(x) - g(x)|.
 $$
-De plus, $t$ est la seule fonction affine telle que $f(x) - t(x) = o(x - a)$ quand $x \to a$.
+De plus, $t$ est la seule fonction affine telle que $\dfrac{f(x) - t(x)}{x - a} \to 0$ quand $x \to a$ (on dira plus tard $f(x) - t(x) = o(x - a)$, voir [[relations-comparaison]]).
 
 ## Hypothèses à vérifier
 
@@ -49,7 +49,7 @@ T(x) = \frac{f(x) - t(x)}{x - a} = \frac{f(x) - f(a)}{x - a} - f'(a), \qquad G(x
 $$
 Par définition de $f'(a)$, $T(x) \to 0$ et $G(x) \to f'(a) - k \neq 0$ quand $x \to a$. Posons $\delta = \frac{|f'(a) - k|}{2} > 0$. Il existe un intervalle ouvert $D$ contenant $a$ tel que, pour $x \in (I \cap D) \setminus \{a\}$, $|T(x)| \leq \delta$ et $|G(x)| \geq \delta$. En multipliant par $|x - a| > 0$, $|f(x) - t(x)| \leq |f(x) - g(x)|$ ; en $x = a$, les deux membres sont nuls.
 
-Unicité : si $g(x) = \alpha + k(x - a)$ vérifie $f(x) - g(x) = o(x - a)$, alors $f(x) - g(x) \to 0$, donc $\alpha = f(a)$ par continuité de $f$ en $a$ ; puis $G(x) \to 0$ impose $k = f'(a)$.
+Unicité : si $g(x) = \alpha + k(x - a)$ vérifie $\frac{f(x) - g(x)}{x - a} \to 0$, alors $f(x) - g(x) \to 0$, donc $\alpha = f(a)$ par continuité de $f$ en $a$ ; puis $G(x) \to 0$ impose $k = f'(a)$.
 
 ## Exemples et contre-exemples
 

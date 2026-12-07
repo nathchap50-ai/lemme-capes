@@ -2,7 +2,7 @@
 id: theoreme-de-rolle-demo-1
 type: demonstration
 titre: "Rolle itéré et nombre de solutions"
-notions: [theoreme-de-rolle]
+notions: [derivees-successives, theoreme-de-rolle]
 geste: rediger-preuve
 difficulte: 2
 duree: 25

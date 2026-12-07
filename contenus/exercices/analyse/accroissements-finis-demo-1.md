@@ -17,7 +17,7 @@ relecture: a-relire
    $$
    \frac{1}{k+1} < \ln(k+1) - \ln k < \frac{1}{k}.
    $$
-2. Pour $n \geq 1$, on pose $H_n = \sum_{k=1}^{n} \frac{1}{k}$. Déduis-en que $\ln(n+1) < H_n \leq 1 + \ln n$, puis la limite de $(H_n)$ et un équivalent de $H_n$.
+2. Pour $n \geq 1$, on pose $H_n = \sum_{k=1}^{n} \frac{1}{k}$. Déduis-en que $\ln(n+1) < H_n \leq 1 + \ln n$, puis la limite de $(H_n)$ et celle de $\frac{H_n}{\ln n}$.
 
 ## Indices
 1. Applique l'égalité des accroissements finis à $\ln$ sur $[k, k+1]$.
@@ -45,13 +45,13 @@ $$
 $$
 donc $H_n < 1 + \ln n$. On a donc $\ln(n+1) < H_n \leq 1 + \ln n$ pour tout $n \geq 1$, avec inégalité stricte à droite dès que $n \geq 2$.
 
-*Limite.* $\ln(n+1) \to +\infty$, donc $H_n \to +\infty$ par comparaison : la série harmonique diverge.
+*Limite.* $\ln(n+1) \to +\infty$, donc $H_n \to +\infty$ par comparaison.
 
-*Équivalent.* Pour $n \geq 2$, en divisant par $\ln n > 0$ :
+*Limite de $\frac{H_n}{\ln n}$.* Pour $n \geq 2$, en divisant par $\ln n > 0$ :
 $$
 \frac{\ln(n+1)}{\ln n} < \frac{H_n}{\ln n} \leq \frac{1}{\ln n} + 1.
 $$
-Or $\ln(n+1) = \ln n + \ln\left(1 + \frac1n\right)$, donc $\frac{\ln(n+1)}{\ln n} = 1 + \frac{\ln(1 + 1/n)}{\ln n} \to 1$. Par encadrement, $\frac{H_n}{\ln n} \to 1$, soit $H_n \sim \ln n$.
+Or $\ln(n+1) = \ln n + \ln\left(1 + \frac1n\right)$, donc $\frac{\ln(n+1)}{\ln n} = 1 + \frac{\ln(1 + 1/n)}{\ln n} \to 1$. Par encadrement, $\frac{H_n}{\ln n} \to 1$ : $H_n$ croît comme $\ln n$ (on dira plus tard que $H_n$ est équivalent à $\ln n$).
 
 ## Erreurs fréquentes
 - Écrire l'encadrement de l'énoncé avec $c$ « égal à $k$ » : le point $c$ est strictement entre $k$ et $k+1$, on ne le connaît pas.

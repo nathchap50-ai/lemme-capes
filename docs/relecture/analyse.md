@@ -81,6 +81,7 @@ La fiche s'appuie sur la dérivée et les primitives (points 3 et 4), savoirs de
 |---|---|---|---|
 | `notions/analyse/limite-fonction.md` | fiche | La composée d'une fonction avec une suite, utilisée par plusieurs activités, n'était énoncée que dans la fiche suivante. | Ajout du cas particulier « composée avec une suite » au point 4. |
 | `exercices/…/limite-fonction-critique-1.md` | niveau | Doublon de `operations-limites-suites-critique-1` ($x(\sqrt{1+1/x}-1)$), calcul de terminale. | Réécrit : critique d'une preuve $\varepsilon$-$\delta$ de $x^2 \to 4$ où $\delta$ est choisi sans contrôler $|x+2|$. Nouveau titre, `ligne_fautive: 3`, difficulté 2. |
+| `qcm/…/limite-fonction-qcm-1.md` | ordre | Explication par un équivalent ($\sim$), notion postérieure. | Explication par factorisation du terme dominant. |
 
 #### caracterisation-sequentielle
 Rien à corriger.
@@ -98,6 +99,7 @@ La carte `continuite--carre-un` utilise le théorème des valeurs intermédiaire
 | Fichier | Type | Problème | Décision |
 |---|---|---|---|
 | `exercices/…/theoreme-valeurs-intermediaires-critique-1.md` | ordre | L'exercice porte sur l'unicité (stricte monotonie) et renvoie au théorème de la bijection (notion postérieure). | Rattaché à `theoreme-bijection` (principale), `theoreme-valeurs-intermediaires` en second. |
+| `cartes/analyse/theoreme-valeurs-intermediaires.md` (`#degre-impair`) et la fiche | ordre | $P(x) \sim a_n x^n$ en $\pm\infty$ : notation des équivalents, étape « Analyse asymptotique ». | Remplacé par $P(x) = a_n x^n\,(1 + \varepsilon(x))$ avec $\varepsilon \to 0$ ; ancre inchangée. |
 
 #### bornes-atteintes
 | Fichier | Type | Problème | Décision |
@@ -112,3 +114,36 @@ La carte `continuite--carre-un` utilise le théorème des valeurs intermédiaire
 |---|---|---|---|
 | `notions/analyse/theoreme-bijection.md` | fiche | La carte `#injective` (continue et injective sur un intervalle ⇒ strictement monotone) citait un résultat absent de la fiche. | Résultat ajouté à la fiche, avec l'idée de preuve. |
 
+
+### Étape « Dérivation »
+
+#### derivabilite, operations-derivees, extremum-local
+Rien à corriger. Le recto de `derivabilite--dl` parle de « développement limité d'ordre 1 » mais le verso n'utilise que la définition : conservé.
+
+#### tangente-approximation-affine
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/tangente-approximation-affine.md` | ordre | La caractérisation de la tangente comme meilleure approximation affine était écrite avec $o(x-a)$ (étape « Analyse asymptotique »). | Écrite avec $\frac{f(x)-t(x)}{x-a} \to 0$ ; la notation $o$ est annoncée avec un renvoi à `relations-comparaison`. Preuve d'unicité adaptée. |
+| `cartes/analyse/tangente-approximation-affine.md` (`#meilleure`) | ordre | Même usage de $o(x-a)$. | Même réécriture ; ancre inchangée. |
+
+#### derivee-reciproque
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/derivee-reciproque-demo-1.md` | ordre | Porte sur $\arcsin$ et $\arctan$, définies à l'étape « Fonctions usuelles ». | Rattaché à `fonctions-trigonometriques-reciproques` (principale), `derivee-reciproque` en second. |
+
+Les cartes `#arctan` et `#arcsin` définissent ces fonctions à titre d'exemple de dérivée d'une réciproque : conservées.
+
+#### theoreme-de-rolle
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/theoreme-de-rolle-demo-1.md` | ordre | « Rolle itéré » : dérivées $n$-ièmes et dérivée troisième, notion `derivees-successives` (étape « Dérivées et convexité »). | Rattaché à `derivees-successives` (principale), `theoreme-de-rolle` en second. |
+
+La fiche mentionne le Rolle itéré avec $f^{(n)}$ comme prolongement ; laissé tel quel (court, et annoncé comme tel).
+
+#### accroissements-finis
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/accroissements-finis-demo-1.md` | ordre | Demandait « un équivalent de $H_n$ » et concluait « la série harmonique diverge » : équivalents et séries sont postérieurs. | Demande la limite de $\frac{H_n}{\ln n}$ ; le mot « équivalent » n'apparaît plus qu'en annonce. Titre conservé (« série harmonique » désigne ici la suite $H_n$). |
+
+#### sens-de-variation-derivee
+Rien à corriger.
