@@ -133,3 +133,18 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | scratch-college | `scratch-college-calcul-1` | **niveau** : programme de calcul de collège ($r = 3x$) | Ajout : le même script donne $370\,370\,368$ pour $x = 123\,456\,789$ (arrondi de $x^2 > 2^{53}$ en double précision ; exact en Python avec un `int`), résultats vérifiés en Python ; `variables-affectation` en seconde notion ; titre, difficulté 2 | `exercices/algorithmique/scratch-college-calcul-1.md` |
 | scratch-college | 3 QCM, critique, analyse de production, cartes | RAS | — | — |
 | tableur | 3 QCM, calcul, critique, vrai-faux, cartes | RAS ($1{,}05^{10}$, $1{,}03^{10}$ ; arrondi à 6 pour $n = 53$ vérifié). Référence « écrit 2 bac+5 2026, partie 2 B » non vérifiée | — | — |
+
+### Étape « Variables aléatoires finies »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| variables-aleatoires-finies | `variables-aleatoires-finies-calcul-1` | **niveau** : loi d'un écart de deux dés (exercice de première) | Ajout : loi et espérance du maximum par la fonction de répartition ($\frac{2k-1}{36}$, $\frac{161}{36}$) ; titre, difficulté 2 | `exercices/probabilites-statistiques/variables-aleatoires-finies-calcul-1.md` |
+| variables-aleatoires-finies | 3 QCM, critique, vrai-faux, cartes | RAS | — | — |
+| esperance | `esperance-calcul-1` | **niveau** : espérance d'un gain à trois valeurs | Ajout : stratégie de relance optimale, par les probabilités totales ($\frac{11}{4}$) ; `utilise: [probabilites-totales]` ; titre, difficulté 2 | `exercices/probabilites-statistiques/esperance-calcul-1.md` |
+| esperance | 3 QCM, démonstration, vrai-faux, cartes | RAS (la carte `equitable` cite la loi des grands nombres comme interprétation, sans s'en servir) | — | — |
+| variance-ecart-type | `variance-ecart-type-calcul-1` | **niveau** : König-Huygens sur une loi à trois valeurs | Ajout : $E((X-c)^2) = V(X) + (E(X)-c)^2$ et majoration $V(X) \leq \frac{(M-m)^2}{4}$, cas d'égalité ; titre, difficulté 2 | `exercices/probabilites-statistiques/variance-ecart-type-calcul-1.md` |
+| variance-ecart-type | 3 QCM, critique, démonstration, cartes | RAS | — | — |
+| loi-uniforme-discrete | `loi-uniforme-discrete-calcul-1` | **niveau** : application directe des formules | Ajout : loi du reste modulo 3 d'une variable uniforme sur $\llbracket 1,n\rrbracket$, uniforme si et seulement si $3 \mid n$ ; titre, difficulté 2 | `exercices/probabilites-statistiques/loi-uniforme-discrete-calcul-1.md` |
+| loi-uniforme-discrete | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| loi-binomiale | 3 QCM, calcul, critique, démonstration, cartes | RAS ($\frac{109}{262\,144}$, $\frac{21}{1292}$ vérifiés ; la loi géométrique n'apparaît que dans l'explication d'un distracteur de `qcm-2`) | — | — |
+| variables-independantes | 2 QCM, calcul, contre-exemple, démonstration, vrai-faux, cartes | RAS ($\frac{43}{6}$, contre-exemple deux à deux vérifié ; `covariance` est hors parcours) | — | — |
