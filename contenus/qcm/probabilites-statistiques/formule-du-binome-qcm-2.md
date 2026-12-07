@@ -1,6 +1,7 @@
 ---
 id: formule-du-binome-qcm-2
-notions: [formule-du-binome]
+notions: [calcul-matriciel, formule-du-binome]
+utilise: [transposition]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 2

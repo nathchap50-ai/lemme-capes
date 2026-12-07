@@ -53,3 +53,17 @@ Légende des types de problème : **ordre** (s'appuie sur une notion postérieur
 | nombres-decimaux-approximations | `nombres-decimaux-approximations-demo-1` | **ordre** : le sens direct utilise le lemme de Gauss (étape « PGCD, Bézout, Gauss ») | Preuve par l'unicité de la décomposition en facteurs premiers (base du collège) ; le lemme de Gauss reste en variante, avec lien ; indice 3 et étape clé ajustés | `exercices/nombres-ensembles/nombres-decimaux-approximations-demo-1.md` |
 | nombres-decimaux-approximations | autres, cartes | RAS ($\frac{47}{22}$ vérifié ; $0{,}999\ldots = 1$ par la somme géométrique du lycée) | — | — |
 | nombres-irrationnels | 2 QCM, calcul, critique, démonstration, cartes | RAS (factorisation de $2X^3 + X^2 + X - 1$ vérifiée ; le théorème des racines rationnelles est énoncé dans la fiche) | — | — |
+
+### Étape « Applications et dénombrement »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| applications-injections-surjections | 3 QCM, calcul, critique, démonstration, vrai-faux, cartes | RAS (`qcm-3` utilise $\exp$ et $x^3$, bases du lycée) | — | — |
+| image-directe-reciproque | 2 QCM, calcul, démonstration, vrai-faux, cartes | RAS ($f([0,3])$ et $f^{-1}([0,3])$ vérifiés) | — | — |
+| cardinal-ensemble-fini | `cardinal-ensemble-fini-vf-1` | **ordre** : remarque finale sur une variable à densité (étape « Lois discrètes, lois à densité ») | Exemple remplacé par un univers fini avec un événement élémentaire de probabilité nulle | `exercices/probabilites-statistiques/cardinal-ensemble-fini-vf-1.md` |
+| cardinal-ensemble-fini | autres, cartes ; reçoit `ensembles-operations-calcul-1` | RAS (crible : 734 vérifié) | — | — |
+| listes-arrangements | 3 QCM, calcul, critique, vrai-faux, cartes | RAS ($26^4 - 25^4 = 66\,351$, $1260$ vérifiés) | — | — |
+| combinaisons | 3 QCM, calcul, critique, démonstration, cartes | RAS ($\frac{1841}{3596}$, $8512$ vérifiés) | — | — |
+| formule-du-binome | `formule-du-binome-ce-1`, `formule-du-binome-qcm-2` | **ordre** : portent sur le produit matriciel (et les matrices symétriques), vus à l'étape « Systèmes linéaires et calcul matriciel » | Rattachés à `calcul-matriciel` (notion principale), `formule-du-binome` en seconde notion ; `utilise: [transposition]` pour le QCM | `exercices/probabilites-statistiques/formule-du-binome-ce-1.md`, `qcm/probabilites-statistiques/formule-du-binome-qcm-2.md` |
+| formule-du-binome | `formule-du-binome-vf-1` | **cours** : différence symétrique $\Delta$ non définie dans les fiches | Définie dans le corrigé | `exercices/probabilites-statistiques/formule-du-binome-vf-1.md` |
+| formule-du-binome | qcm-1, calcul, démonstration, cartes | RAS ($S = 32\,896$ vérifié). La carte `non-commutation` garde l'exemple matriciel, qui figure dans la fiche | — | — |

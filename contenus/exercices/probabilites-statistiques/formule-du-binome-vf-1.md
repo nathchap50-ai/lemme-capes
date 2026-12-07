@@ -31,7 +31,7 @@ p_n-i_n=\sum_{k=0}^{n}(-1)^k\binom nk=(1-1)^n=0\quad\text{car }n\geq 1.
 $$
 Comme $p_n+i_n=2^n$, on obtient $p_n=i_n=2^{n-1}$.
 
-Preuve bijective : soit $a$ un élément fixé de l'ensemble $E$. L'application $A\mapsto A\,\Delta\,\{a\}$ est une involution de $\mathcal{P}(E)$ (l'appliquer deux fois redonne $A$), donc une bijection, et elle change le cardinal de $\pm 1$, donc sa parité. Elle échange les parties de cardinal pair et celles de cardinal impair.
+Preuve bijective : soit $a$ un élément fixé de l'ensemble $E$. L'application $A\mapsto A\,\Delta\,\{a\}$ (on retire $a$ de $A$ s'il y est, on l'ajoute sinon) est une involution de $\mathcal{P}(E)$ (l'appliquer deux fois redonne $A$), donc une bijection, et elle change le cardinal de $\pm 1$, donc sa parité. Elle échange les parties de cardinal pair et celles de cardinal impair.
 
 L'hypothèse $n\geq 1$ est nécessaire : pour $n=0$, l'unique partie $\varnothing$ est de cardinal pair, et $(1-1)^0=1$.
 

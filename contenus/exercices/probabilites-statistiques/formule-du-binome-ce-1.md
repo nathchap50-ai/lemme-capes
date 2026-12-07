@@ -2,7 +2,7 @@
 id: formule-du-binome-ce-1
 type: contre-exemple
 titre: "Deux matrices pour qui le binôme échoue"
-notions: [formule-du-binome]
+notions: [calcul-matriciel, formule-du-binome]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 10
