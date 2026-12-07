@@ -271,3 +271,26 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | pourcentages-taux-evolution | `pourcentages-taux-evolution-calcul-1` | **niveau** : composition de deux évolutions (seconde) | Ajout : taux moyen $\sqrt{0{,}9}-1\approx-5{,}1$ % contre moyenne des taux $-2{,}5$ %, preuve $t_m\le\frac{t_1+t_2}2$ par l'inégalité arithmético-géométrique ; titre, difficulté 2 | `exercices/nombres-ensembles/pourcentages-taux-evolution-calcul-1.md` |
 | pourcentages-taux-evolution | critique, vrai-faux, 2 QCM, cartes | RAS | — | — |
 | valeur-absolue-intervalles | toutes (calcul, démonstration, vrai-faux, 3 QCM, cartes) | RAS | — | — |
+
+### Étape « Géométrie du collège »
+
+Même principe que pour le calcul : les démonstrations, contre-exemples, critiques et QCM gardent leur niveau (ils travaillent la preuve et les hypothèses) ; les exercices de calcul qui se réduisaient à une application directe de collège sont prolongés par une question de niveau concours, avec les seuls outils du lycée ou des étapes précédentes.
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| angles-paralleles-triangle | `angles-paralleles-triangle-calcul-1` | **niveau** : angle de l'octogone régulier | Ajout : pavage autour d'un sommet par des polygones réguliers identiques, $k=2+\frac4{n-2}$, donc $n\in\{3,4,6\}$ ; titre, difficulté 2 | `exercices/geometrie/angles-paralleles-triangle-calcul-1.md` |
+| angles-paralleles-triangle | démonstration, vrai-faux, 2 QCM, cartes | RAS (postulat d'Euclide et théorème de Legendre vérifiés) | — | — |
+| theoreme-thales | `theoreme-thales-calcul-1` | **niveau** : Thalès papillon | Ajout : dans le trapèze $BCMN$, la parallèle aux bases par le point d'intersection des diagonales a pour longueur la moyenne harmonique $\frac{2bm}{b+m}$ ($=6$) et ce point en est le milieu ; titre, difficulté 2 | `exercices/geometrie/theoreme-thales-calcul-1.md` |
+| theoreme-thales | contre-exemple, démonstration, 2 QCM, cartes | RAS | — | — |
+| theoreme-pythagore | `theoreme-pythagore-calcul-1` | **niveau** : diagonale d'un pavé $3\times4\times12$ | Ajout : la famille $(n,n+1,n(n+1))$ de diagonale $n^2+n+1$, et aucun pavé à dimensions impaires n'a de diagonale entière (restes modulo $4$) ; `utilise: [calcul-litteral, divisibilite-division-euclidienne]` ; titre, difficulté 2 | `exercices/geometrie/theoreme-pythagore-calcul-1.md` |
+| theoreme-pythagore | critique, démonstration, 2 QCM, cartes | RAS | — | — |
+| trigonometrie-triangle-rectangle | `trigonometrie-triangle-rectangle-calcul-1` | **niveau** : hauteur d'un arbre | Ajout : $\tan 15°=2-\sqrt3$ par le triangle isocèle et l'angle extérieur ; `utilise: [angles-paralleles-triangle]` ; titre, difficulté 2 | `exercices/geometrie/trigonometrie-triangle-rectangle-calcul-1.md` |
+| trigonometrie-triangle-rectangle | critique, démonstration, 2 QCM, cartes | RAS ($\cos 60\ \text{rad}\approx-0{,}952$ vérifié) | — | — |
+| droites-remarquables-triangle | `droites-remarquables-triangle-calcul-1` | **niveau** : orthocentre en coordonnées (lycée) | Ajout : $O$, $G$, vérification de $\overrightarrow{OH}=3\overrightarrow{OG}$ et preuve générale de $\overrightarrow{OH}=\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}$ ; titre | `exercices/geometrie/droites-remarquables-triangle-calcul-1.md` |
+| droites-remarquables-triangle | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| angle-inscrit-angle-au-centre | `angle-inscrit-angle-au-centre-calcul-1` | **niveau** : application directe ; renvoi à une loi des sinus non établie | Ajout : preuve de $BC=2R\sin\widehat A$ (aigu, droit, obtus) et loi des sinus ; titre | `exercices/geometrie/angle-inscrit-angle-au-centre-calcul-1.md` |
+| angle-inscrit-angle-au-centre | contre-exemple, démonstration, 2 QCM, cartes | RAS (cercle de centre $(0,\frac34)$ vérifié) | — | — |
+| perimetres-aires-volumes | `perimetres-aires-volumes-calcul-1` | **niveau** : boule inscrite dans un cube | Ajout : volume de la boule par le principe de Cavalieri (demi-boule et cylindre évidé d'un cône) ; `utilise: [solides-espace]` ; titre, difficulté 2 | `exercices/geometrie/perimetres-aires-volumes-calcul-1.md` |
+| perimetres-aires-volumes | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| solides-espace | `solides-espace-calcul-1` | **niveau** : section d'une boule | Ajout : section d'un cube par le plan médiateur d'une grande diagonale, hexagone régulier d'aire $\frac{3\sqrt3}4a^2$ ; titre, difficulté 2 | `exercices/geometrie/solides-espace-calcul-1.md` |
+| solides-espace | contre-exemple, vrai-faux, 2 QCM, cartes | RAS | — | — |
