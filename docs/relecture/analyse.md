@@ -184,3 +184,26 @@ Rien à corriger. La définition de $\ln$ par l'intégrale (`qcm-3`, `demo-1`) s
 |---|---|---|---|
 | `notions/analyse/fonctions-hyperboliques.md` | ordre | « $\operatorname{ch} x \sim \operatorname{sh} x \sim \frac{e^x}{2}$ » : équivalents, postérieurs. | Remplacé par $\operatorname{ch} x - \frac{e^x}{2} \to 0$ et $\operatorname{sh} x - \frac{e^x}{2} \to 0$. |
 | `exercices/…/fonctions-hyperboliques-calcul-1.md` | ordre | La question 2 est un changement de variable dans une intégrale (étape « Intégration »). | Rattaché à `changement-de-variable` (principale), `fonctions-hyperboliques` en second. |
+
+### Étape « Dérivées et convexité »
+
+#### limite-de-la-derivee
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/limite-de-la-derivee.md` | ordre | L'exemple $\frac{\sin x}{x}$ passait par un développement limité et un équivalent (étape « Analyse asymptotique »). | Limite de $f'$ obtenue par l'inégalité des accroissements finis appliquée à $x\cos x - \sin x$. |
+| `exercices/…/limite-de-la-derivee-calcul-1.md` | ordre | Limite de $\frac{(x-1)e^x + 1}{x^2}$ par le développement limité de $e^x$. | Encadrement de $(x-1)e^x + 1$ entre $\frac{x^2}{2}$ et $e^x\frac{x^2}{2}$ par deux études de fonctions, puis gendarmes ; indices et étape clé adaptés, les DL cités en remarque. |
+
+#### derivees-successives
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/derivees-successives-calcul-1.md` | ordre | Contrôle final par le développement en série de $x^2\sin x$. | Contrôle par le calcul direct de $f'''(0)$. |
+
+#### fonctions-valeurs-complexes, convexite, inegalites-convexite
+Rien à corriger.
+
+#### courbes-parametrees
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/courbes-parametrees-calcul-1.md` | ordre | $x(t) \sim t$ : équivalent, postérieur. | Remplacé par $x(t) = t + 1 + \frac{1}{t-1}$. |
+
+**Cas ouvert (parcours).** La classification des points par les entiers $p$ et $q$ se démontre avec la formule de Taylor-Young, ses équivalents et ses $o$ (étape « Analyse asymptotique »). La fiche la présente comme une esquisse ; `qcm-3`, `critique-1` et `vf-1` n'utilisent que l'énoncé. Pour un ordre strict, il faudrait placer `courbes-parametrees` après `formule-taylor-young` dans le parcours.
