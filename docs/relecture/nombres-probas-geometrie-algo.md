@@ -253,3 +253,21 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | similitudes | `similitudes-calcul-1` | **niveau** : similitude directe de terminale | Ajout : la similitude indirecte associée, son centre $-\frac{1+2i}{3}$ et sa décomposition homothétie-réflexion ; titre | `exercices/geometrie/similitudes-calcul-1.md` |
 | similitudes | critique, vrai-faux, 2 QCM, cartes | RAS | — | — |
 | groupes-isometries-figures | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS | — | — |
+
+### Étape « Calcul : fractions, puissances, proportionnalité »
+
+Étape de rappel du collège et du lycée : les QCM et vrai-faux rapides restent au niveau du vrai-faux de l'épreuve 1 ; les critiques de raisonnement d'élève (modèle additif, taux qui s'ajoutent, division par une expression nulle) ont un angle didactique et sont gardées telles quelles. Seuls les exercices de calcul pur, de niveau collège, sont prolongés. Cette étape étant la première du parcours bac+5, aucun `utilise:` n'y renvoie à une notion plus tardive ; les outils de lycée (binôme, $1+t\le \mathrm{e}^t$) n'ont pas à être déclarés.
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| nombres-relatifs | toutes (démonstration, production, vrai-faux, QCM, cartes) | RAS | — | — |
+| fractions-et-rationnels | `fractions-et-rationnels-calcul-1` | **niveau** : calcul fractionnaire de collège ($A=-\frac16$) | Ajout : développement périodique $0{,}2\overline{36}=\frac{13}{55}$ et preuve qu'il n'est pas décimal (facteur $11$), critère $q=2^a5^b$ ; titre, difficulté 2 | `exercices/nombres-ensembles/fractions-et-rationnels-calcul-1.md` |
+| fractions-et-rationnels | autres activités, cartes | RAS | — | — |
+| puissances-racines-carrees | `puissances-racines-carrees-calcul-1` | **niveau** : quotient de puissances de $3$ | Ajout : $2^{100}$ a $31$ chiffres, encadrement sans calculatrice par $1024\le 10^3(1+\frac1{40})$ et $1+t\le\mathrm{e}^t$ ; titre, difficulté 2 | `exercices/nombres-ensembles/puissances-racines-carrees-calcul-1.md` |
+| puissances-racines-carrees | `puissances-racines-carrees-calcul-2` | **niveau** : rendre un dénominateur rationnel | Ajout : $(2+\sqrt3)^n+(2-\sqrt3)^n\in\mathbb N$ (binôme ou récurrence), d'où $\lfloor(2+\sqrt3)^4\rfloor=193$ ; titre, difficulté 2 | `exercices/nombres-ensembles/puissances-racines-carrees-calcul-2.md` |
+| puissances-racines-carrees | autres activités, cartes | RAS | — | — |
+| calcul-litteral | toutes (critique, démonstration, vrai-faux, 3 QCM, cartes) | RAS | — | — |
+| proportionnalite | toutes (calcul à trois procédures, critique, vrai-faux, 2 QCM, cartes) | RAS (angle didactique) | — | — |
+| pourcentages-taux-evolution | `pourcentages-taux-evolution-calcul-1` | **niveau** : composition de deux évolutions (seconde) | Ajout : taux moyen $\sqrt{0{,}9}-1\approx-5{,}1$ % contre moyenne des taux $-2{,}5$ %, preuve $t_m\le\frac{t_1+t_2}2$ par l'inégalité arithmético-géométrique ; titre, difficulté 2 | `exercices/nombres-ensembles/pourcentages-taux-evolution-calcul-1.md` |
+| pourcentages-taux-evolution | critique, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| valeur-absolue-intervalles | toutes (calcul, démonstration, vrai-faux, 3 QCM, cartes) | RAS | — | — |
