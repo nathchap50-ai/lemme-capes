@@ -207,3 +207,45 @@ Rien à corriger.
 | `exercices/…/courbes-parametrees-calcul-1.md` | ordre | $x(t) \sim t$ : équivalent, postérieur. | Remplacé par $x(t) = t + 1 + \frac{1}{t-1}$. |
 
 **Cas ouvert (parcours).** La classification des points par les entiers $p$ et $q$ se démontre avec la formule de Taylor-Young, ses équivalents et ses $o$ (étape « Analyse asymptotique »). La fiche la présente comme une esquisse ; `qcm-3`, `critique-1` et `vf-1` n'utilisent que l'énoncé. Pour un ordre strict, il faudrait placer `courbes-parametrees` après `formule-taylor-young` dans le parcours.
+
+### Étape « Intégration »
+
+#### integrale-segment
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/integrale-segment-vf-1.md` | niveau | « $\int fg = \int f \int g$ ? » réfuté par $f = g = x$ : calcul de terminale. | Réécrit : $\left(\int_0^1 f\right)^2 \leq \int_0^1 f^2$ par $\int (f-m)^2 \geq 0$, cas d'égalité par stricte positivité. Nouveau titre, difficulté 2. |
+
+**Cas ouvert (parcours).** `qcm-3` et la carte `#existence` invoquent le théorème de Heine (continuité uniforme), dont la fiche `continuite-uniforme` n'existe que dans le parcours bac+3. Conservés : c'est l'ingrédient de la construction de l'intégrale ; à trancher si la voie bac+5 doit l'inclure.
+
+#### sommes-de-riemann
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/sommes-de-riemann-annale-1.md` | ordre | Conclusion par un équivalent ($\sim$). | Remplacée par la limite $\frac{(p+1)\sum k^p}{n^{p+1}} \to 1$, le mot « équivalent » en annonce. |
+| `cartes/analyse/sommes-de-riemann.md` (`#serie-somme`) | ordre | Le verso donnait le critère de convergence des séries de Riemann (étape « Séries numériques »). | Verso limité à la distinction des deux notions ; ancre inchangée. |
+
+#### theoreme-fondamental-analyse
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `qcm/…/theoreme-fondamental-analyse-qcm-1.md` | ordre | Parité des primitives justifiée par le changement de variable $t = -s$ (notion postérieure de la même étape). | Justification par la dérivée de $x \mapsto F(-x) \pm F(x)$. |
+| `exercices/…/theoreme-fondamental-analyse-annale-1.md` | ordre | Même usage du changement de variable. | Même justification par la dérivée. |
+| `exercices/…/theoreme-fondamental-analyse-calcul-1.md` | ordre | Même usage (question 2 et indice). | Imparité de la primitive nulle en $0$ par la dérivée, puis $G(-x) = F(-2x) - F(-x)$. |
+
+#### primitives-usuelles
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/primitives-usuelles-calcul-1.md` | niveau | $\int \tan$ et $\int \frac{x}{1+x^2}$ : calculs de terminale, déjà dans la fiche, `qcm-2` et les cartes. La remarque finale utilisait un changement de variable. | Réécrit : $\int_0^1 \frac{2x+3}{x^2+x+1}\,\mathrm{d}x$ (forme $\frac{u'}{u}$ puis $\arctan$ avec facteur d'échelle). Nouveau titre, nouvelle réponse, difficulté 2. |
+
+Les autres activités sont de niveau terminale (difficulté 1) mais ciblent des erreurs classiques : conservées.
+
+#### integration-par-parties
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/integration-par-parties-demo-1.md` | ordre | Question 4 : $W_{n+1} \sim W_n$ et $W_n \sim \sqrt{\frac{\pi}{2n}}$ (équivalents). | Demande $\frac{W_{n+1}}{W_n} \to 1$ puis la limite de $\sqrt n\,W_n$ ; l'équivalent est annoncé en fin de corrigé. |
+
+#### changement-de-variable, methodes-approchees-integrales
+Rien à corriger.
+
+#### inegalites-integrales-valeur-moyenne
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/inegalites-integrales-valeur-moyenne-demo-1.md` | ordre | Dernière ligne : $J_n \sim \frac{1}{2n}$. | Remplacée par $2n\,J_n \to 1$. |

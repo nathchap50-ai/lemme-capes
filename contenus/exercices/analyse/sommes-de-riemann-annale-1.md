@@ -46,7 +46,7 @@ $$
 \lim_{n\to+\infty}v_n=\int_0^1x^p\,\mathrm{d}x=\frac1{p+1}.
 $$
 
-(Pour $p=0$ : $v_n=1$ pour tout $n$, ce qui est cohérent.) On en déduit l'équivalent $\sum_{k=1}^nk^p\sim\frac{n^{p+1}}{p+1}$.
+(Pour $p=0$ : $v_n=1$ pour tout $n$, ce qui est cohérent.) Autrement dit, $\dfrac{(p+1)\sum_{k=1}^nk^p}{n^{p+1}}\to1$ : la somme $\sum_{k=1}^nk^p$ se comporte comme $\frac{n^{p+1}}{p+1}$ (on dira qu'elle lui est équivalente).
 
 ## Erreurs fréquentes
 - Passer à la limite terme à terme dans une somme dont le nombre de termes dépend de $n$.

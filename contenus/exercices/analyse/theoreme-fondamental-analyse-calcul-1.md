@@ -22,7 +22,7 @@ Pour $x\in\mathbb{R}$, on pose $G(x)=\displaystyle\int_x^{2x}\mathrm{e}^{-t^2}\,
 
 ## Indices
 1. Introduis $F$, une primitive de $t\mapsto\mathrm{e}^{-t^2}$ sur $\mathbb{R}$ : pourquoi existe-t-elle ? Écris $G$ à l'aide de $F$.
-2. Pour la parité, utilise le changement de variable $t=-s$ et la parité de $t\mapsto\mathrm{e}^{-t^2}$.
+2. Pour la parité, montre d'abord que la primitive $F$ de $t\mapsto\mathrm{e}^{-t^2}$ nulle en $0$ est impaire, en dérivant $x\mapsto F(-x)+F(x)$.
 3. Compare $2\mathrm{e}^{-4x^2}$ et $\mathrm{e}^{-x^2}$ en passant au logarithme.
 
 ## Étape clé
@@ -35,10 +35,10 @@ $$
 G'(x)=2F'(2x)-F'(x)=2\mathrm{e}^{-4x^2}-\mathrm{e}^{-x^2}.
 $$
 
-**2.** Pour $x\in\mathbb{R}$, avec $t=-s$ ($\mathrm{d}t=-\mathrm{d}s$) :
+**2.** Prenons $F(x)=\int_0^x\varphi$. La fonction $x\mapsto F(-x)+F(x)$ a pour dérivée $-\varphi(-x)+\varphi(x)=0$ ($\varphi$ est paire) et vaut $0$ en $0$ : sur l'intervalle $\mathbb{R}$, elle est nulle, donc $F$ est impaire. Alors
 
 $$
-G(-x)=\int_{-x}^{-2x}\mathrm{e}^{-t^2}\,\mathrm{d}t=-\int_{x}^{2x}\mathrm{e}^{-s^2}\,\mathrm{d}s=-G(x).
+G(-x)=F(-2x)-F(-x)=-F(2x)+F(x)=-G(x).
 $$
 
 **3.** Pour $x\geq0$ : $G'(x)\geq0\iff2\mathrm{e}^{-4x^2}\geq\mathrm{e}^{-x^2}\iff\ln2-4x^2\geq-x^2\iff x^2\leq\frac{\ln2}3$ (le logarithme est strictement croissant). Avec $x_0=\sqrt{\frac{\ln2}{3}}\approx0{,}48$, $G$ est croissante sur $[0,x_0]$ et décroissante sur $[x_0,+\infty[$, avec $G(0)=0$.

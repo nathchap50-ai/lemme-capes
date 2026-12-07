@@ -23,7 +23,7 @@ $\frac1n\sum_{k=1}^n\frac{1}{1+(k/n)^2}\to\int_0^1\frac{\mathrm{d}x}{1+x^2}=\fra
 $\ln 2$, et non $0$ : c'est $\frac1n\sum_{k=1}^n\frac1{1+k/n}$, somme de Riemann de $x\mapsto\frac1{1+x}$ sur $[0,1]$.
 
 ## Somme de Riemann ou série de Riemann ? {#serie-somme}
-Somme de Riemann : $\frac{b-a}n\sum f(x_k)$, approche une intégrale. Série de Riemann : $\sum\frac1{n^\alpha}$, converge si et seulement si $\alpha>1$. Aucun rapport entre les deux.
+Somme de Riemann : $\frac{b-a}n\sum f(x_k)$, approche une intégrale. Série de Riemann : $\sum\frac1{n^\alpha}$, étudiée avec les séries numériques. Aucun rapport entre les deux, malgré le nom.
 
 ## Réflexe pour reconnaître une somme de Riemann {#reflexe}
 Factoriser par $\frac1n$ et écrire le terme général comme $f(k/n)$ pour une fonction $f$ continue sur $[0,1]$ ne dépendant pas de $n$.
