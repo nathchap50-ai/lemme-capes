@@ -23,7 +23,7 @@ Non, seulement l'existence ($\sin$ s'annule trois fois sur $[-\frac{\pi}{2}, \fr
 Non : $f(x) = \sin\frac1x$ pour $x \neq 0$, $f(0) = 0$. Elle envoie tout intervalle sur un intervalle, mais $f\big(\frac{1}{\pi/2 + 2n\pi}\big) = 1$ ne tend pas vers $f(0) = 0$.
 
 ## Méthode : un polynôme de degré impair a une racine réelle {#degre-impair}
-$P(x) \sim a_n x^n$ en $\pm\infty$ avec $n$ impair : $P(-A)$ et $P(A)$ sont de signes opposés pour $A$ assez grand (quel que soit le signe de $a_n$). On applique le théorème sur $[-A,A]$.
+$P(x) = a_n x^n\big(1 + \varepsilon(x)\big)$ avec $\varepsilon(x) \to 0$ en $\pm\infty$ et $n$ impair : $P(-A)$ et $P(A)$ sont de signes opposés pour $A$ assez grand (quel que soit le signe de $a_n$). On applique le théorème sur $[-A,A]$.
 
 ## Méthode : point fixe d'une fonction continue $f : [0,1] \to [0,1]$ {#point-fixe}
 On pose $g(x) = f(x) - x$ : $g(0) \geq 0$ et $g(1) \leq 0$, donc $g$ s'annule sur $[0,1]$.

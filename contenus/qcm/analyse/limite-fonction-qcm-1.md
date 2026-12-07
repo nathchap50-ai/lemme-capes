@@ -14,7 +14,7 @@ Que vaut $\lim_{x \to +\infty} \left(\sqrt{x^2 + 3x} - x\right)$ ?
 
 ## Choix
 - [ ] $0$, car $\sqrt{x^2 + 3x}$ « se comporte comme » $x$.
-  > Faux : c'est une forme $\infty - \infty$ ; l'équivalence $\sqrt{x^2 + 3x} \sim x$ ne permet pas de soustraire.
+  > Faux : c'est une forme $\infty - \infty$ ; savoir que $\frac{\sqrt{x^2 + 3x}}{x} \to 1$ ne dit rien de la différence $\sqrt{x^2 + 3x} - x$.
 - [x] $\frac{3}{2}$
   > Juste : $\sqrt{x^2 + 3x} - x = \frac{3x}{\sqrt{x^2 + 3x} + x} = \frac{3}{\sqrt{1 + 3/x} + 1} \to \frac{3}{2}$ (pour $x > 0$).
 - [ ] $3$
