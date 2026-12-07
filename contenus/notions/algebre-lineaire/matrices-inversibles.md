@@ -13,7 +13,7 @@ relecture: a-relire
 
 ## Définition
 
-$A\in\mathcal{M}_n(\mathbb{K})$ est **inversible** s'il existe $B\in\mathcal{M}_n(\mathbb{K})$ telle que $AB=BA=I_n$. Cette matrice $B$ est unique, notée $A^{-1}$. Les matrices inversibles forment un groupe pour le produit, noté $GL_n(\mathbb{K})$.
+$A\in\mathcal{M}_n(\mathbb{K})$ est **inversible** s'il existe $B\in\mathcal{M}_n(\mathbb{K})$ telle que $AB=BA=I_n$. Cette matrice $B$ est unique, notée $A^{-1}$. On note $GL_n(\mathbb{K})$ l'ensemble des matrices inversibles ; il est stable par produit et par passage à l'inverse (c'est un groupe, voir plus loin [[groupes-sous-groupes]]).
 
 ## Énoncé
 
@@ -21,11 +21,12 @@ $A\in\mathcal{M}_n(\mathbb{K})$ est **inversible** s'il existe $B\in\mathcal{M}_
 1. $A$ est inversible ;
 2. il existe $B\in\mathcal{M}_n(\mathbb{K})$ telle que $AB=I_n$ (ou telle que $BA=I_n$) : un seul côté suffit pour des matrices **carrées** ;
 3. $AX=0$ n'a que la solution $X=0$ ;
-4. $\operatorname{rg} A=n$, c'est-à-dire que les colonnes de $A$ forment une base de $\mathcal{M}_{n,1}(\mathbb{K})$ ;
-5. pour tout $Y$, le système $AX=Y$ a une unique solution ;
-6. $\det A\neq 0$ ([[determinant]]).
+4. pour tout $Y$, le système $AX=Y$ a une unique solution ;
+5. l'échelonnement de $A$ par le [[pivot-de-gauss]] fait apparaître $n$ pivots.
 
-**Règles.** $(AB)^{-1}=B^{-1}A^{-1}$ ; $(A^{\top})^{-1}=(A^{-1})^{\top}$. En taille $2$ : $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ est inversible si et seulement si $ad-bc\neq 0$, d'inverse $\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$. Une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.
+L'outil commun est le pivot : $3\Rightarrow 5$ (pas d'inconnue libre), $5\Rightarrow 4$ (remontée), et résoudre $AX=E_j$ pour chaque colonne $E_j$ de $I_n$ fournit les colonnes d'une matrice $B$ telle que $AB=I_n$. Plus loin s'ajouteront $\operatorname{rg}A=n$ ([[rang-matrice]]) et $\det A\neq 0$ ([[determinant]]).
+
+**Règles.** $(AB)^{-1}=B^{-1}A^{-1}$ ; $(A^{-1})^{-1}=A$ ; $(A^k)^{-1}=(A^{-1})^k$. En taille $2$ : $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ est inversible si et seulement si $ad-bc\neq 0$, d'inverse $\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ (vérification directe ; si $ad-bc=0$, $\begin{pmatrix}d&-b\\-c&a\end{pmatrix}A=0$ empêche l'inversibilité dès que $A\neq 0$). Une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.
 
 Méthodes de calcul de $A^{-1}$ : [[pivot-de-gauss]] sur $(A\mid I_n)$, résolution de $AX=Y$, polynôme annulateur.
 

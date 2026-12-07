@@ -14,10 +14,10 @@ Pour quelles valeurs du réel $a$ la famille $\big((1,1,a),(1,a,1),(a,1,1)\big)$
 
 ## Choix
 - [x] Pour $a\notin\{1,-2\}$.
-  > Juste : le déterminant des trois vecteurs vaut $-(a-1)^2(a+2)$. Pour le factoriser, ajoute toutes les lignes à la première, qui devient $(a+2)(1,1,1)$, puis soustrais la première colonne aux deux autres.
+  > Juste : écrivons $\alpha(1,1,a)+\beta(1,a,1)+\gamma(a,1,1)=0$. La somme des trois équations donne $(a+2)(\alpha+\beta+\gamma)=0$ ; les différences des deux premières et des deux dernières donnent $(a-1)(\gamma-\beta)=0$ et $(a-1)(\beta-\alpha)=0$. Pour $a\notin\{1,-2\}$, on obtient $\alpha=\beta=\gamma$ et $3\alpha=0$. (Plus loin : le déterminant vaut $-(a-1)^2(a+2)$.)
 - [ ] Pour $a\neq 1$.
   > Faux : pour $a=-2$, la somme des trois vecteurs $(1,1,-2)+(1,-2,1)+(-2,1,1)$ est nulle.
 - [ ] Pour $a\neq 0$.
-  > Faux : pour $a=0$ le déterminant vaut $-(0-1)^2(0+2)=-2\neq 0$, la famille est libre ; et pour $a=1$ les trois vecteurs sont égaux.
+  > Faux : pour $a=0$, la famille $\big((1,1,0),(1,0,1),(0,1,1)\big)$ est libre (cas $a\notin\{1,-2\}$) ; et pour $a=1$, qui n'est pas exclu ici, les trois vecteurs sont égaux.
 - [ ] Pour tout $a$.
   > Faux : pour $a=1$, les trois vecteurs valent $(1,1,1)$.

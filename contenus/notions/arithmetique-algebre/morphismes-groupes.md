@@ -31,7 +31,8 @@ Soit $f : G \to G'$ un morphisme de groupes.
 ## Exemples et contre-exemples
 
 - $\exp : (\mathbb{R}, +) \to (\mathbb{R}_+^*, \times)$ est un isomorphisme, de réciproque $\ln$.
-- $\det : (GL_n(\mathbb{K}), \times) \to (\mathbb{K}^*, \times)$ est un morphisme surjectif, de noyau $SL_n(\mathbb{K})$.
+- $z \mapsto |z|$ de $(\mathbb{C}^*, \times)$ dans $(\mathbb{R}_+^*, \times)$ est un morphisme surjectif de noyau $\mathbb{U}$.
+- Plus loin : $\det : (GL_n(\mathbb{K}), \times) \to (\mathbb{K}^*, \times)$ est un morphisme surjectif, de noyau $SL_n(\mathbb{K})$ ([[determinant]]).
 - $\theta \mapsto e^{i\theta}$ de $(\mathbb{R}, +)$ dans $(\mathbb{U}, \times)$ est un morphisme surjectif de noyau $2\pi\mathbb{Z}$.
 - La signature $\varepsilon : S_n \to \{-1, 1\}$ est un morphisme (voir [[groupe-symetrique]]).
 - $x \mapsto x + 1$ de $(\mathbb{Z}, +)$ dans lui-même n'est pas un morphisme : l'image de $0$ n'est pas $0$.

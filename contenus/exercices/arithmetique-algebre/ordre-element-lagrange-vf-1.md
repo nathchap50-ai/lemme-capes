@@ -2,7 +2,7 @@
 id: ordre-element-lagrange-vf-1
 type: vrai-faux
 titre: "Produit de deux éléments d'ordre 2"
-notions: [ordre-element-lagrange, groupe-symetrique]
+notions: [groupe-symetrique, ordre-element-lagrange]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 8

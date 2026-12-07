@@ -29,7 +29,7 @@ Si $NX=\lambda X$ avec $X\neq 0$, alors $0=N^pX=\lambda^pX$, donc $\lambda=0$.
 
 **Trace et déterminant.** Le coefficient de $X^{n-1}$ de $\chi_N$ est $-\operatorname{tr}N=0$ et son terme constant $(-1)^n\det N=0$.
 
-**Remarque.** Comme $\chi_N(N)=N^n$, Cayley-Hamilton donne même $N^n=0$ : l'indice de nilpotence est au plus $n$.
+**Remarque** (pour aller plus loin). Comme $\chi_N(N)=N^n$, le théorème de Cayley-Hamilton ([[polynomes-endomorphisme]]) donne même $N^n=0$ : l'indice de nilpotence est au plus $n$.
 
 ## Erreurs fréquentes
 - Affirmer « $N$ a pour seule valeur propre $0$, donc $N=0$ » : c'est faux sans diagonalisabilité.

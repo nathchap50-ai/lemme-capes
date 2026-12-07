@@ -2,7 +2,8 @@
 id: transposition-demo-1
 type: demonstration
 titre: "Matrices symétriques et antisymétriques"
-notions: [transposition, somme-directe]
+notions: [somme-directe, transposition]
+utilise: [sous-espaces-vectoriels, bases-dimension]
 geste: rediger-preuve
 difficulte: 2
 duree: 15
@@ -16,7 +17,7 @@ relecture: a-relire
 Montre que $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$ sont des sous-espaces supplémentaires de $\mathcal{M}_n(\mathbb{K})$ ($\mathbb{K}=\mathbb{R}$ ou $\mathbb{C}$).
 
 ## Indices
-1. Ce sont les noyaux de $A\mapsto A^{\top}-A$ et de $A\mapsto A^{\top}+A$.
+1. Vérifie que chacun contient $0$ et est stable par combinaison linéaire.
 2. Pour l'intersection : si $A^{\top}=A$ et $A^{\top}=-A$…
 3. Pour la somme, pose $S=\frac{A+A^{\top}}{2}$ et $T=\frac{A-A^{\top}}{2}$.
 
@@ -24,7 +25,7 @@ Montre que $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$ sont des s
 Trouver la décomposition par analyse-synthèse : si $A=S+T$, alors $A^{\top}=S-T$.
 
 ## Corrigé
-**Sous-espaces.** L'application $A\mapsto A^{\top}$ est linéaire, donc $A\mapsto A^{\top}-A$ et $A\mapsto A^{\top}+A$ aussi ; $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$ sont leurs noyaux.
+**Sous-espaces.** $0^{\top}=0=-0$. Si $A,B\in\mathcal{S}_n(\mathbb{K})$ et $\lambda,\mu\in\mathbb{K}$, alors $(\lambda A+\mu B)^{\top}=\lambda A^{\top}+\mu B^{\top}=\lambda A+\mu B$ ; de même pour $\mathcal{A}_n(\mathbb{K})$ avec un signe $-$. (On peut aussi y voir les noyaux de $A\mapsto A^{\top}\mp A$.)
 
 **Intersection.** Si $A\in\mathcal{S}_n\cap\mathcal{A}_n$, alors $A=A^{\top}=-A$, donc $2A=0$ et $A=0$.
 

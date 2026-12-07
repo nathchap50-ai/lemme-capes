@@ -2,7 +2,7 @@
 id: matrices-equivalentes-semblables-demo-1
 type: demonstration
 titre: "Les matrices semblables à une matrice scalaire"
-notions: [matrices-equivalentes-semblables]
+notions: [diagonalisation, matrices-equivalentes-semblables]
 geste: rediger-preuve
 difficulte: 1
 duree: 10

@@ -19,10 +19,12 @@ $A\in\mathcal{M}_n(\mathbb{K})$ est **symétrique** si $A^{\top}=A$, **antisymé
 
 ## Énoncé
 
-- $A\mapsto A^{\top}$ est linéaire et $(A^{\top})^{\top}=A$.
+- $(\lambda A+\mu B)^{\top}=\lambda A^{\top}+\mu B^{\top}$ et $(A^{\top})^{\top}=A$.
 - $(AB)^{\top}=B^{\top}A^{\top}$ ; si $A$ est inversible, $A^{\top}$ l'est et $(A^{\top})^{-1}=(A^{-1})^{\top}$.
-- $\operatorname{rg}(A^{\top})=\operatorname{rg} A$ et, pour $A$ carrée, $\det(A^{\top})=\det A$ et $\operatorname{tr}(A^{\top})=\operatorname{tr} A$.
-- $\mathcal{M}_n(\mathbb{K})=\mathcal{S}_n(\mathbb{K})\oplus\mathcal{A}_n(\mathbb{K})$, avec $A=\frac{A+A^{\top}}{2}+\frac{A-A^{\top}}{2}$, et $\dim\mathcal{S}_n(\mathbb{K})=\frac{n(n+1)}{2}$, $\dim\mathcal{A}_n(\mathbb{K})=\frac{n(n-1)}{2}$.
+- Toute matrice carrée s'écrit **de façon unique** $A=S+T$ avec $S$ symétrique et $T$ antisymétrique : $S=\frac{A+A^{\top}}{2}$, $T=\frac{A-A^{\top}}{2}$ (si $A=S+T$, alors $A^{\top}=S-T$, ce qui force $S$ et $T$).
+- Pour une colonne réelle $X$, $X^{\top}X=\sum x_i^2$.
+
+**Plus loin.** $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$ sont des sous-espaces supplémentaires de dimensions $\frac{n(n+1)}{2}$ et $\frac{n(n-1)}{2}$ ([[somme-directe]]) ; la transposition conserve le rang ([[rang-matrice]]), le déterminant ([[determinant]]) et la trace.
 
 ## Exemples et contre-exemples
 

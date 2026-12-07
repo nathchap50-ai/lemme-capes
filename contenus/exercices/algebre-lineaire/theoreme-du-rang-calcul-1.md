@@ -14,28 +14,29 @@ relecture: a-relire
 ---
 
 ## Énoncé
-Soit $\varphi:\mathbb{R}_3[X]\to\mathbb{R}^2$, $P\mapsto\big(P(1),P'(1)\big)$. Montre que $\varphi$ est linéaire et surjective, puis calcule $\dim\operatorname{Ker}\varphi$ et donne une base du noyau.
+On note $\mathcal{P}_3$ l'espace des fonctions polynomiales réelles de degré au plus $3$ (de dimension $4$). Soit $\varphi:\mathcal{P}_3\to\mathbb{R}^2$, $p\mapsto\big(p(1),p'(1)\big)$. Montre que $\varphi$ est linéaire et surjective, puis calcule $\dim\operatorname{Ker}\varphi$ et donne une base du noyau.
 
 ## Indices
 1. Pour la surjectivité, cherche un antécédent de $(a,b)$ de degré au plus $1$.
 2. Applique le théorème du rang.
-3. $P(1)=P'(1)=0$ signifie que $1$ est racine au moins double de $P$.
+3. Cherche dans le noyau deux fonctions de degrés distincts, par exemple de la forme $x\mapsto(x-1)^2q(x)$.
 
 ## Étape clé
-Trouver l'antécédent $a+b(X-1)$, puis traduire $\operatorname{Ker}\varphi$ par la divisibilité par $(X-1)^2$.
+Trouver l'antécédent $x\mapsto a+b(x-1)$, puis deux éléments libres du noyau, qui suffisent une fois sa dimension connue.
 
 ## Corrigé
-**Linéarité.** $(\lambda P+Q)(1)=\lambda P(1)+Q(1)$ et $(\lambda P+Q)'(1)=\lambda P'(1)+Q'(1)$.
+**Linéarité.** $(\lambda p+q)(1)=\lambda p(1)+q(1)$ et $(\lambda p+q)'(1)=\lambda p'(1)+q'(1)$.
 
-**Surjectivité.** Pour $(a,b)\in\mathbb{R}^2$, le polynôme $P=a+b(X-1)$ vérifie $P(1)=a$ et $P'(1)=b$.
+**Surjectivité.** Pour $(a,b)\in\mathbb{R}^2$, la fonction $p:x\mapsto a+b(x-1)$ vérifie $p(1)=a$ et $p'(1)=b$.
 
-**Dimension du noyau.** $\operatorname{rg}\varphi=2$ et $\dim\mathbb{R}_3[X]=4$, donc $\dim\operatorname{Ker}\varphi=4-2=2$.
+**Dimension du noyau.** $\operatorname{rg}\varphi=2$ et $\dim\mathcal{P}_3=4$, donc $\dim\operatorname{Ker}\varphi=4-2=2$.
 
-**Base.** $P(1)=P'(1)=0$ équivaut à : $1$ est racine d'ordre au moins $2$ de $P$, soit $(X-1)^2\mid P$. Les polynômes $(X-1)^2$ et $X(X-1)^2$ sont dans le noyau, de degrés distincts, donc libres ; comme $\dim\operatorname{Ker}\varphi=2$, c'est une base :
+**Base.** Soient $q_1:x\mapsto(x-1)^2$ et $q_2:x\mapsto x(x-1)^2$. On a $q_1(1)=q_2(1)=0$, $q_1'(x)=2(x-1)$ et $q_2'(x)=(x-1)^2+2x(x-1)$, donc $q_1'(1)=q_2'(1)=0$ : $q_1,q_2\in\operatorname{Ker}\varphi$. Elles sont de degrés distincts ($2$ et $3$), donc libres ; comme $\dim\operatorname{Ker}\varphi=2$, c'est une base :
 $$
-\operatorname{Ker}\varphi=\operatorname{Vect}\big((X-1)^2,\ X(X-1)^2\big).
+\operatorname{Ker}\varphi=\operatorname{Vect}(q_1,q_2).
 $$
+(Avec l'étape « Polynômes », on reconnaîtra les polynômes dont $1$ est racine au moins double.)
 
 ## Erreurs fréquentes
-- Écrire $\dim\mathbb{R}_3[X]=3$, ce qui donne une dimension de noyau fausse.
+- Écrire $\dim\mathcal{P}_3=3$, ce qui donne une dimension de noyau fausse.
 - Donner deux polynômes du noyau sans vérifier qu'ils sont libres et en nombre égal à la dimension.

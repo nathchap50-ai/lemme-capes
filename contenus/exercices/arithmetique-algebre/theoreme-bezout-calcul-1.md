@@ -2,7 +2,7 @@
 id: theoreme-bezout-calcul-1
 type: calcul
 titre: "Tous les couples de Bézout"
-notions: [theoreme-bezout, algorithme-euclide]
+notions: [lemme-de-gauss, theoreme-bezout, algorithme-euclide]
 geste: appliquer
 difficulte: 2
 duree: 15

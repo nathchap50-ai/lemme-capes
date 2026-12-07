@@ -13,6 +13,8 @@ relecture: a-relire
 
 ## Énoncé
 
+**Notation.** Pour $m \in \mathbb{N}^*$, on écrit $a \equiv b \pmod m$ lorsque $m \mid a - b$, c'est-à-dire lorsque $a$ et $b$ ont le même reste dans la division euclidienne par $m$ (les [[congruences]] seront étudiées plus loin ; ici, seule cette définition sert). Si $a \equiv b \pmod m$, alors $m \mid a \iff m \mid b$.
+
 Soit $n \in \mathbb{N}$ d'écriture décimale $n = \sum_{k=0}^{p} a_k 10^k$, avec $a_k \in \llbracket 0, 9 \rrbracket$.
 
 - **Par 2, 5, 10** : $n$ et son chiffre des unités $a_0$ ont le même reste modulo $2$, $5$ et $10$ (car $10 \equiv 0$ modulo chacun). Donc $2 \mid n \iff a_0$ pair, $5 \mid n \iff a_0 \in \{0, 5\}$.
@@ -20,7 +22,9 @@ Soit $n \in \mathbb{N}$ d'écriture décimale $n = \sum_{k=0}^{p} a_k 10^k$, ave
 - **Par 3 et 9** : $10 \equiv 1 \pmod 9$, donc $n \equiv \sum_{k=0}^{p} a_k \pmod 9$, et de même modulo $3$. Ainsi $9 \mid n$ si et seulement si $9$ divise la somme des chiffres.
 - **Par 11** : $10 \equiv -1 \pmod{11}$, donc $n \equiv \sum_{k=0}^{p} (-1)^k a_k \pmod{11}$ (somme alternée des chiffres, en partant des unités).
 
-Les démonstrations reposent sur les [[congruences]] ; la factorisation $10^k - 1 = 9 \times \overline{11\cdots1}$ permet de les faire sans ce langage.
+**Démonstrations sans théorie des congruences.** Pour $k \geq 1$, $x^k - y^k = (x - y)(x^{k-1} + x^{k-2}y + \cdots + y^{k-1})$, donc $x - y$ divise $x^k - y^k$ pour tous entiers $x, y$. Avec $x = 10$, $y = 1$ : $9 \mid 10^k - 1$, donc $n - \sum a_k = \sum a_k (10^k - 1)$ est multiple de $9$. Avec $x = 10$, $y = -1$ : $11 \mid 10^k - (-1)^k$, d'où le critère par $11$.
+
+**Combiner deux critères.** Si $a \mid n$ et $b \mid n$ avec $a$ et $b$ premiers entre eux, alors $ab \mid n$ (conséquence du [[lemme-de-gauss]]). Sur des nombres donnés, on le vérifie à la main : si $n = 4k$ et $9 \mid n$, alors $9$ divise $2n = 8k$ et $9k$, donc leur différence $k$, et $36 \mid n$. Sans l'hypothèse, c'est faux : $4 \mid 12$, $6 \mid 12$, $24 \nmid 12$.
 
 ## Exemples et contre-exemples
 

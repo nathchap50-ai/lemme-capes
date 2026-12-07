@@ -2,7 +2,7 @@
 id: pgcd-ppcm-demo-1
 type: demonstration
 titre: "Produit du PGCD et du PPCM"
-notions: [pgcd-ppcm]
+notions: [lemme-de-gauss, pgcd-ppcm]
 geste: rediger-preuve
 difficulte: 2
 duree: 20

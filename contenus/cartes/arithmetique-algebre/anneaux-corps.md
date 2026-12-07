@@ -16,8 +16,8 @@ Pour $a \neq 0$, $x \mapsto ax$ est injective (intégrité), donc bijective sur 
 ## Quand la formule du binôme vaut-elle dans un anneau ? {#binome}
 Pour deux éléments qui commutent ($ab = ba$). Pour des matrices quelconques, $(A + B)^2 = A^2 + AB + BA + B^2$.
 
-## Inversibles de $\mathbb{Z}$, de $\mathbb{K}[X]$ {#inversibles}
-$\mathbb{Z}^\times = \{-1, 1\}$ ; $\mathbb{K}[X]^\times$ = constantes non nulles.
+## Inversibles de $\mathbb{Z}$, de $\mathcal{M}_n(\mathbb{K})$ {#inversibles}
+$\mathbb{Z}^\times = \{-1, 1\}$ ; $\mathcal{M}_n(\mathbb{K})^\times = GL_n(\mathbb{K})$, les matrices inversibles.
 
 ## Un anneau commutatif non intègre {#non-integre}
-$\mathbb{Z}/6\mathbb{Z}$ : $\bar 2 \times \bar 3 = \bar 0$. Non commutatif : $\mathcal{M}_2(\mathbb{R})$, avec $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}^2 = 0$.
+$\mathcal{F}(\mathbb{R}, \mathbb{R})$ : le produit des indicatrices de $[0, +\infty[$ et de $]-\infty, 0[$ est nul. Non commutatif : $\mathcal{M}_2(\mathbb{R})$, avec $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}^2 = 0$.

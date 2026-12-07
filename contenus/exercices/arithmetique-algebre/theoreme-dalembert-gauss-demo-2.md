@@ -2,7 +2,7 @@
 id: theoreme-dalembert-gauss-demo-2
 type: demonstration
 titre: "Toute matrice complexe a une valeur propre"
-notions: [theoreme-dalembert-gauss]
+notions: [polynome-caracteristique, theoreme-dalembert-gauss]
 geste: rediger-preuve
 difficulte: 2
 duree: 12

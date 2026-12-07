@@ -24,6 +24,6 @@ Vrai ou faux : dans $\mathbb{Z}/15\mathbb{Z}$, l'équation $x^2 = \bar 1$ a exac
 $\mathbb{Z}/15\mathbb{Z}$ n'est pas intègre : un produit peut être nul sans qu'aucun facteur le soit.
 
 ## Corrigé
-**Faux.** $4^2 = 16 \equiv 1 \pmod{15}$ et $11^2 = 121 = 8 \times 15 + 1 \equiv 1$. Les solutions sont $\bar 1$, $\bar 4$, $\overline{11}$, $\overline{14}$ (on vérifie les autres classes une à une, ou par le théorème chinois : $x^2 \equiv 1$ modulo $3$ et modulo $5$ donne $x \equiv \pm 1$ modulo chacun, soit $2 \times 2 = 4$ solutions).
+**Faux.** $4^2 = 16 \equiv 1 \pmod{15}$ et $11^2 = 121 = 8 \times 15 + 1 \equiv 1$. Les solutions sont $\bar 1$, $\bar 4$, $\overline{11}$, $\overline{14}$ (on vérifie les autres classes une à une ; plus loin, le théorème chinois l'explique : $x^2 \equiv 1$ modulo $3$ et modulo $5$ donne $x \equiv \pm 1$ modulo chacun, soit $2 \times 2 = 4$ solutions).
 
 La factorisation $(x - \bar 1)(x + \bar 1) = \bar 0$ n'entraîne pas $x = \pm \bar 1$ : avec $x = \bar 4$, on a $\bar 3 \times \bar 5 = \bar 0$.

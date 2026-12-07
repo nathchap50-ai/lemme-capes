@@ -13,7 +13,7 @@ relecture: a-relire
 
 ## Définition
 
-$\mathcal{M}_{n,p}(\mathbb{K})$ désigne l'ensemble des matrices à $n$ lignes et $p$ colonnes à coefficients dans $\mathbb{K}$ ; c'est un espace vectoriel de dimension $np$ pour l'addition et la multiplication par un scalaire coefficient par coefficient. Pour $A=(a_{ik})\in\mathcal{M}_{n,p}(\mathbb{K})$ et $B=(b_{kj})\in\mathcal{M}_{p,q}(\mathbb{K})$, le **produit** $AB\in\mathcal{M}_{n,q}(\mathbb{K})$ est défini par
+$\mathcal{M}_{n,p}(\mathbb{K})$ désigne l'ensemble des matrices à $n$ lignes et $p$ colonnes à coefficients dans $\mathbb{K}$ ($\mathbb{R}$ ou $\mathbb{C}$), muni de l'addition et de la multiplication par un scalaire coefficient par coefficient. On note $\mathcal{M}_n(\mathbb{K})=\mathcal{M}_{n,n}(\mathbb{K})$, $I_n$ la matrice identité et $E_{ij}$ la **matrice élémentaire** dont le seul coefficient non nul est un $1$ en position $(i,j)$ ; toute matrice s'écrit $A=\sum_{i,j}a_{ij}E_{ij}$. Pour $A=(a_{ik})\in\mathcal{M}_{n,p}(\mathbb{K})$ et $B=(b_{kj})\in\mathcal{M}_{p,q}(\mathbb{K})$, le **produit** $AB\in\mathcal{M}_{n,q}(\mathbb{K})$ est défini par
 $$
 (AB)_{ij}=\sum_{k=1}^{p}a_{ik}\,b_{kj}.
 $$
@@ -21,10 +21,10 @@ Il n'est défini que si le nombre de colonnes de $A$ égale le nombre de lignes 
 
 ## Énoncé
 
-- Le produit est associatif, distributif par rapport à l'addition, et $I_nA=AI_p=A$ pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$. $\mathcal{M}_n(\mathbb{K})$ est un anneau, **non commutatif** dès que $n\geq 2$.
+- Le produit est associatif, distributif par rapport à l'addition, et $I_nA=AI_p=A$ pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$. Dans $\mathcal{M}_n(\mathbb{K})$, le produit est **non commutatif** dès que $n\geq 2$ (on dira plus tard que $\mathcal{M}_n(\mathbb{K})$ est un anneau non commutatif, voir [[anneaux-corps]]).
 - La $j$-ième colonne de $AB$ est $A$ fois la $j$-ième colonne de $B$ ; $AX$ est la combinaison linéaire des colonnes de $A$ de coefficients les composantes de $X$.
 - **Binôme de Newton** : si $AB=BA$, alors $(A+B)^m=\sum_{k=0}^{m}\binom{m}{k}A^kB^{m-k}$ pour tout $m\in\mathbb{N}$.
-- Matrices élémentaires : $E_{ij}E_{kl}=\delta_{jk}E_{il}$.
+- Matrices élémentaires : $E_{ij}E_{kl}=\delta_{jk}E_{il}$, où $\delta_{jk}$ vaut $1$ si $j=k$ et $0$ sinon (symbole de Kronecker).
 
 ## Exemples et contre-exemples
 

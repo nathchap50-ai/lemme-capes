@@ -13,8 +13,8 @@ Si et seulement s'ils sont colinéaires : l'un est multiple de l'autre.
 ## Trois vecteurs deux à deux non colinéaires forment-ils une famille libre ? {#deux-a-deux}
 Pas forcément : $(1,0)$, $(0,1)$ et $(1,1)$ sont deux à deux non colinéaires et $(1,1)=(1,0)+(0,1)$.
 
-## Une famille de polynômes est-elle libre si leurs degrés sont deux à deux distincts ? {#degres}
-Oui, à condition que les polynômes soient non nuls. On ordonne par degrés croissants : dans une combinaison nulle, le coefficient du polynôme de plus haut degré est nul, et l'on recommence.
+## Une famille de fonctions polynomiales est-elle libre si leurs degrés sont deux à deux distincts ? {#degres}
+Oui, à condition qu'elles soient non nulles. On ordonne par degrés croissants : dans une combinaison nulle, le coefficient du polynôme de plus haut degré est nul, et l'on recommence.
 
 ## Ajouter un vecteur à une famille libre {#ajout}
 Si $(x_1,\dots,x_n)$ est libre et $x_{n+1}\notin\operatorname{Vect}(x_1,\dots,x_n)$, alors $(x_1,\dots,x_{n+1})$ est libre.

@@ -36,7 +36,7 @@ $$
 $$
 donc la famille $(u-v,v-w,w-u)$ est **liée**, quelle que soit la famille libre $(u,v,w)$.
 
-**À retenir.** Dans une preuve de liberté, il faut vraiment résoudre le système obtenu ; ici, il était de rang $2$ et non $3$. En revanche $(u+v,v+w,w+u)$ est libre : le système $a+c=a+b=b+c=0$ n'a que la solution nulle.
+**À retenir.** Dans une preuve de liberté, il faut vraiment résoudre le système obtenu ; ici, il avait des solutions non nulles. En revanche $(u+v,v+w,w+u)$ est libre : le système $a+c=a+b=b+c=0$ n'a que la solution nulle.
 
 ## Erreurs fréquentes
 - Conclure « tous les coefficients sont nuls » sans résoudre le système.

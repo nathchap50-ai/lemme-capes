@@ -13,10 +13,10 @@ relecture: a-relire
 Les matrices $I_2$ et $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ sont-elles semblables ?
 
 ## Choix
-- [ ] Oui, car elles ont la même trace et le même déterminant.
+- [ ] Oui, car elles ont la même trace et le même rang.
   > Faux : ces invariants sont nécessaires, pas suffisants.
-- [ ] Oui, car elles ont le même polynôme caractéristique.
-  > Faux : même remarque ; le polynôme caractéristique ne suffit pas.
+- [ ] Oui, car elles sont triangulaires avec la même diagonale.
+  > Faux : avoir la même diagonale ne suffit pas ; la question suivante le montre.
 - [x] Non, car toute matrice semblable à $I_2$ est égale à $I_2$.
   > Juste : $P^{-1}I_2P=I_2$ pour toute $P$ inversible, et $T\neq I_2$.
 - [ ] Non, car elles n'ont pas le même rang.

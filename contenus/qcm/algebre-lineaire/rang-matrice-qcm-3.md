@@ -20,4 +20,4 @@ Soit $a\in\mathbb{R}$ et $M_a=\begin{pmatrix}1&1&1\\1&a&1\\1&1&a\end{pmatrix}$. 
 - [ ] $2$ si $a=1$.
   > Faux : pour $a=1$, toutes les lignes valent $(1,1,1)$, le rang est $1$.
 - [ ] $3$ si $a\notin\{1,-2\}$.
-  > Faux : on confond avec la matrice qui a $a$ sur toute la diagonale ; ici le coefficient $(1,1)$ vaut $1$ et le déterminant est $(a-1)^2$.
+  > Faux : on confond avec la matrice qui a $a$ sur toute la diagonale ; ici le coefficient $(1,1)$ vaut $1$, et l'échelonnement montre que seul $a=1$ fait chuter le rang.

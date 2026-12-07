@@ -2,7 +2,7 @@
 id: pivot-de-gauss-calcul-1
 type: calcul
 titre: "Inverse par Gauss-Jordan"
-notions: [pivot-de-gauss, matrices-inversibles]
+notions: [matrices-inversibles, pivot-de-gauss]
 geste: appliquer
 difficulte: 2
 duree: 15

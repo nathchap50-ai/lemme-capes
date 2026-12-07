@@ -2,7 +2,7 @@
 id: algorithme-euclide-critique-1
 type: critique
 titre: "Une remontée qui déraille"
-notions: [algorithme-euclide, theoreme-bezout]
+notions: [algorithme-euclide]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 10

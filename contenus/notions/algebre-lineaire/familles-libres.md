@@ -24,7 +24,7 @@ Sinon elle est **liée**. Une famille infinie est libre si toutes ses sous-famil
 - Une famille contenant le vecteur nul, ou deux fois le même vecteur, est liée. Toute sous-famille d'une famille libre est libre.
 - $(x_1,\dots,x_n)$ (avec $n\geq 2$) est liée si et seulement si l'un des $x_k$ est combinaison linéaire des autres. Pour deux vecteurs : liée si et seulement s'ils sont colinéaires.
 - Si $(x_1,\dots,x_n)$ est libre et $x_{n+1}\notin\operatorname{Vect}(x_1,\dots,x_n)$, alors $(x_1,\dots,x_{n+1})$ est libre.
-- Une famille de polynômes non nuls de degrés deux à deux distincts est libre.
+- Une famille de fonctions polynomiales non nulles de degrés deux à deux distincts est libre (de même pour les polynômes de $\mathbb{K}[X]$).
 
 ## Exemples et contre-exemples
 

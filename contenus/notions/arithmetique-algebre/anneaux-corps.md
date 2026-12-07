@@ -34,14 +34,15 @@ Un anneau commutatif $A$ est **intègre** si $A \neq \{0\}$ et si $ab = 0 \Right
 
 - $\mathbb{Z}$ est un anneau intègre, pas un corps : $\mathbb{Z}^\times = \{-1, 1\}$. $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ sont des corps.
 - $\mathcal{M}_n(\mathbb{K})$ ($n \geq 2$) est un anneau non commutatif, non intègre : $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}^2 = 0$.
-- $\mathbb{Z}/6\mathbb{Z}$ n'est pas intègre : $\bar{2} \times \bar{3} = \bar{0}$. $\mathbb{Z}/p\mathbb{Z}$ est un corps si $p$ est premier (voir [[anneaux-z-nz]]).
-- $\mathbb{K}[X]$ est intègre, d'inversibles les constantes non nulles (voir [[polynomes-generalites]]).
+- L'anneau commutatif $\mathcal{F}(\mathbb{R}, \mathbb{R})$ n'est pas intègre : le produit de l'indicatrice de $[0, +\infty[$ et de celle de $]-\infty, 0[$ est nul.
+- Plus loin : $\mathbb{Z}/6\mathbb{Z}$ n'est pas intègre ($\bar{2} \times \bar{3} = \bar{0}$), et $\mathbb{Z}/p\mathbb{Z}$ est un corps si $p$ est premier ([[anneaux-z-nz]]).
+- Plus loin : $\mathbb{K}[X]$ est intègre, d'inversibles les constantes non nulles ([[polynomes-generalites]]).
 
 ## Erreurs classiques
 
 - Simplifier $ab = ac$ en $b = c$ dans un anneau non intègre, ou sans $a \neq 0$.
 - Appliquer la formule du binôme à des matrices qui ne commutent pas.
-- Résoudre $x^2 = x$ en ne trouvant que $0$ et $1$ : dans $\mathbb{Z}/6\mathbb{Z}$, $\bar{3}$ et $\bar{4}$ conviennent aussi.
+- Résoudre $x^2 = x$ en ne trouvant que $0$ et $1$ : dans $\mathcal{F}(\mathbb{R}, \mathbb{R})$, toute indicatrice convient ; dans $\mathcal{M}_2(\mathbb{R})$, $\operatorname{diag}(1, 0)$ aussi.
 
 ## À l'oral
 

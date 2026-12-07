@@ -20,4 +20,4 @@ Si $G$ est fini et $H$ est un sous-groupe de $G$, $|H|$ divise $|G|$ : les class
 Dans un groupe fini $G$, l'ordre de tout élément divise $|G|$, donc $x^{|G|} = e$.
 
 ## La réciproque de Lagrange est-elle vraie ? {#reciproque}
-Non : $A_4$ (12 éléments) n'a pas de sous-groupe d'ordre $6$, et $S_3$ n'a pas d'élément d'ordre $6$.
+Non : le groupe $\{I_2, -I_2, \operatorname{diag}(1, -1), \operatorname{diag}(-1, 1)\}$ a $4$ éléments mais aucun d'ordre $4$ (tous ont un carré égal à $I_2$). Pour les sous-groupes, le contre-exemple classique est $A_4$, vu avec le groupe symétrique.

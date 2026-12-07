@@ -20,4 +20,4 @@ Quelles sont les valeurs propres de $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$, et
 - [ ] $2$, $1$ et $3$.
   > Faux : une matrice de taille $2$ a au plus deux valeurs propres ; le coefficient $1$ hors diagonale n'en est pas une.
 - [ ] $5$ et $6$.
-  > Faux : ce sont la trace et le déterminant, qui valent la somme et le produit des valeurs propres.
+  > Faux : $5=2+3$ et $6=2\times 3$ sont la trace et le déterminant de $A$, pas ses valeurs propres ; par exemple $A-5I_2$ est inversible.

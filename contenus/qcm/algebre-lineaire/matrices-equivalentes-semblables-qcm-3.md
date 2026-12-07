@@ -18,6 +18,6 @@ On compare $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ et $B=\begin{pmatrix}0&0\\0&
 - [ ] $A$ et $B$ sont semblables.
   > Faux : $\operatorname{tr}A=5$ et $\operatorname{tr}B=1$.
 - [x] $A$ est semblable à $\begin{pmatrix}0&0\\0&5\end{pmatrix}$.
-  > Juste : $A$ a pour valeurs propres $0$ et $5$ (trace $5$, déterminant $0$), distinctes, donc elle est diagonalisable et semblable à $\operatorname{diag}(0,5)$.
+  > Juste : avec $u=(2,-1)$ et $v=(1,2)$, non colinéaires, on a $Au=0$ et $Av=(5,10)=5v$ ; si $P$ a pour colonnes $u$ et $v$, alors $P^{-1}AP=\operatorname{diag}(0,5)$.
 - [ ] $A$ et $B$ ne sont pas équivalentes, puisqu'elles ne sont pas semblables.
   > Faux : l'équivalence est une relation bien plus faible que la similitude.

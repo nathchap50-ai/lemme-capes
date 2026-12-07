@@ -24,7 +24,7 @@ Soit $f$ l'endomorphisme de $\mathbb{R}^2$ de matrice $A=\begin{pmatrix}3&1\\0&2
 
 ## Indices
 1. Calcule directement $f(1,0)$ et $f(-1,1)$.
-2. Ces vecteurs sont-ils propres ? Que devrait-on trouver ?
+2. Chacun est-il un multiple du vecteur de départ ? Que devrait-on alors trouver ?
 
 ## Étape clé
 Avec $P=P_{\mathcal{B}\to\mathcal{B}'}$, la formule est $A'=P^{-1}AP$.
@@ -32,9 +32,9 @@ Avec $P=P_{\mathcal{B}\to\mathcal{B}'}$, la formule est $A'=P^{-1}AP$.
 ## Corrigé
 **La ligne 3 est fausse.** Les lignes 1 et 2 sont justes, et le calcul de la ligne 4 est exact pour $PAP^{-1}$. Mais la bonne formule est $A'=P^{-1}AP$ :
 $$
-AP=\begin{pmatrix}3&-1\\0&2\end{pmatrix},\qquad P^{-1}AP=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}3&-1\\0&2\end{pmatrix}=\begin{pmatrix}3&0\\0&2\end{pmatrix}.
+AP=\begin{pmatrix}3&-2\\0&2\end{pmatrix},\qquad P^{-1}AP=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}3&-2\\0&2\end{pmatrix}=\begin{pmatrix}3&0\\0&2\end{pmatrix}.
 $$
-**Contrôle direct.** $f(1,0)=(3,0)=3\cdot(1,0)$ et $f(-1,1)=(-3+1,\ 2)=(-2,2)=2\cdot(-1,1)$ : les deux vecteurs de $\mathcal{B}'$ sont propres, la matrice dans $\mathcal{B}'$ est bien $\operatorname{diag}(3,2)$.
+**Contrôle direct.** $f(1,0)=(3,0)=3\cdot(1,0)$ et $f(-1,1)=(-3+1,\ 2)=(-2,2)=2\cdot(-1,1)$ : chaque vecteur de $\mathcal{B}'$ est envoyé sur un multiple de lui-même, la matrice dans $\mathcal{B}'$ est bien $\operatorname{diag}(3,2)$.
 
 ## Erreurs fréquentes
-- Mémoriser la formule sans le sens de $P$ ; le contrôle par des vecteurs propres évite l'erreur.
+- Mémoriser la formule sans le sens de $P$ ; le contrôle direct sur les images des nouveaux vecteurs évite l'erreur.

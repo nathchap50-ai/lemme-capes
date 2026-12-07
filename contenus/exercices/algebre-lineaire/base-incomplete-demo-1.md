@@ -2,7 +2,7 @@
 id: base-incomplete-demo-1
 type: demonstration
 titre: "Existence et non-unicité d'un supplémentaire"
-notions: [base-incomplete, somme-directe]
+notions: [somme-directe, base-incomplete]
 geste: rediger-preuve
 difficulte: 2
 duree: 15
@@ -32,7 +32,7 @@ Tout $x\in E$ s'écrit de manière unique $x=\sum_{i}a_if_i+\sum_{j}b_jg_j$. Le 
 
 **2.** $(t,1)\notin F$ car sa seconde coordonnée est non nulle. Donc $F\cap G_t=\{0\}$ (un vecteur de $G_t$ est $\lambda(t,1)$, et il est dans $F$ seulement si $\lambda=0$). Comme $\dim F+\dim G_t=2=\dim\mathbb{R}^2$, on a $\mathbb{R}^2=F\oplus G_t$.
 
-Si $t\neq t'$, les vecteurs $(t,1)$ et $(t',1)$ ne sont pas colinéaires (déterminant $t-t'\neq 0$), donc $G_t\neq G_{t'}$. Le sous-espace $F$ a une infinité de supplémentaires.
+Si $t\neq t'$, les vecteurs $(t,1)$ et $(t',1)$ ne sont pas colinéaires (leurs secondes coordonnées sont égales, donc $(t',1)=\lambda(t,1)$ forcerait $\lambda=1$ et $t'=t$), donc $G_t\neq G_{t'}$. Le sous-espace $F$ a une infinité de supplémentaires.
 
 ## Erreurs fréquentes
 - Parler du « supplémentaire » de $F$ : il n'est pas unique dès que $\{0_E\}\neq F\neq E$.

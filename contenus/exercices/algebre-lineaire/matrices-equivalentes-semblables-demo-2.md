@@ -2,7 +2,7 @@
 id: matrices-equivalentes-semblables-demo-2
 type: demonstration
 titre: "Réduction des matrices 2 × 2 non scalaires"
-notions: [matrices-equivalentes-semblables]
+notions: [elements-propres, matrices-equivalentes-semblables]
 geste: rediger-preuve
 difficulte: 3
 duree: 25

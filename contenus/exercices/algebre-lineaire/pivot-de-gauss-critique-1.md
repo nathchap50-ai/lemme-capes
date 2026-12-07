@@ -30,9 +30,9 @@ Un candidat résout le système $x+y=3$, $x-y=1$. Trouve la ligne fausse et donn
 Une opération élémentaire modifie **une** ligne à partir des autres ; deux opérations simultanées peuvent former une transformation non inversible.
 
 ## Corrigé
-**La ligne 1 est fausse.** Les deux opérations, faites en même temps à partir des anciennes lignes, produisent deux lignes égales à $L_1+L_2$ : l'équation $x-y=1$ (ou $x+y=3$) est perdue. Matriciellement, on multiplie par $\begin{pmatrix}1&1\\1&1\end{pmatrix}$, qui n'est pas inversible. Le système obtenu n'est pas équivalent au système de départ.
+**La ligne 1 est fausse.** Les deux opérations, faites en même temps à partir des anciennes lignes, produisent deux lignes égales à $L_1+L_2$ : l'équation $x-y=1$ (ou $x+y=3$) est perdue. Aucune opération ne permet de revenir au système de départ à partir de deux lignes égales : le système obtenu n'est pas équivalent au système de départ.
 
 **Résolution correcte.** $L_2\leftarrow L_2-L_1$ donne $-2y=-2$, donc $y=1$, puis $x=3-y=2$. L'unique solution est $(2,1)$.
 
 ## Erreurs fréquentes
-- Accepter la conclusion « infinité de solutions » alors que le déterminant du système vaut $1\cdot(-1)-1\cdot 1=-2\neq 0$.
+- Accepter la conclusion « infinité de solutions » sans vérifier : le couple $(2,0)$, donné par la ligne 4, ne vérifie pas $x-y=1$.

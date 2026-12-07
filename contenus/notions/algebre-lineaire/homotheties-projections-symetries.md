@@ -23,7 +23,7 @@ Ce sont des endomorphismes de $E$, et $s=2p-\mathrm{id}_E$.
 
 - **Projecteurs.** Un endomorphisme $p$ est une projection si et seulement si $p\circ p=p$. Dans ce cas, $E=\operatorname{Im} p\oplus\operatorname{Ker} p$, $\operatorname{Im} p=\operatorname{Ker}(p-\mathrm{id}_E)$, et $p$ est la projection sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$. L'application $\mathrm{id}_E-p$ est la projection sur $\operatorname{Ker} p$ parallèlement à $\operatorname{Im} p$.
 - **Symétries.** Un endomorphisme $s$ est une symétrie si et seulement si $s\circ s=\mathrm{id}_E$. Dans ce cas, $s$ est la symétrie par rapport à $\operatorname{Ker}(s-\mathrm{id}_E)$ parallèlement à $\operatorname{Ker}(s+\mathrm{id}_E)$.
-- En dimension finie, dans une base adaptée à $E=F\oplus G$, la matrice de $p$ est $\operatorname{diag}(1,\dots,1,0,\dots,0)$ et celle de $s$ est $\operatorname{diag}(1,\dots,1,-1,\dots,-1)$, avec $\dim F$ coefficients égaux à $1$.
+- En dimension finie, si $(e_1,\dots,e_n)$ est une base adaptée à $E=F\oplus G$ (une base de $F$ suivie d'une base de $G$), alors $p(e_i)=e_i$ et $s(e_i)=e_i$ pour $i\leq\dim F$, $p(e_i)=0$ et $s(e_i)=-e_i$ sinon. Avec les matrices d'endomorphismes (plus loin, [[matrice-application-lineaire]]), la matrice de $p$ est $\operatorname{diag}(1,\dots,1,0,\dots,0)$ et celle de $s$ est $\operatorname{diag}(1,\dots,1,-1,\dots,-1)$, avec $\dim F$ coefficients égaux à $1$.
 
 ## Exemples et contre-exemples
 

@@ -16,5 +16,5 @@ Si $X$ est la colonne des coordonnées de $x$ dans $\mathcal{B}$, celle de $f(x)
 ## Matrice d'une composée {#composition}
 $\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(g\circ f)=\operatorname{Mat}_{\mathcal{C},\mathcal{D}}(g)\,\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(f)$ : l'ordre est celui de la composition.
 
-## Matrice de la dérivation sur $\mathbb{R}_2[X]$ dans $(1,X,X^2)$ {#derivation}
-$\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$ : $D(1)=0$, $D(X)=1$, $D(X^2)=2X$.
+## Matrice de la dérivation sur $\mathcal{P}_2$ dans $(1,x,x^2)$ {#derivation}
+$\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$ : $D(1)=0$, $D(x)=1$, $D(x^2)=2x$ ($\mathcal{P}_2$ : fonctions polynomiales de degré au plus $2$).

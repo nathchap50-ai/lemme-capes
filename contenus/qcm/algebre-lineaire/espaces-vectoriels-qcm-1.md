@@ -21,5 +21,5 @@ Parmi ces ensembles, munis des lois usuelles, lesquels sont des $\mathbb{R}$-esp
   > Faux : $\frac12\cdot 1\notin\mathbb{Z}$, la multiplication par un réel ne laisse pas $\mathbb{Z}$ stable.
 - [ ] $\{(x,y)\in\mathbb{R}^2,\ x+y=1\}$.
   > Faux : cet ensemble ne contient pas $(0,0)$.
-- [ ] L'ensemble des polynômes réels de degré exactement $2$.
-  > Faux : il ne contient pas le polynôme nul, et $X^2+(1-X^2)=1$ n'est pas de degré $2$.
+- [ ] L'ensemble des fonctions polynomiales réelles de degré exactement $2$.
+  > Faux : il ne contient pas la fonction nulle, et $x^2+(1-x^2)=1$ n'est pas de degré $2$.

@@ -14,27 +14,31 @@ relecture: a-relire
 ---
 
 ## Énoncé
-Soit $F=\{P\in\mathbb{R}_3[X],\ P(1)=P(-1)=0\}$. Montre que $F$ est un sous-espace de $\mathbb{R}_3[X]$, donnes-en une base et sa dimension.
+On note $\mathcal{P}_3$ l'espace des fonctions polynomiales réelles de degré au plus $3$, et $F=\{P\in\mathcal{P}_3,\ P(1)=P(-1)=0\}$. Montre que $F$ est un sous-espace de $\mathcal{P}_3$, donnes-en une base et sa dimension.
 
 ## Indices
-1. $F$ est l'intersection des noyaux de deux applications linéaires.
-2. Si $P(1)=P(-1)=0$, par quel polynôme $P$ est-il divisible ?
-3. Écris $P=(X^2-1)Q$ : quel est le degré de $Q$ ?
+1. Vérifie que $F$ contient la fonction nulle et est stable par combinaison linéaire.
+2. Écris $P(x)=a+bx+cx^2+dx^3$ et traduis les deux conditions en un système.
+3. Exprime deux des coefficients en fonction des deux autres.
 
 ## Étape clé
-Traduire les deux annulations en une factorisation : $P\in F\iff P=(X^2-1)Q$ avec $Q\in\mathbb{R}_1[X]$.
+Traduire $P(1)=P(-1)=0$ en un système linéaire sur les coefficients : $a+b+c+d=0$ et $a-b+c-d=0$.
 
 ## Corrigé
-Les applications $P\mapsto P(1)$ et $P\mapsto P(-1)$ sont linéaires ; $F$ est l'intersection de leurs noyaux, donc un sous-espace de $\mathbb{R}_3[X]$.
+**Sous-espace.** La fonction nulle est dans $F$ ; si $P,Q\in F$ et $\lambda\in\mathbb{R}$, alors $(\lambda P+Q)(\pm1)=\lambda P(\pm1)+Q(\pm1)=0$.
 
-Si $P\in F$, alors $1$ et $-1$ sont racines de $P$, donc $(X-1)(X+1)=X^2-1$ divise $P$ : $P=(X^2-1)Q$, et $\deg Q\leq 1$ (si $P\neq 0$). Réciproquement tout polynôme $(X^2-1)Q$ avec $Q\in\mathbb{R}_1[X]$ est dans $F$. Ainsi
+**Base.** Pour $P(x)=a+bx+cx^2+dx^3$ :
 $$
-F=\{(X^2-1)(aX+b),\ a,b\in\mathbb{R}\}=\operatorname{Vect}\big(X^2-1,\ X(X^2-1)\big).
+P\in F\iff\begin{cases}a+b+c+d=0\\a-b+c-d=0\end{cases}\iff\begin{cases}a+c=0\\b+d=0\end{cases}
 $$
-Ces deux polynômes sont non nuls et de degrés distincts ($2$ et $3$), donc libres. C'est une base de $F$, et $\dim F=2$.
+(somme et différence des deux équations). Donc $P\in F$ si et seulement si $P(x)=a(1-x^2)+b(x-x^3)$ avec $a,b$ réels :
+$$
+F=\operatorname{Vect}\big(x\mapsto 1-x^2,\ x\mapsto x-x^3\big).
+$$
+Ces deux fonctions sont non nulles et de degrés distincts ($2$ et $3$), donc libres. C'est une base de $F$, et $\dim F=2$.
 
-**Contrôle.** $F$ est l'intersection de deux hyperplans distincts de $\mathbb{R}_3[X]$ (dimension $4$) : on trouve bien $4-2=2$.
+**Contrôle.** $1-x^2=-(x-1)(x+1)$ et $x-x^3=-x(x-1)(x+1)$ s'annulent bien en $1$ et $-1$. On retrouvera à l'étape « Polynômes » que $F$ est l'ensemble des $(X^2-1)Q$ avec $\deg Q\leq 1$.
 
 ## Erreurs fréquentes
-- Donner la base $(X-1,X+1)$ : ces polynômes ne sont pas dans $F$.
+- Donner la base $(x\mapsto x-1,\ x\mapsto x+1)$ : ces fonctions ne sont pas dans $F$.
 - Oublier de justifier la liberté de la famille trouvée.

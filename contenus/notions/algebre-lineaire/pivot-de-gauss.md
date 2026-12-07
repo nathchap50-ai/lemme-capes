@@ -19,7 +19,7 @@ Les **opérations élémentaires sur les lignes** d'une matrice (ou d'un systèm
 2. la multiplication d'une ligne par un scalaire **non nul** : $L_i \leftarrow \alpha L_i$, $\alpha\neq 0$ ;
 3. l'ajout à une ligne d'un multiple d'une **autre** ligne : $L_i \leftarrow L_i+\beta L_j$, $j\neq i$.
 
-Chacune revient à multiplier à gauche par une matrice inversible ; elle transforme donc un système en un système **équivalent** (mêmes solutions) et conserve le rang.
+Chacune est **réversible** : on revient en arrière par une opération du même type ($L_i\leftarrow L_i-\beta L_j$, $L_i\leftarrow\frac{1}{\alpha}L_i$, le même échange). Elle transforme donc un système en un système **équivalent** (mêmes solutions). Plus loin, on verra que chacune revient à multiplier à gauche par une matrice inversible ([[matrices-inversibles]]).
 
 Une matrice est **échelonnée réduite** si chaque ligne non nulle commence par un $1$ (le pivot), situé strictement à droite du pivot de la ligne précédente, si les lignes nulles sont en bas, et si chaque pivot est le seul coefficient non nul de sa colonne.
 
@@ -31,8 +31,8 @@ L'algorithme : on choisit dans la première colonne non nulle un coefficient non
 
 Usages :
 - **résoudre** $AX=B$ en réduisant la matrice augmentée $(A\mid B)$ ; les inconnues sans pivot sont les paramètres libres ;
-- **rang** : $\operatorname{rg}(A)$ est le nombre de pivots ;
-- **inverse** : si $A\in\mathcal{M}_n(\mathbb{K})$, la réduction de $(A\mid I_n)$ aboutit à $(I_n\mid A^{-1})$ si et seulement si $A$ est inversible.
+- **nombre de pivots** : il ne dépend que de $A$ (unicité de la forme réduite) ; un système homogène à $p$ inconnues a $p$ moins ce nombre d'inconnues libres, donc une solution non nulle dès que $p>n$. Ce nombre sera le rang de $A$ ([[rang-matrice]]) ;
+- **inverse** : si $A\in\mathcal{M}_n(\mathbb{K})$, la réduction de $(A\mid I_n)$ aboutit à $(I_n\mid A^{-1})$ si et seulement si $A$ est inversible ([[matrices-inversibles]]).
 
 ## Exemples et contre-exemples
 

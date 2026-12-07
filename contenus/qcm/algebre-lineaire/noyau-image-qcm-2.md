@@ -10,14 +10,14 @@ relecture: a-relire
 ---
 
 ## Question
-Soit $D:\mathbb{R}[X]\to\mathbb{R}[X]$, $P\mapsto P'$. Quelles affirmations sont vraies ?
+Soit $D:\mathcal{C}^\infty(\mathbb{R},\mathbb{R})\to\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$, $f\mapsto f'$. On note $\mathcal{P}_n$ l'espace des fonctions polynomiales réelles de degré au plus $n$. Quelles affirmations sont vraies ?
 
 ## Choix
-- [x] $\operatorname{Ker} D$ est l'ensemble des polynômes constants.
-  > Juste : $P'=0$ si et seulement si $P$ est constant.
+- [x] $\operatorname{Ker} D$ est l'ensemble des fonctions constantes.
+  > Juste : une fonction dérivable sur l'intervalle $\mathbb{R}$ de dérivée nulle est constante.
 - [ ] $D$ est injective.
   > Faux : son noyau est la droite des constantes, non réduite à $\{0\}$.
 - [x] $D$ est surjective.
-  > Juste : tout polynôme $Q=\sum a_kX^k$ est la dérivée de $\sum\frac{a_k}{k+1}X^{k+1}$.
-- [ ] La restriction de $D$ à $\mathbb{R}_n[X]$ ($n\geq 1$) est surjective sur $\mathbb{R}_n[X]$.
-  > Faux : $X^n$ n'est pas la dérivée d'un polynôme de degré au plus $n$ ; l'image est $\mathbb{R}_{n-1}[X]$.
+  > Juste : toute $g\in\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ est la dérivée de $x\mapsto\int_0^x g(t)\,\mathrm{d}t$, qui est encore de classe $\mathcal{C}^\infty$.
+- [ ] La restriction de $D$ à $\mathcal{P}_n$ ($n\geq 1$) est surjective sur $\mathcal{P}_n$.
+  > Faux : $x\mapsto x^n$ n'est pas la dérivée d'une fonction polynomiale de degré au plus $n$ ; l'image est $\mathcal{P}_{n-1}$.

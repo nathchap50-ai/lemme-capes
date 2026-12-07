@@ -31,7 +31,7 @@ $(\mathbb{Z}/n\mathbb{Z}, +, \times)$ est un anneau commutatif, et $a \mapsto \b
 ## Exemples et contre-exemples
 
 - Inverse de $\bar{7}$ dans $\mathbb{Z}/26\mathbb{Z}$ : $26 = 3 \times 7 + 5$, $7 = 5 + 2$, $5 = 2 \times 2 + 1$, d'où $1 = 5 - 2 \times 2 = 3 \times 5 - 2 \times 7 = 3 \times 26 - 11 \times 7$. L'inverse est $\overline{-11} = \overline{15}$ ; contrôle : $7 \times 15 = 105 = 4 \times 26 + 1$.
-- $(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar{1}, \bar{3}, \bar{5}, \bar{7}\}$ ; chaque élément est son propre inverse, donc ce groupe n'est pas cyclique.
+- $(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar{1}, \bar{3}, \bar{5}, \bar{7}\}$ ; chaque élément est son propre inverse, donc aucun élément n'engendre ce groupe : il n'est pas cyclique (voir [[groupes-cycliques]]).
 - Dans $\mathbb{Z}/12\mathbb{Z}$, l'équation $\bar{4}x = \bar{2}$ n'a pas de solution (un multiple de $4$ moins $2$ n'est jamais multiple de $12$, car il n'est pas multiple de $4$).
 
 ## Erreurs classiques

@@ -24,7 +24,7 @@ Les deux formes sont équivalentes : 2 entraîne 1 en multipliant par $a$ (et 1 
 
 - **Par le binôme** (niveau terminale) : pour $1 \leq k \leq p-1$, $p \mid \binom{p}{k}$, d'où $(a+1)^p \equiv a^p + 1 \pmod p$ et une récurrence sur $a \in \mathbb{N}$ donne la forme 1 (puis $a \in \mathbb{Z}$ par réduction modulo $p$).
 - **Par permutation** : si $p \nmid a$, les restes de $a, 2a, \dots, (p-1)a$ modulo $p$ sont $1, \dots, p-1$ dans un autre ordre ; en faisant le produit, $a^{p-1}(p-1)! \equiv (p-1)! \pmod p$, et $(p-1)!$ est premier avec $p$.
-- **Par Lagrange** : $(\mathbb{Z}/p\mathbb{Z})^\times$ est un groupe de cardinal $p-1$, donc $\bar{a}^{p-1} = \bar{1}$ (voir [[ordre-element-lagrange]]).
+- **Par Lagrange** : les restes non nuls modulo $p$ forment un groupe de cardinal $p-1$ pour la multiplication modulo $p$ (inverses par Bézout), donc l'ordre de $a$ divise $p - 1$ (voir [[ordre-element-lagrange]]) ; plus loin, ce groupe sera noté $(\mathbb{Z}/p\mathbb{Z})^\times$ ([[anneaux-z-nz]]).
 
 ## Exemples et contre-exemples
 

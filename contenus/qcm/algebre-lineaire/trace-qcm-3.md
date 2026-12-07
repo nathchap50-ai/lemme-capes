@@ -1,6 +1,6 @@
 ---
 id: trace-qcm-3
-notions: [trace]
+notions: [polynome-caracteristique, trace]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 2

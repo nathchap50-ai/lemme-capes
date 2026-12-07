@@ -17,7 +17,7 @@ Quelles affirmations sont vraies ?
   > Juste : toute matrice de rang $r$ est équivalente à $J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$.
 - [ ] Deux matrices carrées de même rang sont semblables.
   > Faux : $\operatorname{diag}(1,0)$ et $\operatorname{diag}(2,0)$ ont le même rang mais des traces différentes.
-- [x] Deux matrices semblables ont même trace et même déterminant.
-  > Juste : $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}A$ et $\det(P^{-1}AP)=\det A$.
+- [x] Deux matrices semblables ont même trace et même rang.
+  > Juste : $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$, et multiplier par des matrices inversibles ne change pas le rang.
 - [x] Deux matrices semblables sont équivalentes.
   > Juste : $B=P^{-1}AP$ est de la forme $QAP$ avec $Q=P^{-1}$.

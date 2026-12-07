@@ -16,8 +16,8 @@ Si et seulement si $n$ est premier ; c'est aussi la condition pour qu'il soit in
 ## Cardinal du groupe des inversibles de $\mathbb{Z}/n\mathbb{Z}$ {#cardinal}
 $\varphi(n)$, le nombre d'entiers de $\llbracket 1, n \rrbracket$ premiers avec $n$.
 
-## $(\mathbb{Z}/8\mathbb{Z})^\times$ est-il cyclique ? {#z8}
-Non : $\{\bar 1, \bar 3, \bar 5, \bar 7\}$ et chaque élément vérifie $x^2 = \bar 1$. Le groupe additif $(\mathbb{Z}/8\mathbb{Z}, +)$, lui, est cyclique.
+## $(\mathbb{Z}/8\mathbb{Z})^\times$ est-il engendré par un seul élément ? {#z8}
+Non : $\{\bar 1, \bar 3, \bar 5, \bar 7\}$ et chaque élément vérifie $x^2 = \bar 1$. Le groupe additif $(\mathbb{Z}/8\mathbb{Z}, +)$, lui, est engendré par $\bar 1$.
 
 ## Inverse de $\bar 7$ dans $\mathbb{Z}/26\mathbb{Z}$ {#exemple}
 $3 \times 26 - 11 \times 7 = 1$, donc l'inverse est $\overline{-11} = \overline{15}$ ; contrôle : $7 \times 15 = 105 = 4 \times 26 + 1$.

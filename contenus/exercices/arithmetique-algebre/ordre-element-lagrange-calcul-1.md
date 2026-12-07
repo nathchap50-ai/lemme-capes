@@ -2,7 +2,7 @@
 id: ordre-element-lagrange-calcul-1
 type: calcul
 titre: "Ordre de 2 modulo 11"
-notions: [ordre-element-lagrange]
+notions: [anneaux-z-nz, ordre-element-lagrange]
 geste: appliquer
 difficulte: 1
 duree: 10

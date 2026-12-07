@@ -27,7 +27,7 @@ $A^{\top}=\begin{pmatrix}1&4\\2&3\end{pmatrix}$, donc
 $$
 S=\frac{A+A^{\top}}{2}=\begin{pmatrix}1&3\\3&3\end{pmatrix},\qquad T=\frac{A-A^{\top}}{2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
 $$
-Vérification : $S$ est symétrique, $T^{\top}=-T$, et $S+T=\begin{pmatrix}1&2\\4&3\end{pmatrix}=A$. La décomposition est unique, puisque la somme $\mathcal{S}_2\oplus\mathcal{A}_2$ est directe.
+Vérification : $S$ est symétrique, $T^{\top}=-T$, et $S+T=\begin{pmatrix}1&2\\4&3\end{pmatrix}=A$. La décomposition est unique : si $A=S+T$, alors $A^{\top}=S-T$, d'où $S=\frac{A+A^{\top}}{2}$ et $T=\frac{A-A^{\top}}{2}$.
 
 ## Erreurs fréquentes
 - Oublier le facteur $\frac12$, ce qui donne $S+T=2A$.

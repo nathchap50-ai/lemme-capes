@@ -36,4 +36,4 @@ Le résultat est faux : $F(x) \sim x$ en $+\infty$, alors que l'expression de la
 $$
 F = X + \frac{1/2}{X - 1} + \frac{1/2}{X + 1}.
 $$
-Les coefficients de la ligne 3 étaient justes par chance ; c'est la partie entière $X$ qui manquait.
+Les coefficients de la ligne 3 étaient justes, et ce n'est pas un hasard : la partie entière n'a pas de pôle, donc le coefficient d'un pôle simple vaut toujours $A(a)/Q(a)$. C'est la partie entière $X$ qui manquait.

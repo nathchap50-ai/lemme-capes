@@ -31,7 +31,7 @@ $L_3\leftarrow L_3-L_1-L_2$ donne $0=5-1-4=0$ : la troisième équation est cons
 $$
 \mathcal{S}=\{(5-5t,\ 3t-2,\ t),\ t\in\mathbb{R}\}.
 $$
-**Vérification** dans la deuxième équation : $2(5-5t)+3(3t-2)+t=10-10t+9t-6+t=4$. La matrice du système est de rang $2$ : l'ensemble des solutions est une droite affine, de direction $\operatorname{Vect}\big((-5,3,1)\big)=\operatorname{Ker}A$.
+**Vérification** dans la deuxième équation : $2(5-5t)+3(3t-2)+t=10-10t+9t-6+t=4$. L'ensemble des solutions est la droite passant par $(5,-2,0)$ et dirigée par $(-5,3,1)$ ; les vecteurs $t(-5,3,1)$ sont exactement les solutions du système homogène associé.
 
 ## Erreurs fréquentes
 - Conclure à une solution unique parce qu'il y a autant d'équations que d'inconnues.

@@ -1,6 +1,6 @@
 ---
 id: decomposition-facteurs-premiers-qcm-2
-notions: [decomposition-facteurs-premiers, pgcd-ppcm]
+notions: [decomposition-facteurs-premiers]
 geste: appliquer
 difficulte: 2
 duree: 3

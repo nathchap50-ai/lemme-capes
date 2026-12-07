@@ -17,7 +17,7 @@ relecture: a-relire
 Montre que $A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}$ est inversible et calcule $A^{-1}$.
 
 ## Indices
-1. Calcule $\det A$, ou résous $AX=Y$ pour un second membre $Y=(a,b,c)^{\top}$ quelconque.
+1. Résous $AX=Y$ pour un second membre $Y=\begin{pmatrix}a\\b\\c\end{pmatrix}$ quelconque.
 2. Le système est $x+y=a$, $y+z=b$, $x+z=c$ : additionne les trois équations.
 3. Vérifie ton résultat en calculant $AA^{-1}$.
 
@@ -37,7 +37,7 @@ Le système a une unique solution pour tout $Y$ : $A$ est inversible, et $X=A^{-
 $$
 A^{-1}=\frac12\begin{pmatrix}1&-1&1\\1&1&-1\\-1&1&1\end{pmatrix}.
 $$
-**Vérification.** La première ligne de $A$, $(1,1,0)$, multipliée par les colonnes de $2A^{-1}$ donne $1+1=2$, $-1+1=0$, $1-1=0$ ; de même pour les autres lignes : $A\cdot(2A^{-1})=2I_3$. Par ailleurs $\det A=1\cdot(1-0)-1\cdot(0-1)+0=2$.
+**Vérification.** La première ligne de $A$, $(1,1,0)$, multipliée par les colonnes de $2A^{-1}$ donne $1+1=2$, $-1+1=0$, $1-1=0$ ; de même pour les autres lignes : $A\cdot(2A^{-1})=2I_3$.
 
 ## Erreurs fréquentes
 - Oublier le facteur $\frac12$.

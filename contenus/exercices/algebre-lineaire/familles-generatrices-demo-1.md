@@ -1,7 +1,7 @@
 ---
 id: familles-generatrices-demo-1
 type: demonstration
-titre: "Les puissances de X − a engendrent les polynômes de degré au plus n"
+titre: "Les puissances de x − a engendrent les fonctions polynomiales de degré au plus n"
 notions: [familles-generatrices]
 geste: rediger-preuve
 difficulte: 2
@@ -13,26 +13,26 @@ relecture: a-relire
 ---
 
 ## Énoncé
-Soit $a\in\mathbb{K}$ et $n\in\mathbb{N}$. Montre que la famille $\big(1,\,X-a,\,(X-a)^2,\dots,(X-a)^n\big)$ engendre $\mathbb{K}_n[X]$.
+Soit $a\in\mathbb{R}$, $n\in\mathbb{N}$, et $\mathcal{P}_n$ le sous-espace de $\mathcal{F}(\mathbb{R},\mathbb{R})$ formé des fonctions polynomiales de degré au plus $n$. Pour $j\in\llbracket 0,n\rrbracket$, on note $g_j:x\mapsto(x-a)^j$. Montre que la famille $(g_0,g_1,\dots,g_n)$ engendre $\mathcal{P}_n$.
 
 ## Indices
-1. Il suffit d'écrire chaque $X^k$, pour $0\leq k\leq n$, comme combinaison des $(X-a)^j$.
-2. Écris $X=(X-a)+a$ et utilise la formule du binôme.
+1. Il suffit d'écrire chaque fonction $x\mapsto x^k$, pour $0\leq k\leq n$, comme combinaison des $g_j$.
+2. Écris $x=(x-a)+a$ et utilise la formule du binôme.
 
 ## Étape clé
-L'astuce $X^k=\big((X-a)+a\big)^k$, qui fait apparaître directement les puissances de $X-a$.
+L'astuce $x^k=\big((x-a)+a\big)^k$, qui fait apparaître directement les puissances de $x-a$.
 
 ## Corrigé
-Notons $G=\operatorname{Vect}\big((X-a)^j,\ 0\leq j\leq n\big)$. Chaque $(X-a)^j$ est de degré $j\leq n$, donc $G\subset\mathbb{K}_n[X]$.
+Notons $G=\operatorname{Vect}(g_0,\dots,g_n)$. En développant, chaque $g_j$ est polynomiale de degré $j\leq n$, donc $G\subset\mathcal{P}_n$.
 
-Réciproquement, pour $0\leq k\leq n$, la formule du binôme (valable car les polynômes commutent) donne
+Réciproquement, pour $0\leq k\leq n$ et tout réel $x$, la formule du binôme donne
 $$
-X^k=\big((X-a)+a\big)^k=\sum_{j=0}^{k}\binom{k}{j}a^{k-j}(X-a)^j\in G.
+x^k=\big((x-a)+a\big)^k=\sum_{j=0}^{k}\binom{k}{j}a^{k-j}(x-a)^j,
 $$
-Ainsi $G$ contient $1,X,\dots,X^n$, qui engendrent $\mathbb{K}_n[X]$ ; comme $G$ est un sous-espace, $\mathbb{K}_n[X]\subset G$. D'où $G=\mathbb{K}_n[X]$.
+donc la fonction $x\mapsto x^k$ est égale à $\sum_{j=0}^{k}\binom{k}{j}a^{k-j}g_j\in G$. Ainsi $G$ contient les fonctions $x\mapsto x^k$, $0\leq k\leq n$, qui engendrent $\mathcal{P}_n$ ; comme $G$ est un sous-espace, $\mathcal{P}_n\subset G$. D'où $G=\mathcal{P}_n$.
 
-**Remarque.** La famille a $n+1$ éléments et $\dim\mathbb{K}_n[X]=n+1$ : c'est donc une base. Les coordonnées de $P$ dans cette base sont $\frac{P^{(j)}(a)}{j!}$ (formule de Taylor).
+**Remarque.** On verra que la famille est même une base ([[bases-dimension]]), et à l'étape « Polynômes » que les coordonnées d'un polynôme $P$ dans la base $\big((X-a)^j\big)$ sont les $\frac{P^{(j)}(a)}{j!}$ (formule de Taylor).
 
 ## Erreurs fréquentes
-- Se contenter de remarquer que les $(X-a)^j$ sont dans $\mathbb{K}_n[X]$.
+- Se contenter de remarquer que les $g_j$ sont dans $\mathcal{P}_n$.
 - Oublier le cas $k=0$ ou oublier les coefficients binomiaux.

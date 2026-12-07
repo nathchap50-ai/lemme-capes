@@ -30,7 +30,7 @@ A-2I_2=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}
 $$
 est de rang $1$, donc $\dim E_2=1<2$ : $A$ n'est pas diagonalisable. (Autre argument : diagonalisable avec une seule valeur propre $2$, elle serait égale à $2I_2$.)
 
-Elle est en revanche trigonalisable, puisque $\chi_A$ est scindé.
+Elle est en revanche trigonalisable, puisque $\chi_A$ est scindé (théorème de [[trigonalisation]], notion suivante).
 
 ## Erreurs fréquentes
 - Conclure « diagonalisable » parce que $\chi_A$ est scindé.

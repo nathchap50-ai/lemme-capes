@@ -2,7 +2,7 @@
 id: groupe-racines-unite-calcul-1
 type: calcul
 titre: "Produit des racines n-ièmes de l'unité"
-notions: [groupe-racines-unite, relations-coefficients-racines]
+notions: [relations-coefficients-racines, groupe-racines-unite]
 geste: appliquer
 difficulte: 2
 duree: 12

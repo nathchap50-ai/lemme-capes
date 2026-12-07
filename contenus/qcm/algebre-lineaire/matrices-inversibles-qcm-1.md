@@ -14,7 +14,7 @@ Quelle est l'inverse de $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$ ?
 
 ## Choix
 - [x] $\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$
-  > Juste : $\det A=6-5=1$ ; on échange les coefficients diagonaux et on change le signe des deux autres.
+  > Juste : $ad-bc=6-5=1$ ; on échange les coefficients diagonaux et on change le signe des deux autres.
 - [ ] $\begin{pmatrix}\frac12&1\\\frac15&\frac13\end{pmatrix}$
   > Faux : on ne prend pas l'inverse coefficient par coefficient.
 - [ ] $\begin{pmatrix}3&1\\5&2\end{pmatrix}$

@@ -11,7 +11,7 @@ $p$ premier. (1) Pour tout $a \in \mathbb{Z}$, $a^p \equiv a \pmod p$. (2) Pour 
 $p \mid \binom{p}{k}$ pour $1 \leq k \leq p - 1$ (car $k\binom{p}{k} = p\binom{p-1}{k-1}$ et $p \nmid k$), d'où $(a + 1)^p \equiv a^p + 1 \pmod p$, puis récurrence sur $a$.
 
 ## Preuve par Lagrange {#lagrange}
-$(\mathbb{Z}/p\mathbb{Z})^\times$ est un groupe de cardinal $p - 1$ ; l'ordre de $\bar a$ divise $p - 1$, donc $\bar a^{p-1} = \bar 1$.
+Les restes non nuls modulo $p$ forment un groupe de cardinal $p - 1$ pour la multiplication modulo $p$ (inverses par Bézout) ; l'ordre de $a$ dans ce groupe divise $p - 1$, donc $a^{p-1} \equiv 1 \pmod p$.
 
 ## La réciproque est-elle vraie ? {#reciproque}
 Non : $341 = 11 \times 31$ et $2^{340} \equiv 1 \pmod{341}$, car $2^{10} = 1024 = 3 \times 341 + 1$.

@@ -16,7 +16,7 @@ Dans un groupe $G$ quelconque, noté multiplicativement, que vaut $(xyz)^{-1}$ ?
 - [x] $z^{-1}y^{-1}x^{-1}$
   > Juste : $(xyz)(z^{-1}y^{-1}x^{-1}) = xy(zz^{-1})y^{-1}x^{-1} = e$.
 - [ ] $x^{-1}y^{-1}z^{-1}$
-  > Faux en général : c'est juste si les éléments commutent. Dans $S_3$, avec $z = e$, $x = (1\ 2)$, $y = (2\ 3)$ : $xy = (1\ 2\ 3)$, donc $(xy)^{-1} = (1\ 3\ 2)$, alors que $x^{-1}y^{-1} = xy = (1\ 2\ 3)$.
+  > Faux en général : c'est juste si les éléments commutent. Dans $GL_2(\mathbb{R})$, avec $z = I_2$, $x = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, $y = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ : $(xy)^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$, alors que $x^{-1}y^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$.
 - [ ] $x^{-1}z^{-1}y^{-1}$
   > Faux : l'ordre n'est ni conservé ni renversé.
 - [ ] Il n'existe pas en général.

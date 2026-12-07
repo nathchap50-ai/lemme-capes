@@ -13,8 +13,8 @@ Un endomorphisme $p$ est une projection si et seulement si $p\circ p=p$. Alors $
 ## Caractérisation des symétries {#symetrie}
 $s$ est une symétrie si et seulement si $s\circ s=\mathrm{id}_E$ ; c'est la symétrie par rapport à $\operatorname{Ker}(s-\mathrm{id}_E)$ parallèlement à $\operatorname{Ker}(s+\mathrm{id}_E)$, et $s=2p-\mathrm{id}_E$.
 
-## Matrices dans une base adaptée à $E=F\oplus G$ {#matrices}
-Projection sur $F$ : $\operatorname{diag}(1,\dots,1,0,\dots,0)$. Symétrie par rapport à $F$ : $\operatorname{diag}(1,\dots,1,-1,\dots,-1)$, avec $\dim F$ coefficients égaux à $1$.
+## Images d'une base adaptée à $E=F\oplus G$ {#matrices}
+Si $(e_1,\dots,e_k)$ est une base de $F$ et $(e_{k+1},\dots,e_n)$ une base de $G$ : la projection sur $F$ envoie $e_i$ sur $e_i$ pour $i\leq k$ et sur $0$ sinon ; la symétrie par rapport à $F$ envoie $e_i$ sur $e_i$ pour $i\leq k$ et sur $-e_i$ sinon.
 
 ## Que vaut $\mathrm{id}_E-p$ si $p$ est une projection ? {#complementaire}
 La projection sur $\operatorname{Ker} p$ parallèlement à $\operatorname{Im} p$.

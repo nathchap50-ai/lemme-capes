@@ -24,7 +24,7 @@ Soit $E$ de dimension $p$, muni d'une base $\mathcal{B}=(e_1,\dots,e_p)$, et $F$
 
 ## Exemples et contre-exemples
 
-Dérivation $D$ sur $\mathbb{R}_2[X]$ dans la base $(1,X,X^2)$ : $D(1)=0$, $D(X)=1$, $D(X^2)=2X$, d'où
+Dérivation $D$ sur l'espace $\mathcal{P}_2$ des fonctions polynomiales de degré au plus $2$, dans la base $(1,x,x^2)$ (fonctions de la variable $x$) : $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, d'où
 $$
 \operatorname{Mat}(D)=\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}.
 $$

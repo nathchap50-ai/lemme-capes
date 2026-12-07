@@ -25,7 +25,7 @@ Soit $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$ et $A, B \in \mathbb{K}[X]$ non t
 2. **Bézout.** Il existe $U, V \in \mathbb{K}[X]$ tels que $AU + BV = \operatorname{pgcd}(A, B)$. $A$ et $B$ sont premiers entre eux si et seulement s'il existe $U, V$ avec $AU + BV = 1$.
 3. **Gauss.** Si $A \mid BC$ et $\operatorname{pgcd}(A, B) = 1$, alors $A \mid C$.
 4. **Décomposition.** Tout polynôme non constant s'écrit $\lambda P_1^{\alpha_1} \cdots P_k^{\alpha_k}$ avec $\lambda \in \mathbb{K}^*$ et des $P_i$ irréductibles unitaires distincts, de façon unique à l'ordre près (voir [[factorisation-r-c]]).
-5. Sur $\mathbb{C}$, $A$ et $B$ sont premiers entre eux si et seulement s'ils n'ont aucune racine complexe commune.
+5. Sur $\mathbb{C}$, $A$ et $B$ sont premiers entre eux si et seulement s'ils n'ont aucune racine complexe commune. Le sens direct vient de Bézout ($AU + BV = 1$ ne s'annule pas) ; la réciproque utilise le [[theoreme-dalembert-gauss]], vu plus loin : un PGCD non constant aurait une racine complexe.
 
 ## Exemples et contre-exemples
 

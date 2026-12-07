@@ -16,7 +16,7 @@ Soit $f$ un endomorphisme d'un espace $E$. Quelles affirmations sont vraies ?
 - [x] Si $E$ est de dimension finie et $f$ injective, alors $f$ est bijective.
   > Juste : $\operatorname{rg} f=\dim E$, donc $\operatorname{Im} f=E$.
 - [ ] Si $f$ est injective, alors $f$ est bijective, quelle que soit la dimension de $E$.
-  > Faux : sur $\mathbb{R}[X]$, $P\mapsto XP$ est injective mais pas surjective (les constantes non nulles ne sont pas atteintes).
+  > Faux : sur $\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$, $f\mapsto\big(x\mapsto\int_0^x f\big)$ est injective (on retrouve $f$ en dérivant) mais pas surjective (la fonction constante $1$ n'est pas atteinte, car toute image est nulle en $0$).
 - [ ] Si $E$ est de dimension finie, $E=\operatorname{Ker} f\oplus\operatorname{Im} f$.
   > Faux : pour $f(x,y)=(y,0)$ sur $\mathbb{R}^2$, noyau et image sont égaux.
 - [x] Si $E$ est de dimension finie, $\dim\operatorname{Ker} f+\dim\operatorname{Im} f=\dim E$.

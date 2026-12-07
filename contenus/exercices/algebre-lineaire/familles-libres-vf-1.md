@@ -26,7 +26,7 @@ Pour deux vecteurs, « libre » équivaut à « non colinéaires » ; pour trois
 ## Corrigé
 **Faux.** Dans $\mathbb{R}^2$, prenons $u=(1,0)$, $v=(0,1)$, $w=(1,1)$. Les trois familles $(u,v)$, $(v,w)$, $(u,w)$ sont formées de deux vecteurs non colinéaires, donc libres. Mais $u+v-w=0$ : la famille $(u,v,w)$ est liée.
 
-Plus généralement, dans un espace de dimension $2$, toute famille de trois vecteurs est liée.
+Plus généralement, on verra que dans un espace de dimension $2$, toute famille de trois vecteurs est liée ([[bases-dimension]]).
 
 ## Erreurs fréquentes
 - Étendre à trois vecteurs le critère de colinéarité.
