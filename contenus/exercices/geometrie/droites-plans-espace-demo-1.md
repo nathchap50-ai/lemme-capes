@@ -3,6 +3,7 @@ id: droites-plans-espace-demo-1
 type: demonstration
 titre: "Le théorème du toit"
 notions: [droites-plans-espace]
+utilise: [formule-grassmann]
 geste: rediger-preuve
 difficulte: 3
 duree: 20

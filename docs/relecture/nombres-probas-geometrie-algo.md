@@ -148,3 +148,22 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | loi-uniforme-discrete | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
 | loi-binomiale | 3 QCM, calcul, critique, démonstration, cartes | RAS ($\frac{109}{262\,144}$, $\frac{21}{1292}$ vérifiés ; la loi géométrique n'apparaît que dans l'explication d'un distracteur de `qcm-2`) | — | — |
 | variables-independantes | 2 QCM, calcul, contre-exemple, démonstration, vrai-faux, cartes | RAS ($\frac{43}{6}$, contre-exemple deux à deux vérifié ; `covariance` est hors parcours) | — | — |
+
+### Étape « Géométrie dans l'espace et transformations »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| droites-plans-espace | `droites-plans-espace-calcul-1`, `droites-plans-espace-demo-1` | **ordre** : se servent du déterminant $3\times 3$ et de la formule de Grassmann (étapes antérieures, mais non déclarées) | `utilise: [determinant]` et `utilise: [formule-grassmann]` | `exercices/geometrie/droites-plans-espace-calcul-1.md`, `exercices/geometrie/droites-plans-espace-demo-1.md` |
+| droites-plans-espace | 2 QCM, vrai-faux, cartes | RAS | — | — |
+| representations-parametriques-espace | `representations-parametriques-espace-calcul-1` | **niveau** : intersection droite-plan de terminale | Ajout : droites non coplanaires, perpendiculaire commune et distance $\frac{\sqrt3}{3}$ avec preuve de la minimalité ; `utilise: [produit-scalaire-espace]` (même étape) ; titre, difficulté 2 | `exercices/geometrie/representations-parametriques-espace-calcul-1.md` |
+| representations-parametriques-espace | 2 QCM, critique, vrai-faux, cartes | RAS | — | — |
+| produit-scalaire-espace | `produit-scalaire-espace-calcul-1` | **niveau** : application de la formule de distance | Ajout : démonstration de la formule et de la minimalité du projeté ; titre, difficulté 2 | `exercices/geometrie/produit-scalaire-espace-calcul-1.md` |
+| produit-scalaire-espace | 2 QCM, démonstration, vrai-faux, cartes | RAS ($H\left(-\frac59, \frac{25}{9}, \frac{13}{9}\right)$ vérifié) | — | — |
+| transformations-du-plan | `transformations-du-plan-calcul-1` | **niveau** : image d'un point par un quart de tour | Ajout : rotation de centre quelconque et composée avec une translation (rotation de centre $(0,3)$) ; titre, difficulté 2 | `exercices/geometrie/transformations-du-plan-calcul-1.md` |
+| transformations-du-plan | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| frises-pavages | `frises-pavages-calcul-1` | **niveau** : angle d'un dodécagone (collège) | Ajout : les dix triplets $(p,q,r)$ avec $\frac1p+\frac1q+\frac1r=\frac12$, et ceux qui donnent un pavage ; titre, difficulté 2 | `exercices/geometrie/frises-pavages-calcul-1.md` |
+| frises-pavages | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| constructions-geometriques | `constructions-geometriques-calcul-1` | **niveau** : Pythagore $5$-$12$-$13$ | Ajout : puissance d'un point par rapport à un cercle ; `utilise: [produit-scalaire-plan]` ; titre, difficulté 2 | `exercices/geometrie/constructions-geometriques-calcul-1.md` |
+| constructions-geometriques | 2 QCM, critique, démonstration, cartes | RAS ($8x^3-6x-1$ pour $\cos 20°$ vérifié). La fiche s'appuie sur `droites-remarquables-triangle` et `angle-inscrit-angle-au-centre` (géométrie du collège) | — | — |
+| complexes-geometrie | `complexes-geometrie-calcul-1` | **niveau** : image d'un point par une rotation | Ajout : composée avec la réflexion d'axe $(Ox)$, sans point fixe, de carré une translation (symétrie glissée, lien vers `isometries-affines-plan`) ; titre, difficulté 2 | `exercices/geometrie/complexes-geometrie-calcul-1.md` |
+| complexes-geometrie | 2 QCM, critique, démonstration, cartes | RAS | — | — |

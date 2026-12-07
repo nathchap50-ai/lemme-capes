@@ -3,6 +3,7 @@ id: droites-plans-espace-calcul-1
 type: calcul
 titre: "Trois vecteurs coplanaires"
 notions: [droites-plans-espace]
+utilise: [determinant]
 geste: appliquer
 difficulte: 2
 duree: 10
