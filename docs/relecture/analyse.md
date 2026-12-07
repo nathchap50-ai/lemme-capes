@@ -66,3 +66,49 @@ Rien à corriger.
 #### suites-extraites
 Rien à corriger. `suites-extraites-ce-1` utilise l'infinité des nombres premiers (étape « Équations, divisibilité », postérieure) : résultat connu du lycée, conservé.
 
+### Étape « Limites de fonctions et continuité »
+
+#### fonctions-generalites
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/fonctions-generalites-demo-1.md` | ordre | Exige la limite d'une fonction en $+\infty$ (`limite-fonction`, postérieure) et la composée avec une suite (caractérisation séquentielle, postérieure). | Rattaché à `limite-fonction` (principale) ; corrigé refait par la seule définition (seuil $A$ et propriété d'Archimède), la composée avec une suite reste en variante. |
+| `qcm/…/fonctions-generalites-qcm-3.md` | ordre | Justification par « une fonction continue périodique est bornée » (bornes atteintes, postérieure). | Justification directe : une fonction $T$-périodique prend les valeurs qu'elle a sur $[0,T]$, où $|x\sin x| \leq T$. |
+
+La fiche s'appuie sur la dérivée et les primitives (points 3 et 4), savoirs de terminale.
+
+#### limite-fonction
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/limite-fonction.md` | fiche | La composée d'une fonction avec une suite, utilisée par plusieurs activités, n'était énoncée que dans la fiche suivante. | Ajout du cas particulier « composée avec une suite » au point 4. |
+| `exercices/…/limite-fonction-critique-1.md` | niveau | Doublon de `operations-limites-suites-critique-1` ($x(\sqrt{1+1/x}-1)$), calcul de terminale. | Réécrit : critique d'une preuve $\varepsilon$-$\delta$ de $x^2 \to 4$ où $\delta$ est choisi sans contrôler $|x+2|$. Nouveau titre, `ligne_fautive: 3`, difficulté 2. |
+
+#### caracterisation-sequentielle
+Rien à corriger.
+
+#### continuite
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/continuite-critique-1.md` | ordre | Tout l'exercice repose sur le théorème des valeurs intermédiaires (notion suivante). | Rattaché à `theoreme-valeurs-intermediaires` (principale), `continuite` en second. |
+| `exercices/…/continuite-ce-1.md` | rattachement | Utilise la densité de $\mathbb{Q}$ et de $\mathbb{R}\setminus\mathbb{Q}$ et la caractérisation séquentielle. | `utilise: [densite-dans-r, caracterisation-sequentielle]`. |
+| `exercices/…/continuite-calcul-1.md` | niveau | Prolongement par quantité conjuguée : calcul de terminale, très proche de `limite-fonction-calcul-1`. | Réécrit : fonction définie par $\lim \frac{x^{2n+1}+ax^2+bx}{x^{2n}+1}$, étude de la continuité en $\pm1$, recherche de $a, b$. Nouveau titre, nouvelle réponse, difficulté 2, `utilise: [suites-arithmetiques-geometriques, operations-limites-suites]`. |
+
+La carte `continuite--carre-un` utilise le théorème des valeurs intermédiaires (notion suivante, programme de terminale) ; ancre conservée, laissée telle quelle.
+
+#### theoreme-valeurs-intermediaires
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/theoreme-valeurs-intermediaires-critique-1.md` | ordre | L'exercice porte sur l'unicité (stricte monotonie) et renvoie au théorème de la bijection (notion postérieure). | Rattaché à `theoreme-bijection` (principale), `theoreme-valeurs-intermediaires` en second. |
+
+#### bornes-atteintes
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/bornes-atteintes-ce-1.md` | ordre | La question 2 utilisait $\arctan$ (fonctions trigonométriques réciproques, étape « Fonctions usuelles », hors programme du lycée). | Remplacé par $x \mapsto \frac{x}{1+\lvert x\rvert}$, démontré sur place ; $\arctan$ cité en remarque. |
+| `qcm/…/bornes-atteintes-qcm-1.md` | ordre | Même usage de $\arctan$. | Remplacé par $x \mapsto \frac{x}{1+\lvert x\rvert}$. |
+| `cartes/analyse/bornes-atteintes.md` (`#non-borne`) | ordre | Même usage de $\arctan$. | Verso refait avec $x \mapsto \frac{x}{1+\lvert x\rvert}$ ; ancre inchangée. |
+| `notions/analyse/bornes-atteintes.md` | fiche | Même usage de $\arctan$. | Exemple principal remplacé, $\arctan$ en renvoi. |
+
+#### theoreme-bijection
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/theoreme-bijection.md` | fiche | La carte `#injective` (continue et injective sur un intervalle ⇒ strictement monotone) citait un résultat absent de la fiche. | Résultat ajouté à la fiche, avec l'idée de preuve. |
+

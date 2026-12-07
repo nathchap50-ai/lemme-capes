@@ -24,9 +24,9 @@ Avec le [[theoreme-valeurs-intermediaires]], on obtient : **l'image d'un segment
 ## Hypothèses à vérifier
 
 - **Intervalle fermé.** Sur $]0,1]$, $x \mapsto \frac1x$ est continue et non majorée. Sur $[0,1[$, $x \mapsto x$ est continue et bornée, mais $\sup = 1$ n'est pas atteint.
-- **Intervalle borné.** Sur $[0,+\infty[$, $x \mapsto x$ n'est pas majorée ; sur $\mathbb{R}$, $\arctan$ est bornée et n'atteint ni $-\frac{\pi}{2}$ ni $\frac{\pi}{2}$.
+- **Intervalle borné.** Sur $[0,+\infty[$, $x \mapsto x$ n'est pas majorée ; sur $\mathbb{R}$, $x \mapsto \frac{x}{1+|x|}$ est bornée et n'atteint ni $-1$ ni $1$ (de même $\arctan$, avec $\pm\frac{\pi}{2}$, voir [[fonctions-trigonometriques-reciproques]]).
 - **Continuité.** La fonction définie sur $[0,1]$ par $f(x) = \frac1x$ pour $x > 0$ et $f(0) = 0$ n'est pas majorée. La fonction définie par $g(x) = x$ sur $[0,1[$ et $g(1) = 0$ est bornée, de borne supérieure $1$, jamais atteinte.
-- **Bornée ne suffit pas.** Être bornée et atteindre ses bornes sont deux conclusions distinctes : l'exemple de $\arctan$ le montre.
+- **Bornée ne suffit pas.** Être bornée et atteindre ses bornes sont deux conclusions distinctes : l'exemple de $x \mapsto \frac{x}{1+|x|}$ sur $\mathbb{R}$ le montre.
 
 ## Démonstration
 

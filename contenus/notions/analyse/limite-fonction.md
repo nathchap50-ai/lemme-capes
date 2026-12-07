@@ -32,7 +32,7 @@ On note alors $\lim_{x \to a} f(x) = \ell$ ou $f(x) \xrightarrow[x \to a]{} \ell
 1. **Unicité.** Si $f$ admet une limite en $a$, elle est unique.
 2. **Localement bornée.** Si $f$ admet une limite finie en $a$, $f$ est bornée sur $D \cap [a - \delta, a + \delta]$ pour un certain $\delta > 0$.
 3. **Opérations.** Somme, produit, quotient (limite du dénominateur non nulle) se comportent comme pour les suites ([[operations-limites-suites]]). Les formes $\infty - \infty$, $0 \times \infty$, $\frac{\infty}{\infty}$, $\frac{0}{0}$ sont indéterminées : il faut transformer l'expression.
-4. **Composition.** Si $f(D) \subset D'$, $\lim_{x \to a} f(x) = b$ et $\lim_{y \to b} g(y) = \ell$ (avec $g : D' \to \mathbb{R}$), alors $\lim_{x \to a} g(f(x)) = \ell$.
+4. **Composition.** Si $f(D) \subset D'$, $\lim_{x \to a} f(x) = b$ et $\lim_{y \to b} g(y) = \ell$ (avec $g : D' \to \mathbb{R}$), alors $\lim_{x \to a} g(f(x)) = \ell$. Cas particulier, composée avec une suite : si $(u_n)$ est une suite d'éléments de $D$ qui tend vers $a$ et si $f(x) \to \ell$ quand $x \to a$, alors $f(u_n) \to \ell$ (même preuve, avec un rang $N$ à la place de $\delta$ ; la réciproque est la [[caracterisation-sequentielle]]).
 5. **Comparaison.** Si $f \leq g$ au voisinage de $a$ et si les deux fonctions ont une limite en $a$, alors $\lim f \leq \lim g$. Théorème d'encadrement : si $g \leq f \leq h$ au voisinage de $a$ et si $g$ et $h$ ont la **même** limite finie $\ell$, alors $f$ a pour limite $\ell$ ([[comparaison-gendarmes]]).
 6. **Limite monotone.** Si $f$ est croissante sur $]\alpha, \beta[$, elle admet en $\beta$ une limite à gauche finie si elle est majorée, égale à $+\infty$ sinon.
 
