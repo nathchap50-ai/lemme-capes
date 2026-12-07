@@ -1,23 +1,24 @@
 ---
 id: fonctions-affines-lineaires-qcm-2
 notions: [fonctions-affines-lineaires]
-geste: appliquer
-difficulte: 1
-duree: 2
+utilise: [densite-dans-r, caracterisation-sequentielle]
+geste: verifier-hypotheses
+difficulte: 3
+duree: 4
 confusions: []
 origine: lemme
 relecture: a-relire
 ---
 
 ## Question
-$f$ est une fonction affine telle que $f(-1) = 5$ et $f(3) = -3$. Quelle est son expression ?
+Soit $f : \mathbb{R} \to \mathbb{R}$ **additive** : $f(x + y) = f(x) + f(y)$ pour tous réels $x, y$. Quelle information supplémentaire permet, à elle seule, de conclure que $f$ est linéaire ?
 
 ## Choix
-- [x] $f(x) = -2x + 3$
-  > Juste : $a = \frac{-3 - 5}{3 - (-1)} = -2$, puis $b = f(-1) - a \times (-1) = 5 - 2 = 3$. Vérification : $f(3) = -6 + 3 = -3$.
-- [ ] $f(x) = -\frac12 x + \frac92$
-  > Faux : on a calculé $\frac{x_2 - x_1}{y_2 - y_1} = \frac{4}{-8}$, le quotient inversé.
-- [ ] $f(x) = 2x + 7$
-  > Faux : erreur de signe sur la pente ; $f(3) = 13 \neq -3$.
-- [ ] $f(x) = -2x$
-  > Faux : on a oublié l'ordonnée à l'origine ; $f(-1) = 2 \neq 5$.
+- [x] $f$ est continue sur $\mathbb{R}$.
+  > Juste : on a $f(r) = r\,f(1)$ pour tout rationnel $r$. Pour $x$ réel, on prend une suite de rationnels $r_n \to x$ (densité de $\mathbb{Q}$) ; par continuité, $f(x) = \lim f(r_n) = \lim r_n f(1) = x\,f(1)$.
+- [x] $f$ est croissante sur $\mathbb{R}$.
+  > Juste : $a = f(1) \geq f(0) = 0$. Pour $x$ réel et des rationnels $r \leq x \leq s$, $ra = f(r) \leq f(x) \leq f(s) = sa$ ; en faisant tendre $r$ et $s$ vers $x$, on obtient $f(x) = ax$.
+- [ ] $f(1) = 3$.
+  > Faux : on obtient seulement $f(r) = 3r$ pour $r$ rationnel. Il existe des fonctions additives qui ne sont pas linéaires (nécessairement non continues ; leur construction utilise l'axiome du choix).
+- [ ] $f(0) = 0$.
+  > Faux : c'est vrai pour toute fonction additive ($x = y = 0$ donne $f(0) = 2f(0)$), donc cela n'apporte rien.

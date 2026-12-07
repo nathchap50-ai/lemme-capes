@@ -33,11 +33,13 @@ Pour 1 : utiliser qu'une primitive n'est définie qu'à une constante près. Pou
 ## Corrigé
 **1. Faux.** Prenons $f=1$, continue et paire sur $\mathbb{R}$. La fonction $G:x\mapsto x+1$ est une primitive de $f$ sur $\mathbb{R}$. Une fonction impaire $g$ définie sur $\mathbb{R}$ vérifie $g(0)=-g(0)$, donc $g(0)=0$ ; or $G(0)=1$, donc $G$ n'est pas impaire.
 
-Ce qui est vrai : la primitive $F_0:x\mapsto\int_0^xf(t)\,\mathrm{d}t$, qui existe car $f$ est continue (théorème fondamental), est impaire. En effet, par le changement de variable $t=-s$,
+Ce qui est vrai : la primitive $F_0:x\mapsto\int_0^xf(t)\,\mathrm{d}t$, qui existe car $f$ est continue (théorème fondamental), est impaire. En effet, $H:x\mapsto F_0(-x)+F_0(x)$ est dérivable sur $\mathbb{R}$ avec
 
 $$
-F_0(-x)=\int_0^{-x}f(t)\,\mathrm{d}t=-\int_0^{x}f(-s)\,\mathrm{d}s=-\int_0^xf(s)\,\mathrm{d}s=-F_0(x).
+H'(x)=-f(-x)+f(x)=0
 $$
+
+par parité de $f$ ; sur l'intervalle $\mathbb{R}$, $H$ est constante, égale à $H(0)=0$. Donc $F_0(-x)=-F_0(x)$.
 
 Les primitives de $f$ sont les $F_0+c$, $c\in\mathbb{R}$, et $F_0+c$ est impaire si et seulement si $c=0$.
 

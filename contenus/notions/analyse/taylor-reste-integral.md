@@ -56,7 +56,7 @@ $$
 ## Exemples et contre-exemples
 
 - **Calcul de $e$.** Avec $f = \exp$, $a = 0$, $x = 1$ et $M = e \leq 3$ : $\left|e - \sum_{k=0}^{n}\frac{1}{k!}\right| \leq \frac{3}{(n+1)!}$. Pour $n = 6$, l'erreur est inférieure à $\frac{3}{5040} < 10^{-3}$.
-- **Série exponentielle.** Pour tout réel $x$, avec $M = e^{|x|}$, $\left|e^x - \sum_{k=0}^{n}\frac{x^k}{k!}\right| \leq e^{|x|}\frac{|x|^{n+1}}{(n+1)!} \to 0$ quand $n \to +\infty$ : $e^x = \sum_{k=0}^{+\infty} \frac{x^k}{k!}$.
+- **Les sommes $\sum_{k=0}^{n}\frac{x^k}{k!}$ tendent vers $e^x$.** Pour tout réel $x$, avec $M = e^{|x|}$, $\left|e^x - \sum_{k=0}^{n}\frac{x^k}{k!}\right| \leq e^{|x|}\frac{|x|^{n+1}}{(n+1)!} \to 0$ quand $n \to +\infty$ ($x$ fixé). C'est un énoncé à $x$ fixé et $n \to +\infty$, à l'inverse d'un DL.
 - **Encadrement du logarithme.** Pour $g(x) = \ln(1+x)$ et $x \geq 0$, le reste a le signe de $g^{(n+1)}$ sur $[0, x]$, car $(x-t)^n \geq 0$. Comme $g''(t) = -\frac{1}{(1+t)^2} < 0$ (reste d'ordre $1$) et $g^{(3)}(t) = \frac{2}{(1+t)^3} > 0$ (reste d'ordre $2$), on obtient pour $x \geq 0$ :
 
 $$

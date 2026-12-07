@@ -1,47 +1,55 @@
 ---
 id: integrale-segment-vf-1
 type: vrai-faux
-titre: "Intégrale du produit"
+titre: "Carré de l'intégrale et intégrale du carré"
 notions: [integrale-segment]
-geste: verifier-hypotheses
-difficulte: 1
-duree: 6
+geste: rediger-preuve
+difficulte: 2
+duree: 12
 profils: []
 confusions: []
-reponse: faux
+reponse: vrai
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Vrai ou faux ? Pour toutes fonctions $f$ et $g$ continues sur $[0,1]$,
+Vrai ou faux ? Pour toute fonction $f$ continue sur $[0,1]$,
 
 $$
-\int_0^1 f(x)g(x)\,\mathrm{d}x=\left(\int_0^1 f(x)\,\mathrm{d}x\right)\left(\int_0^1 g(x)\,\mathrm{d}x\right).
+\left(\int_0^1 f(x)\,\mathrm{d}x\right)^2\leq\int_0^1 f(x)^2\,\mathrm{d}x .
 $$
 
-Justifie ta réponse.
+Justifie ta réponse, puis détermine les fonctions pour lesquelles il y a égalité.
 
 ## Indices
-1. L'intégrale est linéaire : elle respecte les sommes et les multiplications par une constante. Le produit de deux fonctions n'en fait pas partie.
-2. Essaie avec $f=g$ égale à la fonction identité.
-3. Calcule $\int_0^1 x^2\,\mathrm{d}x$ et $\left(\int_0^1 x\,\mathrm{d}x\right)^2$.
+1. Note $m=\int_0^1 f$ (la valeur moyenne de $f$ sur $[0,1]$) et intéresse-toi à $\int_0^1\big(f(x)-m\big)^2\,\mathrm{d}x$.
+2. Développe le carré et utilise la linéarité ; n'oublie pas que $\int_0^1 m^2\,\mathrm{d}x=m^2$.
+3. Pour le cas d'égalité, pense à la stricte positivité.
 
 ## Étape clé
-Reconnaître qu'aucune propriété de l'intégrale ne porte sur le produit, puis produire un contre-exemple explicite et calculé.
+Écrire $0\leq\int_0^1(f-m)^2=\int_0^1 f^2-2m\int_0^1 f+m^2=\int_0^1 f^2-m^2$.
 
 ## Corrigé
-L'assertion est **fausse**. Prenons $f=g:x\mapsto x$, continues sur $[0,1]$. D'une part
+**Vrai.** Posons $m=\int_0^1 f(x)\,\mathrm{d}x$. La fonction $(f-m)^2$ est continue et positive sur $[0,1]$, donc par positivité de l'intégrale (les bornes sont dans l'ordre)
 
 $$
-\int_0^1 x\cdot x\,\mathrm{d}x=\left[\frac{x^3}{3}\right]_0^1=\frac13 .
+0\leq\int_0^1\big(f(x)-m\big)^2\,\mathrm{d}x .
 $$
 
-D'autre part $\int_0^1 x\,\mathrm{d}x=\frac12$, donc le produit des intégrales vaut $\frac14$. Comme $\frac13\neq\frac14$, l'égalité est fausse pour ce couple.
+Par linéarité,
 
-Remarque : l'égalité peut être vraie pour certains couples (par exemple si $g$ est constante, par linéarité), mais pas pour tous.
+$$
+\int_0^1\big(f-m\big)^2=\int_0^1 f^2-2m\int_0^1 f+m^2\int_0^1 1=\int_0^1 f^2-2m^2+m^2=\int_0^1 f^2-m^2 .
+$$
+
+Donc $m^2\leq\int_0^1 f^2$, ce qui est l'inégalité demandée.
+
+**Cas d'égalité.** Il y a égalité si et seulement si $\int_0^1(f-m)^2=0$. La fonction $(f-m)^2$ étant continue et positive sur $[0,1]$, la stricte positivité donne $f=m$ sur $[0,1]$ : $f$ est constante. Réciproquement, une fonction constante égale à $c$ donne $c^2$ des deux côtés. L'égalité a donc lieu exactement pour les fonctions constantes.
+
+**Remarques.** L'inégalité est fausse sur un segment de longueur différente de $1$ sans adaptation : sur $[0,2]$ avec $f=1$, $\left(\int_0^2 1\right)^2=4>2=\int_0^2 1$. La version générale est $\left(\int_a^b f\right)^2\leq(b-a)\int_a^b f^2$, cas particulier de l'inégalité de Cauchy-Schwarz $\left(\int_a^b fg\right)^2\leq\int_a^b f^2\int_a^b g^2$ avec $g=1$.
 
 ## Erreurs fréquentes
-- Étendre la linéarité au produit.
-- Répondre « faux » sans donner de contre-exemple calculé : un vrai/faux se justifie.
-- Donner un contre-exemple où une des fonctions est constante : dans ce cas l'égalité est vraie.
+- Écrire $\left(\int f\right)^2=\int f^2$ en « passant le carré sous l'intégrale » : c'est faux en général ($f(x)=x$ donne $\frac14$ et $\frac13$).
+- Oublier que $\int_0^1 m^2\,\mathrm{d}x=m^2$ uniquement parce que l'intervalle est de longueur $1$.
+- Conclure au cas d'égalité sans invoquer la continuité de $(f-m)^2$.

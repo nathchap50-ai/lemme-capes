@@ -14,7 +14,7 @@ Un segment $[m, M]$, avec $m = \min f$ et $M = \max f$ (bornes atteintes, plus l
 $x \mapsto \frac1x$ sur $]0,1]$ n'est pas majorée ; $x \mapsto x$ sur $[0,1[$ est bornée mais n'atteint pas $1$.
 
 ## Contre-exemple : intervalle non borné {#non-borne}
-$\arctan$ sur $\mathbb{R}$ est bornée et n'atteint ni $-\frac{\pi}{2}$ ni $\frac{\pi}{2}$.
+$x \mapsto \frac{x}{1+|x|}$ sur $\mathbb{R}$ est bornée et n'atteint ni $-1$ ni $1$ ($\arctan$ se comporte de même avec $\pm\frac{\pi}{2}$).
 
 ## Outil principal de la démonstration {#outil}
 Le théorème de Bolzano-Weierstrass : on extrait une suite convergente ; sa limite reste dans $[a,b]$ parce que le segment est fermé ; on conclut par continuité.

@@ -3,6 +3,7 @@ id: continuite-ce-1
 type: contre-exemple
 titre: "Valeur absolue continue, fonction discontinue partout"
 notions: [continuite]
+utilise: [densite-dans-r, caracterisation-sequentielle]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 12

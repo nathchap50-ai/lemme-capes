@@ -53,7 +53,7 @@ La réciproque du point 1 est fausse : la convergence absolue est une condition 
 
 - $\sum_{n\geq1}\frac{\cos n}{n^2}$ converge absolument : $\left|\frac{\cos n}{n^2}\right|\leq\frac1{n^2}$.
 - Pour $\theta\in\mathbb{R}$, $\sum\frac{e^{in\theta}}{2^n}$ converge absolument (module $\frac1{2^n}$) ; c'est une série géométrique de raison $\frac{e^{i\theta}}{2}$.
-- Pour tout $z\in\mathbb{C}$, $\sum\frac{z^n}{n!}$ converge absolument, par la [[regle-de-dalembert|règle de d'Alembert]] appliquée à $\frac{|z|^n}{n!}$ ($z\neq0$).
+- Pour tout $z\in\mathbb{C}$, $\sum\frac{z^n}{n!}$ converge absolument : pour $n\geq N\geq2|z|$, $\frac{|z|^{n+1}}{(n+1)!}=\frac{|z|}{n+1}\cdot\frac{|z|^n}{n!}\leq\frac12\cdot\frac{|z|^n}{n!}$, donc $\frac{|z|^n}{n!}\leq\frac{|z|^N}{N!}\left(\frac12\right)^{n-N}$, terme d'une série géométrique convergente. C'est l'idée de la [[regle-de-dalembert|règle de d'Alembert]].
 - $\sum_{n\geq1}\frac{(-1)^n}{n}$ est semi-convergente ; $\sum_{n\geq1}\frac{i^n}{n}$ aussi (sa partie réelle est $\sum_{m\geq1}\frac{(-1)^m}{2m}$, sa partie imaginaire $\sum_{m\geq0}\frac{(-1)^m}{2m+1}$, et le module du terme vaut $\frac1n$).
 
 ## Erreurs classiques

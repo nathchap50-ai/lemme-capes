@@ -1,37 +1,49 @@
 ---
 id: fonction-exponentielle-calcul-1
 type: calcul
-titre: "Une inéquation en exponentielle"
+titre: "Combien de solutions pour e^x = ax ?"
 notions: [fonction-exponentielle]
+utilise: [theoreme-bijection]
 geste: appliquer
-difficulte: 1
-duree: 10
+difficulte: 2
+duree: 20
 profils: []
 confusions: []
-reponse: '[0, \ln 2]'
+reponse: '\text{aucune si } 0 \leq a < e \text{ ; une si } a < 0 \text{ ou } a = e \text{ ; deux si } a > e'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Résous dans $\mathbb{R}$ l'inéquation $e^{2x} - 3e^x + 2 \leq 0$.
+Soit $a$ un réel. Selon la valeur de $a$, détermine le nombre de solutions réelles de l'équation $e^x = a\,x$.
 
 ## Indices
-1. Écris $e^{2x}$ en fonction de $e^x$.
-2. Pose $X = e^x$ : quelle inéquation du second degré obtiens-tu ?
-3. Une fois l'encadrement de $X$ trouvé, reviens à $x$ avec la stricte croissance de $\ln$ (ou de $\exp$).
+1. $x = 0$ n'est jamais solution : l'équation équivaut alors à $a = g(x)$ avec $g(x) = \dfrac{e^x}{x}$ sur $\mathbb{R}^*$.
+2. Étudie $g$ séparément sur $]-\infty, 0[$ et sur $]0, +\infty[$ : $\mathbb{R}^*$ n'est pas un intervalle.
+3. $g'(x) = \dfrac{e^x(x - 1)}{x^2}$. Pense aux limites en $0^-$, $0^+$, $-\infty$ et $+\infty$.
+4. Sur chaque intervalle où $g$ est continue et strictement monotone, le théorème de la bijection compte les solutions.
 
 ## Étape clé
-Le changement d'inconnue $X = e^x$, avec la contrainte $X > 0$, puis le retour à $x$ en respectant le sens des inégalités.
+Ramener l'équation à $g(x) = a$, puis découper $\mathbb{R}^*$ en intervalles de stricte monotonie de $g$ et appliquer le théorème de la bijection sur chacun.
 
 ## Corrigé
-Pour tout réel $x$, $e^{2x} = (e^x)^2$. En posant $X = e^x > 0$, l'inéquation devient $X^2 - 3X + 2 \leq 0$, soit $(X - 1)(X - 2) \leq 0$, c'est-à-dire $1 \leq X \leq 2$ (un trinôme de coefficient dominant positif est négatif entre ses racines).
+Comme $e^0 = 1 \neq 0$, $x = 0$ n'est pas solution. Pour $x \neq 0$, l'équation équivaut à $g(x) = a$, où $g(x) = \dfrac{e^x}{x}$ est dérivable sur $\mathbb{R}^*$ avec
+$$
+g'(x) = \frac{e^x\,x - e^x}{x^2} = \frac{e^x(x-1)}{x^2}.
+$$
 
-Ainsi l'inéquation équivaut à $1 \leq e^x \leq 2$. La fonction $\ln$ étant strictement croissante sur $]0, +\infty[$, cela équivaut à $0 \leq x \leq \ln 2$.
+**Sur $]-\infty, 0[$.** $g' < 0$ : $g$ est continue et strictement décroissante. Quand $x \to -\infty$, $e^x \to 0$ et $\frac1x \to 0$, donc $g(x) \to 0$ ; quand $x \to 0^-$, $e^x \to 1$ et $\frac1x \to -\infty$, donc $g(x) \to -\infty$. Par le théorème de la bijection, $g$ réalise une bijection de $]-\infty, 0[$ sur $]-\infty, 0[$ : l'équation $g(x) = a$ a exactement une solution négative si $a < 0$, aucune si $a \geq 0$.
 
-L'ensemble des solutions est $[0, \ln 2]$.
+**Sur $]0, +\infty[$.** $g' < 0$ sur $]0, 1[$ et $g' > 0$ sur $]1, +\infty[$ ; $g(1) = e$. On a $g(x) \to +\infty$ quand $x \to 0^+$, et quand $x \to +\infty$ (croissances comparées). Donc $g$ réalise une bijection de $]0, 1]$ sur $[e, +\infty[$ et une bijection de $[1, +\infty[$ sur $[e, +\infty[$. L'équation $g(x) = a$ a sur $]0, +\infty[$ : aucune solution si $a < e$ ; la seule solution $x = 1$ si $a = e$ ; exactement deux solutions si $a > e$, une dans $]0, 1[$ et une dans $]1, +\infty[$.
+
+**Bilan.**
+- $a < 0$ : une solution (négative).
+- $0 \leq a < e$ : aucune solution.
+- $a = e$ : une solution, $x = 1$ (la droite $y = ex$ est tangente à la courbe de $\exp$ en $1$).
+- $a > e$ : deux solutions, toutes deux strictement positives.
 
 ## Erreurs fréquentes
-- Écrire $e^{2x} = e^{x^2}$ ou $e^{2x} = 2e^x$.
-- Garder la réponse en $X$ ($[1, 2]$) sans revenir à $x$.
-- Se tromper de côté pour le signe du trinôme.
+- Diviser par $x$ sans avoir vérifié que $x = 0$ n'est pas solution.
+- Étudier $g$ « sur $\mathbb{R}^*$ » d'un seul tenant et lire un tableau de variations qui traverse $0$.
+- Oublier le cas $a = e$, où les deux solutions se confondent en $x = 1$.
+- Conclure à l'existence d'une solution par le seul théorème des valeurs intermédiaires, sans la stricte monotonie qui donne le nombre exact.

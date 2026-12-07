@@ -15,8 +15,8 @@ Quelle est la nature de la série $\sum_{n\geq1}\dfrac{1}{n^{1+1/n}}$ ?
 ## Choix
 - [ ] Elle converge, car $1+\frac1n>1$ pour tout $n\geq1$ : c'est une série de Riemann convergente.
   > Faux : le critère de Riemann porte sur un exposant constant. Ici l'exposant tend vers $1$.
-- [x] Elle diverge, car son terme général est positif et équivalent à $\frac1n$.
-  > Juste : $n^{1/n}=e^{\ln(n)/n}\to1$, donc $\frac{1}{n^{1+1/n}}=\frac{1}{n\cdot n^{1/n}}\sim\frac1n$, et la comparaison par équivalents de séries à termes positifs s'applique.
+- [x] Elle diverge, car son terme général est minoré par $\frac{1}{2n}$.
+  > Juste : $n^{1/n}\leq2$ (car $n\leq2^n$), donc $\frac{1}{n^{1+1/n}}=\frac{1}{n\cdot n^{1/n}}\geq\frac{1}{2n}$ ; les sommes partielles sont minorées par $\frac12H_N$, qui tend vers $+\infty$.
 - [ ] Elle converge, car son terme général tend vers $0$.
   > Faux : la condition $u_n\to0$ est nécessaire, pas suffisante.
 - [ ] Elle diverge grossièrement.

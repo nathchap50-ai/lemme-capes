@@ -37,7 +37,7 @@ $$
 
 *Valeur en $0$.* $f^{(n)}(0) = -n(n-1)\sin\left(n\frac{\pi}{2}\right)$. Donc $f^{(n)}(0) = 0$ si $n$ est pair ; si $n = 4p + 1$, $f^{(n)}(0) = -n(n-1)$ ; si $n = 4p + 3$, $f^{(n)}(0) = n(n-1)$.
 
-Contrôle avec le développement en série : $x^2 \sin x = x^3 - \frac{x^5}{6} + \dots$, donc $f^{(3)}(0) = 3! = 6 = 3 \times 2$ et $f^{(5)}(0) = -\frac{5!}{6} = -20 = -5 \times 4$.
+*Contrôle pour $n = 3$.* En dérivant $f''$ ci-dessus, $f'''(x) = 6\cos x - 6x\sin x - x^2\cos x$, donc $f'''(0) = 6 = 3 \times 2$, conformément à la formule ($n = 3 = 4 \times 0 + 3$).
 
 ## Erreurs fréquentes
 - Oublier les coefficients binomiaux $\binom{n}{1} = n$ et $\binom{n}{2}$.

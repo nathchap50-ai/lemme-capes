@@ -50,7 +50,7 @@ Cas particuliers à connaître : $\sqrt{1+x} = 1 + \frac x2 - \frac{x^2}{8} + o(
 ## Hypothèses à vérifier
 
 - **Ce sont des énoncés en $0$.** $\ln$ n'a pas de DL en $0$ (elle n'y a pas de limite finie) ; c'est $x \mapsto \ln(1+x)$ qui en a un. Pour un DL en $a \neq 0$, on pose $x = a + h$ : par exemple $\ln x = \ln a + \ln\left(1 + \frac ha\right)$ pour $a > 0$.
-- **Un DL n'est pas une série.** L'égalité $\ln(1+x) = \sum_{k=1}^{n} (-1)^{k-1}\frac{x^k}{k} + o(x^n)$ décrit le comportement quand $x \to 0$, à $n$ fixé. Elle ne dit pas que la somme converge vers $\ln(1+x)$ quand $n \to +\infty$ : pour $x = 2$, le terme $\frac{2^k}{k}$ tend vers $+\infty$ et la série diverge.
+- **Un DL décrit $x \to 0$, à $n$ fixé.** L'égalité $\ln(1+x) = \sum_{k=1}^{n} (-1)^{k-1}\frac{x^k}{k} + o(x^n)$ ne dit pas que la somme $S_n(x) = \sum_{k=1}^{n} (-1)^{k-1}\frac{x^k}{k}$ tend vers $\ln(1+x)$ quand $n \to +\infty$ : pour $x = 2$, l'écart $\lvert S_n(2) - S_{n-1}(2)\rvert = \frac{2^n}{n}$ tend vers $+\infty$, donc $(S_n(2))$ n'a pas de limite finie.
 - **Le reste « gagne un ordre » par parité.** $\sin$ est impaire, donc le coefficient de $x^{2n+2}$ est nul : la même partie régulière vaut à l'ordre $2n+2$, d'où le $o(x^{2n+2})$. Écrire $o(x^{2n+1})$ n'est pas faux, mais moins précis.
 - **Domaine de $(1+x)^\alpha$.** Pour $\alpha$ non entier, $(1+x)^\alpha = e^{\alpha\ln(1+x)}$ n'est définie que pour $x > -1$, ce qui suffit au voisinage de $0$.
 

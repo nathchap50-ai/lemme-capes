@@ -30,7 +30,7 @@ Soit $u_n = \dfrac{2 + (-1)^n}{n}$ pour $n \geq 1$.
 
 **Positivité.** $2 + (-1)^n \in \{1, 3\}$, donc $u_n > 0$.
 
-**Limite.** Pour tout $n \geq 1$, $0 < u_n \leq \frac3n$, et $\frac3n \to 0$ ; par le théorème des gendarmes ([[comparaison-gendarmes]]), $u_n \to 0$.
+**Limite.** Pour tout $n \geq 1$, $0 < u_n \leq \frac3n$. Soit $\varepsilon > 0$ et $N$ un entier tel que $N \geq \frac3\varepsilon$ (propriété d'Archimède). Pour tout $n \geq N$, $|u_n - 0| = u_n \leq \frac3n \leq \frac3N \leq \varepsilon$ : donc $u_n \to 0$, par la seule définition.
 
 **Pas de décroissance à partir d'un rang.** Pour tout $k \geq 1$, $u_{2k+1} = \frac{1}{2k+1}$ et $u_{2k+2} = \frac{3}{2k+2}$. Or
 $$

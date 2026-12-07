@@ -1,41 +1,45 @@
 ---
 id: continuite-uniforme-vf-1
 type: vrai-faux
-titre: "Continue et bornée sur R"
+titre: "Une fonction uniformément continue croît au plus comme une fonction affine"
 notions: [continuite-uniforme]
-geste: verifier-hypotheses
+geste: rediger-preuve
 difficulte: 2
-duree: 10
-profils: [capes-ext-bac3-2027]
+duree: 20
+profils: []
 confusions: [continue-donc-uniformement-continue]
-reponse: faux
+reponse: vrai
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Vrai ou faux : toute fonction continue et bornée sur $\mathbb{R}$ est uniformément continue sur $\mathbb{R}$.
+Vrai ou faux : si $f : \mathbb{R} \to \mathbb{R}$ est uniformément continue sur $\mathbb{R}$, alors il existe deux réels $a$ et $b$ tels que $\lvert f(x)\rvert \leq a\lvert x\rvert + b$ pour tout réel $x$.
+
+En déduire, sans suites, que $x \mapsto x^2$ n'est pas uniformément continue sur $\mathbb{R}$.
 
 ## Indices
-1. Une fonction bornée peut osciller de plus en plus vite. Laquelle ?
-2. Pense à $x \mapsto \sin(x^2)$.
-3. Cherche $x_n$ et $y_n$ tels que $x_n^2 = n\pi + \frac{\pi}{2}$ et $y_n^2 = n\pi$, puis calcule $x_n - y_n$ avec la quantité conjuguée.
+1. Applique la définition avec $\varepsilon = 1$ : tu obtiens un $\eta > 0$.
+2. Pour $x > 0$, va de $0$ à $x$ par sauts de longueur au plus $\eta$. Combien en faut-il ?
+3. Additionne les écarts $\lvert f(x_{i}) - f(x_{i-1})\rvert$ le long des sauts.
 
 ## Étape clé
-Montrer que $x_n - y_n \to 0$ : $\sqrt{n\pi + \frac{\pi}{2}} - \sqrt{n\pi} = \dfrac{\pi/2}{\sqrt{n\pi + \pi/2} + \sqrt{n\pi}}$.
+Avec $\eta$ associé à $\varepsilon = 1$, on relie $0$ à $x$ par $N = \lfloor \lvert x\rvert/\eta\rfloor + 1$ pas de longueur au plus $\eta$ : chaque pas fait varier $f$ d'au plus $1$, donc $\lvert f(x) - f(0)\rvert \leq N \leq \frac{\lvert x\rvert}{\eta} + 1$.
 
 ## Corrigé
-**Faux.** Soit $f(x) = \sin(x^2)$, continue sur $\mathbb{R}$ et bornée par $1$.
+**Vrai.** Par continuité uniforme avec $\varepsilon = 1$, il existe $\eta > 0$ tel que $\lvert u - v\rvert \leq \eta \Rightarrow \lvert f(u) - f(v)\rvert \leq 1$.
 
-Pour $n \geq 1$, posons $x_n = \sqrt{n\pi + \frac{\pi}{2}}$ et $y_n = \sqrt{n\pi}$. Alors
+Soit $x \in \mathbb{R}$ et $N = \left\lfloor \frac{\lvert x\rvert}{\eta}\right\rfloor + 1$, entier $\geq 1$ tel que $\frac{\lvert x\rvert}{N} < \eta$. Posons $x_i = \frac{i}{N}x$ pour $0 \leq i \leq N$ : $x_0 = 0$, $x_N = x$ et $\lvert x_i - x_{i-1}\rvert = \frac{\lvert x\rvert}{N} \leq \eta$. Par l'inégalité triangulaire,
 $$
-x_n - y_n = \frac{x_n^2 - y_n^2}{x_n + y_n} = \frac{\pi/2}{\sqrt{n\pi + \pi/2} + \sqrt{n\pi}} \xrightarrow[n \to +\infty]{} 0,
+\lvert f(x) - f(0)\rvert \leq \sum_{i=1}^{N} \lvert f(x_i) - f(x_{i-1})\rvert \leq N \leq \frac{\lvert x\rvert}{\eta} + 1 .
 $$
-tandis que $f(x_n) = \sin\left(n\pi + \frac{\pi}{2}\right) = (-1)^n$ et $f(y_n) = \sin(n\pi) = 0$, donc $|f(x_n) - f(y_n)| = 1$ pour tout $n$.
+Donc $\lvert f(x)\rvert \leq \frac1\eta\lvert x\rvert + 1 + \lvert f(0)\rvert$ : on prend $a = \frac1\eta$ et $b = 1 + \lvert f(0)\rvert$.
 
-Avec $\varepsilon_0 = 1$ : pour tout $\eta > 0$, il existe $n$ tel que $|x_n - y_n| \leq \eta$ et $|f(x_n) - f(y_n)| = 1 > \frac12$. La définition de la continuité uniforme est donc en défaut pour $\varepsilon = \frac12$ : $f$ n'est pas uniformément continue sur $\mathbb{R}$.
+**Application.** Si $x \mapsto x^2$ était uniformément continue sur $\mathbb{R}$, on aurait $x^2 \leq a\lvert x\rvert + b$ pour tout $x$, donc $\lvert x\rvert \leq a + \frac{b}{\lvert x\rvert}$ pour $x \neq 0$, ce qui est faux pour $\lvert x\rvert$ grand. Elle n'est donc pas uniformément continue sur $\mathbb{R}$. Même conclusion pour toute fonction polynomiale de degré au moins $2$, ou pour $\exp$.
+
+**La réciproque est fausse.** $x \mapsto \sin(x^2)$ est bornée, donc vérifie l'inégalité avec $a = 0$ et $b = 1$, sans être uniformément continue sur $\mathbb{R}$.
 
 ## Erreurs fréquentes
-- Invoquer le théorème de Heine sur $\mathbb{R}$, qui n'est pas un segment.
-- Proposer $x \mapsto x^2$ : elle n'est pas bornée, donc ne répond pas à la question.
-- Proposer $\sin$ : elle est $1$-lipschitzienne, donc uniformément continue.
+- Faire dépendre $\eta$ de $x$ : c'est exactement ce que la continuité uniforme interdit, et c'est ce qui rend l'argument possible.
+- Utiliser des pas de longueur exactement $\eta$ sans gérer le dernier morceau : le découpage régulier en $N$ pas évite ce problème.
+- Croire que l'inégalité caractérise la continuité uniforme.

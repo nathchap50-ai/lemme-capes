@@ -1,53 +1,58 @@
 ---
 id: derivees-partielles-gradient-calcul-1
 type: calcul
-titre: "Gradient, plan tangent et approximation affine"
+titre: "Gradient en coordonnées polaires"
 notions: [derivees-partielles-gradient]
 geste: appliquer
-difficulte: 1
-duree: 15
-profils: [capes-ext-bac3-2027]
+difficulte: 2
+duree: 20
+profils: []
 confusions: []
-reponse: 'z = -x + 2y - 2'
+reponse: '\|\nabla f(x,y)\| = \frac{1}{\sqrt{x^2+y^2}}'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Soit $f : \mathbb{R}^2 \to \mathbb{R}$ définie par $f(x,y) = x^3 - 2xy + y^2$, et $a = (1,2)$.
+Soit $U$ un ouvert de $\mathbb{R}^2$ ne contenant pas l'origine, $f : U \to \mathbb{R}$ de classe $C^1$, et $g(r, \theta) = f(r\cos\theta, r\sin\theta)$ pour les $(r, \theta)$, $r > 0$, tels que $(r\cos\theta, r\sin\theta) \in U$.
 
-1. Justifie que $f$ est différentiable sur $\mathbb{R}^2$ et calcule $\nabla f(a)$.
-2. Donne une équation du plan tangent au graphe de $f$ au point $(1,2,f(1,2))$.
-3. Calcule la dérivée de $f$ en $a$ selon le vecteur unitaire $u = \left(\frac35, \frac45\right)$. Quelle est la plus grande valeur possible de $D_uf(a)$ pour $u$ unitaire ?
-4. Donne la valeur approchée de $f(1{,}1\,;\,1{,}9)$ fournie par l'approximation affine en $a$, puis compare à la valeur exacte.
+1. Exprime $\dfrac{\partial g}{\partial r}(r,\theta)$ et $\dfrac{\partial g}{\partial \theta}(r,\theta)$ à l'aide des dérivées partielles de $f$ au point $(r\cos\theta, r\sin\theta)$.
+2. Montre que $\|\nabla f\|^2 = \left(\dfrac{\partial g}{\partial r}\right)^2 + \dfrac{1}{r^2}\left(\dfrac{\partial g}{\partial \theta}\right)^2$, les deux membres étant pris au même point.
+3. Application : $f(x,y) = \arctan\dfrac{y}{x}$ sur le demi-plan $x > 0$. Calcule $\|\nabla f(x,y)\|$ à l'aide de la question 2, puis vérifie par un calcul direct.
 
 ## Indices
-1. Une fonction polynomiale en $x$ et $y$ a des dérivées partielles polynomiales, donc continues.
-2. Dérive par rapport à $x$ en traitant $y$ comme une constante, et inversement.
-3. $D_uf(a) = \langle \nabla f(a), u\rangle$ quand $f$ est différentiable en $a$.
-4. L'approximation affine s'écrit $f(a+H) \approx f(a) + \langle \nabla f(a), H \rangle$ avec ici $H = (0{,}1\,;\,-0{,}1)$.
+1. À $\theta$ fixé, $r \mapsto (r\cos\theta, r\sin\theta)$ est une courbe : applique la dérivée le long d'une courbe.
+2. Pour la question 2, développe et utilise $\cos^2\theta + \sin^2\theta = 1$.
+3. Sur $x > 0$, on peut prendre $\theta \in \left]-\frac\pi2, \frac\pi2\right[$, et alors $\arctan(\tan\theta) = \theta$.
 
 ## Étape clé
-Le calcul de $f(a)$ et des dérivées partielles en $a$ : une erreur de signe sur le terme $-2xy$ fausse toute la suite. Contrôle que le point de contact vérifie l'équation du plan.
+Les vecteurs $u_r = (\cos\theta, \sin\theta)$ et $u_\theta = (-\sin\theta, \cos\theta)$ forment une base orthonormée, et $\partial_r g = \langle \nabla f, u_r\rangle$, $\frac1r\partial_\theta g = \langle \nabla f, u_\theta\rangle$ : ce sont les coordonnées de $\nabla f$ dans cette base.
 
 ## Corrigé
-**1.** Les dérivées partielles existent en tout point :
+**1.** Notons $M = (r\cos\theta, r\sin\theta)$. À $\theta$ fixé, la courbe $\gamma(r) = (r\cos\theta, r\sin\theta)$ a pour vecteur vitesse $(\cos\theta, \sin\theta)$ ; $f$ étant $C^1$, donc différentiable, la dérivée le long d'une courbe donne
 $$
-\partial_1 f(x,y) = 3x^2 - 2y, \qquad \partial_2 f(x,y) = -2x + 2y.
+\frac{\partial g}{\partial r}(r,\theta) = \cos\theta\,\partial_1 f(M) + \sin\theta\,\partial_2 f(M).
 $$
-Elles sont polynomiales, donc continues sur $\mathbb{R}^2$ : $f$ est de classe $C^1$, donc différentiable sur $\mathbb{R}^2$. En $a = (1,2)$ : $\partial_1 f(a) = 3 - 4 = -1$ et $\partial_2 f(a) = -2 + 4 = 2$, donc $\nabla f(a) = (-1, 2)$.
+À $r$ fixé, la courbe $\theta \mapsto (r\cos\theta, r\sin\theta)$ a pour vecteur vitesse $(-r\sin\theta, r\cos\theta)$, d'où
+$$
+\frac{\partial g}{\partial \theta}(r,\theta) = -r\sin\theta\,\partial_1 f(M) + r\cos\theta\,\partial_2 f(M).
+$$
 
-**2.** $f(a) = 1 - 4 + 4 = 1$. Le plan tangent a pour équation
+**2.** Posons $p = \partial_1 f(M)$, $q = \partial_2 f(M)$. Alors
 $$
-z = 1 - (x-1) + 2(y-2), \quad \text{soit} \quad z = -x + 2y - 2.
+\left(\frac{\partial g}{\partial r}\right)^2 + \frac{1}{r^2}\left(\frac{\partial g}{\partial \theta}\right)^2 = (p\cos\theta + q\sin\theta)^2 + (-p\sin\theta + q\cos\theta)^2 = p^2 + q^2 ,
 $$
-Vérification : en $(1,2)$, $-1 + 4 - 2 = 1 = f(a)$.
+les doubles produits $\pm 2pq\cos\theta\sin\theta$ se compensant. C'est $\|\nabla f(M)\|^2$.
 
-**3.** $D_uf(a) = \langle (-1,2), (\frac35,\frac45)\rangle = -\frac35 + \frac85 = 1$. Par Cauchy-Schwarz, $D_uf(a) \leq \|\nabla f(a)\| = \sqrt{1+4} = \sqrt5$ pour $u$ unitaire, avec égalité pour $u = \frac{1}{\sqrt5}(-1,2)$. La plus grande valeur est $\sqrt5$.
+**3.** Pour $x > 0$, écrivons $(x,y) = (r\cos\theta, r\sin\theta)$ avec $r = \sqrt{x^2 + y^2}$ et $\theta \in \left]-\frac\pi2, \frac\pi2\right[$. Alors $\frac yx = \tan\theta$ et $g(r,\theta) = \arctan(\tan\theta) = \theta$. Donc $\partial_r g = 0$, $\partial_\theta g = 1$, et
+$$
+\|\nabla f(x,y)\| = \frac1r = \frac{1}{\sqrt{x^2+y^2}} .
+$$
+*Calcul direct.* $\partial_1 f(x,y) = \dfrac{-y/x^2}{1 + y^2/x^2} = \dfrac{-y}{x^2+y^2}$ et $\partial_2 f(x,y) = \dfrac{1/x}{1 + y^2/x^2} = \dfrac{x}{x^2+y^2}$, d'où $\|\nabla f\|^2 = \dfrac{x^2+y^2}{(x^2+y^2)^2} = \dfrac{1}{x^2+y^2}$.
 
-**4.** Avec $H = (0{,}1\,;\,-0{,}1)$ : $f(a+H) \approx 1 + (-1)(0{,}1) + 2(-0{,}1) = 0{,}7$. Valeur exacte : $1{,}1^3 - 2 \times 1{,}1 \times 1{,}9 + 1{,}9^2 = 1{,}331 - 4{,}18 + 3{,}61 = 0{,}761$. L'écart $0{,}061$ est plus petit que $\|H\| = \sqrt{0{,}02} \approx 0{,}14$, comme l'annonce le terme $o(\|H\|)$ ; il provient des termes de degré $2$ et $3$ en $(h,k)$ du développement de $f(1+h, 2+k)$.
+Le gradient $\frac{1}{x^2+y^2}(-y, x)$ est orthoradial : il est orthogonal aux demi-droites issues de l'origine, qui sont les lignes de niveau de $f$.
 
 ## Erreurs fréquentes
-- Dériver $-2xy$ par rapport à $x$ en $-2x$ ou $-2$ au lieu de $-2y$.
-- Écrire le plan tangent $z = -x + 2y$ : on oublie $f(a)$ et le point de contact ne vérifie plus l'équation.
-- Prendre un vecteur non unitaire pour la question 3 et comparer des valeurs qui ne sont pas comparables.
+- Oublier le facteur $r$ dans $\frac{\partial g}{\partial \theta}$, d'où une formule sans le $\frac{1}{r^2}$.
+- Évaluer les dérivées partielles de $f$ en $(r, \theta)$ au lieu de $(r\cos\theta, r\sin\theta)$.
+- Écrire $\arctan(\tan\theta) = \theta$ sans restreindre $\theta$ à $\left]-\frac\pi2, \frac\pi2\right[$.

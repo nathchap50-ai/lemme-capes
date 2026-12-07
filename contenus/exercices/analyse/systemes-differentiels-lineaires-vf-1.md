@@ -1,45 +1,42 @@
 ---
 id: systemes-differentiels-lineaires-vf-1
 type: vrai-faux
-titre: "Solutions bornées d'un système de rotation"
+titre: "Valeurs propres de partie réelle nulle et solutions bornées"
 notions: [systemes-differentiels-lineaires]
 geste: verifier-hypotheses
 difficulte: 2
-duree: 10
-profils: [capes-ext-bac3-2027]
-confusions: []
-reponse: vrai
+duree: 15
+profils: []
+confusions: [systeme-sans-vecteurs-propres]
+reponse: faux
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-On considère le système $x' = -2y$, $y' = 2x$ sur $\mathbb{R}$.
+Soit $A \in \mathcal{M}_2(\mathbb{R})$ dont toutes les valeurs propres complexes sont de partie réelle nulle.
 
-Assertion : « toutes les solutions de ce système sont bornées sur $\mathbb{R}$ ». Vrai ou faux ? Justifie.
+Assertion : « toutes les solutions sur $\mathbb{R}$ du système $X' = AX$ sont bornées ». Vrai ou faux ? Justifie, puis précise pour quelles matrices $A$ de ce type l'assertion est vraie.
 
 ## Indices
-1. La matrice du système a-t-elle des valeurs propres réelles ?
-2. Étudie la fonction $t \mapsto x(t)^2 + y(t)^2$.
-3. Tu peux aussi dériver la première équation pour obtenir une équation d'ordre 2 sur $x$.
+1. Les valeurs propres possibles sont soit $\pm i\beta$ avec $\beta > 0$, soit $0$ (double).
+2. Pense au cas d'une matrice non diagonalisable, comme dans la fiche avec $\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+3. Dans le cas $\pm i\beta$, les deux valeurs propres sont distinctes : $A$ est diagonalisable dans $\mathcal{M}_2(\mathbb{C})$.
 
 ## Étape clé
-Trouver une quantité conservée : la dérivée de $x^2 + y^2$ est nulle.
+Le cas d'une valeur propre double $0$ avec $A$ non diagonalisable fait apparaître une solution en $t$, non bornée ; dans tous les autres cas, les solutions sont des combinaisons de $\cos\beta t$ et $\sin\beta t$, ou des constantes.
 
 ## Corrigé
-L'assertion est **vraie**.
+**Faux.** Soit $A = \begin{pmatrix}0&1\\0&0\end{pmatrix}$. Son polynôme caractéristique est $\lambda^2$ : sa seule valeur propre est $0$, de partie réelle nulle. Le système s'écrit $x' = y$, $y' = 0$ : $y = c_2$, puis $x = c_1 + c_2t$. Pour $c_2 \neq 0$, $x$ n'est pas bornée sur $\mathbb{R}$.
 
-Soit $(x,y)$ une solution sur $\mathbb{R}$ et $N(t) = x(t)^2 + y(t)^2$. $N$ est dérivable et
+**Quand l'assertion est-elle vraie ?** Les valeurs propres de $A$ sont les racines de $\lambda^2 - (\mathrm{tr}\,A)\lambda + \det A$, réelles ou conjuguées. Si elles sont de partie réelle nulle, deux cas seulement :
 
-$$
-N'(t) = 2x(t)x'(t) + 2y(t)y'(t) = -4x(t)y(t) + 4y(t)x(t) = 0 .
-$$
+- *$\pm i\beta$ avec $\beta > 0$.* Deux valeurs propres distinctes : $A$ est diagonalisable dans $\mathcal{M}_2(\mathbb{C})$, de vecteurs propres $V$ et $\overline V$. Les solutions réelles sont les parties réelles de $c\,e^{i\beta t}V$, $c \in \mathbb{C}$ : chaque composante est une combinaison de $\cos\beta t$ et $\sin\beta t$, donc bornée.
+- *$0$ double.* Si $A$ est diagonalisable, $A = P\,0\,P^{-1} = 0$ et les solutions sont constantes. Sinon, $A \neq 0$ et $A^2 = 0$ (Cayley-Hamilton) ; alors $X(t) = X(0) + tAX(0)$ est solution (sa dérivée $AX(0)$ est égale à $AX(t) = AX(0) + tA^2X(0)$), et elle n'est pas bornée dès que $AX(0) \neq 0$.
 
-Sur l'intervalle $\mathbb{R}$, $N$ est donc constante, égale à $N(0) = x(0)^2 + y(0)^2$. Ainsi $\lvert x(t)\rvert \leq \sqrt{N(0)}$ et $\lvert y(t)\rvert \leq \sqrt{N(0)}$ pour tout $t$ : la solution est bornée.
-
-**Expression explicite.** De $x' = -2y$, on tire $x'' = -2y' = -4x$, donc $x(t) = \lambda\cos 2t + \mu\sin 2t$, puis $y = -\frac{x'}{2} = \lambda\sin 2t - \mu\cos 2t$. La matrice $\begin{pmatrix}0&-2\\2&0\end{pmatrix}$ a pour valeurs propres $\pm 2i$, de partie réelle nulle : les solutions tournent sur des cercles centrés en l'origine.
+L'assertion est donc vraie exactement quand $A$ n'est pas une matrice nilpotente non nulle.
 
 ## Erreurs fréquentes
-- Conclure « faux » en cherchant des valeurs propres réelles et en n'en trouvant pas : l'absence de valeur propre réelle ne rend pas le système insoluble.
-- Croire qu'une solution non nulle tend vers $0$ ou vers l'infini : avec des valeurs propres imaginaires pures, ni l'un ni l'autre.
-- Oublier que $N' = 0$ n'entraîne $N$ constante que sur un intervalle (ici $\mathbb{R}$).
+- Raisonner uniquement sur les valeurs propres sans vérifier la diagonalisabilité : c'est elle qui exclut les termes en $t\,e^{\lambda t}$.
+- Croire que $0$ comme valeur propre donne des solutions constantes : c'est vrai pour les vecteurs propres, pas pour toutes les solutions.
+- Prendre $A = 0$ comme contre-exemple : toutes les solutions sont constantes, donc bornées.

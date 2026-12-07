@@ -1,48 +1,51 @@
 ---
 id: developpements-serie-entiere-calcul-1
 type: calcul
-titre: "Développement d'une fraction rationnelle"
+titre: "Développement de ln(1 + x + x²)"
 notions: [developpements-serie-entiere]
 geste: appliquer
 difficulte: 2
-duree: 15
+duree: 20
 profils: []
 confusions: [rayon-ensemble-de-convergence]
-reponse: 'a_n = \frac{1}{2^{n+1}} - \frac{1}{3^{n+1}}, \quad R = 2'
+reponse: 'a_n = \frac1n \text{ si } 3 \nmid n, \quad a_n = -\frac2n \text{ si } 3 \mid n \ (n \geq 1), \quad R = 1'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Soit $f(x) = \dfrac{1}{x^2 - 5x + 6}$. Montre que $f$ est développable en série entière au voisinage de $0$, donne ses coefficients $a_n$ et le rayon de convergence $R$ du développement.
+Soit $f(x) = \ln(1 + x + x^2)$, définie sur $\mathbb{R}$. Montre que $f$ est développable en série entière sur $]-1,1[$, donne ses coefficients $a_n$ et le rayon de convergence $R$ du développement.
 
 ## Indices
-1. Factorise le dénominateur et décompose $f$ en éléments simples.
-2. Écris $\frac{1}{x - 2}$ sous la forme $-\frac12 \cdot \frac{1}{1 - x/2}$.
-3. Le rayon d'une somme de deux séries entières de rayons différents est le plus petit des deux.
+1. Multiplie $1 + x + x^2$ par $1 - x$.
+2. Pour $x \in \,]-1,1[$, écris $f(x)$ comme une différence de deux logarithmes dont tu connais le développement.
+3. Le développement de $\ln(1 - x^3)$ ne contient que des puissances multiples de $3$.
 
 ## Étape clé
-Mettre chaque élément simple sous la forme $\frac{c}{1 - x/b}$ pour utiliser la série géométrique, en suivant les signes.
+Pour $x \neq 1$, $1 + x + x^2 = \frac{1 - x^3}{1 - x}$, donc $f(x) = \ln(1 - x^3) - \ln(1 - x)$ sur $]-1,1[$ : deux développements usuels, l'un lacunaire.
 
 ## Corrigé
-$x^2 - 5x + 6 = (x-2)(x-3)$ et
+Pour $x \in \,]-1,1[$, $1 - x > 0$ et $1 - x^3 > 0$, et $(1 - x)(1 + x + x^2) = 1 - x^3$. Donc
 $$
-\frac{1}{(x-2)(x-3)} = \frac{1}{x-3} - \frac{1}{x-2},
+f(x) = \ln(1 - x^3) - \ln(1 - x) .
 $$
-car $(x - 2) - (x - 3) = 1$.
+Pour $u \in \,]-1,1[$, $-\ln(1 - u) = \sum_{n \geq 1} \frac{u^n}{n}$. Pour $x \in \,]-1,1[$, on a $x^3 \in \,]-1,1[$, d'où
+$$
+-\ln(1 - x) = \sum_{n=1}^{+\infty} \frac{x^n}{n}, \qquad \ln(1 - x^3) = -\sum_{k=1}^{+\infty} \frac{x^{3k}}{k} = -\sum_{k=1}^{+\infty} \frac{3\,x^{3k}}{3k} .
+$$
+En additionnant ces deux séries convergentes, le coefficient de $x^n$ ($n \geq 1$) vaut
+$$
+a_n = \frac1n \ \text{ si } 3 \nmid n, \qquad a_n = \frac1n - \frac3n = -\frac2n \ \text{ si } 3 \mid n,
+$$
+et $a_0 = 0 = f(0)$. Ainsi $f(x) = \sum_{n \geq 1} a_n x^n$ pour tout $x \in \,]-1,1[$.
 
-- Pour $|x| < 3$ : $\dfrac{1}{x-3} = -\dfrac13 \cdot \dfrac{1}{1 - x/3} = -\displaystyle\sum_{n=0}^{+\infty} \frac{x^n}{3^{n+1}}$, série de rayon $3$.
-- Pour $|x| < 2$ : $-\dfrac{1}{x-2} = \dfrac12 \cdot \dfrac{1}{1 - x/2} = \displaystyle\sum_{n=0}^{+\infty} \frac{x^n}{2^{n+1}}$, série de rayon $2$.
+**Rayon.** $\frac1n \leq \lvert a_n\rvert \leq \frac2n$ et $\sum \frac{x^n}{n}$ a pour rayon $1$ : par comparaison, $R = 1$.
 
-Pour $|x| < 2$, les deux développements sont valables et
-$$
-f(x) = \sum_{n=0}^{+\infty} \left( \frac{1}{2^{n+1}} - \frac{1}{3^{n+1}} \right) x^n.
-$$
-Les rayons $2$ et $3$ étant différents, le rayon de la somme est $\min(2,3) = 2$. Ainsi $a_n = \frac{1}{2^{n+1}} - \frac{1}{3^{n+1}}$ et $R = 2$.
+**Vérification.** $f(x) = x + \frac{x^2}{2} - \frac{2x^3}{3} + \cdots$ ; le développement limité direct, $\ln(1+u) = u - \frac{u^2}{2} + \frac{u^3}{3} + o(u^3)$ avec $u = x + x^2$, donne $x + x^2 - \frac{x^2 + 2x^3}{2} + \frac{x^3}{3} + o(x^3) = x + \frac{x^2}{2} - \frac{2x^3}{3} + o(x^3)$.
 
-Vérifications : $a_0 = \frac12 - \frac13 = \frac16 = f(0)$ ; $a_1 = \frac14 - \frac19 = \frac{5}{36}$ et $f'(x) = -\frac{2x - 5}{(x^2 - 5x + 6)^2}$ donne $f'(0) = \frac{5}{36}$.
+**Remarque.** $f$ est définie et $C^\infty$ sur $\mathbb{R}$, mais l'égalité avec la série n'a lieu que sur $]-1,1[$ : pour $\lvert x\rvert > 1$, la série diverge. Les zéros complexes de $1 + x + x^2$, $e^{\pm 2i\pi/3}$, sont de module $1$.
 
 ## Erreurs fréquentes
-- Se tromper de signe en écrivant $\frac{1}{x - 2} = \frac{1}{2} \cdot \frac{1}{1 - x/2}$.
-- Annoncer $R = 3$, ou « $R = \,]-2, 2[$ » : le rayon est un nombre.
-- Oublier de préciser l'ensemble des $x$ pour lesquels l'égalité est établie.
+- Composer $\ln(1+u)$ avec $u = x + x^2$ : on obtient bien un développement, mais seulement là où $\lvert x + x^2\rvert < 1$, et il faut encore justifier le réarrangement des termes.
+- Oublier que $\ln(1 - x^3)$ contribue au coefficient $a_n$ seulement pour $n$ multiple de $3$.
+- Écrire $R = \mathbb{R}$ ou $R = +\infty$ parce que $f$ est définie sur $\mathbb{R}$.

@@ -2,7 +2,7 @@
 id: fonctions-hyperboliques-calcul-1
 type: calcul
 titre: "Une intégrale qui fait apparaître argsh"
-notions: [fonctions-hyperboliques]
+notions: [changement-de-variable, fonctions-hyperboliques]
 geste: appliquer
 difficulte: 2
 duree: 15

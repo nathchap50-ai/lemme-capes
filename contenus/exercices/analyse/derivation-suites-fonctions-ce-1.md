@@ -1,11 +1,12 @@
 ---
 id: derivation-suites-fonctions-ce-1
 type: contre-exemple
-titre: "Limite uniforme non dérivable de fonctions lisses"
+titre: "Des polynômes qui convergent uniformément vers |x|"
 notions: [derivation-suites-fonctions]
+utilise: [suites-recurrentes]
 geste: verifier-hypotheses
-difficulte: 2
-duree: 15
+difficulte: 3
+duree: 30
 profils: []
 confusions: [uniforme-donc-derivee-converge]
 origine: lemme
@@ -13,33 +14,49 @@ relecture: a-relire
 ---
 
 ## Énoncé
-1. Donne une suite $(f_n)_{n \geq 1}$ de fonctions de classe $C^1$ sur $[-1,1]$ qui converge uniformément sur $[-1,1]$ vers une fonction non dérivable en $0$. Vérifie toutes les propriétés.
-2. Quelle hypothèse du théorème de dérivation est en défaut ? Justifie-le directement.
+On définit une suite de polynômes par $P_0 = 0$ et, pour tout $n \in \mathbb{N}$ et tout réel $x$,
+$$
+P_{n+1}(x) = P_n(x) + \frac{x^2 - P_n(x)^2}{2}.
+$$
+
+1. Soit $x \in [-1,1]$ et $t = \lvert x\rvert$. Montre que, pour tout $n$, $0 \leq P_n(x) \leq t$ et
+$$
+t - P_{n+1}(x) = \bigl(t - P_n(x)\bigr)\left(1 - \frac{t + P_n(x)}{2}\right).
+$$
+2. En déduire que $0 \leq t - P_n(x) \leq t\left(1 - \frac t2\right)^n$, puis que $\sup_{[-1,1]} \bigl\lvert\, \lvert x\rvert - P_n(x)\bigr\rvert \leq \frac{2}{n+1}$ pour $n \geq 1$.
+3. Les $P_n$ sont de classe $C^\infty$ et convergent uniformément sur $[-1,1]$ vers une fonction non dérivable en $0$. Quelle hypothèse du théorème de dérivation est en défaut ? Justifie-le sans calculer $P_n'$.
 
 ## Indices
-1. La valeur absolue est la fonction non dérivable la plus simple ; cherche à « arrondir » son coin.
-2. Essaie $f_n(x) = \sqrt{x^2 + \varepsilon_n^2}$ avec $\varepsilon_n \to 0$.
-3. Pour majorer l'écart, multiplie $\sqrt{x^2 + \varepsilon^2} - |x|$ par la quantité conjuguée.
+1. Factorise $t^2 - P_n(x)^2$ en remarquant que $x^2 = t^2$.
+2. Pour l'encadrement, une récurrence suffit : si $0 \leq P_n \leq t \leq 1$, que dire du facteur $1 - \frac{t + P_n}{2}$ ?
+3. Pour la borne uniforme, étudie $\varphi(t) = t\left(1 - \frac t2\right)^n$ sur $[0,1]$.
+4. Pour la question 3, raisonne par l'absurde avec le théorème lui-même.
 
 ## Étape clé
-Obtenir un majorant de $\left|\sqrt{x^2 + \frac{1}{n^2}} - |x|\right|$ **indépendant de $x$**.
+L'identité $t - P_{n+1} = (t - P_n)\left(1 - \frac{t + P_n}{2}\right)$, avec un facteur dans $\left[1 - t, 1 - \frac t2\right]$, donne à la fois l'encadrement et la vitesse $t\left(1 - \frac t2\right)^n$ ; le maximum de cette borne en $t = \frac{2}{n+1}$ la rend uniforme.
 
 ## Corrigé
-**1.** Pour $n \geq 1$ et $x \in [-1,1]$, posons $f_n(x) = \sqrt{x^2 + \frac{1}{n^2}}$.
+Par récurrence, chaque $P_n$ est un polynôme (pair) : $P_{n+1}$ s'obtient à partir de $P_n$ et de $x^2$ par sommes et produits.
 
-*Régularité.* $x \mapsto x^2 + \frac{1}{n^2}$ est $C^1$ et à valeurs dans $\left[\frac{1}{n^2}, +\infty\right[ \subset \,]0, +\infty[$, où la racine carrée est $C^1$ : $f_n$ est $C^1$ sur $[-1,1]$, avec $f_n'(x) = \dfrac{x}{\sqrt{x^2 + 1/n^2}}$.
-
-*Convergence uniforme vers $|x|$.* Pour tout $x$,
+**1.** Comme $x^2 = t^2$,
 $$
-0 \leq f_n(x) - |x| = \frac{x^2 + \frac{1}{n^2} - x^2}{\sqrt{x^2 + \frac{1}{n^2}} + |x|} = \frac{1/n^2}{\sqrt{x^2 + \frac{1}{n^2}} + |x|} \leq \frac{1/n^2}{1/n} = \frac1n,
+t - P_{n+1}(x) = t - P_n(x) - \frac{(t - P_n(x))(t + P_n(x))}{2} = \bigl(t - P_n(x)\bigr)\left(1 - \frac{t + P_n(x)}{2}\right).
 $$
-car $\sqrt{x^2 + 1/n^2} \geq \frac1n$. Donc $\sup_{[-1,1]} |f_n(x) - |x|| \leq \frac1n \to 0$.
+Montrons $0 \leq P_n(x) \leq t$ par récurrence. C'est vrai pour $n = 0$. Si $0 \leq P_n(x) \leq t$, alors $t^2 - P_n(x)^2 \geq 0$, donc $P_{n+1}(x) \geq P_n(x) \geq 0$ ; et $0 \leq \frac{t + P_n(x)}{2} \leq t \leq 1$, donc le facteur $1 - \frac{t + P_n(x)}{2}$ est dans $[0,1]$ et $t - P_{n+1}(x) \geq 0$.
 
-*La limite n'est pas dérivable en $0$* : le taux d'accroissement $\frac{|x|}{x}$ vaut $1$ à droite et $-1$ à gauche.
+**2.** D'après la question 1, $P_n(x) \geq 0$ donne $1 - \frac{t + P_n(x)}{2} \leq 1 - \frac t2$, d'où $0 \leq t - P_{n+1}(x) \leq \left(1 - \frac t2\right)(t - P_n(x))$, puis, par récurrence, $0 \leq t - P_n(x) \leq t\left(1 - \frac t2\right)^n$.
 
-**2.** L'hypothèse en défaut est la convergence uniforme des dérivées sur $[-1,1]$ (les autres hypothèses sont satisfaites : $f_n$ de classe $C^1$, convergence de $(f_n(0))$). En effet $f_n'(0) = 0$ et, pour $x \neq 0$, $f_n'(x) \to \frac{x}{|x|}$ : la limite simple $g$ des dérivées vaut $-1$ sur $[-1,0[$, $0$ en $0$, $1$ sur $]0,1]$. Elle n'est pas continue, alors que les $f_n'$ le sont : la convergence de $(f_n')$ n'est pas uniforme sur $[-1,1]$.
+Soit $n \geq 1$ et $\varphi(t) = t\left(1 - \frac t2\right)^n$ sur $[0,1]$. On a $\varphi'(t) = \left(1 - \frac t2\right)^{n-1}\left(1 - \frac{(n+1)t}{2}\right)$ : $\varphi$ croît sur $\left[0, \frac{2}{n+1}\right]$ et décroît ensuite (et $\frac{2}{n+1} \leq 1$). Donc
+$$
+0 \leq \lvert x\rvert - P_n(x) \leq \varphi\!\left(\frac{2}{n+1}\right) = \frac{2}{n+1}\left(\frac{n}{n+1}\right)^{\!n} \leq \frac{2}{n+1},
+$$
+majorant indépendant de $x \in [-1,1]$ qui tend vers $0$ : $(P_n)$ converge uniformément vers $x \mapsto \lvert x\rvert$ sur $[-1,1]$.
+
+**3.** Les $P_n$ sont de classe $C^1$ sur $[-1,1]$ et $(P_n(0)) = (0)$ converge. Si $(P_n')$ convergeait uniformément sur $[-1,1]$, le théorème de dérivation donnerait une limite de classe $C^1$ sur $[-1,1]$ ; or cette limite est $\lvert x\rvert$, non dérivable en $0$ (taux d'accroissement $1$ à droite, $-1$ à gauche). C'est donc la convergence uniforme des dérivées qui fait défaut : elle n'a lieu sur aucun segment contenant $0$, par le même argument.
+
+**Remarque.** On obtient ainsi, sans le théorème de Weierstrass, une approximation polynomiale explicite de la valeur absolue. Sur $[-A, A]$, $A\,P_n\!\left(\frac{x}{A}\right)$ approche $\lvert x\rvert$ à $\frac{2A}{n+1}$ près.
 
 ## Erreurs fréquentes
-- Proposer une suite qui converge seulement simplement : l'énoncé demande la convergence uniforme.
-- Majorer l'écart par $\frac{1}{n^2 |x|}$, qui dépend de $x$ et explose en $0$.
-- Dire que « l'hypothèse de convergence uniforme des $f_n$ » est en défaut : elle est satisfaite, ce n'est pas elle que le théorème demande.
+- Oublier de prouver $P_n \geq 0$ : c'est lui qui donne $1 - \frac{t + P_n}{2} \leq 1 - \frac t2$.
+- Majorer $t\left(1 - \frac t2\right)^n$ par $\left(1 - \frac t2\right)^n$ : ce majorant vaut $1$ en $t = 0$ et ne tend pas uniformément vers $0$.
+- Conclure que $(P_n')$ ne converge pas simplement : en fait $P_n'(0) = 0$ (polynômes pairs), et la convergence simple des dérivées n'est pas exclue. Seule l'uniformité est en cause.

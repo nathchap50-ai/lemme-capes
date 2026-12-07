@@ -2,7 +2,7 @@
 id: theoreme-valeurs-intermediaires-critique-1
 type: critique
 titre: "Une solution, mais combien ?"
-notions: [theoreme-valeurs-intermediaires]
+notions: [theoreme-bijection, theoreme-valeurs-intermediaires]
 geste: verifier-hypotheses
 difficulte: 1
 duree: 8

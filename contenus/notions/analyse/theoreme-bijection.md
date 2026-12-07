@@ -23,6 +23,8 @@ Si $f$ est strictement croissante, par exemple : $f([a,b]) = [f(a), f(b)]$, $f(\
 
 **Corollaire (forme du lycée).** Si $f$ est continue et strictement monotone sur $[a,b]$, alors pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x) = k$ admet une **unique** solution dans $[a,b]$.
 
+**Réciproque partielle.** Une fonction continue et **injective** sur un intervalle est strictement monotone. (Idée : sinon on trouve $x < y < z$ avec $f(y)$ hors de l'intervalle d'extrémités $f(x)$ et $f(z)$, et le [[theoreme-valeurs-intermediaires]] fournit deux antécédents d'une même valeur.) Sans continuité ou sans intervalle, c'est faux : voir la carte correspondante.
+
 Dans un repère orthonormé, les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y = x$.
 
 ## Hypothèses à vérifier

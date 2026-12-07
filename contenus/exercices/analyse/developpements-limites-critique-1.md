@@ -1,45 +1,47 @@
 ---
 id: developpements-limites-critique-1
 type: critique
-titre: "Un DL composé trop vite"
+titre: "Un développement à un ordre insuffisant"
 notions: [developpements-limites]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 12
 profils: []
-confusions: [dl-compose-sans-limite-nulle]
+confusions: [o-un-egal-zero]
 ligne_fautive: 3
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Une étudiante cherche le DL d'ordre $2$ en $0$ de $x \mapsto e^{\cos x}$. Trouve la ligne fautive, explique l'erreur et donne le bon résultat.
+Une étudiante cherche $\displaystyle\lim_{x \to 0}\left(\frac1x - \frac{1}{\ln(1+x)}\right)$. Trouve la ligne fautive, explique l'erreur et donne le bon résultat.
 
 ## Raisonnement
-1. Quand $x \to 0$, $\cos x = 1 - \dfrac{x^2}{2} + o(x^2)$.
-2. Quand $u \to 0$, $e^u = 1 + u + \dfrac{u^2}{2} + o(u^2)$.
-3. On remplace $u$ par $\cos x$ : $e^{\cos x} = 1 + \cos x + \dfrac{\cos^2 x}{2} + o(\cos^2 x)$.
-4. Avec la ligne 1, $\cos^2 x = 1 - x^2 + o(x^2)$, donc $e^{\cos x} = 1 + 1 - \dfrac{x^2}{2} + \dfrac12 - \dfrac{x^2}{2} + o(x^2)$.
-5. Conclusion : $e^{\cos x} = \dfrac52 - x^2 + o(x^2)$.
+1. Quand $x \to 0$, $\ln(1+x) = x + o(x) = x\bigl(1 + o(1)\bigr)$.
+2. Donc $\dfrac{1}{\ln(1+x)} = \dfrac1x\cdot\dfrac{1}{1 + o(1)} = \dfrac1x\bigl(1 + o(1)\bigr) = \dfrac1x + o\!\left(\dfrac1x\right)$.
+3. Ainsi $\dfrac1x - \dfrac{1}{\ln(1+x)} = o\!\left(\dfrac1x\right)$, et cette quantité tend vers $0$.
+4. La limite cherchée vaut $0$.
 
 ## Indices
-1. Calcule $e^{\cos 0}$ et compare avec la constante trouvée à la ligne 5.
-2. La ligne 2 est un énoncé quand $u \to 0$. Vers quoi tend $\cos x$ ?
-3. Factorise $e^{\cos x} = e \cdot e^{\cos x - 1}$.
+1. Les lignes 1 et 2 sont justes : vérifie-le.
+2. Une quantité négligeable devant $\frac1x$ tend-elle forcément vers $0$ ? Pense à une constante.
+3. Pour connaître la limite, il faut le terme constant de $\frac{1}{\ln(1+x)}$ : développe $\ln(1+x)$ à l'ordre $2$.
 
 ## Étape clé
-On ne substitue une expression $u(x)$ dans un DL en $0$ que si $u(x) \to 0$. Ici $\cos x \to 1$, et le reste $o(\cos^2 x)$ ne tend même pas vers $0$.
+Un $o\left(\frac1x\right)$ peut tendre vers une constante non nulle, ou même vers l'infini. Pour obtenir une limite, le reste doit être un $o(1)$ : le facteur $\frac1x$ fait perdre un ordre, il faut donc développer $\ln(1+x)$ un ordre au-delà de son terme principal.
 
 ## Corrigé
-**La ligne 3 est fausse.** Le DL de la ligne 2 décrit $e^u$ quand $u \to 0$. Or $\cos x \to 1$ quand $x \to 0$ : on ne peut pas y remplacer $u$ par $\cos x$. D'ailleurs $o(\cos^2 x)$ désigne une quantité négligeable devant $\cos^2 x \to 1$, donc seulement une quantité qui tend vers $0$ : à partir de là, on ne connaît même pas la limite. La ligne 5 donne $e^{\cos 0} = \frac52$, alors que $e^{\cos 0} = e \approx 2{,}718$.
+**La ligne 3 est fausse.** « $o\left(\frac1x\right)$ » signifie seulement « négligeable devant $\frac1x$ » ; une constante $c$ en est un, puisque $\frac{c}{1/x} = cx \to 0$. On ne peut donc rien conclure sur la limite. Les lignes 1 et 2 sont justes (avec $\frac{1}{1+u} \to 1$ quand $u \to 0$), mais elles ne vont pas assez loin.
 
-**Correction.** On écrit $e^{\cos x} = e \cdot e^{\cos x - 1}$ et l'on pose $u = \cos x - 1 = -\frac{x^2}{2} + o(x^2)$, qui tend vers $0$. Comme $u = O(x^2)$, on a $u^2 = o(x^2)$ ; il suffit donc de $e^u = 1 + u + o(u)$, avec $o(u) = o(x^2)$ :
+**Calcul correct.** Quand $x \to 0$, $\ln(1+x) = x - \frac{x^2}{2} + o(x^2) = x\left(1 - \frac x2 + o(x)\right)$. Avec $u = -\frac x2 + o(x) \to 0$ et $\frac{1}{1+u} = 1 - u + o(u)$ :
 
 $$
-e^{\cos x} = e\left(1 - \frac{x^2}{2}\right) + o(x^2) = e - \frac{e}{2}x^2 + o(x^2).
+\frac{1}{\ln(1+x)} = \frac1x\left(1 + \frac x2 + o(x)\right) = \frac1x + \frac12 + o(1).
 $$
+
+Donc $\dfrac1x - \dfrac{1}{\ln(1+x)} = -\dfrac12 + o(1)$, et la limite vaut $-\dfrac12$.
 
 ## Erreurs fréquentes
-- Repérer une erreur de calcul à la ligne 4 sans voir que la ligne 3 est déjà illégitime.
-- Corriger en écrivant $e^{\cos x} = e^{1 - x^2/2} = e - \frac{x^2}{2}$ : le facteur $e$ doit multiplier tout le DL de $e^{-x^2/2}$.
+- Accuser la ligne 1 ou la ligne 2 : elles sont exactes.
+- Développer $\ln(1+x)$ à l'ordre $2$ mais $\frac{1}{1+u}$ à l'ordre $0$ seulement : on perd le terme $\frac12$.
+- Se tromper de signe à la fin : c'est $\frac1x - \frac{1}{\ln(1+x)}$, donc $-\frac12$.

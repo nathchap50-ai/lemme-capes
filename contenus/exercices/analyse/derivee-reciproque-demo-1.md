@@ -2,7 +2,7 @@
 id: derivee-reciproque-demo-1
 type: demonstration
 titre: "Dérivées de arc tangente et arc sinus"
-notions: [derivee-reciproque]
+notions: [fonctions-trigonometriques-reciproques, derivee-reciproque]
 geste: rediger-preuve
 difficulte: 2
 duree: 25

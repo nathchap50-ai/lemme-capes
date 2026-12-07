@@ -1,49 +1,62 @@
 ---
 id: edo-ordre-2-coefficients-constants-vf-1
 type: vrai-faux
-titre: "Oscillateur excité à sa pulsation propre"
+titre: "Quand toutes les solutions tendent-elles vers 0 ?"
 notions: [edo-ordre-2-coefficients-constants]
-geste: appliquer
-difficulte: 2
-duree: 10
+utilise: [puissances-croissances-comparees]
+geste: rediger-preuve
+difficulte: 3
+duree: 20
 profils: []
 confusions: [oubli-facteur-x-ordre-2]
-reponse: faux
+reponse: vrai
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Assertion : « toutes les solutions réelles sur $\mathbb{R}$ de $y'' + y = \cos x$ sont bornées ». Vrai ou faux ? Justifie.
+Soit $b$ et $c$ deux réels. On considère l'équation $(H) : y'' + by' + cy = 0$ sur $\mathbb{R}$.
+
+Assertion : « toutes les solutions réelles de $(H)$ tendent vers $0$ en $+\infty$ si et seulement si $b > 0$ et $c > 0$ ». Vrai ou faux ? Justifie.
 
 ## Indices
-1. Le second membre $\cos x = \mathrm{Re}(e^{ix})$, et $i$ est racine de $r^2 + 1 = 0$.
-2. Cherche une solution particulière de la forme $x(A\cos x + B\sin x)$.
-3. Évalue la solution trouvée aux points $x = \frac\pi2 + 2k\pi$.
+1. Distingue les trois cas selon le signe de $\Delta = b^2 - 4c$.
+2. Dans chaque cas, à quelle condition sur les racines les deux solutions de base tendent-elles vers $0$ ?
+3. Relie le signe des racines à leur somme $-b$ et à leur produit $c$.
+4. Pour la racine double, n'oublie pas la solution $xe^{rx}$.
 
 ## Étape clé
-Identifier la résonance : la pulsation du second membre est celle des solutions homogènes, la solution particulière contient un facteur $x$.
+Toutes les solutions tendent vers $0$ si et seulement si les racines de $r^2 + br + c$ sont de partie réelle strictement négative ; on traduit ensuite cette condition sur la somme $-b$ et le produit $c$ des racines.
 
 ## Corrigé
-L'assertion est **fausse**.
+L'assertion est **vraie**. Notons $r_1, r_2$ les racines (dans $\mathbb{C}$) de $r^2 + br + c$ : $r_1 + r_2 = -b$ et $r_1r_2 = c$.
 
-Les solutions de $y'' + y = 0$ sont les $\lambda\cos x + \mu\sin x$. Cherchons $y_p(x) = x(A\cos x + B\sin x)$ :
+**Cas $\Delta > 0$** : $r_1 \neq r_2$ réels, solutions $\lambda e^{r_1x} + \mu e^{r_2x}$.
 
-$$
-y_p'(x) = A\cos x + B\sin x + x(-A\sin x + B\cos x),
-$$
+- Si $r_1 < 0$ et $r_2 < 0$, toutes les solutions tendent vers $0$.
+- Si l'une des racines, disons $r_1$, est $\geq 0$, la solution $e^{r_1x}$ ne tend pas vers $0$ (elle vaut au moins $1$ pour $x \geq 0$).
 
-$$
-y_p''(x) = 2(-A\sin x + B\cos x) - x(A\cos x + B\sin x).
-$$
+Or deux réels sont strictement négatifs si et seulement si leur somme est $< 0$ et leur produit $> 0$ : la condition équivaut à $b > 0$ et $c > 0$.
 
-Donc $y_p'' + y_p = -2A\sin x + 2B\cos x$, égal à $\cos x$ pour $A = 0$ et $B = \frac12$ : $y_p(x) = \frac x2\sin x$.
+**Cas $\Delta = 0$** : racine double $r = -\frac b2$, solutions $(\lambda x + \mu)e^{rx}$.
 
-Toute solution s'écrit $y(x) = \lambda\cos x + \mu\sin x + \frac x2\sin x$. Pour $x_k = \frac\pi2 + 2k\pi$ ($k \in \mathbb{N}$), $y(x_k) = \mu + \frac{x_k}{2} \to +\infty$. Aucune solution n'est bornée ; en particulier l'assertion est fausse.
+- Si $r < 0$, $e^{rx} \to 0$ et $xe^{rx} \to 0$ (croissances comparées), donc toutes les solutions tendent vers $0$.
+- Si $r \geq 0$, la solution $e^{rx}$ ne tend pas vers $0$.
 
-**Interprétation.** Un oscillateur sans frottement excité à sa pulsation propre voit son amplitude croître linéairement : c'est la résonance.
+La condition est $r < 0$, soit $b > 0$ ; alors $c = \frac{b^2}{4} > 0$. Réciproquement $b > 0$ donne $r < 0$.
+
+**Cas $\Delta < 0$** : racines $\alpha \pm i\beta$ avec $\alpha = -\frac b2$, $\beta > 0$, solutions $e^{\alpha x}(\lambda\cos\beta x + \mu\sin\beta x)$.
+
+- Si $\alpha < 0$, $\lvert y(x)\rvert \leq (\lvert\lambda\rvert + \lvert\mu\rvert)e^{\alpha x} \to 0$.
+- Si $\alpha \geq 0$, la solution $e^{\alpha x}\cos\beta x$ vaut $e^{\alpha x_k} \geq 1$ aux points $x_k = \frac{2k\pi}{\beta}$, $k \in \mathbb{N}$, qui tendent vers $+\infty$ : elle ne tend pas vers $0$.
+
+La condition est $\alpha < 0$, soit $b > 0$ ; et $c > 0$ est automatique, car $\Delta < 0$ donne $4c > b^2 \geq 0$.
+
+Dans les trois cas, toutes les solutions tendent vers $0$ en $+\infty$ si et seulement si $b > 0$ et $c > 0$.
+
+**Interprétation.** Pour un oscillateur $y'' + by' + cy = 0$, $b > 0$ est un frottement et $c > 0$ une force de rappel : il faut les deux pour que tout mouvement s'amortisse.
 
 ## Erreurs fréquentes
-- Chercher $A\cos x + B\sin x$ : on obtient $0 = \cos x$, impossible.
-- Conclure « vrai » parce que $\cos$ et $\sin$ sont bornées, sans calculer de solution particulière.
-- Croire que certaines solutions (bien choisies par $\lambda$ et $\mu$) restent bornées : le terme $\frac x2\sin x$ est commun à toutes les solutions et ne peut pas être compensé par une fonction bornée.
+- Oublier la solution $xe^{rx}$ dans le cas de la racine double, et conclure trop vite.
+- Ne traiter que le sens « $b > 0$ et $c > 0$ $\Rightarrow$ convergence », sans exhiber, dans l'autre sens, une solution qui ne tend pas vers $0$.
+- Dans le cas $\Delta < 0$, dire que $e^{\alpha x}\cos\beta x$ « tend vers l'infini » si $\alpha > 0$ : elle oscille sans limite, et pour $\alpha = 0$ elle reste bornée. Il suffit qu'elle ne tende pas vers $0$.

@@ -37,7 +37,7 @@ y(t) - x(t) = \frac{t - t^2}{t - 1} = \frac{-t(t-1)}{t-1} = -t \xrightarrow[t \t
 $$
 La droite d'équation $y = x - 1$ est asymptote à la courbe quand $t \to 1$ (des deux côtés).
 
-**2.** Quand $t \to +\infty$ : $x(t) = \frac{t^2}{t-1} \sim t \to +\infty$ et $y(t) = \frac{t}{t-1} \to 1$. La droite $y = 1$ est asymptote horizontale. (De même quand $t \to -\infty$, avec $x(t) \to -\infty$.)
+**2.** Quand $t \to +\infty$ : $x(t) = \frac{t^2}{t-1} = t + 1 + \frac{1}{t-1} \to +\infty$ et $y(t) = \frac{t}{t-1} \to 1$. La droite $y = 1$ est asymptote horizontale. (De même quand $t \to -\infty$, avec $x(t) \to -\infty$.)
 
 **3.** $y(t) - (x(t) - 1) = -t + 1 = -(t - 1)$. Pour $t$ proche de $1$ avec $t > 1$, c'est négatif : la courbe est sous l'asymptote (branche qui part vers $+\infty$) ; pour $t < 1$, c'est positif : la courbe est au-dessus (branche qui part vers $-\infty$).
 

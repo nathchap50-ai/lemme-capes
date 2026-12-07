@@ -20,7 +20,7 @@ Si $f$ est dérivable en $0$, $f(0) = 0$ et $f'(0) \neq 0$, alors $\frac{f(x)}{f
 Quand $u_n \to 0$ et $u_n \neq 0$ à partir d'un certain rang. Sinon c'est faux : $\sin n \not\sim n$.
 
 ## Équivalent de $H_n = \sum_{k=1}^n \frac1k$ {#harmonique}
-$H_n \sim \ln n$, par l'encadrement $\ln(n+1) \leq H_n \leq 1 + \ln n$ (comparaison série-intégrale).
+$H_n \sim \ln n$, par l'encadrement $\ln(n+1) \leq H_n \leq 1 + \ln n$ obtenu en intégrant $\frac{1}{k+1} \leq \frac1t \leq \frac1k$ sur $[k, k+1]$.
 
 ## Calculer un équivalent de $\tan x - \sin x$ en $0$ {#difference}
 On factorise : $\tan x\,(1 - \cos x) \sim x \cdot \frac{x^2}{2} = \frac{x^3}{2}$. Remplacer chaque terme par $x$ donnerait $0$, faux.

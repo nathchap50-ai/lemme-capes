@@ -27,7 +27,7 @@ La méthode usuelle : trouver un équivalent ou une majoration simple du terme g
 ## Hypothèses à vérifier
 
 - **Le signe, pour la comparaison.** Pour $n\geq1$, $-\frac1n\leq\frac1{n^2}$ et $\sum\frac1{n^2}$ converge, mais $\sum\left(-\frac1n\right)$ diverge. Ce contre-exemple figure dans le rapport du jury bac+3 2026.
-- **Le signe constant, pour les équivalents.** Pour $n\geq2$, posons $v_n=\frac{(-1)^n}{\sqrt n}$ et $u_n=\frac{(-1)^n}{\sqrt n}+\frac1n$. Alors $\frac{u_n}{v_n}=1+\frac{(-1)^n}{\sqrt n}\to1$, donc $u_n\sim v_n$. Pourtant $\sum v_n$ converge (critère des [[series-alternees|séries alternées]]) et $\sum u_n$ diverge (somme d'une série convergente et d'une série divergente).
+- **Le signe constant, pour les équivalents.** Pour $n\geq2$, posons $v_n=\frac{(-1)^n}{\sqrt n}$ et $u_n=\frac{(-1)^n}{\sqrt n}+\frac1n$. Alors $\frac{u_n}{v_n}=1+\frac{(-1)^n}{\sqrt n}\to1$, donc $u_n\sim v_n$. Pourtant $\sum v_n$ converge (critère des [[series-alternees|séries alternées]], au programme bac+3 ; directement : par les accroissements finis, $0\leq\frac{1}{\sqrt{2k}}-\frac{1}{\sqrt{2k+1}}\leq\frac{1}{2(2k)^{3/2}}$, donc les sommes partielles d'indice impair convergent par comparaison, et celles d'indice pair aussi puisque $v_n\to0$) et $\sum u_n$ diverge (somme d'une série convergente et d'une série divergente).
 - **Le sens de l'implication.** Si $0\leq u_n\leq v_n$ et $\sum u_n$ converge, on ne peut rien dire de $\sum v_n$ : $\frac{1}{n^2}\leq\frac1n$.
 - **Les équivalents donnent la nature, pas la somme.** $\frac{1}{n(n+1)}\sim\frac1{n^2}$, mais $\sum_{n=1}^{+\infty}\frac{1}{n(n+1)}=1$ alors que $\sum_{n=1}^{+\infty}\frac1{n^2}=\frac{\pi^2}{6}$.
 

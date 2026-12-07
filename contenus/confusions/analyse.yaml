@@ -129,7 +129,7 @@
 - id: image-segment-extremites
   libelle: « L'image de [a,b] par une fonction continue est [f(a),f(b)] »
   notions: [bornes-atteintes, theoreme-valeurs-intermediaires]
-  explication: L'image est le segment [min f, max f]. Pour x ↦ x² sur [-1,2], l'image est [0,4], alors que f(-1) = 1. L'égalité avec [f(a),f(b)] n'est vraie que si f est croissante.
+  explication: L'image est le segment [min f, max f]. Pour x ↦ x² sur [-1,2], l'image est [0,4], alors que f(-1) = 1. L'égalité avec [f(a),f(b)] demande que f(a) soit le minimum et f(b) le maximum, ce qui est le cas si f est croissante.
 
 - id: monotone-sans-continuite-bijection
   libelle: « Strictement croissante sur [a,b], donc bijection de [a,b] sur [f(a),f(b)] »
@@ -196,7 +196,7 @@
 - id: croissante-donc-pas-extremum
   libelle: « Croissante, donc pas d'extremum »
   notions: [extremum-local]
-  explication: Une fonction constante est croissante et atteint un extremum en tout point. Seule une fonction strictement monotone sur un intervalle ouvert n'a pas d'extremum local.
+  explication: Une fonction constante est croissante et atteint un extremum en tout point. C'est une fonction strictement monotone sur un intervalle ouvert qui n'a aucun extremum local.
 
 - id: derivee-nulle-donc-extremum
   libelle: « f'(a) = 0, donc f a un extremum en a »

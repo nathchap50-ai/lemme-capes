@@ -42,7 +42,7 @@ Soient $(u_n)$ et $(v_n)$ deux suites réelles, $\ell$ et $\ell'$ deux réels.
 
 **Somme.** Soit $\varepsilon > 0$. Il existe $N_1$ et $N_2$ tels que $|u_n - \ell| \leq \frac\varepsilon2$ pour $n \geq N_1$ et $|v_n - \ell'| \leq \frac\varepsilon2$ pour $n \geq N_2$. Pour $n \geq \max(N_1, N_2)$, $|(u_n + v_n) - (\ell + \ell')| \leq |u_n - \ell| + |v_n - \ell'| \leq \varepsilon$.
 
-**Produit.** On écrit $u_n v_n - \ell\ell' = u_n(v_n - \ell') + \ell'(u_n - \ell)$. La suite $(u_n)$ converge, donc elle est bornée par un réel $M > 0$ ([[limite-suite]]). Ainsi $|u_n v_n - \ell\ell'| \leq M|v_n - \ell'| + |\ell'|\,|u_n - \ell|$, et le membre de droite tend vers $0$ par le résultat sur les sommes ; on conclut par comparaison ([[comparaison-gendarmes]]).
+**Produit.** On écrit $u_n v_n - \ell\ell' = u_n(v_n - \ell') + \ell'(u_n - \ell)$. La suite $(u_n)$ converge, donc elle est bornée par un réel $M > 0$ ([[limite-suite]]). Ainsi $|u_n v_n - \ell\ell'| \leq M|v_n - \ell'| + |\ell'|\,|u_n - \ell|$, et le membre de droite tend vers $0$ par le résultat sur les sommes. On conclut avec la seule définition : si $|x_n - L| \leq w_n$ pour tout $n$ et $w_n \to 0$, tout rang $N$ qui convient pour $w_n$ et $\varepsilon$ convient aussi pour $x_n$ (c'est le principe des [[comparaison-gendarmes|théorèmes de comparaison]], étudiés juste après).
 
 **Inverse.** Si $\ell' \neq 0$, il existe $N$ tel que $|v_n - \ell'| \leq \frac{|\ell'|}{2}$ pour $n \geq N$, donc $|v_n| \geq \frac{|\ell'|}{2} > 0$. Pour $n \geq N$,
 $$

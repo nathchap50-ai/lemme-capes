@@ -1,13 +1,13 @@
 ---
 id: series-de-fonctions-vf-1
 type: vrai-faux
-titre: "Uniforme, donc normale ?"
+titre: "Somme continue, intégration terme à terme ?"
 notions: [series-de-fonctions]
 geste: verifier-hypotheses
-difficulte: 2
-duree: 10
+difficulte: 3
+duree: 15
 profils: []
-confusions: [convergence-uniforme-donc-normale]
+confusions: [integrale-limite-simple]
 reponse: faux
 origine: lemme
 relecture: a-relire
@@ -16,29 +16,30 @@ relecture: a-relire
 ## Énoncé
 L'assertion suivante est-elle vraie ou fausse ? Justifie.
 
-« Si une série de fonctions $\sum f_n$ converge uniformément sur un intervalle $I$, alors elle converge normalement sur $I$. »
+« Soit $(f_n)$ une suite de fonctions continues sur $[0,1]$. Si $\sum f_n$ converge simplement sur $[0,1]$ et si sa somme $S$ est continue sur $[0,1]$, alors la série $\sum \int_0^1 f_n$ converge et a pour somme $\int_0^1 S$. »
 
 ## Indices
-1. La convergence normale impose la convergence de $\sum \|f_n\|_\infty$ : cherche des termes de taille $\frac1n$.
-2. Pour que la série converge quand même uniformément, pense aux séries alternées.
-3. Essaie $f_n(x) = \dfrac{(-1)^n}{n + x}$ sur $[0, +\infty[$.
+1. Toute suite de fonctions $(g_n)$ est la suite des sommes partielles d'une série : $f_n = g_{n+1} - g_n$.
+2. Cherche une suite $(g_n)$ de fonctions continues qui tend simplement vers $0$ sur $[0,1]$, mais dont les intégrales ne tendent pas vers $0$.
+3. Essaie $g_n(x) = n x\,e^{-nx^2}$.
 
 ## Étape clé
-Majorer le reste $R_n(x)$ **uniformément en $x$** grâce au critère des séries alternées.
+Avec $f_n = g_{n+1} - g_n$ et $g_0 = 0$, les sommes partielles sont $S_N = g_{N+1}$ : une série « télescopique » transforme un contre-exemple sur les suites en contre-exemple sur les séries.
 
 ## Corrigé
-**Faux.** Soit $f_n(x) = \dfrac{(-1)^n}{n + x}$ pour $n \geq 1$ et $x \in [0, +\infty[$.
+**Faux.** Pour $n \in \mathbb{N}$ et $x \in [0,1]$, soit $g_n(x) = n x\,e^{-nx^2}$, puis $f_n = g_{n+1} - g_n$. Les $f_n$ sont continues.
 
-*Convergence uniforme.* Pour $x \geq 0$ fixé, la suite $\left(\frac{1}{n+x}\right)_{n \geq 1}$ est positive, décroissante et tend vers $0$. Par le critère des séries alternées, $\sum f_n(x)$ converge et son reste vérifie
+*Convergence simple.* Comme $g_0 = 0$, la somme partielle vaut $\sum_{n=0}^{N} f_n = g_{N+1} - g_0 = g_{N+1}$. Or $g_n(0) = 0$ et, pour $x \in \,]0,1]$, $n x\,e^{-nx^2} \to 0$ par croissances comparées ($x$ fixé, $nx^2 \to +\infty$). La série converge simplement vers $S = 0$, continue, et $\int_0^1 S = 0$.
+
+*Intégrales.* $\int_0^1 g_n = \left[-\frac12 e^{-nx^2}\right]_0^1 = \frac{1 - e^{-n}}{2}$, donc
 $$
-|R_n(x)| \leq \frac{1}{n + 1 + x} \leq \frac{1}{n+1}.
+\sum_{n=0}^{N} \int_0^1 f_n = \int_0^1 g_{N+1} = \frac{1 - e^{-(N+1)}}{2} \xrightarrow[N\to+\infty]{} \frac12 \neq 0 .
 $$
-Le majorant est indépendant de $x$ et tend vers $0 $ : la convergence est uniforme sur $[0, +\infty[$.
+La série $\sum \int_0^1 f_n$ converge, mais vers $\frac12$, pas vers $\int_0^1 S = 0$.
 
-*Pas de convergence normale.* $\|f_n\|_\infty = \sup_{x \geq 0} \frac{1}{n + x} = \frac1n$, et la série harmonique $\sum \frac1n$ diverge.
-
-La convergence normale est une condition suffisante de convergence uniforme, pas une condition nécessaire.
+**Ce qui manque.** La convergence **uniforme** sur $[0,1]$. Ici elle n'a pas lieu : $\sup_{[0,1]} \lvert S_N - S\rvert \geq g_{N+1}\!\left(\frac{1}{\sqrt{N+1}}\right) = \sqrt{N+1}\,e^{-1} \to +\infty$. La continuité de la somme ne remplace pas cette hypothèse.
 
 ## Erreurs fréquentes
-- Conclure « pas de convergence uniforme » de l'absence de convergence normale.
-- Utiliser le critère des séries alternées sans vérifier la décroissance de $\left(\frac{1}{n+x}\right)$, ou sans en tirer la majoration du reste.
+- Croire que la continuité de $S$ suffit, en confondant avec le théorème de continuité (où c'est la conclusion, pas l'hypothèse).
+- Chercher un contre-exemple avec une somme discontinue : l'énoncé l'interdit.
+- Oublier de vérifier que $\sum \int_0^1 f_n$ converge : ici elle converge, mais vers une autre valeur.

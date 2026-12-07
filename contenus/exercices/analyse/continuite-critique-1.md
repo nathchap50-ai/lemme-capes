@@ -2,7 +2,7 @@
 id: continuite-critique-1
 type: critique
 titre: "Une fonction continue de carré égal à 1"
-notions: [continuite]
+notions: [theoreme-valeurs-intermediaires, continuite]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 15

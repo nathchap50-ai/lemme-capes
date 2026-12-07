@@ -3,6 +3,7 @@ id: comparaison-gendarmes-demo-1
 type: demonstration
 titre: "Démontrer le théorème des gendarmes et l'utiliser"
 notions: [comparaison-gendarmes]
+utilise: [propriete-archimede-partie-entiere, densite-dans-r]
 geste: rediger-preuve
 difficulte: 2
 duree: 20

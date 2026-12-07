@@ -46,7 +46,7 @@ La forme « image d'un intervalle » s'en déduit : un intervalle est une partie
 
 ## Exemples et contre-exemples
 
-- **Polynôme de degré impair.** Tout polynôme réel $P$ de degré impair admet une racine réelle : $P(x) \sim a_n x^n$ en $\pm\infty$, donc $P$ prend des valeurs de signes opposés en $-A$ et $A$ pour $A$ assez grand, puis on applique le théorème sur $[-A,A]$. Attention au signe de $a_n$ : si $a_n < 0$, $P$ tend vers $-\infty$ en $+\infty$.
+- **Polynôme de degré impair.** Tout polynôme réel $P$ de degré impair admet une racine réelle : $P(x) = a_n x^n\big(1 + \varepsilon(x)\big)$ avec $\varepsilon(x) \to 0$ en $\pm\infty$ (mettre $a_n x^n$ en facteur), donc $P$ prend des valeurs de signes opposés en $-A$ et $A$ pour $A$ assez grand, puis on applique le théorème sur $[-A,A]$. Attention au signe de $a_n$ : si $a_n < 0$, $P$ tend vers $-\infty$ en $+\infty$.
 - **Point fixe.** Si $f : [0,1] \to [0,1]$ est continue, $g(x) = f(x) - x$ vérifie $g(0) = f(0) \geq 0$ et $g(1) = f(1) - 1 \leq 0$ : $g$ s'annule, donc $f$ a un point fixe. Les inégalités sont larges : le point fixe peut être $0$ ou $1$.
 - **Signe constant.** Une fonction continue sur un intervalle qui ne s'annule pas garde un signe constant. Typiquement : si $f$ est continue sur $\mathbb{R}$ et $f(x)^2 = 1$ pour tout $x$, alors $f$ est constante (égale à $1$ ou à $-1$).
 - **Cordes universelles.** Si $f$ est continue sur $[0,1]$ et $f(0) = f(1)$, il existe $c \in [0,\frac12]$ tel que $f(c + \frac12) = f(c)$ : poser $g(x) = f(x+\frac12) - f(x)$ et remarquer que $g(0) + g(\frac12) = f(1) - f(0) = 0$.

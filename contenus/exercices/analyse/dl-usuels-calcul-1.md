@@ -1,51 +1,68 @@
 ---
 id: dl-usuels-calcul-1
 type: calcul
-titre: "DL d'ordre 5 de arc sinus"
+titre: "DL d'ordre 2 de (1+x)^(1/x) et vitesse de convergence vers e"
 notions: [dl-usuels]
 geste: appliquer
 difficulte: 2
-duree: 15
+duree: 20
 profils: []
-confusions: []
-reponse: 'x + \frac{x^3}{6} + \frac{3x^5}{40} + o(x^5)'
+confusions: [dl-compose-sans-limite-nulle, un-puissance-infini]
+reponse: '\frac{11e}{24}'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Détermine le développement limité d'ordre $5$ en $0$ de $\arcsin$.
+Pour $x \in \,]-1, 0[\, \cup \,]0, +\infty[$, on pose $f(x) = (1+x)^{1/x}$.
+
+1. Détermine le développement limité d'ordre $2$ de $f$ en $0$.
+2. En déduire $\displaystyle\lim_{n \to +\infty} n^2\left(\left(1 + \frac1n\right)^n - e + \frac{e}{2n}\right)$.
 
 ## Indices
-1. $\arcsin$ est dérivable sur $]-1, 1[$, de dérivée $x \mapsto \frac{1}{\sqrt{1 - x^2}}$.
-2. Écris $\frac{1}{\sqrt{1-x^2}} = (1 + u)^{-1/2}$ avec $u = -x^2$.
-3. Il suffit d'un DL d'ordre $4$ de la dérivée, donc d'un DL d'ordre $2$ en $u$.
+1. Écris $f(x) = \exp\left(\frac{\ln(1+x)}{x}\right)$ ; pour un DL d'ordre $2$ de l'exposant, il faut le DL de $\ln(1+x)$ à l'ordre $3$.
+2. L'exposant tend vers $1$, pas vers $0$ : écris $f(x) = e \cdot e^{u(x)}$ avec $u(x) \to 0$.
+3. Pour la question 2, remplace $x$ par $\frac1n$.
 
 ## Étape clé
-Le DL de la dérivée s'obtient par composition avec $u = -x^2 \to 0$, puis on **intègre** (et non dérive) terme à terme, sans oublier $\arcsin 0 = 0$.
+Mettre $e$ en facteur pour composer avec le DL de $\exp$ en $0$ : $f(x) = e\cdot e^{u(x)}$ avec $u(x) = \frac{\ln(1+x)}{x} - 1 \to 0$.
 
 ## Corrigé
-Pour $x \in \,]-1, 1[$, $\arcsin'(x) = (1 - x^2)^{-1/2}$. Avec $\alpha = -\frac12$ :
+**1.** Pour $x$ dans le domaine, $f(x) = \exp\left(\frac{\ln(1+x)}{x}\right)$. Quand $x \to 0$, $\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3)$, donc, en divisant par $x$,
 
 $$
-(1+u)^{-1/2} = 1 - \frac{u}{2} + \frac{\left(-\frac12\right)\left(-\frac32\right)}{2}u^2 + o(u^2) = 1 - \frac u2 + \frac{3}{8}u^2 + o(u^2).
+\frac{\ln(1+x)}{x} = 1 - \frac x2 + \frac{x^2}{3} + o(x^2) .
 $$
 
-On substitue $u = -x^2$, qui tend vers $0$ ; $o(u^2) = o(x^4)$ :
+L'exposant tend vers $1$ : on ne peut pas composer directement avec le DL de $\exp$ en $0$. On écrit $f(x) = e \cdot e^{u(x)}$ avec
 
 $$
-\arcsin'(x) = 1 + \frac{x^2}{2} + \frac{3x^4}{8} + o(x^4).
+u(x) = -\frac x2 + \frac{x^2}{3} + o(x^2) \xrightarrow[x \to 0]{} 0, \qquad u(x)^2 = \frac{x^2}{4} + o(x^2) .
 $$
 
-$\arcsin$ est dérivable sur $]-1,1[$ et $\arcsin 0 = 0$ ; par primitivation des DL :
+Comme $u(x) \sim -\frac x2$, $o(u^2) = o(x^2)$, et $e^u = 1 + u + \frac{u^2}{2} + o(u^2)$ donne
 
 $$
-\arcsin x = x + \frac{x^3}{6} + \frac{3x^5}{40} + o(x^5).
+e^{u(x)} = 1 - \frac x2 + \frac{x^2}{3} + \frac{x^2}{8} + o(x^2) = 1 - \frac x2 + \frac{11}{24}x^2 + o(x^2) .
 $$
 
-Contrôle : $\arcsin$ est impaire, seuls des termes impairs apparaissent ; le premier terme redonne $\arcsin x \sim x$.
+Ainsi
+
+$$
+f(x) = e - \frac e2\,x + \frac{11e}{24}\,x^2 + o(x^2) .
+$$
+
+**2.** Écrivons le DL sous la forme $f(x) = e - \frac e2 x + \frac{11e}{24}x^2 + x^2\varepsilon(x)$ avec $\varepsilon(x) \to 0$ quand $x \to 0$. Pour $x = \frac1n \to 0$ :
+
+$$
+\left(1 + \frac1n\right)^n = e - \frac{e}{2n} + \frac{11e}{24n^2} + \frac{1}{n^2}\varepsilon\!\left(\frac1n\right),
+$$
+
+donc $n^2\left(\left(1 + \frac1n\right)^n - e + \frac{e}{2n}\right) = \frac{11e}{24} + \varepsilon\!\left(\frac1n\right) \to \dfrac{11e}{24}$.
+
+**Remarque.** En particulier $\left(1 + \frac1n\right)^n - e \sim -\frac{e}{2n}$ : la convergence vers $e$ est lente, l'erreur est de l'ordre de $\frac1n$.
 
 ## Erreurs fréquentes
-- Écrire $\frac{3}{8} \cdot \frac{1}{4}$ au lieu de $\frac38 \cdot \frac15$ en intégrant $x^4$.
-- Oublier de remplacer $u^2$ par $x^4$ (et non $-x^4$).
-- Annoncer un DL d'ordre $4$ : l'intégration fait gagner un ordre, et la parité en donne un de plus ($o(x^6)$ serait même correct).
+- Composer $\exp$ avec un exposant qui tend vers $1$ : $e^{1 - x/2 + \dots} \neq 1 + \left(1 - \frac x2\right) + \dots$.
+- Développer $\ln(1+x)$ seulement à l'ordre $2$ : après division par $x$, on n'a plus qu'un DL d'ordre $1$ de l'exposant.
+- Oublier le terme $\frac{u^2}{2} = \frac{x^2}{8} + o(x^2)$ dans le DL de $e^u$.

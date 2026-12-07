@@ -1,48 +1,46 @@
 ---
 id: longueur-arc-critique-1
 type: critique
-titre: "Une cardioïde de longueur nulle"
-notions: [longueur-arc, courbes-polaires]
+titre: "Un changement de paramètre qui n'en est pas un"
+notions: [longueur-arc]
 geste: verifier-hypotheses
-difficulte: 1
-duree: 12
-profils: [capes-ext-bac3-2027]
-confusions: [longueur-sans-valeur-absolue]
+difficulte: 2
+duree: 15
+profils: []
+confusions: []
 ligne_fautive: 4
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Soit $a > 0$. Un candidat calcule la longueur de la cardioïde d'équation polaire $\rho = a(1+\cos\theta)$, $\theta \in [0, 2\pi]$, et obtient un résultat absurde. Trouve la ligne fautive, explique l'erreur et donne la longueur correcte.
+Un candidat calcule la longueur de l'arc $\delta(u) = (\cos u^2, \sin u^2)$, $u \in \left[-\sqrt{2\pi}, \sqrt{2\pi}\right]$. Trouve la ligne fautive, explique l'erreur et donne la longueur correcte.
 
 ## Raisonnement
-1. $\rho$ est de classe $C^1$ sur $[0,2\pi]$ et $\rho'(\theta) = -a\sin\theta$.
-2. $\rho^2 + \rho'^2 = a^2(1 + 2\cos\theta + \cos^2\theta + \sin^2\theta) = 2a^2(1+\cos\theta)$.
-3. Comme $1 + \cos\theta = 2\cos^2\frac\theta2$, on a $\rho^2 + \rho'^2 = 4a^2\cos^2\frac\theta2$.
-4. Donc $\sqrt{\rho^2 + \rho'^2} = 2a\cos\frac\theta2$.
-5. $L = \displaystyle\int_0^{2\pi} 2a\cos\frac\theta2\,d\theta = \left[4a\sin\frac\theta2\right]_0^{2\pi} = 0$.
-6. La cardioïde a donc une longueur nulle.
+1. Soit $\gamma(t) = (\cos t, \sin t)$ pour $t \in [0, 2\pi]$ : c'est le cercle unité, de longueur $L(\gamma) = 2\pi$.
+2. Soit $\varphi(u) = u^2$ : $\varphi$ est de classe $C^1$ et envoie $\left[-\sqrt{2\pi}, \sqrt{2\pi}\right]$ sur $[0, 2\pi]$.
+3. On a $\delta = \gamma \circ \varphi$, et $\delta$ a la même image que $\gamma$ : le cercle unité.
+4. La longueur étant invariante par changement de paramètre, $L(\delta) = L(\gamma) = 2\pi$.
 
 ## Indices
-1. Une longueur nulle signifierait que la courbe est réduite à un point : il y a donc une erreur.
-2. Que vaut $\sqrt{u^2}$ pour un réel $u$ quelconque ?
-3. Quel est le signe de $\cos\frac\theta2$ pour $\theta \in \,]\pi, 2\pi]$ ?
+1. Relis les hypothèses du théorème d'invariance : quelle propriété de $\varphi$ est demandée ?
+2. Calcule directement $\|\delta'(u)\|$ et intègre.
+3. Décris le mouvement du point $\delta(u)$ quand $u$ va de $-\sqrt{2\pi}$ à $0$, puis de $0$ à $\sqrt{2\pi}$.
 
 ## Étape clé
-$\sqrt{u^2} = |u|$, et $\cos\frac\theta2 < 0$ pour $\theta \in \,]\pi, 2\pi]$.
+$\varphi(u) = u^2$ n'est pas injective sur $\left[-\sqrt{2\pi}, \sqrt{2\pi}\right]$ : le cercle est parcouru une fois dans un sens, puis une fois dans l'autre, et $L(\delta) = \int 2\lvert u\rvert\,\mathrm{d}u = 4\pi$.
 
 ## Corrigé
-Les lignes 1 à 3 sont justes. **La ligne 4 est fausse** : $\sqrt{4a^2\cos^2\frac\theta2} = 2a\left|\cos\frac\theta2\right|$. Or pour $\theta \in [0,2\pi]$, $\frac\theta2 \in [0,\pi]$ et $\cos\frac\theta2$ est positif sur $[0,\pi]$, négatif sur $]\pi, 2\pi]$. La ligne 5 intègre alors une fonction qui change de signe, et les deux moitiés se compensent.
+Les lignes 1 à 3 sont justes. **La ligne 4 est fausse.** Le théorème d'invariance suppose que $\varphi$ est une **bijection** de classe $C^1$ entre les deux segments. Ici $\varphi$ n'est pas injective : $\varphi(-u) = \varphi(u)$.
 
-**Calcul correct.** On découpe en $\pi$ (ou on utilise la symétrie par rapport à $(Ox)$, $\rho$ étant paire) :
+**Calcul correct.** $\delta'(u) = 2u\,(-\sin u^2, \cos u^2)$, donc $\|\delta'(u)\| = 2\lvert u\rvert$ et
 $$
-L = \int_0^{\pi} 2a\cos\frac\theta2\,d\theta + \int_\pi^{2\pi} \left(-2a\cos\frac\theta2\right)d\theta = \left[4a\sin\frac\theta2\right]_0^\pi - \left[4a\sin\frac\theta2\right]_\pi^{2\pi} = 4a + 4a = 8a.
+L(\delta) = \int_{-\sqrt{2\pi}}^{\sqrt{2\pi}} 2\lvert u\rvert\,\mathrm{d}u = 2\int_0^{\sqrt{2\pi}} 2u\,\mathrm{d}u = 2 \cdot 2\pi = 4\pi .
 $$
 
-**Contrôle de vraisemblance.** La cardioïde passe par $(2a, 0)$ et $O$, à distance $2a$ : l'arc de $\theta = 0$ à $\theta = \pi$ mesure $4a \geq 2a$, ce qui est cohérent.
+**Interprétation.** Quand $u$ va de $-\sqrt{2\pi}$ à $0$, $u^2$ décroît de $2\pi$ à $0$ : le point parcourt le cercle une fois dans le sens indirect. Quand $u$ va de $0$ à $\sqrt{2\pi}$, il le reparcourt dans le sens direct. La longueur d'un arc paramétré compte chaque passage : elle ne dépend pas que de l'image. Sur $\left[0, \sqrt{2\pi}\right]$ seul, $\varphi$ est une bijection $C^1$ sur $[0, 2\pi]$ et l'on retrouve bien $2\pi$.
 
 ## Erreurs fréquentes
-- Désigner la ligne 5 : le calcul de l'intégrale y est juste, c'est l'intégrande qui est faux.
-- Corriger en prenant $\int_0^{2\pi}\left|2a\cos\frac\theta2\right|d\theta$ sans dire comment on enlève la valeur absolue.
-- Ne pas remarquer qu'un résultat nul est impossible pour une longueur de courbe non réduite à un point.
+- Accuser la ligne 3 : deux arcs peuvent avoir la même image et des longueurs différentes, c'est justement le point.
+- Écrire $\|\delta'(u)\| = 2u$ sans valeur absolue, ce qui donne une longueur nulle.
+- Croire que la longueur est une propriété de l'ensemble des points parcourus.

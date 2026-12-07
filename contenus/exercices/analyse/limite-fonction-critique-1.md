@@ -1,45 +1,49 @@
 ---
 id: limite-fonction-critique-1
 type: critique
-titre: "Un produit qui ne tend pas vers 0"
+titre: "Un δ choisi trop vite"
 notions: [limite-fonction]
-geste: verifier-hypotheses
-difficulte: 1
-duree: 10
+geste: rediger-preuve
+difficulte: 2
+duree: 12
 profils: []
 confusions: []
-ligne_fautive: 4
+ligne_fautive: 3
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Un candidat cherche la limite en $+\infty$ de $f(x) = x\left(\sqrt{1 + \frac{1}{x}} - 1\right)$, définie pour $x > 0$. Trouve la ligne fausse et donne la bonne limite.
+Un candidat doit démontrer, **avec la définition** de la limite, que $x^2 \to 4$ quand $x \to 2$. Voici sa rédaction. Trouve la première ligne fausse, explique pourquoi la preuve ne tient pas, puis rédige une démonstration correcte.
 
 ## Raisonnement
-1. Pour $x > 0$, $f(x) = x\left(\sqrt{1 + \frac{1}{x}} - 1\right)$.
-2. Quand $x \to +\infty$, $\frac{1}{x} \to 0$, donc $1 + \frac{1}{x} \to 1$.
-3. Par continuité de la racine carrée en $1$, $\sqrt{1 + \frac{1}{x}} \to 1$, donc $\sqrt{1 + \frac{1}{x}} - 1 \to 0$.
-4. $f(x)$ est le produit d'un facteur qui tend vers $+\infty$ par un facteur qui tend vers $0$, donc $f(x) \to 0$.
+1. Soit $\varepsilon > 0$. On cherche $\delta > 0$ tel que, pour tout réel $x$, $|x - 2| \leq \delta \Rightarrow |x^2 - 4| \leq \varepsilon$.
+2. Pour tout réel $x$, $|x^2 - 4| = |x - 2|\,|x + 2|$.
+3. Comme $x$ est proche de $2$, on a $|x + 2| \leq 4$.
+4. Posons $\delta = \dfrac{\varepsilon}{4}$. Si $|x - 2| \leq \delta$, alors $|x^2 - 4| \leq 4\delta = \varepsilon$.
+5. Donc $x^2 \to 4$ quand $x \to 2$.
 
 ## Indices
-1. Que dit le théorème sur la limite d'un produit quand un facteur tend vers $+\infty$ et l'autre vers $0$ ?
-2. Multiplie et divise par $\sqrt{1 + \frac{1}{x}} + 1$.
+1. Teste la ligne 3 avec $x = 2{,}1$.
+2. « $x$ proche de $2$ » n'est pas une hypothèse : la seule hypothèse disponible est $|x - 2| \leq \delta$, et $\delta$ n'est pas encore choisi à la ligne 3.
+3. Impose d'abord $\delta \leq 1$ : que peut-on dire alors de $|x + 2|$ ?
 
 ## Étape clé
-Reconnaître la forme indéterminée $\infty \times 0$.
+Majorer le facteur parasite $|x + 2|$ **avant** de choisir $\delta$, en s'imposant $\delta \leq 1$, puis prendre $\delta = \min\left(1, \frac{\varepsilon}{5}\right)$.
 
 ## Corrigé
-**La ligne 4 est fausse.** « $+\infty \times 0$ » est une forme indéterminée : aucun théorème ne permet de conclure. Les lignes 2 et 3 sont justes.
+**La ligne 3 est fausse.** Pour $x = 2{,}1$, $|x + 2| = 4{,}1 > 4$. Plus profondément, « $x$ est proche de $2$ » ne veut rien dire tant que $\delta$ n'est pas fixé : si $\varepsilon = 100$, la ligne 4 donne $\delta = 25$, et $x = 27$ vérifie $|x - 2| \leq \delta$ alors que $|x^2 - 4| = 725 > \varepsilon$. La majoration de $|x + 2|$ doit découler de $|x - 2| \leq \delta$, ce qui oblige à contrôler $\delta$. Les lignes 1 et 2 sont justes.
 
-**Calcul correct.** Pour $x > 0$,
-$$
-f(x) = x \cdot \frac{\left(1 + \frac{1}{x}\right) - 1}{\sqrt{1 + \frac{1}{x}} + 1} = \frac{1}{\sqrt{1 + \frac{1}{x}} + 1} .
-$$
-D'après la ligne 3, le dénominateur tend vers $2$, donc $f(x) \to \frac{1}{2}$.
+**Démonstration correcte.** Soit $\varepsilon > 0$ ; posons $\delta = \min\left(1, \frac{\varepsilon}{5}\right) > 0$. Soit $x$ réel tel que $|x - 2| \leq \delta$.
 
-Contrôle : $f(100) = 100\left(\sqrt{1{,}01} - 1\right) \approx 100 \times 0{,}004988 \approx 0{,}499$.
+- Comme $\delta \leq 1$, $1 \leq x \leq 3$, donc $|x + 2| = x + 2 \leq 5$.
+- Comme $\delta \leq \frac{\varepsilon}{5}$, $|x^2 - 4| = |x - 2|\,|x + 2| \leq 5\delta \leq \varepsilon$.
+
+Ainsi $\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x \in \mathbb{R},\ |x - 2| \leq \delta \Rightarrow |x^2 - 4| \leq \varepsilon$ : $x^2 \to 4$ quand $x \to 2$.
+
+**Remarque.** La conclusion de la ligne 5 est vraie (la fonction carré est continue) ; c'est la preuve qui est fausse. C'est la situation typique des copies où le résultat est juste et la démonstration ne vaut rien.
 
 ## Erreurs fréquentes
-- Accuser la ligne 3 : la continuité de la racine carrée en $1$ est correctement utilisée.
-- Remplacer la ligne 4 par « $f(x) \to +\infty$ car $x \to +\infty$ » : c'est la même erreur dans l'autre sens.
+- Accuser la ligne 4 : le calcul y est juste **si** la ligne 3 l'était.
+- Prendre $\delta = \frac{\varepsilon}{|x + 2|}$ : $\delta$ ne peut pas dépendre de $x$, il est choisi avant.
+- Oublier le minimum avec $1$ et ne garder que $\delta = \frac{\varepsilon}{5}$, ce qui reproduit la même erreur pour $\varepsilon$ grand.

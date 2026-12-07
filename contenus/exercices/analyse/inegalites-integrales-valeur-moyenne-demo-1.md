@@ -47,7 +47,7 @@ $$
 
 Le second terme est au plus $(n+1)\varepsilon\int_0^1t^n\,\mathrm{d}t=\varepsilon$. Le premier vaut $2M(1-\delta)^{n+1}$, qui tend vers $0$ car $0<1-\delta<1$ : il existe $N$ tel que, pour $n\geq N$, il soit au plus $\varepsilon$. Donc $|(n+1)u_n-f(1)|\leq2\varepsilon$ pour $n\geq N$, ce qui prouve $(n+1)u_n\to f(1)$.
 
-Pour $J_n$, on obtient $J_n\sim\frac{1}{2(n+1)}\sim\frac1{2n}$.
+Pour $J_n$, avec $f(t)=\frac1{1+t^2}$ et $f(1)=\frac12$ : $(n+1)J_n\to\frac12$, donc aussi $2n\,J_n=\frac{2n}{n+1}\,(n+1)J_n\to1$.
 
 ## Erreurs fréquentes
 - Écrire « $t^n\to0$, donc $u_n\to0$ » : la convergence de $t^n$ n'a pas lieu en $t=1$ et l'échange limite-intégrale n'est pas justifié.
