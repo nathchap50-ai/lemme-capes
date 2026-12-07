@@ -20,4 +20,4 @@ Non : $3 \times 2 - 1 \times 5 = 1$ et $(-2) \times 2 + 1 \times 5 = 1$. Si $(u,
 Constructive : algorithme d'Euclide étendu. Structurelle : $a\mathbb{Z} + b\mathbb{Z}$ est un sous-groupe de $\mathbb{Z}$, donc égal à $d\mathbb{Z}$, et $d = \operatorname{pgcd}(a, b)$.
 
 ## À quoi sert Bézout dans $\mathbb{Z}/n\mathbb{Z}$ ? {#inverse}
-Si $au + nv = 1$, alors $\bar{u}$ est l'inverse de $\bar{a}$ dans $\mathbb{Z}/n\mathbb{Z}$.
+Si $au + nv = 1$, alors $au \equiv 1 \pmod n$ : $u$ est un inverse de $a$ modulo $n$, et l'on peut « diviser par $a$ » modulo $n$. (Plus loin : $\bar{u}$ est l'inverse de $\bar{a}$ dans $\mathbb{Z}/n\mathbb{Z}$.)

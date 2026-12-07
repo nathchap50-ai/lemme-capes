@@ -2,7 +2,7 @@
 id: theoreme-bezout-qcm-3
 notions: [theoreme-bezout]
 geste: appliquer
-difficulte: 3
+difficulte: 2
 duree: 3
 confusions: []
 origine: lemme

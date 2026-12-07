@@ -2,7 +2,7 @@
 id: algorithme-euclide-calcul-1
 type: calcul
 titre: "PGCD et coefficients de Bézout"
-notions: [algorithme-euclide, theoreme-bezout]
+notions: [algorithme-euclide]
 geste: appliquer
 difficulte: 1
 duree: 12
