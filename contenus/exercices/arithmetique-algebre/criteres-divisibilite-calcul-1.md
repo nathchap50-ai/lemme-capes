@@ -25,7 +25,7 @@ On cherche les chiffres $x$ et $y$ tels que le nombre de quatre chiffres $\overl
 Décomposer $36$ en facteurs premiers entre eux, $4 \times 9$, et non en $6 \times 6$ ou $3 \times 12$.
 
 ## Corrigé
-Comme $36 = 4 \times 9$ avec $4$ et $9$ premiers entre eux, $36 \mid n$ si et seulement si $4 \mid n$ et $9 \mid n$.
+Comme $36 = 4 \times 9$ avec $4$ et $9$ premiers entre eux, $36 \mid n$ si et seulement si $4 \mid n$ et $9 \mid n$ (sens direct évident ; réciproquement, si $n = 4k$ et $9 \mid n$, alors $9$ divise $8k$ et $9k$, donc $k$).
 
 - $4 \mid \overline{3x5y}$ si et seulement si $4 \mid \overline{5y} = 50 + y$. Les multiples de $4$ entre $50$ et $59$ sont $52$ et $56$ : $y \in \{2, 6\}$.
 - $9 \mid \overline{3x5y}$ si et seulement si $9 \mid 8 + x + y$.

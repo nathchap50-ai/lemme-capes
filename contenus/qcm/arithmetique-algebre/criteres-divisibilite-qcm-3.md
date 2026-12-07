@@ -14,7 +14,7 @@ Pour montrer qu'un entier $n$ est divisible par $12$, il suffit de vérifier que
 
 ## Choix
 - [x] $n$ est divisible par $3$ et par $4$.
-  > Juste : $3$ et $4$ sont premiers entre eux, donc $3 \mid n$ et $4 \mid n$ entraînent $12 \mid n$.
+  > Juste : $3$ et $4$ sont premiers entre eux. À la main : si $n = 4k$ et $3 \mid n$, alors $3$ divise $4k$ et $3k$, donc leur différence $k$, et $12 \mid n$.
 - [ ] $n$ est divisible par $2$ et par $6$.
   > Faux : $n = 6$ est divisible par $2$ et par $6$, pas par $12$.
 - [ ] $n$ est divisible par $2$ et par $3$.
