@@ -12,6 +12,7 @@
   import Bouton from '$lib/ui/Bouton.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
+  import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
   import { LIBELLES_ACTIVITES, type BrouillonReponse, type ErreurCarnet, type Exercice, type PhotoCopie, type Resultat, type Tentative } from '$lib/types';
   import ClavierMath from '$lib/clavier/ClavierMath.svelte';
   import Conclusion from './Conclusion.svelte';
@@ -158,6 +159,7 @@
     <p class="meta">
       <EtiquetteOrigine origine={activite.origine} relecture={activite.relecture} source={activite.source} />
       <span class="discret petit">environ {activite.dureeMinutes} min</span>
+      <BoutonSignaler objet={{ type: 'activite', id: activite.id }} />
     </p>
 
     {#if type === 'vrai-faux'}

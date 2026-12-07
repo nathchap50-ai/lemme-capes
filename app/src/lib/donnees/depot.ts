@@ -28,7 +28,9 @@ export type Collection =
   /** Conversations avec l'assistant, rattachées à une notion, une activité ou une erreur (`Conversation`). */
   | 'conversations'
   /** Demandes à l'assistant mises en attente (hors ligne), et leurs réponses arrivées depuis. */
-  | 'assistant-attente';
+  | 'assistant-attente'
+  /** Contenus signalés par le candidat (`Signalement`), gardés sur l'ordinateur. */
+  | 'signalements';
 
 export interface Depot {
   lire<T>(collection: Collection, id: string): Promise<T | undefined>;

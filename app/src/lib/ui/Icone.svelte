@@ -30,7 +30,11 @@
     poubelle: '<path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11"/>',
     oeil: '<path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.5"/>',
     calendrier: '<rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M3 8h14M7 2v4M13 2v4"/>',
-    pause: '<path d="M7 4v12M13 4v12"/>'
+    pause: '<path d="M7 4v12M13 4v12"/>',
+    agrandir: '<path d="M12 3h5v5M17 3l-5.5 5.5M8 17H3v-5M3 17l5.5-5.5"/>',
+    reduire: '<path d="M16 9h-5V4M11 9l6-6M4 11h5v5M9 11l-6 6"/>',
+    copier: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M13 7V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13H7"/>',
+    envoyer: '<path d="M10 16V4M5 9l5-5 5 5"/>'
   } as const;
   export type NomIcone = keyof typeof ICONES;
 </script>

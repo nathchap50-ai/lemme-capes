@@ -230,6 +230,11 @@ export interface MessageConversation {
   relances?: string[];
   /** Réponse masquée parce qu'elle donnait la solution d'un exercice pas encore rendu. */
   masquee?: boolean;
+  /**
+   * Réponse collée par le candidat depuis ChatGPT ouvert dans son navigateur (« Copier la question et
+   * ouvrir ChatGPT ») : elle n'est pas passée par Lemme, et aucun envoi n'est noté au journal.
+   */
+  collee?: boolean;
 }
 
 /**
@@ -246,6 +251,23 @@ export interface Conversation {
   piecesAcceptees: string[];
   creeLe: string;
   majLe: string;
+}
+
+/** Pourquoi le candidat signale un contenu (bouton « Signaler »). */
+export type MotifSignalement = 'hors-cours' | 'erreur' | 'trop-facile' | 'trop-difficile' | 'autre';
+
+/**
+ * Un contenu signalé par le candidat (collection `signalements`) : un exercice, un QCM, une carte ou une fiche.
+ * Gardé sur l'ordinateur ; rien n'est envoyé. Le candidat peut exporter la liste en fichier pour l'auteur.
+ */
+export interface Signalement {
+  id: string;
+  objet: { type: 'activite' | 'notion'; id: string };
+  /** Titre lisible au moment du signalement (le contenu peut changer ou disparaître ensuite). */
+  titre: string;
+  motif: MotifSignalement;
+  commentaire: string;
+  creeLe: string;
 }
 
 /** Enregistrement audio d'un passage d'oral, gardé à la demande (collection `enregistrements`, fichier dans `oral/`). */
