@@ -14,7 +14,7 @@ Pour une série double $(x_i,y_i)$ avec $\sigma_x>0$, quelles affirmations sur l
 
 ## Choix
 - [x] Son coefficient directeur est $\frac{\operatorname{cov}(x,y)}{\sigma_x^2}$.
-  > Juste : c'est le minimum de $S(a,b)=\sum(y_i-ax_i-b)^2$.
+  > Juste : c'est la valeur de $a$ qui réalise le minimum de $S(a,b)=\sum(y_i-ax_i-b)^2$.
 - [x] Elle passe par le point moyen $G(\bar x,\bar y)$.
   > Juste : $\hat b=\bar y-\hat a\bar x$.
 - [ ] Son coefficient directeur est $\frac{\operatorname{cov}(x,y)}{\sigma_x\sigma_y}$.

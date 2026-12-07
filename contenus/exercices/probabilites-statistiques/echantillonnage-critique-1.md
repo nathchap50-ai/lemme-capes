@@ -2,7 +2,7 @@
 id: echantillonnage-critique-1
 type: critique
 titre: "Interpréter une fréquence observée"
-notions: [echantillonnage, inegalite-bienayme-tchebychev]
+notions: [inegalite-bienayme-tchebychev, echantillonnage]
 geste: expliquer-oral
 difficulte: 3
 duree: 15

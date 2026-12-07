@@ -167,3 +167,20 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | constructions-geometriques | 2 QCM, critique, démonstration, cartes | RAS ($8x^3-6x-1$ pour $\cos 20°$ vérifié). La fiche s'appuie sur `droites-remarquables-triangle` et `angle-inscrit-angle-au-centre` (géométrie du collège) | — | — |
 | complexes-geometrie | `complexes-geometrie-calcul-1` | **niveau** : image d'un point par une rotation | Ajout : composée avec la réflexion d'axe $(Ox)$, sans point fixe, de carré une translation (symétrie glissée, lien vers `isometries-affines-plan`) ; titre, difficulté 2 | `exercices/geometrie/complexes-geometrie-calcul-1.md` |
 | complexes-geometrie | 2 QCM, critique, démonstration, cartes | RAS | — | — |
+
+### Étape « Statistique descriptive et échantillonnage »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| statistique-position | `statistique-position-calcul-1` | **niveau** : moyenne pondérée de troisième | Ajout : la médiane minimise $t\mapsto\sum\lvert y_k-t\rvert$ (preuve par appariement des extrêmes), application à la boîte aux lettres ; titre, difficulté 2 | `exercices/probabilites-statistiques/statistique-position-calcul-1.md` |
+| statistique-position | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| statistique-dispersion | toutes | RAS | — | — |
+| representations-donnees | toutes | RAS | — | — |
+| series-deux-variables | `series-deux-variables-calcul-1` | **niveau** : calcul direct de $r$ | Ajout : un point aberrant $(4,t)$, $r(t)=0$ pour $t=\frac43$, limite $\frac{\sqrt{15}}{5}$ ; titre | `exercices/probabilites-statistiques/series-deux-variables-calcul-1.md` |
+| series-deux-variables | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| moindres-carres | `moindres-carres-calcul-1` | **niveau** : calcul direct de la droite | Ajout : droite de $x$ en $y$ et $\hat a\hat a'=r^2$ ($r^2=\frac{121}{130}$) ; titre | `exercices/probabilites-statistiques/moindres-carres-calcul-1.md` |
+| moindres-carres | `moindres-carres-qcm-1` | **rédaction** : « c'est le minimum » pour un coefficient | « c'est la valeur de $a$ qui réalise le minimum » | `qcm/probabilites-statistiques/moindres-carres-qcm-1.md` |
+| moindres-carres | QCM 2, critique, démonstration, vrai-faux, cartes | RAS | — | — |
+| echantillonnage | `echantillonnage-critique-1` | **ordre** : se sert de Bienaymé-Tchebychev, présentée à l'étape « lois discrètes et à densité » | Rattachée à `inegalite-bienayme-tchebychev` (notion principale), `echantillonnage` en seconde notion ; probabilité binomiale exacte $\approx 1\,\%$ vérifiée | `exercices/probabilites-statistiques/echantillonnage-critique-1.md` |
+| echantillonnage | `echantillonnage-calcul-1` | **niveau** : résolution de $\frac{\sqrt5}{\sqrt n}\leq 0{,}02$ | Ajout : avec $p\leq 0{,}1$ connu, majoration de $p(1-p)$ et $n=4\,500$ suffit (inégalité admise dans l'énoncé) ; titre, difficulté 2 | `exercices/probabilites-statistiques/echantillonnage-calcul-1.md` |
+| echantillonnage | 2 QCM, vrai-faux, cartes | RAS. La fiche énonce l'intervalle de Bienaymé-Tchebychev, connu du lycée mais présenté plus loin dans le chemin : à garder en tête si l'ordre des étapes change | — | — |
