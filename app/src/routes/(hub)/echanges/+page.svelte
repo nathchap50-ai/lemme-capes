@@ -35,7 +35,7 @@
   function reprendre(c: Conversation) {
     const id = c.objet.type === 'activite' ? c.objet.id : undefined;
     const rendue = !id || app.tentatives.some((t) => t.activiteId === id);
-    demande.ouvrir({ objet: c.objet, phase: rendue ? 'apres' : 'travail' });
+    demande.ouvrir({ objet: c.objet, phase: rendue ? 'apres' : 'travail', conversationId: c.id, grand: true });
   }
 
   const premiere = (c: Conversation) => c.messages.find((m) => m.role === 'candidat')?.texte ?? '';
@@ -50,7 +50,8 @@
   <p class="discret">
     Pas encore d'échange. Sur une fiche de notion, un exercice, un QCM, une carte ou une erreur du carnet,
     « Poser une question » ouvre une conversation avec l'assistant.
-    {#if !demande.possible}<a href="/reglages#assistant">Choisir un assistant dans les réglages</a>{/if}
+    {#if !demande.possible}Sans assistant connecté, tu peux copier ta question pour ChatGPT dans ton navigateur, ou
+      <a href="/reglages#assistant">connecter un assistant dans les réglages</a>.{/if}
   </p>
 {:else}
   <div class="champ">

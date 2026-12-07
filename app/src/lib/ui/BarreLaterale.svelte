@@ -17,8 +17,8 @@
     { href: '/concours', libelle: 'Le concours', icone: 'livre' }
   ];
 
-  /** « Mes échanges » n'apparaît qu'avec un assistant choisi, ou s'il reste des conversations. */
-  const echanges = $derived(app.reglages.assistant.fournisseur !== 'aucun' || Object.keys(app.conversations).length > 0);
+  /** « Mes échanges » reste toujours visible : on peut poser une question avec ou sans assistant connecté. */
+  const echanges = true;
   const actif = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href));
   const erreursActives = $derived(app.erreurs.filter((e) => e.statut === 'active').length);
   const fournisseurs = { aucun: 'aucun', chatgpt: 'ChatGPT', claude: 'Claude', antigravity: 'Gemini' } as const;
@@ -37,6 +37,12 @@
     <a href="/echanges" class="lien" aria-current={actif('/echanges') ? 'page' : undefined}>
       <Icone nom="assistant" />
       Mes échanges
+    </a>
+  {/if}
+  {#if app.signalements.length}
+    <a href="/signalements" class="lien" aria-current={actif('/signalements') ? 'page' : undefined}>
+      <Icone nom="drapeau" />
+      Mes signalements
     </a>
   {/if}
   <div class="pied">

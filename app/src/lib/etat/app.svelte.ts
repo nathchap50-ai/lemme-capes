@@ -24,7 +24,7 @@ import {
   type EntreeMoteur,
   type NoteRevision
 } from '$lib/moteur';
-import type { AjustementsSeance, AvancementSeance, BaseContenus, Conversation, DocumentPerso, EnregistrementOral, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Plan, Reglages, SeancePrevue, SerieLibre, SujetChrono, Tentative } from '$lib/types';
+import type { AjustementsSeance, AvancementSeance, BaseContenus, Conversation, DocumentPerso, EnregistrementOral, ErreurCarnet, EtatMemoire, Jour, PhotoCopie, Plan, Reglages, SeancePrevue, SerieLibre, Signalement, SujetChrono, Tentative } from '$lib/types';
 import { lireSauvegarde, preparerSauvegarde } from '$lib/donnees/sauvegarde';
 import { ecrireCopieDuJour, INTERVALLE_COPIE_MS, rappelSauvegarde, restaurerFichiers, type SauvegardeChoisie } from '$lib/donnees/copies';
 import { ajouterJours, ecartJours, jourLocal } from '$lib/outils/dates';
@@ -58,6 +58,8 @@ export class EtatApp {
   series = $state.raw<Record<string, SerieLibre>>({});
   /** Conversations avec l'assistant (panneau « Demander »), par id. */
   conversations = $state.raw<Record<string, Conversation>>({});
+  /** Contenus signalés par le candidat (bouton « Signaler »), du plus récent au plus ancien. */
+  signalements = $state.raw<Signalement[]>([]);
   /** Enregistrements de l'oral gardés à la demande, du plus récent au plus ancien. */
   enregistrements = $state.raw<EnregistrementOral[]>([]);
   /** Documents personnels (« Mes documents »), du plus récent au plus ancien. */
@@ -181,6 +183,7 @@ export class EtatApp {
     this.sujets = Object.fromEntries((await this.depot.tous<SujetChrono>('sujets')).map((s) => [s.id, s]));
     this.series = Object.fromEntries((await this.depot.tous<SerieLibre>('series')).map((x) => [x.id, x]));
     this.conversations = Object.fromEntries((await this.depot.tous<Conversation>('conversations')).map((c) => [c.id, c]));
+    this.signalements = (await this.depot.tous<Signalement>('signalements')).sort((a, b) => b.creeLe.localeCompare(a.creeLe));
     this.enregistrements = (await this.depot.tous<EnregistrementOral>('enregistrements')).sort((a, b) => b.creeLe.localeCompare(a.creeLe));
     this.documents = (await this.depot.tous<DocumentPerso>('documents')).sort((a, b) => b.ajouteLe.localeCompare(a.ajouteLe));
   }
@@ -384,6 +387,17 @@ export class EtatApp {
     delete suite[id];
     this.conversations = suite;
     await this.depot?.supprimer('conversations', id);
+  }
+
+  /** Garde un signalement sur l'ordinateur. Rien n'est envoyé. */
+  async enregistrerSignalement(sig: Signalement) {
+    this.signalements = [sig, ...this.signalements.filter((x) => x.id !== sig.id)];
+    await this.depot?.ecrire('signalements', sig.id, sig);
+  }
+
+  async supprimerSignalement(id: string) {
+    this.signalements = this.signalements.filter((x) => x.id !== id);
+    await this.depot?.supprimer('signalements', id);
   }
 
   /** Garde un enregistrement de l'oral (le fichier est déjà écrit dans `oral/`). */

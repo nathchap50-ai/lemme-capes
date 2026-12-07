@@ -134,6 +134,25 @@ Quand une confusion revient, l'app affiche les tentatives liées. Une confusion 
 - **Une démarche différente** du corrigé n'est pas pénalisée : l'assistant juge la validité du raisonnement.
 - **Un étiquetage systématique** de l'origine : `Publié par le jury`, `Corrigé pédagogique relu`, `Commentaire de l'IA`, `Mon document`.
 
+### Poser une question (conversation)
+
+*Mis à jour le 7 décembre 2026, après le premier essai d'une candidate.*
+
+- **Toujours visible** : « Poser une question » apparaît sur la fiche d'une notion, chaque exercice, le QCM (après validation), la carte retournée et chaque erreur du carnet, qu'un assistant soit connecté ou non. « Mes échanges » est toujours dans la barre latérale.
+- **Un panneau qu'on agrandit en page** : la conversation s'ouvre à droite, sans quitter l'exercice ; un bouton l'agrandit en page pleine largeur (papier quadrillé, colonne de lecture centrée), un autre la réduit. Le fil est le même. « Reprendre » dans Mes échanges l'ouvre directement en page.
+- **Réponse au fil de l'eau** : le texte s'écrit pendant qu'il arrive, avec un trait d'encre qui clignote au bout (immobile si les animations sont réduites). Une formule pas encore fermée attend d'être complète avant de s'afficher. La réponse complète, vérifiée, est seule enregistrée.
+- **Clavier** : Entrée envoie, Maj+Entrée va à la ligne. Le défilement suit la réponse, sauf si l'on est remonté lire plus haut.
+- **Relances** : les questions proposées par l'assistant deviennent des boutons sous la dernière réponse.
+- **Sans assistant connecté** : le panneau explique en deux lignes les deux possibilités : connecter ChatGPT ou Claude dans les réglages, ou « Copier la question et ouvrir ChatGPT ». Ce bouton montre d'abord le texte qui sera copié (le contenu affiché et la question, comme pour la conversation intégrée), le copie, et ouvre https://chatgpt.com/ dans le navigateur (un compte gratuit suffit). Un champ « Coller la réponse » permet ensuite de garder la réponse dans le fil, étiquetée « Commentaire de l'IA · collée depuis ChatGPT ». Lemme n'agit jamais sur la page de ChatGPT. Le même bouton reste proposé, plus discret, quand un assistant est connecté, et quand il ne répond pas.
+- **Pendant un exercice non rendu** : l'assistant guide sans donner la solution ; une réponse qui la donne cesse de s'afficher en direct et reste masquée (« L'afficher quand même »).
+
+### Signaler un contenu
+
+- Un lien discret « Signaler » (drapeau au trait) est posé à côté de l'étiquette d'origine de chaque exercice, QCM, carte et fiche de notion.
+- Il ouvre une petite fenêtre : motif (« Pas en lien avec le cours », « Erreur dans l'énoncé ou le corrigé », « Trop facile », « Trop difficile », « Autre ») et commentaire libre. Le lien devient « Signalé ».
+- Les signalements restent sur l'ordinateur (collection `signalements`). **Rien n'est envoyé.**
+- **Mes signalements** (`/signalements`, dans la barre latérale dès qu'il y en a un) : la liste, la suppression, et l'export en Markdown ou en texte (avec l'identifiant et le fichier source de chaque contenu), que la candidate joint elle-même à un message pour l'auteur de Lemme.
+
 ## 3.13 Réglages
 
 Concours et profil, jours et durée, pauses, assistant (connexion, état, données transmises), taille du texte, thème clair ou sombre.

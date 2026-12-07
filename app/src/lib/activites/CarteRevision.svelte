@@ -9,6 +9,7 @@
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
   import type { Carte } from '$lib/types';
   import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
+  import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
   import { delaiLisible, NOTES } from './logique';
 
   let {
@@ -73,7 +74,10 @@
       Rappel{#if notion} · {notion}{/if}
       {#if position && total}<span class="compte">Carte {position} sur {total}</span>{/if}
     </p>
-    <EtiquetteOrigine origine={carte.origine} relecture={carte.relecture} source={carte.source} />
+    <span class="origine">
+      <EtiquetteOrigine origine={carte.origine} relecture={carte.relecture} source={carte.source} />
+      <BoutonSignaler objet={{ type: 'activite', id: carte.id }} />
+    </span>
   </header>
 
   <div class="face recto" id="recto-{carte.id}" tabindex="-1" bind:this={recto}>
@@ -122,6 +126,12 @@
     box-shadow: 0 1px 0 var(--ligne);
     display: flex;
     flex-direction: column;
+  }
+  .origine {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
   }
   .tete {
     display: flex;

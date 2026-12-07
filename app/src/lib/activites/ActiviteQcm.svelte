@@ -13,6 +13,7 @@
   import type { IssueActivite } from './enregistrer';
   import { qcmMultiple, resultatQcm } from './logique';
   import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
+  import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
 
   /** Les choix cochés, en clair, pour les joindre à une question à l'assistant. */
   const reponseQcm = () => `Choix cochés : ${selection.map((i) => `${i + 1}. ${qcm.choix[i].texte}`).join(' ; ') || 'aucun'}.`;
@@ -73,7 +74,10 @@
 <article class="qcm">
   <header class="tete">
     <p class="surtitre">{LIBELLES_ACTIVITES.qcm}{#if app.titreNotion(qcm.notions[0])} · {app.titreNotion(qcm.notions[0])}{/if}</p>
-    <EtiquetteOrigine origine={qcm.origine} relecture={qcm.relecture} source={qcm.source} />
+    <span class="origine">
+      <EtiquetteOrigine origine={qcm.origine} relecture={qcm.relecture} source={qcm.source} />
+      <BoutonSignaler objet={{ type: 'activite', id: qcm.id }} />
+    </span>
   </header>
 
   <h1 class="question" tabindex="-1" bind:this={titre} id="titre-{nom}">
@@ -152,6 +156,12 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+  }
+  .origine {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
   }
   .tete {
     display: flex;

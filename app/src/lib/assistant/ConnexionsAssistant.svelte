@@ -359,6 +359,16 @@
 
 <p class="petit discret">Gemini (Antigravity) : prévu dans une prochaine version.</p>
 
+<h3 class="sous-titre">Sans connexion</h3>
+<p class="aide-champ">
+  « Poser une question » reste disponible sans assistant connecté : « Copier la question et ouvrir ChatGPT » prépare ta question avec le
+  contenu affiché, la copie et ouvre ChatGPT dans ton navigateur (un compte gratuit suffit). Lemme n'agit pas sur la page de ChatGPT :
+  tu colles la question toi-même, et tu peux recoller la réponse dans Lemme pour la garder avec la conversation.
+</p>
+<p class="petit">
+  <a href="/echanges">Mes échanges</a>{#if app.signalements.length} · <a href="/signalements">Mes signalements ({app.signalements.length})</a>{/if}
+</p>
+
 <h3 class="sous-titre">Garde-fous</h3>
 <label class="case">
   <input type="checkbox" checked={r.confirmerEnvoiPhoto} onchange={(e) => maj({ confirmerEnvoiPhoto: e.currentTarget.checked })} />

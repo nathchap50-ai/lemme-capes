@@ -9,6 +9,7 @@
   import { formatCourt } from '$lib/outils/dates';
   import { LIBELLES_ACTIVITES, LIBELLES_DOMAINES } from '$lib/types';
   import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
+  import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
@@ -42,7 +43,7 @@
     <div>
       <p class="surtitre">{LIBELLES_DOMAINES[notion.domaine]}</p>
       <h1>{notion.titre}</h1>
-      <div class="etiquettes"><EtiquetteOrigine origine={notion.origine} relecture={notion.relecture} source={notion.source} /></div>
+      <div class="etiquettes"><EtiquetteOrigine origine={notion.origine} relecture={notion.relecture} source={notion.source} /><BoutonSignaler objet={{ type: 'notion', id: notion.id }} /></div>
     </div>
     <div class="niveau">
       <p class="etat"><PastilleNiveau {niveau} taille={16} />{LIBELLES_NIVEAU_NOTION[niveau]}</p>
@@ -207,6 +208,10 @@
   }
   .etiquettes {
     margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
   }
   .niveau {
     display: flex;

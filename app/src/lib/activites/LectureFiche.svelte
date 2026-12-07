@@ -4,6 +4,7 @@
   import Bouton from '$lib/ui/Bouton.svelte';
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
+  import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
 
   let { notion, onlu }: { notion: Notion; onlu: () => void } = $props();
 
@@ -20,6 +21,7 @@
     <p class="meta">
       <EtiquetteOrigine origine={notion.origine} relecture={notion.relecture} source={notion.source} />
       <span class="discret petit">Lis la fiche crayon en main : recopie l'énoncé et refais les exemples sur ta feuille.</span>
+      <BoutonSignaler objet={{ type: 'notion', id: notion.id }} />
     </p>
   </header>
   <div class="corps">

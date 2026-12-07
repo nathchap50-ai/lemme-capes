@@ -14,6 +14,7 @@ import {
   type ContexteAction,
   type ElementEnvoye,
   type FournisseurActif,
+  type OptionsEnvoi,
   type RaisonIndisponible,
   type ReponseAssistant,
   type RequeteIA,
@@ -115,14 +116,14 @@ export class ServiceAssistant {
    * `nouvelles` : pièces pas encore acceptées dans ce fil ; s'il y en a (ou au premier envoi vers ce
    * fournisseur), le service renvoie `confirmation` avec la liste complète de ce qui part.
    */
-  async converser(requete: RequeteIA, nouvelles: ElementEnvoye[], options: { confirme?: boolean } = {}): Promise<IssueDemande> {
+  async converser(requete: RequeteIA, nouvelles: ElementEnvoye[], options: { confirme?: boolean } & OptionsEnvoi = {}): Promise<IssueDemande> {
     const fournisseur = fournisseurChoisi(this.d.reglages());
     if (!fournisseur) return this.indisponible('non-connecte', false);
     if (!options.confirme) {
       const motif = motifConfirmation(requete, this.d.reglages(), fournisseur, this.envois) ?? (nouvelles.length ? 'conversation' : undefined);
       if (motif) return { statut: 'confirmation', motif, fournisseur, elements: requete.elements };
     }
-    return this.envoyer(fournisseur, requete);
+    return this.envoyer(fournisseur, requete, undefined, undefined, undefined, { surMorceau: options.surMorceau });
   }
 
   /** Une demande d'essai, sans donnée personnelle, pour vérifier une connexion. */
@@ -145,7 +146,8 @@ export class ServiceAssistant {
     requete: RequeteIA,
     activite?: Exercice,
     ctx?: ContexteAction,
-    actionJournal?: string
+    actionJournal?: string,
+    optionsEnvoi?: OptionsEnvoi
   ): Promise<IssueDemande> {
     const transport = this.d.transport(fournisseur);
     if (!transport) return this.indisponible('non-connecte', false, fournisseur);
@@ -156,7 +158,7 @@ export class ServiceAssistant {
 
     this.occupe = true;
     try {
-      const res = await transport.envoyer(requete);
+      const res = await transport.envoyer(requete, optionsEnvoi);
       if (!res.ok && (res.raison === 'hors-ligne' || res.raison === 'non-connecte')) {
         // Rien n'est parti : pas d'entrée au journal.
         return this.indisponible(res.raison, res.raison === 'hors-ligne' && !!ctx, fournisseur, res.message);

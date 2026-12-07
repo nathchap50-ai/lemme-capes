@@ -15,6 +15,7 @@ pub fn run() {
         .manage(assistant::EtatAssistant::nouveau())
         .invoke_handler(tauri::generate_handler![
             assistant::assistant_envoyer,
+            assistant::assistant_envoyer_flux,
             assistant::chatgpt::chatgpt_etat,
             assistant::chatgpt::chatgpt_connecter,
             assistant::chatgpt::chatgpt_annuler,
