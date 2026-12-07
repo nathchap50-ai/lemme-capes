@@ -1,42 +1,54 @@
 ---
 id: fonctions-trigonometriques-calcul-1
 type: calcul
-titre: "Résoudre cos(2x) = sin x"
+titre: "La somme des cos(kx)"
 notions: [fonctions-trigonometriques]
 geste: appliquer
 difficulte: 2
-duree: 12
+duree: 15
 profils: []
-confusions: [cos-egal-oubli-oppose]
-reponse: '\left\{\frac{\pi}{6}, \frac{5\pi}{6}, \frac{3\pi}{2}\right\}'
+confusions: []
+reponse: '\sum_{k=1}^{n} \cos(kx) = \frac{\sin\left(\frac{(2n+1)x}{2}\right)}{2\sin\frac{x}{2}} - \frac12 \text{ si } x \notin 2\pi\mathbb{Z} \text{ ; } n \text{ si } x \in 2\pi\mathbb{Z}'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Résous dans $[0, 2\pi[$ l'équation $\cos(2x) = \sin x$.
+Soit $n \in \mathbb{N}^*$ et $x$ réel. On pose $C_n(x) = \displaystyle\sum_{k=1}^{n} \cos(kx)$.
+
+1. Calcule $C_n(x)$ lorsque $x \in 2\pi\mathbb{Z}$.
+2. On suppose $x \notin 2\pi\mathbb{Z}$. Calcule $2\sin\frac{x}{2}\cos(kx)$ comme différence de deux sinus, puis donne une expression de $C_n(x)$ sans signe somme.
+3. Vérifie le résultat pour $n = 1$.
 
 ## Indices
-1. Exprime $\cos(2x)$ à l'aide de $\sin x$ seulement.
-2. Pose $s = \sin x$ : tu obtiens une équation du second degré.
-3. Pour chaque valeur de $s$, cherche tous les $x \in [0, 2\pi[$ tels que $\sin x = s$ (il y en a en général deux).
+1. Développe $\sin\left(kx + \frac x2\right) - \sin\left(kx - \frac x2\right)$ avec la formule d'addition.
+2. La somme obtenue est télescopique.
+3. Pourquoi peut-on diviser par $\sin\frac x2$ ?
 
 ## Étape clé
-Pour $\sin x = \frac12$, ne pas oublier la seconde solution $\pi - \frac{\pi}{6}$.
+Multiplier par $2\sin\frac{x}{2}$ pour transformer chaque terme en différence $\sin\left(\left(k + \frac12\right)x\right) - \sin\left(\left(k - \frac12\right)x\right)$, puis télescoper.
 
 ## Corrigé
-Pour tout réel $x$, $\cos(2x) = 1 - 2\sin^2 x$. L'équation équivaut à $2\sin^2 x + \sin x - 1 = 0$. Avec $s = \sin x$ : $2s^2 + s - 1 = 0$, de discriminant $9$, de racines $s = \frac{-1 + 3}{4} = \frac12$ et $s = \frac{-1 - 3}{4} = -1$.
+**1.** Si $x \in 2\pi\mathbb{Z}$, chaque $kx$ est dans $2\pi\mathbb{Z}$, donc $\cos(kx) = 1$ et $C_n(x) = n$.
 
-- $\sin x = \frac12 \iff x \equiv \frac{\pi}{6}$ ou $x \equiv \pi - \frac{\pi}{6} = \frac{5\pi}{6} \ [2\pi]$ : dans $[0, 2\pi[$, $x = \frac{\pi}{6}$ ou $x = \frac{5\pi}{6}$.
-- $\sin x = -1 \iff x \equiv -\frac{\pi}{2} \ [2\pi]$ : dans $[0, 2\pi[$, $x = \frac{3\pi}{2}$.
+**2.** Par la formule d'addition, pour tout $k$,
+$$
+\sin\left(kx + \tfrac x2\right) - \sin\left(kx - \tfrac x2\right) = 2\cos(kx)\sin\tfrac x2 .
+$$
+En sommant pour $k$ de $1$ à $n$, les termes se télescopent :
+$$
+2\sin\tfrac x2 \; C_n(x) = \sin\left(\left(n + \tfrac12\right)x\right) - \sin\tfrac x2 .
+$$
+Comme $x \notin 2\pi\mathbb{Z}$, $\frac x2 \notin \pi\mathbb{Z}$ et $\sin\frac x2 \neq 0$. Donc
+$$
+C_n(x) = \frac{\sin\left(\frac{(2n+1)x}{2}\right)}{2\sin\frac{x}{2}} - \frac12 .
+$$
 
-L'ensemble des solutions est $\left\{\frac{\pi}{6}, \frac{5\pi}{6}, \frac{3\pi}{2}\right\}$.
+**3.** Pour $n = 1$, avec $s = \sin\frac x2$ : $\sin\frac{3x}{2} = \sin\frac x2\left(3 - 4s^2\right)$ (formule d'addition appliquée à $\frac x2 + x$), donc la formule donne $\frac{3 - 4s^2}{2} - \frac12 = 1 - 2s^2 = \cos x$.
 
-*Vérification* : $\cos\frac{\pi}{3} = \frac12 = \sin\frac{\pi}{6}$ ; $\cos\frac{5\pi}{3} = \frac12 = \sin\frac{5\pi}{6}$ ; $\cos(3\pi) = -1 = \sin\frac{3\pi}{2}$.
-
-*Autre méthode* : $\sin x = \cos\left(\frac{\pi}{2} - x\right)$, puis $2x \equiv \pm\left(\frac{\pi}{2} - x\right) \ [2\pi]$, ce qui donne $x \equiv \frac{\pi}{6} \ \left[\frac{2\pi}{3}\right]$ ou $x \equiv -\frac{\pi}{2} \ [2\pi]$ : on retrouve les trois mêmes solutions.
+**Remarque.** La fonction $x \mapsto 1 + 2C_n(x) = \dfrac{\sin\left(\frac{(2n+1)x}{2}\right)}{\sin\frac x2}$ (prolongée par $2n+1$ sur $2\pi\mathbb{Z}$) s'appelle noyau de Dirichlet ; elle intervient dans l'étude des séries de Fourier.
 
 ## Erreurs fréquentes
-- Garder une seule solution pour $\sin x = \frac12$.
-- Utiliser $\cos(2x) = 2\cos^2 x - 1$, qui mélange $\cos$ et $\sin$ et complique la résolution.
-- Dans la seconde méthode, oublier que $3x \equiv \frac{\pi}{2} \ [2\pi]$ donne $x \equiv \frac{\pi}{6} \ \left[\frac{2\pi}{3}\right]$ : trois valeurs dans $[0, 2\pi[$, à savoir $\frac{\pi}{6}$, $\frac{5\pi}{6}$, $\frac{3\pi}{2}$.
+- Diviser par $\sin\frac{x}{2}$ sans exclure $x \in 2\pi\mathbb{Z}$.
+- Se tromper dans les bornes du télescopage et obtenir $\sin\left(\left(n - \frac12\right)x\right)$ au lieu de $\sin\left(\left(n + \frac12\right)x\right)$.
+- Ne pas contrôler la formule sur $n = 1$ : c'est le moyen le plus rapide de repérer une erreur de signe.

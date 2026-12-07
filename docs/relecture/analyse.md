@@ -147,3 +147,40 @@ La fiche mentionne le Rolle itéré avec $f^{(n)}$ comme prolongement ; laissé 
 
 #### sens-de-variation-derivee
 Rien à corriger.
+
+### Étape « Fonctions usuelles »
+
+#### fonctions-affines-lineaires
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `qcm/…/fonctions-affines-lineaires-qcm-2.md` | niveau | Retrouver une fonction affine par deux points : calcul de collège. | Réécrit : fonction additive, quelles hypothèses (continuité, monotonie) donnent la linéarité. Difficulté 3, `utilise: [densite-dans-r, caracterisation-sequentielle]`. |
+| `notions/analyse/fonctions-affines-lineaires.md` | fiche | Le cas des fonctions additives n'y figurait pas. | Ajout d'un point « L'additivité seule ne suffit pas » dans les hypothèses. |
+
+La notion est de niveau collège-lycée par nature (utile pour l'oral) : le reste est conservé (`qcm-1` est un rappel de difficulté 1, `critique-1` a une visée didactique).
+
+#### fonction-exponentielle
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/fonction-exponentielle-calcul-1.md` | niveau | Inéquation $e^{2x} - 3e^x + 2 \leq 0$ : calcul de terminale. | Réécrit : nombre de solutions de $e^x = ax$ selon $a$ (étude de $\frac{e^x}{x}$ sur deux intervalles, théorème de la bijection). Nouveau titre, nouvelle réponse, difficulté 2, `utilise: [theoreme-bijection]`. |
+
+La carte `#autres-definitions` cite la série $\sum \frac{x^n}{n!}$ comme définition possible : culture attendue d'un candidat bac+5, conservée.
+
+#### fonction-logarithme, puissances-croissances-comparees
+Rien à corriger. La définition de $\ln$ par l'intégrale (`qcm-3`, `demo-1`) s'appuie sur le lien primitive-intégrale du programme de terminale.
+
+#### fonctions-trigonometriques
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/fonctions-trigonometriques-critique-1.md` | niveau | Même équation $\cos 3x = \cos x$ que `qcm-1`, difficulté 1 : doublon de niveau lycée. | Réécrit : critique d'une preuve de $\frac{\sin x}{x} \to 1$ par $\sin'(0)$, cercle vicieux dans une leçon qui veut établir $\sin' = \cos$. Nouveau titre, `ligne_fautive: 4`, difficulté 2. |
+| `exercices/…/fonctions-trigonometriques-calcul-1.md` | niveau | Équation $\cos 2x = \sin x$ : calcul de lycée. | Réécrit : somme $\sum_{k=1}^n \cos(kx)$ par télescopage (noyau de Dirichlet). Nouveau titre, nouvelle réponse. |
+
+#### fonctions-trigonometriques-reciproques
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/fonctions-trigonometriques-reciproques-demo-1.md` | ordre | La question 3 demandait un développement asymptotique avec $o\left(\frac1x\right)$ (étape « Analyse asymptotique »). | Demande la limite de $x\left(\frac{\pi}{2} - \arctan x\right)$, obtenue comme taux d'accroissement ; le $o$ n'apparaît plus qu'en annonce. |
+
+#### fonctions-hyperboliques
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/fonctions-hyperboliques.md` | ordre | « $\operatorname{ch} x \sim \operatorname{sh} x \sim \frac{e^x}{2}$ » : équivalents, postérieurs. | Remplacé par $\operatorname{ch} x - \frac{e^x}{2} \to 0$ et $\operatorname{sh} x - \frac{e^x}{2} \to 0$. |
+| `exercices/…/fonctions-hyperboliques-calcul-1.md` | ordre | La question 2 est un changement de variable dans une intégrale (étape « Intégration »). | Rattaché à `changement-de-variable` (principale), `fonctions-hyperboliques` en second. |

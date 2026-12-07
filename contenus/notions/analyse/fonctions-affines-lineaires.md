@@ -45,6 +45,7 @@ Le coefficient directeur se calcule par $a = \dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$
 - **$b = 0$ pour la proportionnalité.** $f(x) = 2x + 3$ : $f(2) = 7$ et $f(4) = 11 \neq 2 \times 7$. Une fonction affine non linéaire ne traduit pas une proportionnalité entre $x$ et $f(x)$, seulement entre leurs accroissements.
 - **$f(0) = 0$ ne suffit pas** pour être linéaire : $x \mapsto x^2$ vérifie $f(0) = 0$, et $f(2) = 4 \neq 2f(1)$.
 - **Quelques valeurs ne suffisent pas.** Trois points alignés de la courbe ne prouvent pas que $f$ est affine : $f(x) = 3x + (x-2)(x-4)(x-6)$ prend les valeurs $6$, $12$, $18$ en $2$, $4$, $6$, mais $f(0) = -48$.
+- **L'additivité seule ne suffit pas.** Si $f(x + y) = f(x) + f(y)$ pour tous réels $x, y$, on montre que $f(r) = r\,f(1)$ pour tout rationnel $r$ (d'abord pour $r$ entier naturel par récurrence, puis $f(-x) = -f(x)$, puis $q\,f\left(\frac pq\right) = f(p)$). Si de plus $f$ est continue, ou monotone, la densité de $\mathbb{Q}$ dans $\mathbb{R}$ donne $f(x) = x\,f(1)$ pour tout réel $x$. Sans hypothèse de ce type, il existe des fonctions additives non linéaires (construites avec l'axiome du choix).
 - **$x_1 \neq x_2$** pour calculer une pente et pour déterminer une fonction affine par deux points ; avec un seul point, une infinité de droites conviennent.
 
 ## Démonstration
