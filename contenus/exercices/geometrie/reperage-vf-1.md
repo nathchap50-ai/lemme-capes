@@ -3,6 +3,7 @@ id: reperage-vf-1
 type: vrai-faux
 titre: "La distance à l'origine dans un repère quelconque"
 notions: [reperage]
+utilise: [produit-scalaire-plan]
 geste: verifier-hypotheses
 difficulte: 2
 duree: 10

@@ -95,3 +95,25 @@ Légende des types de problème : **ordre** (s'appuie sur une notion postérieur
 | probabilites-totales | 2 QCM, calcul, critique, démonstration, cartes | RAS ($\frac{21}{128}$, $\frac{11}{24}$ vérifiés) | — | — |
 | formule-de-bayes | 2 QCM, calcul, critique, vrai-faux, cartes | RAS ($\frac{10}{21}$, $\frac56$, $\frac{1}{2{,}999\,999}$ vérifiés) | — | — |
 | independance-evenements | 3 QCM, calcul, contre-exemple, démonstration, vrai-faux, cartes | RAS (contre-exemples sur $\llbracket 1,8\rrbracket$ et deux lancers vérifiés ; $0{,}846$) | — | — |
+
+### Étape « Géométrie repérée »
+
+Toutes les notions de l'étape sont du programme de seconde ou de première. Les QCM et vrai-faux de rappel restent tels quels ; les exercices de calcul qui n'étaient qu'une application directe d'une formule de lycée reçoivent une question de niveau concours, dans la même notion.
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| vecteurs-plan | `vecteurs-plan-calcul-1` | **niveau** : simple condition de colinéarité ($m^2 - 16 = 0$) | Ajout : décomposition dans une base par déterminants (formules de Cramer), démonstration et application ; titre, difficulté 2, durée 15 | `exercices/geometrie/vecteurs-plan-calcul-1.md` |
+| vecteurs-plan | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| reperage | `reperage-calcul-1` | **niveau** : arc de méridien, calcul de 3e | Ajout : arc de parallèle contre arc de grand cercle entre deux villes à 60° N ($1600\pi$ contre $6400\arccos\frac34$), par les coordonnées sphériques de la fiche ; `utilise: [fonctions-trigonometriques-reciproques]` ; titre, difficulté 2 | `exercices/geometrie/reperage-calcul-1.md` |
+| reperage | `reperage-vf-1` | **ordre** (même étape) : se sert du produit scalaire | `utilise: [produit-scalaire-plan]` | `exercices/geometrie/reperage-vf-1.md` |
+| reperage | 2 QCM, démonstration, cartes | RAS | — | — |
+| equations-droites | `equations-droites-calcul-1` | **niveau** : application directe de la formule de distance | Ajout : bissectrices de deux droites comme lieu des points équidistants, et leur orthogonalité ; titre, difficulté 2 | `exercices/geometrie/equations-droites-calcul-1.md` |
+| equations-droites | `equations-droites-vf-1` | **ordre** (même étape) : se sert du produit scalaire | `utilise: [produit-scalaire-plan]` | `exercices/geometrie/equations-droites-vf-1.md` |
+| equations-droites | 2 QCM, critique, cartes | RAS | — | — |
+| alignement-intersection | `alignement-intersection-calcul-1` | **niveau** : système $2\times 2$ de collège | Ajout : faisceau de droites de sommet $I$ (toutes les droites par $I$ sauf $\mathcal{D}'$) ; titre, difficulté 2 | `exercices/geometrie/alignement-intersection-calcul-1.md` |
+| alignement-intersection | 2 QCM, démonstration, vrai-faux, cartes | RAS (positions relatives dans l'espace : traitées dans la fiche elle-même) | — | — |
+| produit-scalaire-plan | `produit-scalaire-plan-calcul-1` | **niveau** : cosinus d'un angle en coordonnées | Ajout : identité de Lagrange, $\lvert\det\rvert = \lVert\vec u\rVert\,\lVert\vec v\rVert\sin\theta$, sinus et aire ; `utilise: [relations-metriques-triangle]` (même étape) ; titre, difficulté 2 | `exercices/geometrie/produit-scalaire-plan-calcul-1.md` |
+| produit-scalaire-plan | 2 QCM, démonstration, vrai-faux, cartes | RAS | — | — |
+| cercle-equation | `cercle-equation-calcul-1` | **niveau** : tangente en un point donné | Ajout : équation générale de la tangente, tangentes issues d'un point extérieur, cercle orthoptique ; titre, difficulté 2 | `exercices/geometrie/cercle-equation-calcul-1.md` |
+| cercle-equation | 2 QCM, critique, vrai-faux, cartes | RAS | — | — |
+| relations-metriques-triangle | 2 QCM, calcul, critique, démonstration, cartes | RAS (Héron 13-14-15, $R = \frac{65}{8}$, $\sqrt3 \pm 1$ vérifiés). La fiche s'appuie sur `trigonometrie-triangle-rectangle` et `angle-inscrit-angle-au-centre` (étape « Géométrie du collège ») : à surveiller si cette étape passe en fin de chemin | — | — |

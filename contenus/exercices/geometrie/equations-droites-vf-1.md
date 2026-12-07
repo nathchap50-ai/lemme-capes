@@ -3,6 +3,7 @@ id: equations-droites-vf-1
 type: vrai-faux
 titre: "Perpendicularité dans un repère quelconque"
 notions: [equations-droites]
+utilise: [produit-scalaire-plan]
 geste: verifier-hypotheses
 difficulte: 3
 duree: 12
