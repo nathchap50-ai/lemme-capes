@@ -22,7 +22,7 @@ Pour $A\in\mathcal{M}_n(\mathbb{K})$, mêmes définitions avec $AX=\lambda X$, $
 - $\lambda$ est valeur propre de $f$ si et seulement si $f-\lambda\,\mathrm{id}_E$ n'est pas injective ; en dimension finie, si et seulement si $\det(f-\lambda\,\mathrm{id}_E)=0$. En particulier, $0$ est valeur propre si et seulement si $f$ n'est pas injective.
 - Des sous-espaces propres associés à des valeurs propres **deux à deux distinctes** sont en somme directe. Une famille de vecteurs propres associés à des valeurs propres deux à deux distinctes est libre.
 - En dimension $n$, $f$ a au plus $n$ valeurs propres.
-- Si $P$ est un polynôme tel que $P(f)=0$, toute valeur propre de $f$ est racine de $P$.
+- Si $a_0\,\mathrm{id}_E+a_1f+\dots+a_mf^m=0$, toute valeur propre $\lambda$ de $f$ vérifie $a_0+a_1\lambda+\dots+a_m\lambda^m=0$ (appliquer la relation à un vecteur propre). C'est la notion de polynôme annulateur ([[polynomes-endomorphisme]]).
 - Les valeurs propres d'une matrice triangulaire sont ses coefficients diagonaux.
 
 ## Exemples et contre-exemples

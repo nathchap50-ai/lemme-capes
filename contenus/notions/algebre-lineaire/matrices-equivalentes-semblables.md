@@ -21,17 +21,18 @@ Ce sont deux relations d'équivalence ; deux matrices semblables sont équivalen
 ## Énoncé
 
 - **Classification par le rang.** Une matrice $A\in\mathcal{M}_{n,p}(\mathbb{K})$ de rang $r$ est équivalente à $J_r=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$. Deux matrices de même format sont équivalentes si et seulement si elles ont le même rang.
-- **Invariants de similitude.** Deux matrices semblables ont même rang, même [[trace]], même déterminant, même [[polynome-caracteristique]] (donc mêmes valeurs propres avec multiplicités) et des sous-espaces propres de mêmes dimensions. Ces conditions sont **nécessaires**, pas suffisantes.
+- **Trace.** La trace de $A\in\mathcal{M}_n(\mathbb{K})$ est la somme de ses coefficients diagonaux, $\operatorname{tr}A=\sum_{i=1}^{n}a_{ii}$. Elle est linéaire et vérifie $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ (les deux valent $\sum_{i,j}a_{ij}b_{ji}$), d'où $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$ ([[trace]]).
+- **Invariants de similitude.** Si $B=P^{-1}AP$, alors $B^k=P^{-1}A^kP$ pour tout $k$ : deux matrices semblables ont même rang, même trace, et l'une vérifie $A^2=A$ (ou $A^k=0$) si et seulement si l'autre aussi. On verra qu'elles ont aussi même déterminant ([[determinant-endomorphisme]]), même [[polynome-caracteristique]] et des sous-espaces propres de mêmes dimensions. Ces conditions sont **nécessaires**, pas suffisantes.
 
 ## Exemples et contre-exemples
 
 - $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ et $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ sont équivalentes (rang $1$) mais pas semblables (traces $1$ et $0$).
-- $I_2$ et $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont même rang, même trace, même déterminant et même polynôme caractéristique $(X-1)^2$, mais ne sont pas semblables : $P^{-1}I_2P=I_2\neq T$ pour tout $P$. On les distingue par $\dim\operatorname{Ker}(T-I_2)=1\neq 2$.
+- $I_2$ et $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont même rang et même trace (et, on le verra, même déterminant et même polynôme caractéristique), mais ne sont pas semblables : $P^{-1}I_2P=I_2\neq T$ pour tout $P$. On les distingue aussi par $\dim\operatorname{Ker}(T-I_2)=1\neq 2$.
 
 ## Erreurs classiques
 
 - Confondre les deux notions : « même rang » caractérise l'équivalence, pas la similitude.
-- Conclure que deux matrices sont semblables parce qu'elles ont même trace, même déterminant et même polynôme caractéristique.
+- Conclure que deux matrices sont semblables parce qu'elles ont même rang et même trace (ou, plus loin, même déterminant et même polynôme caractéristique).
 - Écrire $B=PAP$ ou $B=P^{-1}AQ$ avec deux matrices différentes pour la similitude.
 
 ## À l'oral

@@ -14,7 +14,7 @@ relecture: a-relire
 ---
 
 ## Énoncé
-Soit $E=\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ et $D:f\mapsto f'$. Détermine les valeurs propres de $D$ et les sous-espaces propres associés. Compare avec la dérivation sur $\mathbb{R}_n[X]$.
+Soit $E=\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ et $D:f\mapsto f'$. Détermine les valeurs propres de $D$ et les sous-espaces propres associés. Compare avec la dérivation sur l'espace $\mathcal{P}_n$ des fonctions polynomiales de degré au plus $n$.
 
 ## Indices
 1. $\lambda$ est valeur propre s'il existe $f$ non nulle avec $f'=\lambda f$.
@@ -30,7 +30,7 @@ E_\lambda(D)=\operatorname{Vect}\big(x\mapsto e^{\lambda x}\big).
 $$
 Ainsi $\operatorname{Sp}(D)=\mathbb{R}$ : $D$ a une infinité de valeurs propres, ce qui n'est possible qu'en dimension infinie.
 
-**Sur $\mathbb{R}_n[X]$** ($n\geq 1$), la dérivation est nilpotente ($D^{n+1}=0$) : sa seule valeur propre est $0$, de sous-espace propre les constantes.
+**Sur $\mathcal{P}_n$** ($n\geq 1$), la dérivation est nilpotente ($D^{n+1}=0$) : sa seule valeur propre est $0$, de sous-espace propre les constantes.
 
 En corollaire, la famille $(x\mapsto e^{a_kx})_{1\leq k\leq p}$ est libre dès que les $a_k$ sont deux à deux distincts (vecteurs propres de valeurs propres distinctes).
 

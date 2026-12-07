@@ -143,3 +143,27 @@ Problème dominant : exemples pris dans $\mathbb{Z}/n\mathbb{Z}$ et $(\mathbb{Z}
 | anneaux-corps | `qcm/…/anneaux-corps-qcm-1.md` | O | Choix $\mathbb{Z}/7\mathbb{Z}$ et $\mathbb{R}[X]$. | Remplacés par $\mathbb{Q}(\sqrt2)$ (corps) et $\mathcal{F}(\mathbb{R},\mathbb{R})$ (pas un corps) ; confusion `znz-corps-si-impair` retirée. |
 | anneaux-corps | `exercices/…/anneaux-corps-demo-1.md` | O | Application à $\mathbb{Z}/p\mathbb{Z}$. | Signalée « plus loin ». |
 | anneaux-corps | `exercices/…/anneaux-corps-vf-1.md` | O | Contre-exemple dans $\mathbb{Z}/4\mathbb{Z}$. | Rattaché à `anneaux-z-nz` en premier (il l'était en second). |
+
+### Étape « Matrices et déterminants »
+
+Problèmes : $\mathbb{R}_2[X]$ encore utilisé (remplacé par $\mathcal{P}_2$), trace jamais définie dans le chemin bac+5 alors qu'elle sert d'invariant, déterminant, polynôme caractéristique et valeurs propres utilisés avant leur notion. Une **erreur de calcul** corrigée. `determinant` et `calcul-determinants` : rien à signaler (calculs de Sarrus, Vandermonde, blocs et récurrence vérifiés).
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| matrice-application-lineaire | fiche, carte `#derivation`, `qcm/…/matrice-application-lineaire-qcm-2.md` | O | Dérivation et translation sur $\mathbb{R}_2[X]$. | Mêmes applications sur $\mathcal{P}_2$, base $(1,x,x^2)$ ; réponses inchangées. |
+| matrice-application-lineaire | `exercices/…/matrice-application-lineaire-calcul-2.md` | O | $\mathbb{R}_2[X]$ ; inversibilité par $\det A$ (notion postérieure). | $\mathcal{P}_2$ ; inversibilité par résolution du système homogène. |
+| changement-de-base | carte `#controle` | O | Vecteurs propres, valeurs propres. | Formulé avec $Au_j=\lambda_ju_j$. |
+| changement-de-base | `qcm/…/changement-de-base-qcm-3.md` | O | « Matrice orthogonale » (étape euclidienne). | « Si $P^{\top}=P^{-1}$ ». |
+| changement-de-base | `exercices/…/changement-de-base-calcul-2.md` | O | Base de Taylor dans $\mathbb{R}_2[X]$. | Dans $\mathcal{P}_2$, avec vérification par développement. |
+| changement-de-base | `exercices/…/changement-de-base-critique-1.md` | **E**, O | **Produit intermédiaire faux** : $AP$ écrit $\begin{pmatrix}3&-1\\0&2\end{pmatrix}$ au lieu de $\begin{pmatrix}3&-2\\0&2\end{pmatrix}$ (le résultat final était juste) ; « vecteurs propres ». | Calcul corrigé ; contrôle formulé sans vocabulaire propre. |
+| rang-matrice | `qcm/…/rang-matrice-qcm-3.md` | O | Explication par le déterminant. | Par l'échelonnement. |
+| matrices-equivalentes-semblables | fiche, cartes `#invariants`, `#contre-exemple` | O, E | Trace jamais définie dans le chemin bac+5 ; déterminant, polynôme caractéristique comme invariants. | Définition de la trace et de $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ ajoutée ; invariants disponibles (rang, trace, $A^2=A$, $A^k=0$) ; les autres signalés « plus loin ». |
+| matrices-equivalentes-semblables | `qcm/…/…-qcm-1.md`, `…-qcm-2.md` | O | Choix fondés sur déterminant et polynôme caractéristique. | Remplacés par trace, rang, diagonale. |
+| matrices-equivalentes-semblables | `qcm/…/…-qcm-3.md` | O | Diagonalisabilité invoquée. | Matrice de passage explicite ($Au=0$, $Av=5v$). |
+| matrices-equivalentes-semblables | `exercices/…/…-demo-1.md` | O | Diagonalisabilité. | Rattaché à `diagonalisation`. |
+| matrices-equivalentes-semblables | `exercices/…/…-demo-2.md` | O | Vecteurs propres, invariance du déterminant. | Rattaché à `elements-propres`. |
+| matrices-equivalentes-semblables | `exercices/…/…-vf-1.md` | O | Déterminant. | Rattaché à `determinant` ; renvoi vers l'exercice précédent explicité. |
+| determinant-endomorphisme | `exercices/…/determinant-endomorphisme-calcul-1.md` | O, T | $\mathbb{R}_2[X]$. | $\mathcal{P}_2$ ; titre « … sur les fonctions polynomiales ». |
+| elements-propres | fiche, carte `#annulateur` | O | « $P(f)=0$ » (polynômes d'endomorphismes). | Relation $a_0\mathrm{id}+\dots+a_mf^m=0$ écrite en clair ; renvoi. |
+| elements-propres | `qcm/…/elements-propres-qcm-1.md`, `…-qcm-2.md` | O | Trace et déterminant comme somme et produit des valeurs propres ; polynôme caractéristique. | Explications directes ($A-5I_2$ inversible, vecteur propre $(1,-i)$ calculé). |
+| elements-propres | `exercices/…/elements-propres-calcul-1.md` | O | $\mathbb{R}_n[X]$. | $\mathcal{P}_n$. |

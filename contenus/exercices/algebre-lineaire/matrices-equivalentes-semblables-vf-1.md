@@ -2,7 +2,7 @@
 id: matrices-equivalentes-semblables-vf-1
 type: vrai-faux
 titre: "Trace et déterminant suffisent-ils ?"
-notions: [matrices-equivalentes-semblables]
+notions: [determinant, matrices-equivalentes-semblables]
 geste: verifier-hypotheses
 difficulte: 1
 duree: 6
@@ -26,7 +26,7 @@ Une matrice scalaire n'est semblable qu'à elle-même.
 ## Corrigé
 **Faux.** $I_2$ et $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ont pour trace $2$ et pour déterminant $1$. Si $T=P^{-1}I_2P$, alors $T=I_2$ : contradiction. Elles ne sont pas semblables.
 
-Ce qui est vrai : deux matrices de $\mathcal{M}_2(\mathbb{K})$ **non scalaires** de même trace et même déterminant sont semblables (voir l'exercice sur la matrice compagnon).
+Ce qui est vrai : deux matrices de $\mathcal{M}_2(\mathbb{K})$ **non scalaires** de même trace et même déterminant sont semblables (voir l'exercice « Réduction des matrices 2 × 2 non scalaires », avec les éléments propres).
 
 ## Erreurs fréquentes
 - Croire qu'une liste d'invariants nécessaires forme une caractérisation.

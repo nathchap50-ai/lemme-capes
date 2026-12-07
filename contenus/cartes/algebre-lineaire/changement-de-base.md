@@ -20,4 +20,4 @@ $P_{\mathcal{B}\to\mathcal{B}'}^{-1}=P_{\mathcal{B}'\to\mathcal{B}}$.
 $\operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(f)=Q^{-1}\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(f)\,P$, avec $P=P_{\mathcal{B}\to\mathcal{B}'}$ et $Q=P_{\mathcal{C}\to\mathcal{C}'}$.
 
 ## Contrôle rapide de la formule $P^{-1}AP$ {#controle}
-Si les colonnes de $P$ sont des vecteurs propres de $A$, la matrice $P^{-1}AP$ doit être diagonale, avec les valeurs propres dans le même ordre.
+Si la $j$-ième colonne $u_j$ de $P$ vérifie $Au_j=\lambda_ju_j$ pour chaque $j$, la matrice $P^{-1}AP$ doit être $\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, dans le même ordre.
