@@ -22,6 +22,7 @@ export interface EntreeAccueil {
   dateEcrits?: Jour;
   dateFinEcrits?: Jour;
   aSeance: boolean;
+  /** Au moins une séance faite aujourd'hui (la suivante reste disponible). */
   seanceFaite: boolean;
   /** Dernière ouverture avant celle-ci (absente au tout premier lancement). */
   ouverturePrecedente?: Jour;
@@ -89,7 +90,8 @@ export function messageAccueil(e: EntreeAccueil): MessageAccueil {
   }
 
   if (e.aSeance && e.seanceFaite) {
-    return { ...base, cas: 'seance-faite', titre: 'Séance faite pour aujourd’hui.', sousTitre: 'Le reste de la journée t’appartient.' };
+    // Les séances n'ont pas de date : la suivante est prête, sans obligation.
+    return { ...base, cas: 'seance-faite', titre: 'Séance faite pour aujourd’hui.', sousTitre: 'Le reste de la journée t’appartient. Si tu as encore du temps, la suivante est prête.' };
   }
 
   if (e.aSeance) {

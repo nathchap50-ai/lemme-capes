@@ -42,10 +42,19 @@ export interface Route {
 }
 
 /** Index du jalon où l'on se trouve aujourd'hui. */
-function indexCourant(types: { type: Jalon['type']; etape?: EtapePlanifiee; phase?: Phase }[], aujourdhui: Jour, dateEcrits: Jour): number {
+function indexCourant(types: { type: Jalon['type']; etape?: EtapePlanifiee; phase?: Phase }[], aujourdhui: Jour, dateEcrits: Jour, phaseProchaine?: Phase['id']): number {
   if (aujourdhui >= dateEcrits) return types.length - 1;
   const iEtape = types.findIndex((t) => t.etape && t.etape.statut === 'en-cours');
   if (iEtape >= 0) return iEtape;
+  // Les séances ne sont pas datées : on est là où en est la prochaine séance.
+  if (phaseProchaine && phaseProchaine !== 'decouvrir') {
+    const i = types.findIndex((t) => t.phase?.id === phaseProchaine);
+    if (i >= 0) return i;
+  }
+  if (phaseProchaine === 'decouvrir') {
+    const i = types.findIndex((t) => t.etape && t.etape.statut === 'a-venir');
+    if (i >= 0) return i;
+  }
   const iPhase = types.findIndex((t) => t.phase && t.phase.debut <= aujourdhui && aujourdhui <= t.phase.fin);
   if (iPhase >= 0) return iPhase;
   // Entre deux jalons (jour libre entre deux étapes, marge avant les écrits) : le dernier jalon atteint.
@@ -65,7 +74,7 @@ export function construireRoute(plan: Plan, aujourdhui: Jour, dateEcrits: Jour):
     ...phasesSuivantes.map((p) => ({ id: `phase-${p.id}`, type: 'phase' as const, titre: p.id === 'croiser' ? 'Croiser les chapitres' : 'Sujets en conditions réelles', phase: p })),
     { id: 'ecrits', type: 'ecrits', titre: 'Écrits' }
   ];
-  const courant = indexCourant(bruts, aujourdhui, dateEcrits);
+  const courant = indexCourant(bruts, aujourdhui, dateEcrits, plan.prochaine?.phase);
   const n = bruts.length;
   const hauteur = MARGE_BAS + MARGE_HAUT + (n - 1) * ESPACEMENT;
   const jalons: Jalon[] = bruts.map((b, i) => ({

@@ -1,0 +1,95 @@
+# Chemins du CAPES externe de mathématiques, voie master (bac+5), session 2027.
+# Un chemin = une suite d'étapes visant une ou plusieurs épreuves. Les étapes citées par leur id viennent
+# de `parcours/capes-ext-bac5-2027.yaml` ; les autres sont propres au chemin.
+# Une notion travaillée dans un chemin compte dans tous : révisions espacées et progression sont communes.
+profil: capes-ext-bac5-2027
+
+# Bases du collège et du lycée, réputées acquises au niveau master : pas de séance de découverte dans les
+# chemins de mathématiques. Elles restent dans la bibliothèque ; elles reviennent dans l'écrit 2 sous l'angle
+# « comment l'enseigner », et leurs démonstrations (Pythagore, Thalès…) peuvent revenir en exercices.
+bases: [nombres-relatifs, fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, angles-paralleles-triangle, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, perimetres-aires-volumes, solides-espace, equations-inequations, reperage, fonctions-affines-lineaires, variables-affectation, instructions-conditionnelles, boucles, scratch-college, tableur, representations-donnees]
+
+# Notions du lycée utiles au concours : pas de phase de découverte, un rappel court de la fiche puis des
+# démonstrations et des exercices de niveau concours.
+rappels: [suites-generalites, suites-arithmetiques-geometriques, trinome-second-degre, criteres-divisibilite, fonctions-generalites, derivabilite, tangente-approximation-affine, operations-derivees, sens-de-variation-derivee, fonction-exponentielle, fonction-logarithme, experience-aleatoire, equiprobabilite, probabilites-conditionnelles, arbres-ponderes, probabilites-totales, independance-evenements, vecteurs-plan, equations-droites, alignement-intersection, produit-scalaire-plan, cercle-equation, statistique-position, statistique-dispersion, echantillonnage, calcul-matriciel, graphes-et-matrices, fonctions-python, listes-python, algorithmes-suites, algorithmes-arithmetiques]
+
+# Rubrique « Le concours : épreuves et attentes » : à consulter, hors des séances quotidiennes.
+a_consulter: [rediger-copie, programmes-et-cycles, competences-mathematiques, epreuve-ecrite-appliquee, entretien-parcours, valeurs-republique, mises-en-situation]
+
+chemins:
+  - id: general
+    titre: Chemin général
+    description: Un peu de tout, dosé selon le poids des épreuves et le temps dont tu disposes.
+    epreuves: [ecrit-disciplinaire, ecrit-applique, lecon, entretien]
+    par_defaut: true
+    etapes: parcours
+
+  - id: ecrit-1
+    titre: "Écrit 1 : l'épreuve disciplinaire"
+    description: "Les mathématiques du programme spécifique, sans la didactique : notions, démonstrations, exercices croisés, puis les sujets officiels en temps limité."
+    epreuves: [ecrit-disciplinaire]
+    etapes: parcours
+    sans_domaines: [didactique]
+    ajouter:
+      - id: copie-ecrit-1
+        titre: "La copie de l'écrit 1"
+        domaine: didactique
+        notions: [rediger-copie]
+    annales: ecrit-disciplinaire
+
+  - id: ecrit-2
+    titre: "Écrit 2 : le dossier"
+    description: "Productions d'élèves, séquences, pertinence des exercices ; les notions du collège et du lycée sous l'angle de leur enseignement."
+    epreuves: [ecrit-applique]
+    angle: enseigner
+    etapes:
+      - eleves-sequence
+      - id: enseigner-calcul
+        titre: "Enseigner les nombres et le calcul"
+        domaine: nombres-ensembles
+        notions: [nombres-relatifs, fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, equations-inequations, proportionnalite, pourcentages-taux-evolution, nombres-decimaux-approximations]
+      - id: enseigner-geometrie
+        titre: "Enseigner la géométrie"
+        domaine: geometrie
+        notions: [angles-paralleles-triangle, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, perimetres-aires-volumes, solides-espace, reperage]
+      - id: enseigner-fonctions-donnees
+        titre: "Enseigner les fonctions et les données"
+        domaine: analyse
+        notions: [fonctions-affines-lineaires, suites-arithmetiques-geometriques, representations-donnees, statistique-position]
+      - id: enseigner-probabilites-raisonnement
+        titre: "Enseigner les probabilités et le raisonnement"
+        domaine: probabilites-statistiques
+        notions: [probabilites-conditionnelles, arbres-ponderes, probabilites-totales, raisonnement-par-recurrence, suites-recurrentes]
+      - id: enseigner-algorithmique
+        titre: "Enseigner l'algorithmique"
+        domaine: algorithmique
+        notions: [variables-affectation, instructions-conditionnelles, boucles, scratch-college, tableur]
+    annales: ecrit-applique
+
+  - id: oral-1
+    titre: "Oral 1 : la leçon"
+    description: "Construire un plan, développer un point, tenir l'échange avec le jury, dans le cadre des programmes du collège et du lycée."
+    epreuves: [lecon]
+    angle: enseigner
+    etapes:
+      - id: programmes-competences
+        titre: "Programmes et compétences"
+        domaine: didactique
+        notions: [programmes-et-cycles, competences-mathematiques]
+      - lecon
+      - id: lecons-notions
+        titre: "Des leçons sur les notions du programme"
+        domaine: didactique
+        notions: [types-de-raisonnement, theoreme-valeurs-intermediaires, dichotomie, divisibilite-division-euclidienne, produit-scalaire-plan, experience-aleatoire, proportionnalite]
+
+  - id: entretien
+    titre: "Oral 2 : l'entretien"
+    description: "Présenter ton parcours, les valeurs de la République, les deux mises en situation professionnelles."
+    epreuves: [entretien]
+    angle: enseigner
+    etapes:
+      - entretien
+      - id: situations-classe
+        titre: "Situations de classe"
+        domaine: didactique
+        notions: [evaluation, remediation-differenciation]

@@ -14,6 +14,7 @@
   import { titreJalon, sousTitreJalon } from '$lib/ui/accueil/textesJalon';
 
   const profil = $derived(app.profil);
+  const titreChemin = $derived(app.cheminsProposes.length > 1 ? app.cheminsProposes.find((c) => c.id === app.cheminPrincipal)?.titre : undefined);
   const route = $derived(profil ? construireRoute(app.plan, app.aujourdhui, profil.dateEcrits) : null);
   const courant = $derived(route ? route.jalons[route.courant] : null);
 
@@ -86,7 +87,7 @@
 
 <header class="entete">
   <div>
-    <p class="surtitre">Mon chemin</p>
+    <p class="surtitre">Mon chemin{titreChemin ? ` · ${titreChemin}` : ''}</p>
     <h1>La route jusqu'aux écrits</h1>
   </div>
   <div class="droite">
@@ -141,9 +142,9 @@
         </p>
         <div class="boutons">
           {#if deplace}
-            <Bouton variante="secondaire" onclick={() => (decalage = { x: 0, y: 0 })}>Revenir à aujourd'hui</Bouton>
+            <Bouton variante="secondaire" onclick={() => (decalage = { x: 0, y: 0 })}>Revenir à où j'en suis</Bouton>
           {/if}
-          <Bouton href="/">Reprendre la route · séance du jour</Bouton>
+          <Bouton href="/">Reprendre la route · prochaine séance</Bouton>
         </div>
       </div>
     {/key}

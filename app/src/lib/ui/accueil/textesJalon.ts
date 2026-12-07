@@ -1,5 +1,5 @@
 /** Textes courts des jalons de « Mon chemin », partagés par la route 3D et la vue en liste. */
-import type { Jour, Phase, Plan, SeancePrevue } from '$lib/types';
+import type { Jour, Phase, Plan, PointChemin, SeancePrevue } from '$lib/types';
 import { formatCourt, nomMois, versDate } from '$lib/outils/dates';
 import type { Jalon } from './route';
 
@@ -32,23 +32,48 @@ export function sousTitreJalon(j: Jalon, dateEcrits: Jour, dateFinEcrits: Jour):
     return `étape ${e.numero} · ${e.titre}, ${faites} sur ${e.seances.length}`;
   }
   if (j.statut === 'faite') return `étape ${e.numero} · ${nomMois(e.fin)}`;
-  return `étape ${e.numero} · dès le ${formatCourt(e.debut).replace(/^\S+ /, '')}`;
+  // Les séances à venir n'ont pas de date : on dit combien il y en a.
+  const n = e.seances.length;
+  return n ? `étape ${e.numero} · ${n} séance${n > 1 ? 's' : ''}` : `étape ${e.numero}`;
 }
 
-/** Le titre d'un panneau ; le jalon du jour porte « Aujourd'hui ». */
+/** Le titre d'un panneau ; le jalon où l'on en est porte « Tu es ici » et la prochaine séance. */
 export function titreJalon(j: Jalon, seanceDuJour: SeancePrevue | null): string {
   if (j.statut === 'courante' && j.type !== 'depart' && j.type !== 'ecrits') {
-    return `Aujourd’hui · ${seanceDuJour ? seanceDuJour.titre : j.titre}`;
+    return `Tu es ici · ${seanceDuJour ? seanceDuJour.titre : j.titre}`;
   }
   return j.titre;
 }
 
 /** Les séances d'une phase, dans l'ordre. */
 export function seancesDePhase(plan: Plan, p: Phase): SeancePrevue[] {
+  if (plan.suite?.length) return plan.suite.filter((s) => s.phase === p.id);
   return Object.keys(plan.seances)
     .filter((j) => j >= p.debut && j <= p.fin)
     .sort()
     .map((j) => plan.seances[j]);
+}
+
+/** Points du chemin pour des séances : faites, la prochaine (« tu es ici »), puis à venir. */
+export function pointsDeSeances(plan: Plan, seances: SeancePrevue[]): PointChemin[] {
+  return seances.map((s) => ({
+    jour: s.jour,
+    titre: s.titre,
+    type: 'revision',
+    statut: s.statut === 'faite' ? 'faite' : s.id === plan.prochaine?.id ? 'aujourdhui' : 'a-venir',
+    seanceId: s.id,
+    ...(s.numero ? { numero: s.numero } : {})
+  }));
+}
+
+/** Où en est une phase du chemin, d'après la phase de la prochaine séance. */
+export function statutPhase(plan: Plan, id: Phase['id']): 'faite' | 'courante' | 'a-venir' {
+  const ordre: Phase['id'][] = ['decouvrir', 'croiser', 'sujets'];
+  const courante = plan.prochaine?.phase;
+  if (!courante) return (plan.suite?.length ?? 0) > 0 ? 'faite' : 'a-venir';
+  const a = ordre.indexOf(id);
+  const b = ordre.indexOf(courante);
+  return a < b ? 'faite' : a === b ? 'courante' : 'a-venir';
 }
 
 /** Le jour du mois, pour « écrits le 16 ». */

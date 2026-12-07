@@ -1,36 +1,37 @@
 <!--
   Mise en route (docs/03 § 3.0 ; maquette CheminConcours) : cinq écrans calmes, une question à la fois.
-  Ton concours · Tes jours · Tes pauses · Ton niveau · Ton chemin est prêt. Tout reste modifiable dans les réglages.
+  Ton concours · Ton chemin · Ton temps · Ton niveau · Ton chemin est prêt. Tout reste modifiable dans les
+  réglages (jours de travail et pauses compris). Les séances ne sont pas datées : le temps déclaré donne le
+  rythme conseillé et la longueur du chemin.
 -->
 <script lang="ts">
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { app } from '$lib/etat/app.svelte';
-  import { calculerPlan, profilActif } from '$lib/moteur';
+  import { calculerPlan, cheminsDisponibles, profilActif } from '$lib/moteur';
   import { ajouterJours, formatJourMois, formatLong, jourSemaine } from '$lib/outils/dates';
-  import type { JourSemaine, Reglages } from '$lib/types';
+  import type { Reglages } from '$lib/types';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Icone from '$lib/ui/Icone.svelte';
   import PointChemin from '$lib/ui/PointChemin.svelte';
   import Frise from '$lib/ui/accueil/Frise.svelte';
   import ApercuConcours from '$lib/ui/accueil/reglages/ApercuConcours.svelte';
   import ChoixConcours from '$lib/ui/accueil/reglages/ChoixConcours.svelte';
-  import ChoixJours from '$lib/ui/accueil/reglages/ChoixJours.svelte';
-  import ChoixPauses from '$lib/ui/accueil/reglages/ChoixPauses.svelte';
   import { libelleDuree } from '$lib/ui/accueil/reglages/textes';
 
-  const ETAPES = ['Ton concours', 'Tes jours', 'Tes pauses', 'Ton niveau', 'Ton chemin est prêt'];
+  const ETAPES = ['Ton concours', 'Ton chemin', 'Ton temps', 'Ton niveau', 'Ton chemin est prêt'];
+  /** Temps par semaine proposé (minutes) et durées d'une séance. */
+  const PAR_SEMAINE = [120, 180, 240, 300, 420];
+  const DUREES = [30, 45, 60, 90];
   const profils = [...app.base.profils.values()];
   const r = app.reglages;
 
   let etape = $state(0);
   let concours = $state<Reglages['concours']>(r.concours);
   let cafep = $state(r.cafep);
-  let jours = $state<JourSemaine[]>([...r.joursTravailles]);
+  let cheminPrincipal = $state<string | undefined>(r.cheminPrincipal);
   let minutes = $state(r.minutesParJour);
-  let minutesWeekend = $state<number | null>(r.minutesWeekend);
-  let exclureFeries = $state(r.exclureFeries);
-  let datesBloquees = $state([...r.datesBloquees]);
+  let parSemaine = $state(r.minutesParSemaine ?? r.minutesParJour * r.joursTravailles.length);
   let diagnostic = $state<Reglages['diagnostic']>(r.diagnostic === 'fait' ? 'fait' : 'ignore');
 
   const lundiProchain = ajouterJours(app.aujourdhui, 7 - jourSemaine(app.aujourdhui));
@@ -44,27 +45,24 @@
     ...app.reglages,
     concours,
     cafep,
-    joursTravailles: jours,
     minutesParJour: minutes,
-    minutesWeekend,
-    exclureFeries,
-    datesBloquees,
+    minutesParSemaine: parSemaine,
     dateDebut,
-    diagnostic
+    diagnostic,
+    ...(cheminPrincipal ? { cheminPrincipal } : {})
   });
   const profil = $derived(profilActif(app.base, brouillon));
-  const plan = $derived(etape === 4 ? calculerPlan({ ...app.entree, reglages: brouillon, tentatives: [], memoire: {}, erreurs: [] }) : null);
-  const nbSeances = $derived(plan ? Object.keys(plan.seances).length : 0);
-  /** La prochaine séance à faire (la première, sauf si la préparation a déjà commencé). */
-  const premiere = $derived(
-    plan
-      ? Object.values(plan.seances)
-          .filter((s) => s.jour >= app.aujourdhui)
-          .sort((a, b) => a.jour.localeCompare(b.jour))[0]
-      : undefined
-  );
-  const dejaCommence = $derived(dateDebut < app.aujourdhui);
-  const peutContinuer = $derived(etape !== 1 || jours.length > 0);
+  const chemins = $derived(cheminsDisponibles(app.base, brouillon));
+  /** Chemin retenu : celui choisi s'il existe pour ce concours, sinon le chemin par défaut. */
+  const cheminChoisi = $derived(chemins.find((c) => c.id === cheminPrincipal) ?? chemins[0]);
+  const seancesParSemaine = $derived(Math.round((10 * parSemaine) / Math.max(1, minutes)) / 10);
+  // Avec l'historique : une préparation déjà commencée reprend là où elle en est.
+  const plan = $derived(etape === 4 ? calculerPlan({ ...app.entree, reglages: brouillon }) : null);
+  const nbSeances = $derived(plan?.rythme?.total ?? plan?.suite?.length ?? 0);
+  const premiere = $derived(plan?.prochaine);
+  const dejaCommence = $derived((plan?.rythme?.faites ?? 0) > 0);
+  const peutContinuer = $derived(etape !== 2 || parSemaine >= minutes);
+  const nombre = (x: number) => String(x).replace('.', ',');
 
   let titre = $state<HTMLElement>();
   async function aller(i: number) {
@@ -78,13 +76,11 @@
     await app.majReglages({
       concours,
       cafep,
-      joursTravailles: jours,
       minutesParJour: minutes,
-      minutesWeekend,
-      exclureFeries,
-      datesBloquees,
+      minutesParSemaine: parSemaine,
       dateDebut,
       diagnostic,
+      ...(cheminChoisi ? { cheminPrincipal: cheminChoisi.id } : {}),
       miseEnRouteTerminee: true
     });
     goto(diagnostic === 'a-faire' ? '/diagnostic' : '/', { replaceState: true });
@@ -127,9 +123,56 @@
       </div>
     {:else if etape === 1}
       <section class="principal etroit" aria-labelledby="titre-etape">
-        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Quand travailles-tu&#8239;?</h1>
-        <p class="intro">Choisis un rythme tenable. Les jours sans séance ne comptent jamais contre toi.</p>
-        <ChoixJours bind:jours bind:minutes bind:minutesWeekend />
+        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Quel chemin suivre&#8239;?</h1>
+        {#if chemins.length > 1}
+          <p class="intro">
+            Le chemin général dose les épreuves selon leur poids. Les autres se concentrent sur une épreuve. Tu pourras changer de chemin à tout
+            moment : chacun reprend là où tu l'as laissé, et une notion travaillée dans l'un compte dans tous.
+          </p>
+          <div class="options" role="radiogroup" aria-labelledby="titre-etape">
+            {#each chemins as c (c.id)}
+              <label class="option" class:actif={cheminChoisi?.id === c.id}>
+                <input type="radio" name="chemin" checked={cheminChoisi?.id === c.id} onchange={() => (cheminPrincipal = c.id)} />
+                <span class="rond" aria-hidden="true"><span></span></span>
+                <span><strong>{c.titre}</strong><br /><span class="discret">{c.description}</span></span>
+              </label>
+            {/each}
+          </div>
+        {:else if cheminChoisi}
+          <p class="intro"><strong>{cheminChoisi.titre}.</strong> {cheminChoisi.description}</p>
+        {/if}
+      </section>
+    {:else if etape === 2}
+      <section class="principal etroit" aria-labelledby="titre-etape">
+        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Combien de temps par semaine&#8239;?</h1>
+        <p class="intro">Les séances ne sont pas datées : tu les fais quand tu peux, plusieurs le même jour si tu as le temps. Ce temps donne le rythme conseillé.</p>
+        <div class="bloc">
+          <p class="question" id="q-semaine">Temps de travail par semaine</p>
+          <div class="pastilles" role="radiogroup" aria-labelledby="q-semaine">
+            {#each PAR_SEMAINE as m (m)}
+              <label class:actif={parSemaine === m}><input type="radio" bind:group={parSemaine} value={m} />{libelleDuree(m)}</label>
+            {/each}
+            {#if !PAR_SEMAINE.includes(parSemaine)}
+              <label class="actif"><input type="radio" bind:group={parSemaine} value={parSemaine} />{libelleDuree(parSemaine)}</label>
+            {/if}
+          </div>
+        </div>
+        <div class="bloc">
+          <p class="question" id="q-duree">Durée d'une séance</p>
+          <div class="pastilles" role="radiogroup" aria-labelledby="q-duree">
+            {#each DUREES as d (d)}
+              <label class:actif={minutes === d}><input type="radio" bind:group={minutes} value={d} />{libelleDuree(d)}</label>
+            {/each}
+            {#if !DUREES.includes(minutes)}
+              <label class="actif"><input type="radio" bind:group={minutes} value={minutes} />{libelleDuree(minutes)}</label>
+            {/if}
+          </div>
+          {#if parSemaine >= minutes}
+            <p class="aide">Soit environ {nombre(seancesParSemaine)} séance{seancesParSemaine >= 2 ? 's' : ''} par semaine.</p>
+          {:else}
+            <p class="alerte" role="status">Le temps par semaine doit tenir au moins une séance.</p>
+          {/if}
+        </div>
         <div class="bloc">
           <p class="question" id="q-debut">À partir de quand&#8239;?</p>
           <div class="pastilles" role="radiogroup" aria-labelledby="q-debut">
@@ -142,29 +185,24 @@
           </div>
         </div>
       </section>
-    {:else if etape === 2}
-      <section class="principal etroit" aria-labelledby="titre-etape">
-        <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Tes pauses</h1>
-        <p class="intro">Les jours de pause sont prévus dès maintenant : le chemin se répartit autour, sans rien à rattraper.</p>
-        <ChoixPauses bind:exclureFeries bind:datesBloquees aujourdhui={app.aujourdhui} />
-      </section>
     {:else if etape === 3}
       <section class="principal etroit" aria-labelledby="titre-etape">
         <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Ton niveau</h1>
         <p class="intro">
-          Un court diagnostic d'une dizaine de minutes place les premières notions selon ce que tu sais déjà : celles que tu maîtrises
-          seront reprises en révision plutôt qu'en découverte. Tu pourras aussi le faire plus tard, depuis les réglages.
+          Un positionnement d'une dizaine de minutes : deux questions de niveau concours sur chacune des premières étapes de ton chemin.
+          Une étape où tu réponds juste aux deux est validée d'un coup, et ne revient qu'en révision. Une erreur ne compte pas contre toi.
+          Tu pourras aussi le faire plus tard, depuis les réglages.
         </p>
         <div class="options" role="radiogroup" aria-labelledby="titre-etape">
           <label class="option" class:actif={diagnostic !== 'a-faire'}>
             <input type="radio" name="diagnostic" checked={diagnostic !== 'a-faire'} onchange={() => (diagnostic = r.diagnostic === 'fait' ? 'fait' : 'ignore')} />
             <span class="rond" aria-hidden="true"><span></span></span>
-            <span><strong>Commencer directement</strong><br /><span class="discret">Le chemin suit l'ordre des notions.</span></span>
+            <span><strong>Commencer directement</strong><br /><span class="discret">Le chemin part de sa première étape.</span></span>
           </label>
           <label class="option" class:actif={diagnostic === 'a-faire'}>
             <input type="radio" name="diagnostic" checked={diagnostic === 'a-faire'} onchange={() => (diagnostic = 'a-faire')} />
             <span class="rond" aria-hidden="true"><span></span></span>
-            <span><strong>Faire le diagnostic</strong><br /><span class="discret">Une dizaine de questions, juste après cet écran.</span></span>
+            <span><strong>Me positionner</strong><br /><span class="discret">Une douzaine de questions, juste après cet écran.</span></span>
           </label>
         </div>
       </section>
@@ -173,21 +211,22 @@
         <h1 id="titre-etape" tabindex="-1" bind:this={titre}>Ton chemin est prêt.</h1>
         {#if plan && profil && plan.phases.length}
           <p class="intro">
-            <strong>{nbSeances} séances</strong> jusqu'aux écrits du {formatJourMois(profil.dateEcrits)}, en {plan.etapes.length} étape{plan.etapes.length > 1 ? 's' : ''} puis
-            deux phases de reprise. Les deux derniers jours avant les écrits restent libres.
+            {#if cheminChoisi && chemins.length > 1}<strong>{cheminChoisi.titre}</strong>{'\u00a0: '}{/if}<strong>{nbSeances} séances</strong> numérotées, en {plan.etapes.length}
+            étape{plan.etapes.length > 1 ? 's' : ''}, puis les phases Croiser et Sujets. À environ {nombre(seancesParSemaine)} séance{seancesParSemaine >= 2 ? 's' : ''} par semaine, tu
+            le finis avant les écrits du {formatJourMois(profil.dateEcrits)}. Les dates ne sont que des repères.
           </p>
           <Frise phases={plan.phases} debut={dateDebut} dateEcrits={profil.dateEcrits} aujourdhui={dejaCommence ? app.aujourdhui : dateDebut} jalons={plan.phases.slice(1).map((p) => p.debut)} />
           <ol class="phases">
             {#each plan.phases as p (p.id)}
-              {@const n = Object.keys(plan.seances).filter((j) => j >= p.debut && j <= p.fin).length}
-              <li><strong>{p.titre}</strong><span class="discret">du {formatJourMois(p.debut)} au {formatJourMois(p.fin)} · {n} séance{n > 1 ? 's' : ''}</span></li>
+              {@const n = (plan.suite ?? []).filter((x) => x.phase === p.id).length}
+              <li><strong>{p.titre}</strong><span class="discret">{n} séance{n > 1 ? 's' : ''} · repère : du {formatJourMois(p.debut)} au {formatJourMois(p.fin)}</span></li>
             {/each}
           </ol>
           {#if premiere}
             <div class="premiere">
-              <p class="surtitre">{dejaCommence ? 'Prochaine séance' : 'Première séance'} · {libelleDuree(premiere.minutes)}</p>
+              <p class="surtitre">{dejaCommence ? 'Prochaine séance' : 'Première séance'}{premiere.numero ? ` · n° ${premiere.numero}` : ''} · {libelleDuree(premiere.minutes)}</p>
               <p class="serif titre-seance">{premiere.titre}</p>
-              <p class="discret">{formatLong(premiere.jour)}</p>
+              <p class="discret">Disponible dès {premiere.jour <= app.aujourdhui ? "aujourd'hui" : formatLong(premiere.jour).toLowerCase()}</p>
             </div>
           {/if}
         {:else}
@@ -318,6 +357,14 @@
   }
   .intro strong {
     color: var(--encre);
+  }
+  .aide {
+    font-size: var(--taille-petit);
+    color: var(--gris);
+  }
+  .alerte {
+    font-size: var(--taille-petit);
+    color: var(--rouge);
   }
   .bloc {
     display: flex;

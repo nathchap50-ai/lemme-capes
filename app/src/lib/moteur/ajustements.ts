@@ -93,7 +93,7 @@ function detailReduit(x: EtapeSeance, n: number): string {
 
 /** Applique un ajustement à la séance du jour (sans toucher au plan stocké). */
 export function ajusterSeance(e: EntreeMoteur, seance: SeancePrevue, aj: Ajustement): SeancePrevue {
-  const ctx = preparerContexte(e, seance.jour);
+  const ctx = preparerContexte(seance.chemin ? { ...e, chemin: seance.chemin } : e, seance.jour);
   if (!ctx) return seance;
   if (aj.type === 'raccourcir') return raccourcir(ctx, seance, aj.minutes);
 
@@ -118,7 +118,7 @@ export function ajusterSeance(e: EntreeMoteur, seance: SeancePrevue, aj: Ajustem
       rotation: 0
     };
     const s = composerSeance(ctx, cmd, { ...ressources, introduites: new Set([...vues, n.id]) }).seance;
-    return { ...s, statut: seance.statut };
+    return { ...s, ...identite(seance) };
   }
 
   // Alléger : moins de temps, et les révisions passent avant les nouveautés.
@@ -143,7 +143,12 @@ export function ajusterSeance(e: EntreeMoteur, seance: SeancePrevue, aj: Ajustem
     rotation: 0
   };
   const s = composerSeance(ctx, cmd, ressources).seance;
-  return { ...s, statut: seance.statut };
+  return { ...s, ...identite(seance) };
+}
+
+/** Ce qu'une séance ajustée garde de la séance prévue : son id, son numéro, son chemin, son statut. */
+function identite(s: SeancePrevue): Pick<SeancePrevue, 'id' | 'statut'> & Partial<Pick<SeancePrevue, 'numero' | 'chemin'>> {
+  return { id: s.id, statut: s.statut, ...(s.numero != null ? { numero: s.numero } : {}), ...(s.chemin ? { chemin: s.chemin } : {}) };
 }
 
 /**
@@ -152,7 +157,7 @@ export function ajusterSeance(e: EntreeMoteur, seance: SeancePrevue, aj: Ajustem
  * et une notion dont la révision arrive (ou la moins récemment vue).
  */
 export function alternativesTheme(e: EntreeMoteur, plan: Plan, seance: SeancePrevue): AlternativeTheme[] {
-  const ctx = preparerContexte(e, seance.jour);
+  const ctx = preparerContexte(seance.chemin ? { ...e, chemin: seance.chemin } : e, seance.jour);
   if (!ctx) return [];
   const vues = notionsVues(ctx);
   const exclues = new Set([seance.notionPrincipale, ...(seance.notionsSecondaires ?? [])]);

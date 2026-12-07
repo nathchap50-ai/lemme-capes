@@ -29,7 +29,8 @@ export interface ResumeFin {
   /** Index du point de la séance dans `points`. */
   index: number;
   libelleChemin: string;
-  prochain?: { titre: string; jour: Jour };
+  /** La séance suivante du chemin (disponible tout de suite : on peut enchaîner). */
+  prochain?: { titre: string; jour: Jour; id?: string; numero?: number; minutes?: number };
   acquis: string[];
   aRevoir: { notion: string; explication: string }[];
   /** Prochain retour de la notion principale (répétition espacée). */
@@ -51,6 +52,21 @@ export function resumeFin(e: EntreeFin): ResumeFin {
     points = etape.seances;
     const faites = points.filter((p) => p.statut === 'faite').length;
     libelleChemin = `Étape ${etape.numero} : ${faites} séance${faites > 1 ? 's' : ''} sur ${points.length}`;
+  } else if (e.plan.suite?.length) {
+    // Après « Découvrir » : les séances autour de celle-ci.
+    const suite = e.plan.suite;
+    const i = suite.findIndex((s) => s.id === e.seance.id);
+    const k = i >= 0 ? i : suite.findIndex((s) => s.statut !== 'faite');
+    points = suite.slice(Math.max(0, k - 3), k + 4).map((s) => ({
+      jour: s.jour,
+      titre: s.titre,
+      type: 'revision',
+      statut: s.statut === 'faite' ? 'faite' : s.id === e.seance.id ? 'aujourdhui' : 'a-venir',
+      seanceId: s.id,
+      ...(s.numero ? { numero: s.numero } : {})
+    }));
+    const n = e.seance.numero ?? suite[k]?.numero;
+    libelleChemin = n && e.plan.rythme ? `Séance ${n} sur ${e.plan.rythme.total}` : 'Phase de révision';
   } else {
     const lundi = lundiDe(e.seance.jour);
     const dimanche = ajouterJours(lundi, 6);
@@ -59,21 +75,30 @@ export function resumeFin(e: EntreeFin): ResumeFin {
       .sort()
       .map((j) => {
         const s = e.plan.seances[j];
-        const statut: PointChemin['statut'] = s.statut === 'faite' ? 'faite' : j < e.seance.jour ? 'manquee' : j === e.seance.jour ? 'aujourdhui' : 'a-venir';
+        const statut: PointChemin['statut'] = s.statut === 'faite' ? 'faite' : j === e.seance.jour ? 'aujourdhui' : 'a-venir';
         return { jour: j, titre: s.titre, type: 'revision', statut, seanceId: s.id };
       });
     const faites = points.filter((p) => p.statut === 'faite').length;
     libelleChemin = `Cette semaine : ${faites} séance${faites > 1 ? 's' : ''} sur ${points.length}`;
   }
   const index = points.findIndex((p) => p.seanceId === e.seance.id);
-  const suivantId = Object.keys(e.plan.seances)
-    .sort()
-    .find((j) => j > e.seance.jour);
-  const prochain = suivantId ? { titre: e.plan.seances[suivantId].titre, jour: suivantId } : undefined;
+  // La suivante : dans la suite numérotée du chemin si elle est connue, sinon au jour suivant.
+  let suivante: SeancePrevue | undefined;
+  if (e.plan.suite?.length) {
+    const i = e.plan.suite.findIndex((s) => s.id === e.seance.id);
+    suivante = (i >= 0 ? e.plan.suite.slice(i + 1) : e.plan.suite).find((s) => s.statut !== 'faite' && s.id !== e.seance.id);
+  } else {
+    const j = Object.keys(e.plan.seances)
+      .sort()
+      .find((x) => x > e.seance.jour);
+    suivante = j ? e.plan.seances[j] : undefined;
+  }
+  const prochain = suivante
+    ? { titre: suivante.titre, jour: suivante.jour, id: suivante.id, minutes: suivante.minutes, ...(suivante.numero ? { numero: suivante.numero } : {}) }
+    : undefined;
   // Dernière séance de l'étape : le chemin avance quand même jusqu'au point suivant.
-  if (index >= 0 && index === points.length - 1 && suivantId) {
-    const s = e.plan.seances[suivantId];
-    points = [...points, { jour: suivantId, titre: s.titre, type: 'nouveaute', statut: 'a-venir', seanceId: s.id }];
+  if (index >= 0 && index === points.length - 1 && suivante) {
+    points = [...points, { jour: suivante.jour, titre: suivante.titre, type: 'nouveaute', statut: 'a-venir', seanceId: suivante.id, ...(suivante.numero ? { numero: suivante.numero } : {}) }];
   }
 
   const notions = [...new Set(ts.flatMap((t) => t.notions))];

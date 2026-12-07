@@ -89,7 +89,7 @@ describe('bilan de fin de séance', () => {
     const r = resumeFin(entree());
     expect(r.index).toBe(2);
     expect(r.libelleChemin).toBe('Étape 3 : 3 séances sur 4');
-    expect(r.prochain).toEqual({ titre: 'S 2026-12-10', jour: '2026-12-10' });
+    expect(r.prochain).toMatchObject({ titre: 'S 2026-12-10', jour: '2026-12-10', id: 'seance-2026-12-10' });
   });
 
   it('dit ce qui a changé et quand la notion revient', () => {

@@ -6,7 +6,7 @@
   import Icone from '../Icone.svelte';
   import SeancesJalon from './SeancesJalon.svelte';
   import type { Jalon } from './route';
-  import { DESCRIPTIONS_PHASES, seancesDePhase } from './textesJalon';
+  import { DESCRIPTIONS_PHASES, pointsDeSeances, seancesDePhase } from './textesJalon';
 
   let { jalon, plan, aujourdhui, onfermer }: { jalon: Jalon; plan: Plan; aujourdhui: Jour; onfermer: () => void } = $props();
 
@@ -19,13 +19,7 @@
   const points = $derived.by((): Point[] => {
     if (jalon.etape) return jalon.etape.seances;
     if (!jalon.phase) return [];
-    return seancesDePhase(plan, jalon.phase).map((s) => ({
-      jour: s.jour,
-      titre: s.titre,
-      type: 'revision',
-      statut: s.statut === 'faite' ? 'faite' : s.jour === aujourdhui ? 'aujourdhui' : s.jour < aujourdhui ? 'manquee' : 'a-venir',
-      seanceId: s.id
-    }));
+    return pointsDeSeances(plan, seancesDePhase(plan, jalon.phase));
   });
   const faites = $derived(points.filter((p) => p.statut === 'faite').length);
   const debut = $derived(jalon.etape?.debut ?? jalon.phase?.debut);

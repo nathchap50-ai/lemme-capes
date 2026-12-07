@@ -1,62 +1,65 @@
 /**
  * Quelle colonne afficher à gauche de l'accueil : l'étape en cours pendant « Découvrir »,
- * puis la semaine en cours pendant « Croiser » et « Sujets » (les étapes sont alors toutes faites).
+ * puis, pendant « Croiser » et « Sujets » (les étapes sont alors toutes faites), les séances autour
+ * de la prochaine : deux faites, la prochaine, et quelques-unes à venir.
  */
 import type { EtapePlanifiee, Jour, Plan, PointChemin } from '$lib/types';
 import { LIBELLES_DOMAINES } from '$lib/types';
-import { ajouterJours, formatJourMois, lundiDe } from '$lib/outils/dates';
+
 
 export interface ColonneAccueil {
   etape: EtapePlanifiee;
   surtitre: string;
-  /** Ce qui vient après, en une phrase (« Puis étape 4 · Suites, dès le 14 décembre. »). */
-  suite?: { libelle: string; date: Jour };
+  /** Ce qui vient après, en une phrase (« Puis étape 4 · Suites. »). */
+  suite?: { libelle: string; date?: Jour };
 }
 
-export function colonneDuJour(plan: Plan, aujourdhui: Jour): ColonneAccueil | null {
+export function colonneDuJour(plan: Plan, _aujourdhui?: Jour): ColonneAccueil | null {
   if (plan.etapes.length === 0) return null;
   const total = plan.etapes.length;
   const enCours = plan.etapes.find((e) => e.statut === 'en-cours');
-  const decouverteFinie = plan.etapes.every((e) => e.fin < aujourdhui);
+  const aVenir = plan.etapes.find((e) => e.statut === 'a-venir');
 
-  if (enCours || !decouverteFinie) {
-    const etape = enCours ?? plan.etapes.find((e) => e.statut === 'a-venir') ?? plan.etapes[0];
-    const suivante = plan.etapes.find((e) => e.numero === etape.numero + 1);
+  if (enCours || aVenir) {
+    const etape = enCours ?? aVenir!;
+    const suivante = plan.etapes.find((e) => e.numero > etape.numero && e.statut !== 'faite');
     const phaseSuivante = plan.phases[1];
     return {
       etape,
       surtitre: `Étape ${etape.numero} sur ${total} · ${LIBELLES_DOMAINES[etape.domaine]}`,
       suite: suivante
-        ? { libelle: `étape ${suivante.numero} · ${suivante.titre}`, date: suivante.debut }
+        ? { libelle: `étape ${suivante.numero} · ${suivante.titre}` }
         : phaseSuivante
-          ? { libelle: `phase « ${phaseSuivante.titre} »`, date: phaseSuivante.debut }
+          ? { libelle: `phase « ${phaseSuivante.titre} »` }
           : undefined
     };
   }
 
-  // Après « Découvrir » : la semaine en cours.
-  const phase = plan.phases.find((p) => p.debut <= aujourdhui && aujourdhui <= p.fin) ?? plan.phases.find((p) => p.debut > aujourdhui);
+  // Après « Découvrir » : les séances autour de la prochaine.
+  const suite = plan.suite ?? [];
+  const k = plan.prochaine ? suite.indexOf(plan.prochaine) : suite.length;
+  const fenetre = suite.slice(Math.max(0, k - 2), k + 4);
+  if (fenetre.length === 0) return null;
+  const seances: PointChemin[] = fenetre.map((s) => ({
+    jour: s.jour,
+    titre: s.titre,
+    type: 'revision',
+    statut: s.statut === 'faite' ? 'faite' : s === plan.prochaine ? 'aujourdhui' : 'a-venir',
+    seanceId: s.id,
+    ...(s.numero ? { numero: s.numero } : {})
+  }));
+  const phase = plan.phases.find((p) => p.id === (plan.prochaine ?? suite.at(-1))?.phase) ?? plan.phases.at(-1);
   if (!phase) return null;
-  const lundi = lundiDe(aujourdhui);
-  const dimanche = ajouterJours(lundi, 6);
-  const jours = Object.keys(plan.seances)
-    .filter((j) => j >= lundi && j <= dimanche)
-    .sort();
-  if (jours.length === 0) return null;
-  const seances: PointChemin[] = jours.map((j) => {
-    const s = plan.seances[j];
-    const statut: PointChemin['statut'] = s.statut === 'faite' ? 'faite' : j === aujourdhui ? 'aujourdhui' : j < aujourdhui ? 'manquee' : 'a-venir';
-    return { jour: j, titre: s.titre, type: 'revision', statut, seanceId: s.id };
-  });
-  const premiere = plan.seances[jours[0]];
+  const premier = fenetre[0];
+  const dernier = fenetre.at(-1)!;
   const etape: EtapePlanifiee = {
-    id: `semaine-${lundi}`,
+    id: `seances-${premier.numero ?? 0}`,
     numero: total + 1,
-    titre: `Semaine du ${formatJourMois(lundi)}`,
-    domaine: premiere.domaine,
-    notions: [...new Set(seances.map((s) => plan.seances[s.jour].notionPrincipale))],
-    debut: jours[0],
-    fin: jours.at(-1)!,
+    titre: premier.numero && dernier.numero ? `Séances ${premier.numero} à ${dernier.numero}` : 'Les prochaines séances',
+    domaine: premier.domaine,
+    notions: [...new Set(fenetre.map((s) => s.notionPrincipale))],
+    debut: premier.jour,
+    fin: dernier.jour,
     statut: 'en-cours',
     seances
   };
@@ -65,6 +68,6 @@ export function colonneDuJour(plan: Plan, aujourdhui: Jour): ColonneAccueil | nu
   return {
     etape,
     surtitre: `Phase « ${phase.titre} »`,
-    suite: phaseSuivante ? { libelle: `phase « ${phaseSuivante.titre} »`, date: phaseSuivante.debut } : undefined
+    suite: phaseSuivante ? { libelle: `phase « ${phaseSuivante.titre} »` } : undefined
   };
 }

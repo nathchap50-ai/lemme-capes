@@ -7,34 +7,37 @@ Les écrans suivent la barre latérale. Pour chaque écran : ce qu'il montre, ce
 Quatre étapes, chacune tient sur un écran et chaque réglage reste modifiable ensuite.
 
 1. **Ton concours** : bac+3, bac+5 ou « pas encore décidé », plus une case CAFEP (voir [02-concours-2027.md](02-concours-2027.md)). La session est déduite du profil.
-2. **Tes jours** : les jours de la semaine disponibles, le temps par jour (15, 30, 45, 60 min ou sur mesure) et la possibilité d'un temps différent le week-end.
-3. **Tes pauses** : week-ends réservés, exclusion des jours fériés (calendrier français, avec zone de vacances scolaires en option) et dates personnelles bloquées sur un calendrier.
-4. **Ton niveau** : un court diagnostic facultatif d'environ 10 minutes, ou l'option « je préfère commencer directement ». Il sert à placer la première vague de notions.
+2. **Ton chemin** (bac+5) : chemin général (par défaut), écrit 1, écrit 2, oral 1 ou entretien. On peut en changer à tout moment depuis l'accueil.
+3. **Ton temps** : le temps par semaine (2 h à 7 h), la durée d'une séance et la date de départ. Jours, pauses et fériés restent dans les réglages.
+4. **Ton niveau** : un positionnement facultatif, deux QCM de niveau concours par étape du chemin. Une étape réussie est validée d'un coup ; une erreur ne compte pas.
 
-À la fin, l'app affiche le plan jusqu'au concours (phases, nombre de séances) et lance la première séance.
+À la fin, l'app affiche le chemin (nombre de séances, rythme conseillé pour finir avant les écrits) et propose la première séance.
 
 ## 3.1 Aujourd'hui (accueil = parcours)
 
-- **La séance du jour** : un titre de notion, une durée et 2 à 4 étapes, avec une ligne qui explique **pourquoi** cette séance aujourd'hui (« Vue il y a 6 jours, on la consolide avant les suites »).
-- Une seule action principale, **Commencer**, et trois ajustements :
+- **Ton chemin** : le chemin principal, ses séances faites sur le total, le rythme conseillé (« environ 3 séances par semaine pour finir avant les écrits ») et l'avance ou le retard global. **Changer de chemin** liste les autres chemins avec leur avancement ; en changer reprend là où il en était.
+- **La prochaine séance** : « Séance N sur T », un titre de notion, une durée et 2 à 4 étapes, avec une ligne qui explique **pourquoi** cette séance. Les séances ne sont pas datées : une séance non faite n'est jamais « manquée », elle attend.
+- Une seule action principale, **Commencer** (ou **Reprendre**), et trois ajustements :
   - **Raccourcir** (15 min, 10 min) : l'app garde l'essentiel et reporte le reste. Le report est affiché.
   - **Changer de thème** : 2 ou 3 alternatives compatibles avec le planning.
   - **Alléger la semaine** : moins de séances, les révisions espacées passent avant les nouveautés.
 - **« Un peu plus de temps ? »** : 3 suggestions au maximum (cartes arrivées à échéance, QCM sur un domaine faible, question en suspens).
-- **Ma semaine** : les 7 jours avec leur thème, les jours libres visibles et un tampon par semaine tenue.
+- **La grille de régularité** : les jours travaillés, sans jugement sur les autres.
 - **Compte à rebours** : le nombre de jours avant les écrits.
+- **Le concours** (barre latérale) : épreuves écrites et orales, attentes du jury, rédaction de la copie, sources officielles. À consulter, hors des séances.
 
 ## 3.2 Séance
 
 - Une barre d'étapes en haut, avec retour à l'accueil possible à tout moment (la progression est sauvegardée).
 - Chaque étape correspond à une **activité** (§ 3.4).
-- La **fin de séance** affiche le temps passé, la part réussie seul, ce qui a changé (acquis, à revoir) et la date du prochain retour de la notion. Elle propose « Terminer pour aujourd'hui » (action principale) ou « Encore N min » (facultatif).
+- La **fin de séance** affiche le temps passé, la part réussie seul, ce qui a changé (acquis, à revoir) et la date du prochain retour de la notion. Elle propose « Continuer : séance N+1 · X min » pour enchaîner le jour même (sans refaire les révisions déjà faites), ou de s'arrêter là.
 
 ## 3.3 Réorganisation automatique
 
 | Situation | Réaction |
 |---|---|
-| Séance raccourcie ou sautée | Le contenu non fait est reporté sur les prochains jours, révisions en priorité |
+| Séance raccourcie | Le contenu non fait est reporté sur les séances suivantes, révisions en priorité |
+| Jours sans travail | Rien n'est « manqué » : la prochaine séance attend, seul le rythme conseillé indique l'avance ou le retard |
 | Semaine allégée | Les nouveautés sont décalées, la date cible reste la même et les phases se resserrent |
 | Retour après une absence (> 3 jours) | Une **séance de reprise** courte (rappels des notions les plus anciennes) puis une montée en charge sur 3 à 5 jours, jamais un mur de retard |
 | Difficulté de compréhension | Selon le cas : une autre explication, un exemple plus simple ou le **prérequis** (via le graphe de notions) avant de revenir |

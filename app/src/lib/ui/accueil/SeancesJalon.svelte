@@ -5,16 +5,19 @@
   import PointChemin from '../PointChemin.svelte';
 
   let { seances }: { seances: Point[] } = $props();
-  const ETATS = { faite: 'faite', aujourdhui: "aujourd'hui", 'a-venir': 'à venir', manquee: 'pas faite' } as const;
+  const ETATS = { faite: 'faite', aujourdhui: 'la prochaine', 'a-venir': 'à venir', manquee: 'à venir' } as const;
+  /** « Séance 12 · faite le 9 déc. », « Séance 13 · la prochaine » ; sans numéro, la date. */
+  const libelle = (s: Point) =>
+    s.numero ? `Séance ${s.numero} · ${ETATS[s.statut]}${s.statut === 'faite' ? ` le ${formatCourt(s.jour).replace(/^\S+ /, '')}` : ''}` : `${formatCourt(s.jour)} · ${ETATS[s.statut]}`;
 </script>
 
 <ol class="seances">
-  {#each seances as s (s.jour)}
+  {#each seances as s, i (s.seanceId ?? i)}
     <li class:jour={s.statut === 'aujourdhui'}>
       <span class="point"><PointChemin statut={s.statut} forme={s.type === 'bilan' ? 'carre' : 'rond'} taille={s.statut === 'aujourdhui' ? 22 : 16} /></span>
       <span class="texte">
         <span class="titre">{s.type === 'revision' ? `Révision : ${s.titre}` : s.titre}</span>
-        <span class="date">{formatCourt(s.jour)} · {ETATS[s.statut]}</span>
+        <span class="date">{libelle(s)}</span>
       </span>
     </li>
   {/each}

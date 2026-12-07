@@ -1,5 +1,6 @@
 <!--
-  La colonne de l'étape en cours (docs/08 § 8.2) : une ligne par séance, avec sa date.
+  La colonne de l'étape en cours (docs/08 § 8.2) : une ligne par séance, avec son numéro (les séances
+  n'ont pas de date imposée ; une séance faite garde le jour où elle l'a été).
   Informative, pas navigable : on ne choisit pas sa séance en cliquant sur un point.
   `anime` : tracé vivant, l'encre relie les points un à un, puis le point du jour respire.
 -->
@@ -18,7 +19,7 @@
   }: {
     etape: EtapePlanifiee;
     surtitre: string;
-    suite?: { libelle: string; date: string };
+    suite?: { libelle: string; date?: string };
     minutesAujourdhui?: number;
     /** Titre de la séance du jour s'il a été changé (« Changer de thème »). */
     titreAujourdhui?: string;
@@ -41,7 +42,7 @@
     <span class="serif compte" aria-label="{faites} séances faites sur {etape.seances.length}"><strong>{faites}</strong><span class="discret">&nbsp;/ {etape.seances.length}</span></span>
   </div>
   <ol>
-    {#each etape.seances as s, i (s.jour)}
+    {#each etape.seances as s, i (s.seanceId ?? i)}
       {@const avant = i > 0 ? etape.seances[i - 1].statut : null}
       {@const traitHaut = avant === 'faite' ? 'plein' : 'pointille'}
       {@const traitBas = s.statut === 'faite' ? 'plein' : 'pointille'}
@@ -56,13 +57,13 @@
         {#if s.statut === 'aujourdhui'}
           <span class="texte courant">
             <span class="titre">{titreAujourdhui ?? libelle(s)}</span>
-            <span class="date rouge">Aujourd'hui{minutesAujourdhui ? ` · ${minutesAujourdhui} min` : ''}</span>
+            <span class="date rouge">{s.numero ? `Séance ${s.numero} · ` : ''}la prochaine{minutesAujourdhui ? ` · ${minutesAujourdhui} min` : ''}</span>
           </span>
         {:else}
           <span class="texte" class:futur={s.statut !== 'faite'}>
             <span class="titre">{libelle(s)}</span>
             <span class="date">
-              {formatCourt(s.jour)}{s.type === 'bilan' ? " · fin de l'étape" : ''}{s.statut === 'manquee' ? ' · pas faite' : ''}
+              {s.numero ? `Séance ${s.numero}` : formatCourt(s.jour)}{s.statut === 'faite' && s.numero ? ` · ${formatCourt(s.jour)}` : ''}{s.type === 'bilan' ? " · fin de l'étape" : ''}
               <span class="visuellement-cache">{s.statut === 'faite' ? ', faite' : s.statut === 'a-venir' ? ', à venir' : ''}</span>
             </span>
           </span>
@@ -71,7 +72,7 @@
     {/each}
   </ol>
   {#if suite}
-    <p class="suite">Puis <strong>{suite.libelle}</strong>, dès le {formatJourMois(suite.date)}.</p>
+    <p class="suite">Puis <strong>{suite.libelle}</strong>{suite.date ? `, vers le ${formatJourMois(suite.date)}` : ''}.</p>
   {/if}
 </section>
 

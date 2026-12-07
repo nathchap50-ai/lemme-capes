@@ -45,7 +45,7 @@ describe("colonne de l'accueil", () => {
     const c = colonneDuJour(plan, '2026-12-09')!;
     expect(c.etape.numero).toBe(1);
     expect(c.surtitre).toBe('Étape 1 sur 2 · Analyse');
-    expect(c.suite).toEqual({ libelle: 'étape 2 · Étape 2', date: '2026-12-14' });
+    expect(c.suite).toEqual({ libelle: 'étape 2 · Étape 2' });
   });
 
   it('annonce la phase suivante à la dernière étape', () => {
@@ -53,11 +53,16 @@ describe("colonne de l'accueil", () => {
     expect(colonneDuJour(p, '2026-12-15')!.suite!.libelle).toBe('phase « Croiser »');
   });
 
-  it('passe à la semaine en cours après « Découvrir »', () => {
-    const p = { ...plan, etapes: plan.etapes.map((e) => ({ ...e, statut: 'faite' as const })) };
-    const c = colonneDuJour(p, '2026-12-22')!;
+  it('montre les séances autour de la prochaine après « Découvrir »', () => {
+    const suite = ['2026-12-21', '2026-12-21', '2026-12-22', '2026-12-23'].map((j, i) =>
+      seance(j, { id: `seance-general-${i + 21}`, numero: i + 21, phase: 'croiser', statut: i < 2 ? 'faite' : 'prevue' })
+    );
+    const p: Plan = { ...plan, etapes: plan.etapes.map((e) => ({ ...e, statut: 'faite' as const })), suite, prochaine: suite[2] };
+    const c = colonneDuJour(p)!;
     expect(c.surtitre).toBe('Phase « Croiser »');
-    expect(c.etape.seances.map((s) => s.statut)).toEqual(['faite', 'aujourdhui', 'a-venir']);
+    expect(c.etape.titre).toBe('Séances 21 à 24');
+    expect(c.etape.seances.map((s) => s.statut)).toEqual(['faite', 'faite', 'aujourdhui', 'a-venir']);
+    expect(c.etape.seances.map((s) => s.numero)).toEqual([21, 22, 23, 24]);
     expect(c.suite!.libelle).toBe('phase « Sujets »');
   });
 

@@ -51,6 +51,46 @@ export interface Parcours {
   etapes: EtapeParcours[];
 }
 
+/**
+ * Un chemin : une suite d'étapes visant une ou plusieurs épreuves (« Écrit 1 », « Entretien »…).
+ * Défini dans `contenus/chemins/<idProfil>.yaml` ; sans ce fichier, le profil n'a qu'un chemin
+ * « général » qui reprend tout le parcours.
+ */
+export interface DefinitionChemin {
+  id: string;
+  titre: string;
+  /** Une ou deux phrases pour le choix du chemin. */
+  description: string;
+  /** Épreuves visées (ids d'épreuves du profil) : leurs coefficients dosent le temps. */
+  epreuves: string[];
+  /** Étapes résolues, dans l'ordre (étapes du parcours ou propres au chemin). */
+  etapes: EtapeParcours[];
+  /**
+   * `enseigner` : les notions y sont travaillées sous l'angle de leur enseignement (didactique,
+   * productions d'élèves) ; les bases du collège et du lycée y sont admises.
+   */
+  angle?: 'enseigner';
+  /** Épreuve dont les sujets officiels (`contenus/annales/`) ferment le chemin, en temps limité. */
+  annales?: string;
+  /** Le chemin proposé par défaut à la mise en route. */
+  parDefaut?: boolean;
+}
+
+/** Les chemins d'un profil et le tri des notions (fichier `contenus/chemins/<idProfil>.yaml`). */
+export interface CheminsProfil {
+  profil: IdProfil;
+  /**
+   * Bases du collège et du lycée, réputées acquises : jamais de séance de découverte dans un chemin
+   * de mathématiques. Elles restent dans la bibliothèque et reviennent dans les chemins `enseigner`.
+   */
+  bases: string[];
+  /** Notions du lycée utiles au concours : pas de découverte, un rappel court puis le niveau concours. */
+  rappels: string[];
+  /** Notions à consulter (rubrique « Le concours »), hors des séances quotidiennes. */
+  aConsulter: string[];
+  chemins: DefinitionChemin[];
+}
+
 export interface Notion extends Provenance {
   id: string;
   titre: string;
@@ -191,6 +231,8 @@ export interface BaseContenus {
   annalesParNotion?: Map<string, string[]>;
   /** sujet officiel → activités `annale-question` qui en sont tirées */
   questionsParAnnale?: Map<string, string[]>;
+  /** Chemins par profil (`contenus/chemins/`). Absent ou sans entrée : un seul chemin général. */
+  chemins?: Map<IdProfil, CheminsProfil>;
 }
 
 /** Une partie d'un exercice de sujet officiel (« Analyse réelle (5 à 13) »), résumée sans recopier l'énoncé. */

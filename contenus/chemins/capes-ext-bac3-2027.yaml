@@ -1,0 +1,19 @@
+# Chemins du CAPES externe de mathématiques, voie licence (bac+3), session 2027.
+# Un seul chemin pour l'instant : le chemin général, sans les bases du collège et du lycée.
+profil: capes-ext-bac3-2027
+
+# Bases du collège et du lycée, réputées acquises : pas de séance de découverte.
+bases: [fractions-et-rationnels, puissances-racines-carrees, calcul-litteral, proportionnalite, pourcentages-taux-evolution, theoreme-thales, theoreme-pythagore, trigonometrie-triangle-rectangle, perimetres-aires-volumes, solides-espace, equations-inequations, reperage, fonctions-affines-lineaires, variables-affectation, instructions-conditionnelles, boucles, tableur, representations-donnees]
+
+# Notions du lycée utiles au concours : un rappel court, puis le niveau concours.
+rappels: [suites-generalites, suites-arithmetiques-geometriques, trinome-second-degre, criteres-divisibilite, fonctions-generalites, derivabilite, tangente-approximation-affine, operations-derivees, sens-de-variation-derivee, fonction-exponentielle, fonction-logarithme, experience-aleatoire, equiprobabilite, probabilites-conditionnelles, arbres-ponderes, probabilites-totales, independance-evenements, vecteurs-plan, equations-droites, alignement-intersection, produit-scalaire-plan, cercle-equation, statistique-position, statistique-dispersion, echantillonnage, calcul-matriciel, graphes-et-matrices, fonctions-python, listes-python, algorithmes-suites, algorithmes-arithmetiques]
+
+a_consulter: [rediger-copie, entretien-parcours, valeurs-republique, mises-en-situation, oral-exercice-notion]
+
+chemins:
+  - id: general
+    titre: Chemin général
+    description: Un peu de tout, dosé selon le poids des épreuves et le temps dont tu disposes.
+    epreuves: [ecrit-1, ecrit-2, oral-exercice, entretien]
+    par_defaut: true
+    etapes: parcours

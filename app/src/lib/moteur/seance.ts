@@ -46,6 +46,8 @@ export interface Commande {
   remediation?: Remediation;
   /** Rang du jour dans la phase : fait alterner annale, démonstration et oral. */
   rotation: number;
+  /** Séance tirée d'un sujet officiel, en temps limité : le sujet et les questions à traiter, dans l'ordre. */
+  annale?: { id: string; questions: string[] };
 }
 
 export interface Ressources {
@@ -77,10 +79,19 @@ export function minutesFiche(budget: number): number {
 const plafond5 = (m: number) => Math.max(5, Math.ceil(m / 5) * 5);
 const minutesActs = (acts: Activite[]) => Math.ceil(acts.reduce((s, a) => s + a.dureeMinutes, 0));
 
-/** Difficulté visée selon la faiblesse de la notion. */
-function difficulteCible(faiblesse: number): number {
-  return faiblesse >= 0.8 ? 1 : faiblesse >= 0.4 ? 2 : 3;
+/**
+ * Difficulté visée selon la faiblesse de la notion. Niveau concours d'abord : une notion non abordée
+ * (faiblesse 1) commence à 2 ; on ne redescend à 1 qu'après des échecs répétés (faiblesse ≥ 1,3).
+ */
+export function difficulteCible(faiblesse: number): number {
+  return faiblesse >= 1.3 ? 1 : faiblesse >= 0.4 ? 2 : 3;
 }
+
+/** Activités propres à l'enseignement (dossier, leçon, entretien) : hors des chemins de mathématiques seules. */
+export const TYPES_ENSEIGNER: readonly TypeActivite[] = ['analyse-production', 'oral-lecon', 'oral-exercice', 'entretien'];
+
+/** Minutes du rappel de cours d'une notion du lycée (pas de découverte). */
+export const MINUTES_RAPPEL = 5;
 
 /** Exercices classés : jamais faits ni prévus d'abord, puis proches de la difficulté visée, puis courts. */
 interface Classee {
@@ -137,6 +148,16 @@ const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Composition {
   const { jour, budget } = c;
   const notion = ctx.notion(c.notion)!;
+  // Chemin « enseigner » (écrit 2, leçon, entretien) : productions d'élèves, oral, critique d'abord.
+  const enseigner = ctx.chemin.angle === 'enseigner';
+  // Chemin de mathématiques visant une seule épreuve (écrit 1) : pas d'activité propre à l'enseignement.
+  const avecPropres = enseigner || ctx.chemin.epreuves.length !== 1;
+  const preferenceChemin = enseigner ? (a: Activite) => (TYPES_ENSEIGNER.includes(a.type) || a.type === 'critique' ? 2 : 0) + (a.geste === 'expliquer-oral' ? 1 : 0) : undefined;
+  const fiche = minutesFiche(budget);
+  // Lycée utile au concours : rappel court de la fiche (la notion principale décide du ton de la séance).
+  const enRappel = (id: string) => !enseigner && ctx.rappels.has(id);
+  const rappel = c.type === 'nouveaute' && enRappel(c.notion);
+  const minutesFicheDe = (id: string) => (enRappel(id) ? MINUTES_RAPPEL : fiche);
   const etapes: EtapeSeance[] = [];
   const dansSeance = new Set<string>();
   const res = { cartes: new Set<string>(), notions: new Set<string>(), erreurs: new Set<string>(), geste: false };
@@ -146,12 +167,11 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     if (GESTES_ECRITS_ORAUX.includes(a.geste)) res.geste = true;
   };
   // Une activité ne mobilise que des notions déjà introduites (ou introduites aujourd'hui).
-  const permise = (n: string) => r.introduites.has(n) || n === c.notion || c.secondaires.includes(n) || !ctx.rang.has(n);
-  const libre = (a: Activite) => !dansSeance.has(a.id) && a.notions.every(permise);
+  const permise = (n: string) => r.introduites.has(n) || n === c.notion || c.secondaires.includes(n) || ctx.horsChemin(n);
+  const libre = (a: Activite) => !dansSeance.has(a.id) && a.notions.every(permise) && (avecPropres || !TYPES_ENSEIGNER.includes(a.type)) && ctx.pourLeChemin(a);
 
   // Place gardée pour le cœur de la séance (fiche ou premier exercice).
-  const fiche = minutesFiche(budget);
-  const coeur = c.type === 'nouveaute' ? Math.min(reste, fiche * (1 + c.secondaires.length)) : Math.min(reste, 5);
+  const coeur = c.type === 'nouveaute' ? Math.min(reste, [c.notion, ...c.secondaires].reduce((t, id) => t + minutesFicheDe(id), 0)) : Math.min(reste, 5);
   const capRev = c.type === 'reprise' ? Math.max(0, budget - coeur) : Math.min(c.capRevisions, Math.max(0, budget - coeur));
 
   // 1. Révisions : cartes une à une…
@@ -253,9 +273,9 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     }
   }
 
-  // 3. Cœur de la séance.
-  const cible = c.type === 'nouveaute' ? 1 : difficulteCible(ctx.faiblesse(c.notion));
-  const ajouterExercices = (ids: string[], max: number, preferer?: (a: Activite) => number, titre?: string, rem?: EtapeSeance['remediation']) => {
+  // 3. Cœur de la séance. Niveau concours : une notion nouvelle commence à la difficulté 2.
+  const cible = c.type === 'nouveaute' ? 2 : difficulteCible(ctx.faiblesse(c.notion));
+  const ajouterExercices = (ids: string[], max: number, preferer = preferenceChemin, titre?: string, rem?: EtapeSeance['remediation']) => {
     const choisis: Activite[] = [];
     for (const id of ids) {
       for (const a of classer(ctx, ctx.exercices(id).filter(libre), jour, r.utilisees, cible, preferer)) {
@@ -276,17 +296,21 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
 
   if (c.type === 'nouveaute') {
     const ids = [c.notion, ...c.secondaires];
-    const m = Math.min(reste, fiche * ids.length);
+    const m = Math.min(reste, ids.reduce((t, id) => t + minutesFicheDe(id), 0));
     const titres = ids.map((id) => ctx.notion(id)?.titre ?? id);
+    const fiches = titres.length === 1 ? `Fiche : ${titres[0]}` : `Fiches : ${titres.join(', puis ')}`;
+    const aEnseigner = enseigner && notion.domaine !== 'didactique';
     etapes.push({
       type: 'nouveaute',
-      titre: 'Nouveauté',
-      detail: titres.length === 1 ? `Fiche : ${titres[0]}` : `Fiches : ${titres.join(', puis ')}`,
+      titre: rappel ? 'Rappel de cours' : aEnseigner ? 'Enseigner la notion' : 'Nouveauté',
+      detail: rappel ? `${fiches}, en bref` : aEnseigner ? `${fiches}, sous l'angle de son enseignement` : fiches,
       minutes: m,
       activites: ids.map((id) => `notion:${id}`)
     });
     reste -= m;
-    ajouterExercices([c.notion], 1);
+    // Lycée en rappel : on passe vite aux démonstrations et aux exercices de niveau concours.
+    if (rappel) ajouterExercices([c.notion], 2, (a) => (a.type === 'demonstration' || a.type === 'annale-question' ? 2 : 0) + (a.difficulte >= 2 ? 1 : 0));
+    else ajouterExercices([c.notion], 1);
   } else if (c.type === 'bilan') {
     const et = ctx.etapes[c.etape];
     const vues = et.notions.filter((n) => r.introduites.has(n));
@@ -320,15 +344,42 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
       });
       reste -= m;
     }
+  } else if (c.annale) {
+    // Sujet officiel en temps limité : ses questions dans l'ordre, autant que le temps le permet (une au moins).
+    const choisies: Activite[] = [];
+    for (const id of c.annale.questions) {
+      const a = ctx.e.base.activites.get(id);
+      if (!a || dansSeance.has(a.id)) continue;
+      if (choisies.length && minutesActs([...choisies, a]) > reste) break;
+      choisies.push(a);
+      prendre(a);
+    }
+    if (choisies.length) {
+      const sujet = ctx.e.base.annales?.get(c.annale.id);
+      const m = minutesActs(choisies);
+      etapes.push({
+        type: 'exercice',
+        titre: 'Sujet en temps limité',
+        detail: `${sujet?.session ? `Session ${sujet.session}` : 'Sujet officiel'} — ${pluriel(choisies.length, 'question')}, ${m} min`,
+        minutes: m,
+        activites: choisies.map((a) => a.id),
+        typeActivite: 'annale-question'
+      });
+      reste -= m;
+    }
   } else if (c.phase === 'sujets' || c.phase === 'croiser') {
-    const rotationCroiser: TypeActivite[][] = [['annale-question'], ['demonstration'], ctx.profil.activitesPropres];
+    const rotationCroiser: TypeActivite[][] = enseigner
+      ? [ctx.profil.activitesPropres, ['annale-question'], ['critique']]
+      : avecPropres
+        ? [['annale-question'], ['demonstration'], ctx.profil.activitesPropres]
+        : [['annale-question'], ['demonstration'], ['critique', 'contre-exemple', 'vrai-faux']];
     const domaine = notion.domaine;
     const approfondir = (preferes: TypeActivite[], titre?: string) => {
       const essais = [preferes, ...rotationCroiser.filter((l) => l !== preferes)];
       for (const liste of essais) {
         const pool = liste.flatMap((t) => ctx.parType.get(t) ?? []);
         // Déjà introduites (plus strict que `libre`) : les tests les moins coûteux d'abord, le pool est grand.
-        const ok = pool.filter((a) => a.dureeMinutes <= reste && !dansSeance.has(a.id) && a.notions.every((n) => r.introduites.has(n) || !ctx.rang.has(n)));
+        const ok = pool.filter((a) => a.dureeMinutes <= reste && !dansSeance.has(a.id) && ctx.pourLeChemin(a) && a.notions.every((n) => r.introduites.has(n) || ctx.horsChemin(n)));
         const score = (a: Activite) => (a.notions.includes(c.notion) ? 2 : 0) + (a.notions.some((n) => ctx.notion(n)?.domaine === domaine) ? 1 : 0);
         const a = meilleur(ctx, ok, jour, r.utilisees, 2, score);
         if (!a) continue;
@@ -344,7 +395,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     if (c.phase === 'sujets') {
       approfondir(['annale-question']);
       ajouterExercices([c.notion], 1, (a) => (a.notions.length > 1 ? 1 : 0), 'Reprise ciblée');
-      if (c.rotation % 2 === 0) approfondir(ctx.profil.activitesPropres);
+      if (c.rotation % 2 === 0) approfondir(avecPropres ? ctx.profil.activitesPropres : ['demonstration']);
     } else {
       ajouterExercices([c.notion], 1, (a) => (a.notions.length > 1 ? 2 : 0) + (a.type === 'demonstration' || a.type === 'annale-question' ? 1 : 0));
       approfondir(rotationCroiser[c.rotation % 3]);
@@ -362,7 +413,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
   }
 
   // 4. Geste (rédaction, oral) si la semaine en manque.
-  if (r.geste && !res.geste && c.type !== 'reprise') {
+  if (r.geste && !res.geste && c.type !== 'reprise' && !c.annale) {
     const proches = [c.notion, ...(ctx.etapes[c.etape]?.notions ?? []).filter((n) => r.introduites.has(n) && n !== c.notion)];
     for (const id of proches) {
       const a = meilleur(ctx, ctx.exercices(id).filter((x) => libre(x) && GESTES_ECRITS_ORAUX.includes(x.geste) && x.dureeMinutes <= reste), jour, r.utilisees, cible);
@@ -375,7 +426,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
   }
 
   // 5. Remplir le budget avec d'autres exercices de la notion (puis des fiches du jour).
-  if (reste >= 3 && c.type !== 'bilan') {
+  if (reste >= 3 && c.type !== 'bilan' && !c.annale) {
     // La notion principale d'abord, puis les fiches du jour, puis les notions déjà vues de l'étape.
     const voisines = (ctx.etapes[c.etape]?.notions ?? []).filter((n) => n !== c.notion && r.introduites.has(n));
     const autres = c.type === 'reprise' ? [c.notion] : [c.notion, ...c.secondaires, ...voisines];
@@ -397,7 +448,8 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
   }
 
   const finales = limiterEtapes(etapes);
-  const titre = c.type === 'bilan' ? `Bilan : ${ctx.etapes[c.etape].titre}` : notion.titre;
+  const sujet = c.annale ? ctx.e.base.annales?.get(c.annale.id) : undefined;
+  const titre = c.type === 'bilan' ? `Bilan : ${ctx.etapes[c.etape].titre}` : c.annale ? `Sujet ${sujet?.session ?? ''} en temps limité`.replace('  ', ' ') : notion.titre;
   const seance: SeancePrevue = {
     id: idSeance(jour),
     jour,
@@ -414,6 +466,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     budget
   };
   if (c.secondaires.length) seance.notionsSecondaires = [...c.secondaires];
+  if (c.annale) seance.annale = c.annale.id;
   return { seance, ...res };
 }
 

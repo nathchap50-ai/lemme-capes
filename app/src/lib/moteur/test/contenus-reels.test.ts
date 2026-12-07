@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { construireBase } from '$lib/contenus/base';
 import { reglagesParDefaut } from '$lib/donnees/reglages';
 import type { Plan, Reglages } from '$lib/types';
-import { calculerPlan } from '..';
+import { apercuChemins, calculerPlan } from '..';
 import type { EntreeMoteur } from '../contrat';
 
 const RACINE = join(__dirname, '../../../../../contenus');
@@ -36,7 +36,7 @@ const entree = (r: Partial<Reglages>, aujourdhui = '2026-12-07'): EntreeMoteur =
 
 function joursDePhase(p: Plan) {
   const n: Record<string, number> = { decouvrir: 0, croiser: 0, sujets: 0 };
-  for (const s of Object.values(p.seances)) if (s.phase) n[s.phase]++;
+  for (const s of p.suite ?? []) if (s.phase) n[s.phase]++;
   const total = n.decouvrir + n.croiser + n.sujets;
   return { total, decouvrir: n.decouvrir / total, croiser: n.croiser / total, sujets: n.sujets / total };
 }
@@ -48,7 +48,8 @@ function verifierChemin(p: Plan, premierJour = '2026-12-07') {
     // Chaque étape du parcours a au moins une séance, dans l'ordre.
     expect(et.seances.filter((x) => x.statut !== 'manquee').length, `${et.numero} ${et.id} sans séance`).toBeGreaterThan(0);
     expect(et.debut <= et.fin, et.id).toBe(true);
-    if (i > 0) expect(p.etapes[i - 1].fin < et.debut, `${p.etapes[i - 1].id} puis ${et.id}`).toBe(true);
+    if (i > 0) expect(p.etapes[i - 1].fin <= et.debut, `${p.etapes[i - 1].id} puis ${et.id}`).toBe(true);
+    if (i > 0) expect(Math.max(...p.etapes[i - 1].seances.map((x) => x.numero!)) < Math.min(...et.seances.map((x) => x.numero!)), `${p.etapes[i - 1].id} puis ${et.id}`).toBe(true);
   });
   // La première étape est celle du premier jour, et elle est en cours.
   expect(p.etapes[0]).toMatchObject({ debut: premierJour, statut: 'en-cours' });
@@ -57,7 +58,7 @@ function verifierChemin(p: Plan, premierJour = '2026-12-07') {
   const [d, c, s] = p.phases;
   expect(d.fin < c.debut && c.fin < s.debut).toBe(true);
   // Une seule notion principale par séance ; les autres notions du jour sont secondaires.
-  for (const seance of Object.values(p.seances)) {
+  for (const seance of p.suite ?? []) {
     expect(seance.notionPrincipale).toBeTruthy();
     expect(seance.notionsSecondaires ?? []).not.toContain(seance.notionPrincipale);
   }
@@ -85,7 +86,7 @@ describe('vrais contenus', () => {
       });
 
       it('regroupe les notions et dit lesquelles passent en survol', () => {
-        const nouveautes = Object.values(plan.seances).filter((s) => s.type === 'nouveaute');
+        const nouveautes = (plan.suite ?? []).filter((s) => s.type === 'nouveaute');
         expect(nouveautes.some((s) => (s.notionsSecondaires?.length ?? 0) >= 2)).toBe(true);
         const vues = new Set(nouveautes.flatMap((s) => [s.notionPrincipale, ...(s.notionsSecondaires ?? [])]));
         const survol = new Set(plan.survol?.notions ?? []);
@@ -107,34 +108,35 @@ describe('vrais contenus', () => {
     expect(large.survol?.notions.length ?? 0).toBeLessThan(serre.survol!.notions.length);
   });
 
+  /** Fait les `jusqua` premières séances (une par jour de repère, sauf les jours sautés). */
   const suivre = (jusqua: number, sauter: (jour: string) => boolean = () => false) => {
     const e0 = entree({ concours: 'capes-ext-bac5-2027' });
     const tentatives: EntreeMoteur['tentatives'] = [];
     const statutsSeances: Record<string, 'terminee'> = {};
     let plan = calculerPlan(e0);
-    let dernier = e0.aujourdhui;
-    for (const jour of Object.keys(plan.seances).sort().slice(0, jusqua)) {
-      const s = plan.seances[jour];
-      dernier = jour;
-      if (!sauter(jour)) {
-        // Les fiches ne laissent pas de tentative : le lecteur marque la séance terminée.
-        statutsSeances[s.id] = 'terminee';
-        for (const id of s.etapes.flatMap((x) => x.activites)) {
-          const a = base.activites.get(id);
-          if (!a) continue;
-          tentatives.push({
-            id: `t${tentatives.length}`, activiteId: id, notions: a.notions, geste: a.geste, jour, instant: `${jour}T10:00:00Z`,
-            contexte: 'seance', seanceId: s.id, resultat: 'reussi', autonomie: 'seul', inedit: true, delaiJours: 1, confusions: []
-          });
-        }
-      }
+    const jours = [...new Set((plan.suite ?? []).map((s) => s.jour))].slice(0, jusqua);
+    for (const jour of jours) {
       plan = calculerPlan({ ...e0, tentatives: [...tentatives], statutsSeances: { ...statutsSeances }, aujourdhui: jour });
+      if (sauter(jour)) continue;
+      const s = plan.prochaine!;
+      // Les fiches ne laissent pas de tentative : le lecteur marque la séance terminée.
+      statutsSeances[s.id] = 'terminee';
+      for (const id of s.etapes.flatMap((x) => x.activites)) {
+        const a = base.activites.get(id);
+        if (!a) continue;
+        tentatives.push({
+          id: `t${tentatives.length}`, activiteId: id, notions: a.notions, geste: a.geste, jour, instant: `${jour}T10:00:${String(tentatives.length % 60).padStart(2, '0')}Z`,
+          contexte: 'seance', seanceId: s.id, resultat: 'reussi', autonomie: 'seul', inedit: true, delaiJours: 1, confusions: []
+        });
+      }
     }
-    return { plan, dernier };
+    plan = calculerPlan({ ...e0, tentatives: [...tentatives], statutsSeances: { ...statutsSeances }, aujourdhui: jours.at(-1)! });
+    return { plan, dernier: jours.at(-1)! };
   };
   const etapesEnOrdre = (p: Plan) => {
-    for (const et of p.etapes) expect(et.seances.filter((x) => x.statut !== 'manquee').length, et.id).toBeGreaterThan(0);
-    for (let i = 1; i < p.etapes.length; i++) expect(p.etapes[i - 1].fin < p.etapes[i].debut, p.etapes[i].id).toBe(true);
+    for (const et of p.etapes) expect(et.seances.length || et.statut === 'faite', et.id).toBeTruthy();
+    const numeros = p.etapes.filter((et) => et.seances.length).map((et) => et.seances.map((x) => x.numero!));
+    for (let i = 1; i < numeros.length; i++) expect(Math.max(...numeros[i - 1]) < Math.min(...numeros[i]), String(i)).toBe(true);
   };
 
   it('reste cohérent en suivant le plan : étapes faites dans l’ordre, les suivantes gardent leurs séances', () => {
@@ -157,7 +159,7 @@ describe('vrais contenus', () => {
     for (const concours of ['capes-ext-bac5-2027', 'capes-ext-bac3-2027'] as const) {
       const p = calculerPlan(entree({ concours }));
       const n = new Map<string, number>();
-      for (const s of Object.values(p.seances)) if (s.phase !== 'decouvrir') n.set(s.domaine, (n.get(s.domaine) ?? 0) + 1);
+      for (const s of p.suite ?? []) if (s.phase !== 'decouvrir') n.set(s.domaine, (n.get(s.domaine) ?? 0) + 1);
       const domaines = new Set(p.etapes.map((et) => et.domaine));
       // En bac+3, la didactique (poids 0,3, peu de notions) peut ne pas revenir sur une trentaine de séances.
       for (const d of domaines) if (concours === 'capes-ext-bac5-2027' || d !== 'didactique') expect(n.get(d) ?? 0, `${concours} ${d}`).toBeGreaterThan(0);
@@ -175,5 +177,94 @@ describe('vrais contenus', () => {
       return performance.now() - t0;
     });
     expect(Math.min(...mesures)).toBeLessThan(60);
+  });
+});
+
+describe('vrais contenus : les chemins', () => {
+  const P5R = 'capes-ext-bac5-2027';
+  const defs = base.chemins!.get(P5R)!;
+  const bases = new Set(defs.bases);
+  const rappels = new Set(defs.rappels);
+  const planDe = (chemin: string, r: Partial<Reglages> = {}) => calculerPlan({ ...entree({ concours: P5R, ...r }), chemin });
+  const activites = (p: Plan) => (p.suite ?? []).flatMap((s) => s.etapes.flatMap((x) => x.activites)).map((id) => base.activites.get(id)).filter((a) => a != null);
+
+  it('propose cinq chemins en bac+5, un seul en bac+3', () => {
+    expect(defs.chemins.map((c) => c.id)).toEqual(['general', 'ecrit-1', 'ecrit-2', 'oral-1', 'entretien']);
+    expect(base.chemins!.get('capes-ext-bac3-2027')!.chemins.map((c) => c.id)).toEqual(['general']);
+  });
+
+  it('ne fait pas découvrir les bases du collège et du lycée, et ne met pas les épreuves au programme du jour', () => {
+    for (const concours of [P5R, 'capes-ext-bac3-2027'] as const) {
+      const p = calculerPlan(entree({ concours }));
+      const notions = new Set(p.etapes.flatMap((e) => e.notions));
+      for (const n of base.chemins!.get(concours)!.bases) expect(notions.has(n), `${concours} ${n}`).toBe(false);
+    }
+    const notions = new Set(planDe('general').etapes.flatMap((e) => e.notions));
+    // La copie se consulte dans « Le concours » (et ferme l'écrit 1) ; l'entretien reste dans le chemin général.
+    expect(notions.has('rediger-copie')).toBe(false);
+    expect(planDe('general').etapes.some((e) => /attentes/i.test(e.titre))).toBe(false);
+  });
+
+  it('écrit 1 : des mathématiques seules, puis les sujets officiels en temps limité', () => {
+    const p = planDe('ecrit-1');
+    expect(p.etapes.filter((e) => e.domaine === 'didactique').map((e) => e.id)).toEqual(['copie-ecrit-1']);
+    const types = new Set(activites(p).map((a) => a.type));
+    for (const t of ['analyse-production', 'oral-lecon', 'entretien', 'oral-exercice']) expect(types.has(t as never), t).toBe(false);
+    const sujets = (p.suite ?? []).filter((s) => s.annale);
+    expect(sujets.length).toBeGreaterThan(2);
+    expect(sujets.every((s) => s.phase === 'sujets' && s.titre.endsWith('en temps limité'))).toBe(true);
+    const ids = new Set(sujets.map((s) => s.annale!));
+    for (const id of ids) expect(base.annales?.get(id)?.epreuve, id).toBe('ecrit-disciplinaire');
+    // Chaque question d'annale n'est donnée qu'une fois.
+    const questions = sujets.flatMap((s) => s.etapes.flatMap((x) => x.activites)).filter((id) => base.activites.get(id)?.type === 'annale-question');
+    expect(questions.length).toBeGreaterThan(0);
+    expect(new Set(questions).size).toBe(questions.length);
+  });
+
+  it('le lycée utile au concours revient en rappel court, puis au niveau du concours', () => {
+    const p = planDe('ecrit-1');
+    const rappel = (p.suite ?? []).find((s) => s.type === 'nouveaute' && rappels.has(s.notionPrincipale))!;
+    const et = rappel.etapes.find((x) => x.type === 'nouveaute')!;
+    expect(et.titre).toBe('Rappel de cours');
+    // Cinq minutes par fiche rappelée ; les notions nouvelles de la séance gardent leur fiche entière.
+    const nouvelles = et.activites.filter((id) => !rappels.has(id.replace('notion:', ''))).length;
+    expect(et.minutes).toBeLessThanOrEqual(5 * (et.activites.length - nouvelles) + 15 * nouvelles);
+    const exos = rappel.etapes.filter((x) => x.type === 'exercice').flatMap((x) => x.activites).map((id) => base.activites.get(id)!);
+    expect(exos.some((a) => a.difficulte >= 2)).toBe(true);
+  });
+
+  it('écrit 2 : les bases reviennent sous l’angle de leur enseignement, sans question d’écrit 1', () => {
+    const p = planDe('ecrit-2');
+    const notions = new Set(p.etapes.flatMap((e) => e.notions));
+    expect([...bases].some((n) => notions.has(n))).toBe(true);
+    const enseigner = (p.suite ?? []).filter((s) => s.etapes.some((x) => x.titre === 'Enseigner la notion'));
+    expect(enseigner.length).toBeGreaterThan(0);
+    expect(enseigner.every((s) => bases.has(s.notionPrincipale) || base.notions.get(s.notionPrincipale)!.domaine !== 'didactique')).toBe(true);
+    const ecrit1 = activites(p).filter((a) => a.type === 'annale-question' && a.annale && base.annales?.get(a.annale)?.epreuve === 'ecrit-disciplinaire');
+    expect(ecrit1.map((a) => a.id)).toEqual([]);
+  });
+
+  it('oral et entretien : pas de question d’annale d’écrit', () => {
+    for (const c of ['oral-1', 'entretien']) expect(activites(planDe(c)).filter((a) => a.type === 'annale-question').map((a) => a.id), c).toEqual([]);
+  });
+
+  it('une étape validée au positionnement est passée et vaut dans tous les chemins', () => {
+    const premiere = planDe('ecrit-1').etapes[0];
+    const r = { positionnement: { etapesValidees: [premiere.id], le: '2026-12-07' } };
+    const p = planDe('ecrit-1', r);
+    expect(p.etapes[0]).toMatchObject({ id: premiere.id, statut: 'faite', seances: [] });
+    expect(premiere.notions).not.toContain(p.prochaine!.notionPrincipale);
+    const g = planDe('general', r);
+    expect(g.etapes.find((e) => e.id === premiere.id)?.statut).toBe('faite');
+  });
+
+  it('calcule tous les chemins assez vite pour l’accueil', () => {
+    const e = entree({ concours: P5R });
+    apercuChemins(e);
+    const t0 = performance.now();
+    const a = apercuChemins(e);
+    expect(performance.now() - t0).toBeLessThan(400);
+    expect(a.map((x) => x.principal)).toEqual([true, false, false, false, false]);
+    for (const x of a) expect(x.total, x.id).toBeGreaterThan(5);
   });
 });

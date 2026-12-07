@@ -5,7 +5,8 @@
 import { construireBase } from '$lib/contenus/base';
 import { reglagesParDefaut } from '$lib/donnees/reglages';
 import { ajouterJours } from '$lib/outils/dates';
-import type { BaseContenus, Domaine, Geste, Jour, Reglages, Tentative, TypeActivite } from '$lib/types';
+import type { BaseContenus, Domaine, Geste, Jour, Plan, Reglages, Tentative, TypeActivite } from '$lib/types';
+import { estJourDeSeance } from '../calendrier';
 import type { EntreeMoteur } from '../contrat';
 
 export const P5 = 'capes-bac5';
@@ -181,26 +182,31 @@ export function tentative(m: Partial<Tentative> & { activiteId: string; jour: Jo
 }
 
 /**
- * Simule un candidat qui fait chaque séance prévue jusqu'à `jusqua` (exclu), en réussissant
- * toutes ses activités. Renvoie l'historique obtenu.
+ * Simule une candidate qui fait les séances du chemin, dans l'ordre, chaque jour de séance jusqu'à
+ * `jusqua` (exclu), en réussissant toutes ses activités : `parJour` séances enchaînées par jour
+ * (1 par défaut). Renvoie l'historique obtenu (les tentatives portent l'id de leur séance).
  */
 export function suivreLePlan(
-  calculer: (e: EntreeMoteur) => { seances: Record<Jour, { etapes: { activites: string[] }[] }> },
+  calculer: (e: EntreeMoteur) => Plan,
   e: EntreeMoteur,
   jusqua: Jour,
-  sauter: (jour: Jour) => boolean = () => false
+  sauter: (jour: Jour) => boolean = () => false,
+  parJour = 1
 ): Tentative[] {
   let tentatives = [...e.tentatives];
   let jour = e.aujourdhui;
   while (jour < jusqua) {
-    if (!sauter(jour)) {
-      const plan = calculer({ ...e, tentatives, aujourdhui: jour });
-      const s = plan.seances[jour];
-      if (s) {
+    if (!sauter(jour) && estJourDeSeance(e.reglages, jour)) {
+      for (let k = 0; k < parJour; k++) {
+        const plan = calculer({ ...e, tentatives, aujourdhui: jour });
+        const s = plan.prochaine;
+        if (!s) break;
+        let m = 0;
+        const instant = () => `${jour}T${String(8 + k).padStart(2, '0')}:${String(m++).padStart(2, '0')}:00Z`;
         for (const et of s.etapes) {
           for (const id of et.activites) {
-            if (e.base.activites.has(id)) tentatives = [...tentatives, tentative({ activiteId: id, jour }, e.base)];
-            else if (id.startsWith('notion:')) tentatives = [...tentatives, tentative({ activiteId: `fiche-${id}`, jour, notions: [id.slice(7)] })];
+            if (e.base.activites.has(id)) tentatives = [...tentatives, tentative({ activiteId: id, jour, seanceId: s.id, instant: instant() }, e.base)];
+            else if (id.startsWith('notion:')) tentatives = [...tentatives, tentative({ activiteId: `fiche-${id}`, jour, seanceId: s.id, instant: instant(), notions: [id.slice(7)] })];
           }
         }
       }
