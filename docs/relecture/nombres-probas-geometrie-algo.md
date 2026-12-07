@@ -239,3 +239,17 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | projections-orthogonales | critique, démonstration, 2 QCM, cartes | RAS | — | — |
 | orientation-produit-vectoriel | `orientation-produit-vectoriel-calcul-1` | **niveau** : un produit vectoriel | Ajout : volume du tétraèdre par le produit mixte, distance de $O$ au plan, vérifiée par l'équation ; `utilise: [produit-scalaire-espace]` ; titre | `exercices/geometrie/orientation-produit-vectoriel-calcul-1.md` |
 | orientation-produit-vectoriel | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+
+### Étape « Isométries, similitudes, géométrie affine »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| isometries-vectorielles | `isometries-vectorielles-calcul-1` | **niveau** : compléter une matrice $2\times 2$ | Ajout : compléter une matrice de $O_3(\mathbb{R})$ par $\pm C_1\wedge C_2$, rotation ou réflexion selon le signe ; `utilise: [orientation-produit-vectoriel]` ; titre, difficulté 2 | `exercices/geometrie/isometries-vectorielles-calcul-1.md` |
+| isometries-vectorielles | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| isometries-plan | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS | — | — |
+| isometries-espace | toutes (calcul, critique, vrai-faux, 2 QCM, cartes) | RAS (matrice d'angle $\frac\pi3$ et déterminant vérifiés) | — | — |
+| isometries-affines-plan | `isometries-affines-plan-calcul-1` | **niveau** : point fixe de $z\mapsto iz+2$ | Ajout : décomposition $f=s_{\mathcal{D}'}\circ s_{\mathcal{D}}$ avec $\mathcal{D}:y=1$, $\mathcal{D}':y=x$, vérifiée en complexes ; titre, difficulté 2 | `exercices/geometrie/isometries-affines-plan-calcul-1.md` |
+| isometries-affines-plan | contre-exemple, démonstration, 2 QCM, cartes | RAS | — | — |
+| similitudes | `similitudes-calcul-1` | **niveau** : similitude directe de terminale | Ajout : la similitude indirecte associée, son centre $-\frac{1+2i}{3}$ et sa décomposition homothétie-réflexion ; titre | `exercices/geometrie/similitudes-calcul-1.md` |
+| similitudes | critique, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| groupes-isometries-figures | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS | — | — |
