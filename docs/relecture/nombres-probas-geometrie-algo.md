@@ -117,3 +117,19 @@ Toutes les notions de l'étape sont du programme de seconde ou de première. Les
 | cercle-equation | `cercle-equation-calcul-1` | **niveau** : tangente en un point donné | Ajout : équation générale de la tangente, tangentes issues d'un point extérieur, cercle orthoptique ; titre, difficulté 2 | `exercices/geometrie/cercle-equation-calcul-1.md` |
 | cercle-equation | 2 QCM, critique, vrai-faux, cartes | RAS | — | — |
 | relations-metriques-triangle | 2 QCM, calcul, critique, démonstration, cartes | RAS (Héron 13-14-15, $R = \frac{65}{8}$, $\sqrt3 \pm 1$ vérifiés). La fiche s'appuie sur `trigonometrie-triangle-rectangle` et `angle-inscrit-angle-au-centre` (étape « Géométrie du collège ») : à surveiller si cette étape passe en fin de chemin | — | — |
+
+### Étape « Algorithmique : les bases »
+
+Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le format des items Python de l'écrit et des questions de l'oral, on les garde. Seuls deux exercices de calcul se réduisaient à une exécution pas à pas.
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| variables-affectation | `variables-affectation-calcul-1` | **niveau** : simple trace d'un programme de cinq lignes | Ajout : trace littérale et réécriture en une seule affectation simultanée ; titre, difficulté 2 | `exercices/algorithmique/variables-affectation-calcul-1.md` |
+| variables-affectation | 3 QCM, critique, vrai-faux, cartes | RAS (`-7 // 2`, `-7 % 3` vérifiés) | — | — |
+| instructions-conditionnelles | 3 QCM, calcul, critique, vrai-faux, cartes | RAS. La référence à « l'item 28 du vrai-faux 2025 » de la fiche n'a pas pu être vérifiée (sujet non disponible ici) | — | — |
+| boucles | 3 QCM, calcul, critique, démonstration, vrai-faux, cartes | RAS ($0{,}1$ ajouté dix fois vérifié en Python). Référence « rapport du jury bac+5 2026, p. 35 » non vérifiée | — | — |
+| fonctions-python | 3 QCM, calcul, critique, vrai-faux, cartes | RAS ($\frac{65}{24}$ ; `1 + 1e-20 == 1.0`) | — | — |
+| listes-python | 3 QCM, calcul, critique, vrai-faux, cartes | RAS | — | — |
+| scratch-college | `scratch-college-calcul-1` | **niveau** : programme de calcul de collège ($r = 3x$) | Ajout : le même script donne $370\,370\,368$ pour $x = 123\,456\,789$ (arrondi de $x^2 > 2^{53}$ en double précision ; exact en Python avec un `int`), résultats vérifiés en Python ; `variables-affectation` en seconde notion ; titre, difficulté 2 | `exercices/algorithmique/scratch-college-calcul-1.md` |
+| scratch-college | 3 QCM, critique, analyse de production, cartes | RAS | — | — |
+| tableur | 3 QCM, calcul, critique, vrai-faux, cartes | RAS ($1{,}05^{10}$, $1{,}03^{10}$ ; arrondi à 6 pour $n = 53$ vérifié). Référence « écrit 2 bac+5 2026, partie 2 B » non vérifiée | — | — |
