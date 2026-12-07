@@ -4,7 +4,8 @@
  * Lemme ne voit jamais les jetons : ils restent côté Rust (ChatGPT) ou dans Claude Code (Claude).
  */
 import { dansTauri } from '$lib/donnees/depot';
-import type { FournisseurActif, RaisonIndisponible, ReponseTransport, RequeteIA, Transport } from './contrat';
+import type { FournisseurActif, OptionsEnvoi, RaisonIndisponible, ReponseTransport, RequeteIA, Transport } from './contrat';
+import { etatSimule, simulationActive, transportSimule } from './simulation';
 
 export interface ModeleChatgpt {
   slug: string;
@@ -85,7 +86,7 @@ async function appeler<T>(commande: string, args?: Record<string, unknown>): Pro
 }
 
 export async function lireEtatConnexions(): Promise<EtatConnexions> {
-  if (!dansTauri()) return ETAT_HORS_BUREAU;
+  if (!dansTauri()) return simulationActive() ? etatSimule() : ETAT_HORS_BUREAU;
   const [chatgpt, claude] = await Promise.all([
     appeler<EtatChatgpt>('chatgpt_etat').catch((e) => ({ connecte: false, usagePlan: false, erreur: lireErreurNative(e).message })),
     appeler<EtatClaude>('claude_etat').catch((e) => ({ installe: false, connecte: false, erreur: lireErreurNative(e).message }) as EtatClaude)
@@ -123,22 +124,36 @@ export function ouvrirTerminalClaude(): Promise<void> {
   return appeler<void>('claude_ouvrir_terminal');
 }
 
-/** Transport natif : la requête part de Rust, vers le fournisseur indiqué. */
+/**
+ * Transport natif : la requête part de Rust, vers le fournisseur indiqué. Avec `surMorceau`, la réponse
+ * remonte morceau par morceau sur un canal Tauri (`assistant_envoyer_flux`).
+ */
 export function transportNatif(fournisseur: FournisseurActif): Transport {
   return {
     fournisseur,
-    async envoyer(requete: RequeteIA): Promise<ReponseTransport> {
-      if (!dansTauri()) return { ok: false, raison: 'non-connecte', message: "Les assistants ne fonctionnent que dans l'application de bureau." };
+    async envoyer(requete: RequeteIA, options: OptionsEnvoi = {}): Promise<ReponseTransport> {
+      if (!dansTauri()) {
+        if (simulationActive()) return transportSimule(fournisseur).envoyer(requete, options);
+        return { ok: false, raison: 'non-connecte', message: "Les assistants ne fonctionnent que dans l'application de bureau." };
+      }
+      const demande = {
+        fournisseur,
+        instructions: requete.instructions,
+        message: requete.message,
+        images: requete.images,
+        schema: requete.schema
+      };
       try {
-        const texte = await appeler<string>('assistant_envoyer', {
-          demande: {
-            fournisseur,
-            instructions: requete.instructions,
-            message: requete.message,
-            images: requete.images,
-            schema: requete.schema
-          }
-        });
+        let texte: string;
+        if (options.surMorceau) {
+          const { Channel } = await import('@tauri-apps/api/core');
+          const morceaux = new Channel<string>();
+          const surMorceau = options.surMorceau;
+          morceaux.onmessage = (m) => surMorceau(m);
+          texte = await appeler<string>('assistant_envoyer_flux', { demande, morceaux });
+        } else {
+          texte = await appeler<string>('assistant_envoyer', { demande });
+        }
         return { ok: true, texte };
       } catch (e) {
         const err = lireErreurNative(e);

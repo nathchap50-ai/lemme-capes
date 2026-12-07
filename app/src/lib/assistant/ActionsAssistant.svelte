@@ -1,7 +1,8 @@
 <!--
   Actions de l'assistant dans la colonne de correction (maquette CheminSeance), à côté des
-  trois niveaux d'aide de Lemme. N'apparaît que si un assistant est connecté ; l'auto-correction
-  avec le corrigé reste toujours disponible. Rien ne part sans un clic, et la liste de ce qui part
+  trois niveaux d'aide de Lemme. « Poser une question » est toujours là (sans assistant, le panneau propose
+  de copier la question pour ChatGPT) ; les autres actions n'apparaissent que si un assistant est connecté.
+  L'auto-correction avec le corrigé reste toujours disponible. Rien ne part sans un clic, et la liste de ce qui part
   est montrée avant le premier envoi et avant toute photo.
 -->
 <script lang="ts">
@@ -164,105 +165,102 @@
   const lienReglages = (r: RaisonIndisponible) => r === 'non-connecte' || r === 'reconnexion' || r === 'non-eligible' || r === 'plafond';
 </script>
 
-{#if visible || arrivees.length}
-  <div class="assistant">
-    {#if visible}
-      <p class="discret" id="ia-{activite.id}">Demander à {nom}</p>
-      <div class="pastilles" role="group" aria-labelledby="ia-{activite.id}">
-        <Bouton
-          variante="pastille"
-          disabled={enCours !== null}
-          title="Une question libre sur cet exercice, avec la suite de l'échange"
-          onclick={() => demande.ouvrir({ objet: { type: 'activite', id: activite.id }, phase: phase === 'travail' ? 'travail' : 'apres', reponse: reponseJointe() })}
-        >
-          Poser une question
-        </Bouton>
-        {#each actions as a (a)}
-          <Bouton
-            variante="pastille"
-            actif={enCours === a || (a === 'expliquer-ligne' && ligne !== null)}
-            disabled={enCours !== null}
-            aria-busy={enCours === a}
-            title={ACTIONS[a].description}
-            onclick={() => lancer(a)}
-          >
-            {ACTIONS[a].libelle}
-          </Bouton>
-        {/each}
-      </div>
-    {/if}
+<div class="assistant">
+  <p class="discret" id="ia-{activite.id}">{visible ? `Demander à ${nom}` : 'Une question ?'}</p>
+  <div class="pastilles" role="group" aria-labelledby="ia-{activite.id}">
+    <Bouton
+      icone="assistant"
+      variante="pastille"
+      disabled={enCours !== null}
+      title="Une question libre sur cet exercice, avec la suite de l'échange"
+      onclick={() => demande.ouvrir({ objet: { type: 'activite', id: activite.id }, phase: phase === 'travail' ? 'travail' : 'apres', reponse: reponseJointe() })}
+    >
+      Poser une question
+    </Bouton>
+    {#each visible ? actions : [] as a (a)}
+      <Bouton
+        variante="pastille"
+        actif={enCours === a || (a === 'expliquer-ligne' && ligne !== null)}
+        disabled={enCours !== null}
+        aria-busy={enCours === a}
+        title={ACTIONS[a].description}
+        onclick={() => lancer(a)}
+      >
+        {ACTIONS[a].libelle}
+      </Bouton>
+    {/each}
+  </div>
 
-    {#if ligne !== null}
-      <form class="ligne" onsubmit={(e) => { e.preventDefault(); void lancer('expliquer-ligne'); }}>
-        <label for="ligne-{activite.id}">La ligne à expliquer</label>
-        <textarea id="ligne-{activite.id}" rows="2" bind:this={champLigne} bind:value={ligne} placeholder="Sélectionne une ligne du corrigé ou de ta copie avant de cliquer, ou recopie-la ici."></textarea>
+  {#if ligne !== null}
+    <form class="ligne" onsubmit={(e) => { e.preventDefault(); void lancer('expliquer-ligne'); }}>
+      <label for="ligne-{activite.id}">La ligne à expliquer</label>
+      <textarea id="ligne-{activite.id}" rows="2" bind:this={champLigne} bind:value={ligne} placeholder="Sélectionne une ligne du corrigé ou de ta copie avant de cliquer, ou recopie-la ici."></textarea>
+      <div class="actions">
+        <Bouton type="submit" petit disabled={!ligne.trim() || enCours !== null}>Expliquer</Bouton>
+        <Bouton variante="lien" petit onclick={() => (ligne = null)}>Annuler</Bouton>
+      </div>
+    </form>
+  {/if}
+
+  {#if enCours}
+    <p class="attente" role="status">Demande envoyée à {nom}. La réponse arrive en général en moins d'une minute.</p>
+  {/if}
+
+  {#if confirmation}
+    <ConfirmationEnvoi
+      fournisseur={confirmation.fournisseur}
+      elements={confirmation.elements}
+      motif={confirmation.motif}
+      libelleAction={ACTIONS[confirmation.action].libelle}
+      envoyer={() => confirmation && demander(confirmation.action, confirmation.ctx, true)}
+      annuler={() => (confirmation = null)}
+    />
+  {/if}
+
+  {#if indispo}
+    <div class="indispo" role="status">
+      <p>{indispo.message}</p>
+      <p class="discret petit">Sans assistant, les indices de Lemme, l'étape fragile et le corrigé relu restent là, avec l'auto-évaluation.</p>
+      <div class="actions">
+        {#if indispo.peutAttendre && !gardee}
+          <Bouton variante="secondaire" petit onclick={garder}>La garder pour plus tard</Bouton>
+        {/if}
+        {#if indispo.raison === 'quota' && fournisseur === 'chatgpt'}
+          <Bouton variante="secondaire" petit icone="externe" onclick={() => ouvrirLien(PAGE_USAGE_CHATGPT)}>Gérer l'utilisation</Bouton>
+        {/if}
+        {#if lienReglages(indispo.raison)}
+          <Bouton variante="lien" petit href="/reglages#assistant">Ouvrir les réglages de l'assistant</Bouton>
+        {/if}
+      </div>
+      {#if gardee}
+        <p class="petit">Demande gardée : elle partira dès que ce sera possible, et la réponse s'affichera ici et dans les réglages.</p>
+      {/if}
+    </div>
+  {/if}
+
+  {#each arrivees as d (d.id)}
+    {#if d.reponse}
+      <ReponseAssistantVue reponse={d.reponse} note="Réponse à une demande gardée · {ACTIONS[d.action].libelle}" />
+    {/if}
+  {/each}
+
+  {#each echanges.toReversed() as e, i (echanges.length - i)}
+    {#if e.action !== 'corriger'}
+      <ReponseAssistantVue reponse={e.reponse} note={ACTIONS[e.action].libelle} />
+    {:else}
+      <ReponseAssistantVue reponse={e.reponse} note="Remarques sur ta copie" />
+    {/if}
+    {#if e.action === 'entretien' && i === 0 && e.reponse.action === 'entretien' && e.reponse.question && visible}
+      <form class="ligne" onsubmit={(ev) => { ev.preventDefault(); void lancer('entretien'); }}>
+        <label for="entretien-{activite.id}">Ta réponse, comme devant le jury</label>
+        <textarea id="entretien-{activite.id}" rows="5" bind:value={reponseEntretien}></textarea>
         <div class="actions">
-          <Bouton type="submit" petit disabled={!ligne.trim() || enCours !== null}>Expliquer</Bouton>
-          <Bouton variante="lien" petit onclick={() => (ligne = null)}>Annuler</Bouton>
+          <Bouton type="submit" petit disabled={!reponseEntretien.trim() || enCours !== null}>Demander un retour</Bouton>
         </div>
       </form>
     {/if}
-
-    {#if enCours}
-      <p class="attente" role="status">Demande envoyée à {nom}. La réponse arrive en général en moins d'une minute.</p>
-    {/if}
-
-    {#if confirmation}
-      <ConfirmationEnvoi
-        fournisseur={confirmation.fournisseur}
-        elements={confirmation.elements}
-        motif={confirmation.motif}
-        libelleAction={ACTIONS[confirmation.action].libelle}
-        envoyer={() => confirmation && demander(confirmation.action, confirmation.ctx, true)}
-        annuler={() => (confirmation = null)}
-      />
-    {/if}
-
-    {#if indispo}
-      <div class="indispo" role="status">
-        <p>{indispo.message}</p>
-        <p class="discret petit">Sans assistant, les indices de Lemme, l'étape fragile et le corrigé relu restent là, avec l'auto-évaluation.</p>
-        <div class="actions">
-          {#if indispo.peutAttendre && !gardee}
-            <Bouton variante="secondaire" petit onclick={garder}>La garder pour plus tard</Bouton>
-          {/if}
-          {#if indispo.raison === 'quota' && fournisseur === 'chatgpt'}
-            <Bouton variante="secondaire" petit icone="externe" onclick={() => ouvrirLien(PAGE_USAGE_CHATGPT)}>Gérer l'utilisation</Bouton>
-          {/if}
-          {#if lienReglages(indispo.raison)}
-            <Bouton variante="lien" petit href="/reglages#assistant">Ouvrir les réglages de l'assistant</Bouton>
-          {/if}
-        </div>
-        {#if gardee}
-          <p class="petit">Demande gardée : elle partira dès que ce sera possible, et la réponse s'affichera ici et dans les réglages.</p>
-        {/if}
-      </div>
-    {/if}
-
-    {#each arrivees as d (d.id)}
-      {#if d.reponse}
-        <ReponseAssistantVue reponse={d.reponse} note="Réponse à une demande gardée · {ACTIONS[d.action].libelle}" />
-      {/if}
-    {/each}
-
-    {#each echanges.toReversed() as e, i (echanges.length - i)}
-      {#if e.action !== 'corriger'}
-        <ReponseAssistantVue reponse={e.reponse} note={ACTIONS[e.action].libelle} />
-      {:else}
-        <ReponseAssistantVue reponse={e.reponse} note="Remarques sur ta copie" />
-      {/if}
-      {#if e.action === 'entretien' && i === 0 && e.reponse.action === 'entretien' && e.reponse.question && visible}
-        <form class="ligne" onsubmit={(ev) => { ev.preventDefault(); void lancer('entretien'); }}>
-          <label for="entretien-{activite.id}">Ta réponse, comme devant le jury</label>
-          <textarea id="entretien-{activite.id}" rows="5" bind:value={reponseEntretien}></textarea>
-          <div class="actions">
-            <Bouton type="submit" petit disabled={!reponseEntretien.trim() || enCours !== null}>Demander un retour</Bouton>
-          </div>
-        </form>
-      {/if}
-    {/each}
-  </div>
-{/if}
+  {/each}
+</div>
 
 <style>
   .assistant {

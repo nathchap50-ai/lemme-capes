@@ -1,6 +1,6 @@
 <!--
-  Ouvre le panneau « Demander » sur ce que le candidat regarde. N'apparaît que si un assistant est choisi
-  dans les réglages : sans assistant, l'app reste telle quelle.
+  Ouvre le panneau « Demander » sur ce que le candidat regarde. Toujours visible : sans assistant connecté,
+  le panneau explique comment en connecter un et propose de copier la question pour ChatGPT.
 -->
 <script lang="ts">
   import Bouton from '$lib/ui/Bouton.svelte';
@@ -18,6 +18,4 @@
   } = $props();
 </script>
 
-{#if demande.possible}
-  <Bouton variante="secondaire" {petit} icone="assistant" onclick={() => demande.ouvrir(quoi())}>{libelle}</Bouton>
-{/if}
+<Bouton variante="secondaire" {petit} icone="assistant" onclick={() => demande.ouvrir(quoi())}>{libelle}</Bouton>

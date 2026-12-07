@@ -227,10 +227,19 @@ export type RaisonIndisponible =
 
 export type ReponseTransport = { ok: true; texte: string } | { ok: false; raison: RaisonIndisponible; message?: string };
 
+/** Options d'un envoi. */
+export interface OptionsEnvoi {
+  /**
+   * Reçoit chaque morceau de la réponse dès qu'il arrive (affichage au fil de l'eau). Le texte
+   * complet, renvoyé à la fin, reste seul à faire foi.
+   */
+  surMorceau?: (morceau: string) => void;
+}
+
 /** Un fournisseur branché. Il reçoit une requête toute prête et renvoie le texte brut de la réponse. */
 export interface Transport {
   readonly fournisseur: FournisseurActif;
-  envoyer(requete: RequeteIA): Promise<ReponseTransport>;
+  envoyer(requete: RequeteIA, options?: OptionsEnvoi): Promise<ReponseTransport>;
 }
 
 /** Les raisons pour lesquelles une demande peut être gardée pour plus tard. */

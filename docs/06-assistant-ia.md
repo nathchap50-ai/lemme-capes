@@ -118,7 +118,8 @@ Quand l'assistant ne répond pas (hors ligne, quota atteint, non connecté), l'i
 | Garde-fous | `app/src/lib/assistant/garde-fous.ts` | Confirmation (premier envoi vers un fournisseur, chaque photo sauf réglage contraire), plafond quotidien, journal `envois`, file d'attente `assistant-attente` |
 | Service | `app/src/lib/assistant/service.svelte.ts`, `etat.svelte.ts` | Relie actions, garde-fous et fournisseur ; une demande à la fois ; relance de la file au retour du réseau |
 | Natif | `app/src-tauri/src/assistant/` (`chatgpt.rs`, `claude.rs`, `commun.rs`) | Connexions et acheminement ; aucun jeton ne remonte à l'interface |
-| Écrans | `ConnexionsAssistant.svelte` (Réglages), `ActionsAssistant.svelte`, `ConfirmationEnvoi.svelte`, `ReponseAssistant.svelte`, `VerificationLecture.svelte` | Voir docs/03 et la maquette `CheminSeance` |
+| Écrans | `ConnexionsAssistant.svelte` (Réglages), `ActionsAssistant.svelte`, `ConfirmationEnvoi.svelte`, `ReponseAssistant.svelte`, `VerificationLecture.svelte`, `PanneauDemander.svelte` (conversation) | Voir docs/03 et la maquette `CheminSeance` |
+| Conversation | `conversation.ts` (ce qui part), `flux.ts` (affichage au fil de l'eau), `copier.ts` (copie vers ChatGPT), `simulation.ts` (essai dans le navigateur) | Voir plus bas |
 
 Rien n'est envoyé automatiquement : l'ancien appel de fin d'exercice (`corrigerCopie`) ne part plus vers un fournisseur ; c'est le candidat qui clique sur « Corrige ma copie ».
 
@@ -148,11 +149,11 @@ La documentation officielle a été relue le 6 décembre 2026 (pages *Sign in*, 
 
 ### À vérifier avec un vrai compte
 
-Personne n'a encore terminé une connexion réelle : les tests couvrent tout jusqu'à l'ouverture du navigateur, et l'envoi avec des fournisseurs simulés. À la première connexion réelle, vérifier : le `client_id` rendu au retour, le scope accordé, le catalogue de modèles, la lecture d'une photo, et, pour Claude, la forme exacte de la sortie JSON de la version installée.
+Personne n'a encore terminé une connexion réelle : les tests couvrent tout jusqu'à l'ouverture du navigateur, et l'envoi avec des fournisseurs simulés. À la première connexion réelle, vérifier : le `client_id` rendu au retour, le scope accordé, le catalogue de modèles, la lecture d'une photo, et, pour Claude, la forme exacte de la sortie JSON de la version installée. Depuis le 7 décembre, vérifier aussi l'affichage au fil de l'eau : que les morceaux arrivent bien par paquets pour ChatGPT, et, pour Claude Code, la forme des lignes `stream_event` (texte ou `input_json_delta` avec `--json-schema`) et de la ligne `result` finale. Le format `stream-json` a été lu dans l'aide de la version 2.1.335 et la documentation, pas encore observé sur une vraie réponse.
 
-### Panneau « Demander » : conversation suivie (6 décembre 2026)
+### Panneau « Demander » : conversation suivie (6 décembre 2026, revu le 7)
 
-Un bouton « Poser une question » (fiche de notion, exercice, QCM après validation, carte retournée, erreur du carnet) ouvre un panneau latéral : une conversation sur ce que le candidat regarde. Il n'apparaît que si un assistant est choisi dans les réglages.
+Un bouton « Poser une question » (fiche de notion, exercice, QCM après validation, carte retournée, erreur du carnet) ouvre un panneau latéral : une conversation sur ce que le candidat regarde. **Depuis le 7 décembre, il est toujours visible** : la première candidate ne trouvait pas comment poser une question, le bouton n'apparaissant qu'avec un assistant choisi. Sans assistant, le panneau explique comment en connecter un et propose la copie vers ChatGPT (ci-dessous).
 
 - **Qui garde le fil** : Lemme, dans la collection `conversations` (`Conversation` : objet, messages, pièces acceptées). Les fournisseurs restent sans mémoire (`store: false`, `--no-session-persistence`) : chaque message renvoie le contexte et la suite de l'échange. Le natif n'a pas changé : l'échange est mis en forme dans le message.
 - **Ce qui part** (`assistant/conversation.ts`) : le contenu de l'objet (fiche ; énoncé, et corrigé seulement si l'activité est rendue ; explication d'une erreur du carnet), les 10 derniers messages en entier et les questions plus anciennes en bref, la question. **Réponse en cours** et **historique** (résultats récents, erreurs actives sur la notion) : seulement si le candidat coche la case, décision du 6 décembre 2026.
@@ -161,6 +162,30 @@ Un bouton « Poser une question » (fiche de notion, exercice, QCM après valida
 - **Réponse** : JSON `{texte, relances}` ; le texte s'affiche avec le rendu des contenus (KaTeX), étiqueté « Commentaire de l'IA » ; les relances deviennent des boutons. Chaque message compte dans le plafond quotidien et le journal.
 - **Mes échanges** (`/echanges`) : toutes les conversations, recherche, reprise, suppression.
 - Pas encore fait : garder une réponse dans ses notes, en faire une carte, générer un exercice de plus ; une question hors ligne n'est pas mise en file d'attente (elle reste dans le champ).
+
+### Réponse au fil de l'eau (7 décembre 2026)
+
+Le panneau s'agrandit en page (même fil) ; la réponse s'affiche pendant qu'elle arrive (docs/03 § 3.12).
+
+- **Natif** : nouvelle commande `assistant_envoyer_flux(demande, morceaux)` ; `morceaux` est un canal Tauri (`Channel<String>`) qui reçoit chaque morceau de texte. `assistant_envoyer` reste pour les actions (indice, correction…), qui s'affichent d'un bloc.
+  - **ChatGPT** : la réponse (déjà en `stream: true`) est lue paquet par paquet (`reqwest::Response::chunk`) ; `LecteurFlux` ne traite que les lignes complètes (un caractère accentué peut être coupé entre deux paquets) et renvoie les `response.output_text.delta`. Le flux complet est ensuite lu par `lire_flux`, comme avant : seul `response.completed` vaut succès.
+  - **Claude Code** : `--output-format stream-json --verbose --include-partial-messages` (options présentes dans la version 2.1.335, vérifié avec `claude --help`). Chaque ligne de la sortie est lue dès qu'elle est écrite ; `morceau_de_ligne` garde les `stream_event` / `content_block_delta` de type `text_delta` (texte) ou `input_json_delta` (objet en cours quand `--json-schema` impose la forme). Le résultat final est lu sur la dernière ligne `type: result` (`lire_resultat_flux`), avec la même lecture défensive qu'avant (`structured_output`, sinon `result`) ; à défaut, repli sur la lecture d'un seul bloc. Si la version installée refuse ces options, le message existant demande `claude update`.
+- **Interface** (`assistant/flux.ts`) : le brut reçu est un objet JSON en cours d'écriture ; `texteEnCours` en extrait la valeur de `texte`, même incomplète (échappements coupés attendus), ou le texte libre si le modèle n'a pas suivi le format ; `texteAffichable` retient une formule `$…` pas encore fermée. Le texte provisoire n'est jamais enregistré : la réponse complète passe par `analyserReponse` comme avant.
+- **Garde-fous inchangés** : confirmation (premier envoi, nouvelles pièces), plafond quotidien, journal (une entrée par message, à la fin), une demande à la fois, rien sans clic. Pendant un exercice non rendu, le filtre des indices est appliqué au texte provisoire : s'il se déclenche, l'affichage en direct s'arrête et la réponse arrive masquée.
+- **Essai dans le navigateur** : `npm run dev`, puis `http://localhost:1420/?assistant=simule` (et choisir ChatGPT dans les réglages) branche un fournisseur simulé (`assistant/simulation.ts`) qui répond par morceaux ; « erreur simulée » dans une question simule une limite atteinte. Jamais actif dans l'app de bureau ni dans un build (`import.meta.env.DEV`) ; `?assistant=reel` le retire.
+
+### « Copier la question et ouvrir ChatGPT » (7 décembre 2026)
+
+**Décision du 7 décembre 2026** : on ne pilote pas l'interface web d'un service (ChatGPT gratuit dans un navigateur) : ce serait contraire à leurs conditions et fragile. À la place :
+
+- `assistant/copier.ts` construit le texte avec **les mêmes pièces que la conversation intégrée** (`construireRequeteConversation` : contenu de l'objet, pièces cochées, échanges précédents, question), précédé d'une consigne lisible par un humain (pas de format JSON ; pendant un exercice non rendu, la demande de ne pas donner la solution).
+- Le panneau montre le texte, le copie dans le presse-papiers, puis ouvre https://chatgpt.com/ dans le navigateur par défaut (fonctionne avec un compte gratuit). C'est la candidate qui colle et envoie.
+- « Coller la réponse » garde la réponse dans le fil (`MessageConversation.collee`), étiquetée « Commentaire de l'IA » ; les formules `\( … \)` et `\[ … \]` de ChatGPT sont converties en `$…$` et `$$…$$`. Rien n'est noté au journal des envois : Lemme n'a rien envoyé.
+- Proposé en premier sans assistant connecté, plus discrètement avec un assistant, et dans le message d'erreur quand l'assistant ne répond pas.
+
+### Signalements (7 décembre 2026)
+
+Le bouton « Signaler » (exercice, QCM, carte, fiche) n'utilise pas l'assistant : motif et commentaire sont gardés dans la collection `signalements` ; la liste s'exporte en Markdown ou en texte (`lib/signalements/`). Rien n'est envoyé automatiquement. Voir docs/03 § 3.12.
 
 ## 6.9 Connecteur Lemme pour l'application Claude (MCP) : conception
 

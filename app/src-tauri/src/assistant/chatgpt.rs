@@ -507,6 +507,33 @@ pub fn lire_flux(flux: &str) -> Result<String, ErreurAssistant> {
     Ok(texte)
 }
 
+/// Lecture du flux au fil de l'eau : on lui donne les octets reçus, il rend les morceaux de texte
+/// (`response.output_text.delta`) des lignes complètes. Une ligne coupée entre deux paquets attend
+/// le suivant (un caractère accentué peut l'être aussi). Le texte complet reste lu par `lire_flux`.
+#[derive(Default)]
+pub struct LecteurFlux {
+    tampon: Vec<u8>,
+}
+
+impl LecteurFlux {
+    pub fn pousser(&mut self, octets: &[u8]) -> Vec<String> {
+        self.tampon.extend_from_slice(octets);
+        let mut morceaux = Vec::new();
+        while let Some(fin) = self.tampon.iter().position(|&b| b == b'\n') {
+            let ligne: Vec<u8> = self.tampon.drain(..=fin).collect();
+            let Ok(ligne) = std::str::from_utf8(&ligne) else { continue };
+            let Some(donnees) = ligne.trim_end().strip_prefix("data:") else { continue };
+            let Ok(ev) = serde_json::from_str::<Value>(donnees.trim()) else { continue };
+            if ev.get("type").and_then(Value::as_str) == Some("response.output_text.delta") {
+                if let Some(d) = ev.get("delta").and_then(Value::as_str).filter(|d| !d.is_empty()) {
+                    morceaux.push(d.to_owned());
+                }
+            }
+        }
+        morceaux
+    }
+}
+
 /// Le corps de la requête Responses. Seuls des champs acceptés en préversion sont utilisés.
 pub fn corps_requete(modele: &str, instructions: &str, message: &str, images: &[String]) -> Value {
     let mut contenu = vec![json!({ "type": "input_text", "text": message })];
@@ -640,7 +667,8 @@ async fn charger_modeles(etat: &EtatChatgptNatif, jeton: &str) -> Result<Vec<Mod
 }
 
 /// Envoie une demande à l'API Responses avec l'abonnement du candidat.
-pub async fn envoyer(etat: &EtatChatgptNatif, dossier: &Path, d: &Demande) -> Result<String, ErreurAssistant> {
+/// `sur_morceau` reçoit le texte au fur et à mesure qu'il arrive (affichage au fil de l'eau).
+pub async fn envoyer(etat: &EtatChatgptNatif, dossier: &Path, d: &Demande, mut sur_morceau: impl FnMut(String)) -> Result<String, ErreurAssistant> {
     let (mut s, j) = {
         let _verrou = etat.verrou.lock().await;
         jetons_valides(etat, dossier).await?
@@ -676,11 +704,20 @@ pub async fn envoyer(etat: &EtatChatgptNatif, dossier: &Path, d: &Demande) -> Re
         .await
         .map_err(|e| erreur_reseau(&e))?;
     let statut = r.status().as_u16();
-    let texte = r.text().await.map_err(|e| erreur_reseau(&e))?;
     if !(200..300).contains(&statut) {
+        let texte = r.text().await.map_err(|e| erreur_reseau(&e))?;
         return Err(erreur_api(statut, &texte));
     }
-    lire_flux(&texte)
+    let mut r = r;
+    let mut lecteur = LecteurFlux::default();
+    let mut tout: Vec<u8> = Vec::new();
+    while let Some(paquet) = r.chunk().await.map_err(|e| erreur_reseau(&e))? {
+        tout.extend_from_slice(&paquet);
+        for m in lecteur.pousser(&paquet) {
+            sur_morceau(m);
+        }
+    }
+    lire_flux(&String::from_utf8_lossy(&tout))
 }
 
 /* ------------------------------------------------------------------ */
@@ -1022,6 +1059,19 @@ data: {\"type\":\"response.completed\",\"response\":{}}\n\n";
         let final_seul = "data: {\"type\":\"response.completed\",\"response\":{\"output\":[{\"content\":[{\"type\":\"output_text\",\"text\":\"ok\"}]}]}}\n";
         assert_eq!(lire_flux(final_seul).unwrap(), "ok");
         assert!(lire_flux("data: {\"type\":\"response.incomplete\"}\n").is_err());
+    }
+
+    #[test]
+    fn lecture_du_flux_au_fil_de_l_eau() {
+        let mut l = LecteurFlux::default();
+        // Une ligne coupée au milieu d'un caractère accentué.
+        let ligne = "data: {\"type\":\"response.output_text.delta\",\"delta\":\"Dérivée\"}\n\n".as_bytes();
+        let coupure = ligne.iter().position(|&b| b == 0xC3).unwrap() + 1;
+        assert!(l.pousser(&ligne[..coupure]).is_empty());
+        assert_eq!(l.pousser(&ligne[coupure..]), vec!["Dérivée".to_owned()]);
+        let suite = b"event: x\ndata: {\"type\":\"response.created\"}\n\ndata: {\"type\":\"response.output_text.delta\",\"delta\":\" nulle\"}\r\n";
+        assert_eq!(l.pousser(suite), vec![" nulle".to_owned()]);
+        assert!(l.pousser(b"data: [DONE]\n").is_empty());
     }
 
     #[test]

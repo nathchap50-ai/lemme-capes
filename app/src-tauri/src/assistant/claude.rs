@@ -10,7 +10,7 @@
 //!   contient que les photos à lire ; pas de terminal, pas d'accès au réseau, aucun serveur MCP.
 //! - Le binaire n'est jamais modifié ni installé en silence.
 
-use std::io::{Read, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
@@ -181,8 +181,16 @@ fn commande(chemin: &Path) -> Command {
     c
 }
 
+/// Reçoit chaque ligne de la sortie standard dès qu'elle est écrite (lecture au fil de l'eau).
+pub type SurLigne = Box<dyn FnMut(&str) + Send>;
+
 /// Lance une commande avec une entrée, un délai et la lecture des sorties ; la tue au-delà du délai.
-pub fn executer(mut c: Command, entree: Option<&str>, delai: Duration) -> Result<Sortie, ErreurAssistant> {
+pub fn executer(c: Command, entree: Option<&str>, delai: Duration) -> Result<Sortie, ErreurAssistant> {
+    executer_avec(c, entree, delai, None)
+}
+
+/// Comme `executer`, en passant chaque ligne de la sortie standard à `sur_ligne` dès qu'elle arrive.
+pub fn executer_avec(mut c: Command, entree: Option<&str>, delai: Duration, sur_ligne: Option<SurLigne>) -> Result<Sortie, ErreurAssistant> {
     c.stdin(if entree.is_some() { Stdio::piped() } else { Stdio::null() }).stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut enfant = c.spawn().map_err(|_| ErreurAssistant::new(Raison::NonConnecte, "Claude Code n'a pas pu être lancé."))?;
     if let (Some(texte), Some(mut stdin)) = (entree, enfant.stdin.take()) {
@@ -200,7 +208,21 @@ pub fn executer(mut c: Command, entree: Option<&str>, delai: Duration) -> Result
             s
         })
     };
-    let fil_sortie = lire(enfant.stdout.take().map(|s| Box::new(s) as Box<dyn Read + Send>));
+    let fil_sortie = match (sur_ligne, enfant.stdout.take()) {
+        (Some(mut f), Some(sortie)) => std::thread::spawn(move || {
+            let mut tout = String::new();
+            let mut lecteur = BufReader::new(sortie);
+            let mut ligne = Vec::new();
+            while lecteur.read_until(b'\n', &mut ligne).unwrap_or(0) > 0 {
+                let texte = String::from_utf8_lossy(&ligne);
+                f(texte.trim_end());
+                tout.push_str(&texte);
+                ligne.clear();
+            }
+            tout
+        }),
+        (_, sortie) => lire(sortie.map(|s| Box::new(s) as Box<dyn Read + Send>)),
+    };
     let fil_erreurs = lire(enfant.stderr.take().map(|s| Box::new(s) as Box<dyn Read + Send>));
     let debut = Instant::now();
     let code = loop {
@@ -220,11 +242,16 @@ pub fn executer(mut c: Command, entree: Option<&str>, delai: Duration) -> Result
 
 /// Arguments de `claude -p` : sortie JSON, outils limités à la lecture, aucune configuration MCP,
 /// pas de commandes ni de session enregistrée, consignes de Lemme à la place de celles de Claude Code.
-pub fn arguments(fichier_consignes: &str, schema: Option<&str>, nb_images: usize) -> Vec<String> {
-    let mut a: Vec<String> = vec![
-        "-p".into(),
-        "--output-format".into(),
-        "json".into(),
+/// `flux` : sortie en événements (`stream-json`, avec les morceaux de message) pour afficher la
+/// réponse au fil de l'eau ; le résultat final est lu de la même façon (`lire_resultat_flux`).
+pub fn arguments(fichier_consignes: &str, schema: Option<&str>, nb_images: usize, flux: bool) -> Vec<String> {
+    let mut a: Vec<String> = vec!["-p".into(), "--output-format".into()];
+    if flux {
+        a.extend(["stream-json".into(), "--verbose".into(), "--include-partial-messages".into()]);
+    } else {
+        a.push("json".into());
+    }
+    a.extend::<Vec<String>>(vec![
         // Seule la lecture de fichiers, et seulement s'il y a des photos à lire.
         "--tools".into(),
         if nb_images > 0 { "Read".into() } else { String::new() },
@@ -241,7 +268,7 @@ pub fn arguments(fichier_consignes: &str, schema: Option<&str>, nb_images: usize
         fichier_consignes.into(),
         "--max-turns".into(),
         (nb_images + 3).to_string(),
-    ];
+    ]);
     if let Some(s) = schema {
         a.push("--json-schema".into());
         a.push(s.into());
@@ -281,6 +308,40 @@ pub fn lire_resultat(sortie: &str) -> Result<String, ErreurAssistant> {
     Ok(texte.to_owned())
 }
 
+/// Un morceau de réponse dans une ligne de `--output-format stream-json --include-partial-messages` :
+/// texte (`text_delta`) ou, quand un schéma JSON est imposé, morceau de l'objet produit
+/// (`input_json_delta`). Toute autre ligne (initialisation, messages complets, résultat) est ignorée.
+pub fn morceau_de_ligne(ligne: &str) -> Option<String> {
+    let v: Value = serde_json::from_str(ligne.trim()).ok()?;
+    if v.get("type").and_then(Value::as_str) != Some("stream_event") {
+        return None;
+    }
+    let ev = v.get("event")?;
+    if ev.get("type").and_then(Value::as_str) != Some("content_block_delta") {
+        return None;
+    }
+    let d = ev.get("delta")?;
+    let texte = match d.get("type").and_then(Value::as_str)? {
+        "text_delta" => d.get("text"),
+        "input_json_delta" => d.get("partial_json"),
+        _ => None,
+    }?
+    .as_str()?;
+    (!texte.is_empty()).then(|| texte.to_owned())
+}
+
+/// Lit la sortie complète en événements : la dernière ligne `result` porte la réponse, lue comme
+/// la sortie JSON simple. Si aucune ligne ne convient, on tente la lecture d'un seul bloc (repli).
+pub fn lire_resultat_flux(sortie: &str) -> Result<String, ErreurAssistant> {
+    let resultat = sortie.lines().rev().find(|l| {
+        serde_json::from_str::<Value>(l.trim()).is_ok_and(|v| v.get("type").and_then(Value::as_str) == Some("result"))
+    });
+    match resultat {
+        Some(l) => lire_resultat(l),
+        None => lire_resultat(sortie),
+    }
+}
+
 /// Reconnaît les échecs courants dans un message de Claude Code.
 pub fn erreur_depuis_texte(t: &str) -> ErreurAssistant {
     let b = t.to_lowercase();
@@ -305,8 +366,9 @@ impl Drop for DossierTemporaire {
     }
 }
 
-/// Envoie une demande à Claude Code (bloquant).
-pub fn envoyer(dossier_donnees: &Path, d: &Demande) -> Result<String, ErreurAssistant> {
+/// Envoie une demande à Claude Code (bloquant). Avec `sur_morceau`, la réponse est lue au fil de
+/// l'eau (`stream-json`) et chaque morceau lui est passé dès qu'il arrive.
+pub fn envoyer(dossier_donnees: &Path, d: &Demande, sur_morceau: Option<Box<dyn FnMut(String) + Send>>) -> Result<String, ErreurAssistant> {
     let chemin = trouver_claude().ok_or_else(|| ErreurAssistant::new(Raison::NonConnecte, "Claude Code n'est pas installé sur cet ordinateur."))?;
     let travail = DossierTemporaire(std::env::temp_dir().join(format!("lemme-claude-{}", jeton_aleatoire(9)?)));
     std::fs::create_dir_all(&travail.0).map_err(|_| ErreurAssistant::erreur("Dossier de travail temporaire indisponible."))?;
@@ -324,8 +386,16 @@ pub fn envoyer(dossier_donnees: &Path, d: &Demande) -> Result<String, ErreurAssi
     std::fs::write(&consignes, &d.instructions).map_err(|_| ErreurAssistant::erreur("Dossier de travail temporaire indisponible."))?;
     let schema = d.schema.as_ref().map(Value::to_string);
     let mut c = commande(&chemin);
-    c.current_dir(&travail.0).args(arguments(&consignes.display().to_string(), schema.as_deref(), noms.len()));
-    let s = executer(c, Some(&message_avec_photos(&d.message, &noms)), DELAI_REQUETE)?;
+    let flux = sur_morceau.is_some();
+    c.current_dir(&travail.0).args(arguments(&consignes.display().to_string(), schema.as_deref(), noms.len(), flux));
+    let sur_ligne = sur_morceau.map(|mut f| -> SurLigne {
+        Box::new(move |ligne: &str| {
+            if let Some(m) = morceau_de_ligne(ligne) {
+                f(m);
+            }
+        })
+    });
+    let s = executer_avec(c, Some(&message_avec_photos(&d.message, &noms)), DELAI_REQUETE, sur_ligne)?;
     if s.code != Some(0) && s.sortie.trim().is_empty() {
         let e = s.erreurs.to_lowercase();
         if e.contains("unknown option") || e.contains("unknown argument") || e.contains("error: option") {
@@ -333,7 +403,7 @@ pub fn envoyer(dossier_donnees: &Path, d: &Demande) -> Result<String, ErreurAssi
         }
         return Err(erreur_depuis_texte(&s.erreurs));
     }
-    lire_resultat(&s.sortie)
+    if flux { lire_resultat_flux(&s.sortie) } else { lire_resultat(&s.sortie) }
 }
 
 /* ------------------------------------------------------------------ */
@@ -428,7 +498,7 @@ mod tests {
 
     #[test]
     fn arguments_minimaux() {
-        let a = arguments("/tmp/c.txt", Some("{}"), 0);
+        let a = arguments("/tmp/c.txt", Some("{}"), 0, false);
         let pos = |x: &str| a.iter().position(|y| y == x).unwrap();
         assert_eq!(a[0], "-p");
         assert_eq!(a[pos("--output-format") + 1], "json");
@@ -440,9 +510,37 @@ mod tests {
         assert!(a.contains(&"--no-session-persistence".to_owned()));
         // Jamais de mode sans garde-fou, jamais de terminal ni de réseau.
         assert!(!a.iter().any(|x| x.contains("bypass") || x.contains("dangerously") || x.contains("Bash") || x.contains("WebFetch")));
-        let avec_photos = arguments("/tmp/c.txt", None, 2);
+        let avec_photos = arguments("/tmp/c.txt", None, 2, false);
         assert_eq!(avec_photos[avec_photos.iter().position(|y| y == "--tools").unwrap() + 1], "Read");
         assert!(!avec_photos.contains(&"--json-schema".to_owned()));
+        let flux = arguments("/tmp/c.txt", None, 0, true);
+        assert_eq!(flux[flux.iter().position(|y| y == "--output-format").unwrap() + 1], "stream-json");
+        assert!(flux.contains(&"--verbose".to_owned()) && flux.contains(&"--include-partial-messages".to_owned()));
+        assert_eq!(flux[flux.iter().position(|y| y == "--permission-mode").unwrap() + 1], "dontAsk");
+    }
+
+    #[test]
+    fn lecture_du_flux_d_evenements() {
+        let texte = r#"{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Bonjour"}}}"#;
+        assert_eq!(morceau_de_ligne(texte).as_deref(), Some("Bonjour"));
+        let json = r#"{"type":"stream_event","event":{"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\"texte\": \"a"}}}"#;
+        assert_eq!(morceau_de_ligne(json).as_deref(), Some(r#"{"texte": "a"#));
+        assert_eq!(morceau_de_ligne(r#"{"type":"stream_event","event":{"type":"message_start"}}"#), None);
+        assert_eq!(morceau_de_ligne(r#"{"type":"system","subtype":"init"}"#), None);
+        assert_eq!(morceau_de_ligne("pas du json"), None);
+
+        let sortie = [
+            r#"{"type":"system","subtype":"init","session_id":"s"}"#,
+            texte,
+            r#"{"type":"assistant","message":{"content":[{"type":"text","text":"Bonjour"}]}}"#,
+            r#"{"type":"result","subtype":"success","is_error":false,"result":"","structured_output":{"texte":"Bonjour","relances":[]}}"#,
+        ]
+        .join("\n");
+        assert_eq!(lire_resultat_flux(&sortie).unwrap(), r#"{"relances":[],"texte":"Bonjour"}"#);
+        let erreur = format!("{}\n{}", texte, r#"{"type":"result","is_error":true,"result":"Claude usage limit reached"}"#);
+        assert_eq!(lire_resultat_flux(&erreur).unwrap_err().raison, Raison::Quota);
+        // Repli : une sortie JSON d'un seul bloc (ancienne version, ou option ignorée).
+        assert_eq!(lire_resultat_flux(r#"[{"type":"system"},{"type":"result","is_error":false,"result":"ok"}]"#).unwrap(), "ok");
     }
 
     #[test]
@@ -480,5 +578,12 @@ mod tests {
         let mut lent = Command::new("/bin/sh");
         lent.args(["-c", "sleep 5"]);
         assert_eq!(executer(lent, None, Duration::from_millis(200)).unwrap_err().raison, Raison::Delai);
+        let lignes = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        let l = lignes.clone();
+        let mut c = Command::new("/bin/sh");
+        c.args(["-c", "printf 'un\\ndeux\\n'"]);
+        let s = executer_avec(c, None, Duration::from_secs(5), Some(Box::new(move |x: &str| l.lock().unwrap().push(x.to_owned())))).unwrap();
+        assert_eq!(s.sortie, "un\ndeux\n");
+        assert_eq!(*lignes.lock().unwrap(), vec!["un".to_owned(), "deux".to_owned()]);
     }
 }

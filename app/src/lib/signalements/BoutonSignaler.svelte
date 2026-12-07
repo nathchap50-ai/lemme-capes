@@ -92,6 +92,8 @@
     min-height: var(--cible-min);
     min-width: var(--cible-min);
     padding: 0 8px;
+    border: 0;
+    background: none;
     border-radius: var(--rayon-mini);
     color: var(--gris);
     font-size: var(--taille-petit);
