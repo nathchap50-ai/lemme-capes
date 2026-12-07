@@ -69,6 +69,15 @@ def fibonacci(n):
 
 `fibonacci(50)` renvoie $12\,586\,269\,025$, calculé exactement puisque les entiers Python ne sont pas bornés.
 
+**Version récursive.** La définition se traduit mot pour mot :
+```python
+def fib_rec(n):
+    if n <= 2:
+        return 1
+    return fib_rec(n - 1) + fib_rec(n - 2)
+```
+Elle est correcte (récurrence forte sur $n$) mais recalcule sans cesse les mêmes termes : le calcul de $F_n$ demande $2F_n - 1$ appels, un nombre qui croît exponentiellement avec $n$, contre $n - 1$ passages pour la version itérative.
+
 ## Erreurs classiques
 
 - Un passage de trop ou de moins dans la boucle : compter à la main les premiers cas ($n = 0$, $n = 1$) avant de conclure. Le rapport du jury 2025 relève ce défaut sur l'algorithme de Héron (p. 31).

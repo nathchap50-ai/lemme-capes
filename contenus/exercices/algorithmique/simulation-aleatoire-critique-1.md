@@ -44,7 +44,7 @@ Une fréquence observée est une valeur aléatoire, qui fluctue autour de la pro
 ## Corrigé
 **La ligne 3 est fausse.** $0{,}172$ est une fréquence observée sur un échantillon de 1000 lancers ; une nouvelle exécution donnera une autre valeur. La probabilité, elle, vaut $\frac{6}{36} = \frac{1}{6}$ pour des dés équilibrés, et c'est ce que simule le programme.
 
-Pour $n = 1000$, les fréquences observées s'écartent couramment de $\frac{1}{6}$ de quelques centièmes : en seconde, on retient qu'environ 95 % des échantillons donnent une fréquence dans $\left[p - \frac{1}{\sqrt{n}}, p + \frac{1}{\sqrt{n}}\right] \approx [0{,}135 ; 0{,}198]$. La valeur $0{,}172$ n'a rien d'anormal. La ligne 4 découle de l'erreur : ici les dés simulés sont équilibrés par construction.
+Pour $n = 1000$ et $p = \frac16$, l'écart-type de la fréquence observée vaut $\sqrt{\frac{p(1-p)}{n}} \approx 0{,}012$ : des écarts de l'ordre du centième sont courants. L'écart observé, $0{,}172 - 0{,}167 \approx 0{,}005$, vaut moins d'un demi écart-type : la valeur $0{,}172$ n'a rien d'anormal. (Le repère de seconde « environ 95 % des fréquences dans $\left[p - \frac{1}{\sqrt n}, p + \frac{1}{\sqrt n}\right]$ » est ici très prudent : pour $p = \frac16$, la probabilité exacte est voisine de $0{,}99$.) La ligne 4 découle de l'erreur : ici les dés simulés sont équilibrés par construction.
 
 ## Erreurs fréquentes
 - Accuser la ligne 1 : `range(1000)` donne bien 1000 lancers.

@@ -184,3 +184,24 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | echantillonnage | `echantillonnage-critique-1` | **ordre** : se sert de Bienaymé-Tchebychev, présentée à l'étape « lois discrètes et à densité » | Rattachée à `inegalite-bienayme-tchebychev` (notion principale), `echantillonnage` en seconde notion ; probabilité binomiale exacte $\approx 1\,\%$ vérifiée | `exercices/probabilites-statistiques/echantillonnage-critique-1.md` |
 | echantillonnage | `echantillonnage-calcul-1` | **niveau** : résolution de $\frac{\sqrt5}{\sqrt n}\leq 0{,}02$ | Ajout : avec $p\leq 0{,}1$ connu, majoration de $p(1-p)$ et $n=4\,500$ suffit (inégalité admise dans l'énoncé) ; titre, difficulté 2 | `exercices/probabilites-statistiques/echantillonnage-calcul-1.md` |
 | echantillonnage | 2 QCM, vrai-faux, cartes | RAS. La fiche énonce l'intervalle de Bienaymé-Tchebychev, connu du lycée mais présenté plus loin dans le chemin : à garder en tête si l'ordre des étapes change | — | — |
+
+### Étape « Algorithmes numériques et simulation »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| algorithmes-suites | `algorithmes-suites-calcul-1` | **niveau** : trace d'une boucle de six passages | Ajout : version récursive, nombre d'appels $C(n) = 2F_n - 1$ ($C(30) = 1\,664\,079$) ; fiche complétée par un paragraphe « Version récursive » ; titre, difficulté 2 | `exercices/algorithmique/algorithmes-suites-calcul-1.md`, `notions/algorithmique/algorithmes-suites.md` |
+| algorithmes-suites | 3 QCM, critique, démonstration, vrai-faux, cartes | RAS. Références « rapport du jury 2025 p. 31 » (Héron) et « rapport bac+5 2026 p. 35 » non vérifiées | — | — |
+| dichotomie | `dichotomie-calcul-1` | **niveau** : trois étapes à la main | Ajout : version à une évaluation de $f$ par passage, invariant, 23 évaluations au lieu de 44 ; titre | `exercices/algorithmique/dichotomie-calcul-1.md` |
+| dichotomie | 3 QCM, contre-exemple, démonstration, cartes | RAS | — | — |
+| methode-de-newton | `methode-de-newton-calcul-1` | **niveau** : calcul de fractions | Ajout : les itérés de Héron vérifient $p^2 - 2q^2 = 1$, irréductibilité, $x_n - \sqrt2 = \frac{1}{q_n^2(x_n + \sqrt2)}$ ; titre | `exercices/algorithmique/methode-de-newton-calcul-1.md` |
+| methode-de-newton | 3 QCM, critique, démonstration, cartes | RAS (minimum $\approx 0{,}91$ et racine $\approx -1{,}77$ vérifiés). Référence « écrit 2 bac+5 2025 » (Héron-Newton) non vérifiée | — | — |
+| methode-euler | `methode-euler-calcul-1` | **niveau** : suite géométrique de première | Ajout : $e - \left(1 + \frac1n\right)^n \sim \frac{e}{2n}$ par développement limité, ordre 1 ; `utilise: [developpements-limites]` (étape antérieure) ; titre, difficulté 2 | `exercices/algorithmique/methode-euler-calcul-1.md` |
+| methode-euler | 3 QCM, critique, démonstration, cartes | RAS | — | — |
+| algorithmes-arithmetiques | `algorithmes-arithmetiques-calcul-1` | **niveau** : compter des tests | Ajout : plus petit diviseur premier et décomposition en facteurs premiers (terminaison, invariant, ordre croissant) ; `utilise: [decomposition-facteurs-premiers]` ; titre, difficulté 2 | `exercices/algorithmique/algorithmes-arithmetiques-calcul-1.md` |
+| algorithmes-arithmetiques | fiche | **rédaction** : « (et eux seulement) » ambigu | « qui sont les seuls entiers composés mal classés » | `notions/algorithmique/algorithmes-arithmetiques.md` |
+| algorithmes-arithmetiques | 3 QCM, critique, démonstration, cartes | RAS | — | — |
+| simulation-aleatoire | `simulation-aleatoire-critique-1` | **exactitude** : le repère « 95 % dans $p \pm \frac{1}{\sqrt n}$ » est appliqué à $p = \frac16$, hors de son domaine (probabilité réelle $\approx 0{,}99$) | Argument refait avec l'écart-type $\approx 0{,}012$ ; le repère de seconde est cité comme prudent | `exercices/algorithmique/simulation-aleatoire-critique-1.md` |
+| simulation-aleatoire | `simulation-aleatoire-calcul-1` | **niveau** : dénombrement de deux dés | Ajout : simuler deux dés avec un seul `randint(0, 35)` (bijection de la division euclidienne) ; titre, difficulté 2 | `exercices/algorithmique/simulation-aleatoire-calcul-1.md` |
+| simulation-aleatoire | 3 QCM, vrai-faux, cartes | RAS. La fiche cite `loi-grands-nombres`, présentée à l'étape suivante (simple lien, aucune activité ne s'en sert) | — | — |
+| graphes-parcours | `graphes-parcours-calcul-1` | **niveau** : application du théorème d'Euler | Ajout : démonstration de la condition nécessaire sur les degrés ; titre | `exercices/algorithmique/graphes-parcours-calcul-1.md` |
+| graphes-parcours | 3 QCM, critique, démonstration, cartes | RAS | — | — |

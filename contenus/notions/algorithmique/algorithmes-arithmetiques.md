@@ -45,7 +45,7 @@ def pgcd(a, b):
 
 **Correction de `pgcd`.** Pour $a, b$ entiers naturels non tous deux nuls : l'invariant est « le PGCD du couple courant est celui du couple de départ » ; le variant est $b$, entier naturel qui décroît strictement (le reste est strictement inférieur au diviseur). La boucle s'arrête donc, avec $b = 0$, et renvoie le bon résultat. Si $a < b$ au départ, le premier passage échange simplement les deux nombres.
 
-**Un test de primalité faux.** Avec `while d * d < n` (inégalité stricte), la fonction déclare premiers 4, 9, 25 et, plus généralement, tous les carrés de nombres premiers (et eux seulement) : pour $n = 9$, le diviseur $d = 3$ n'est jamais testé.
+**Un test de primalité faux.** Avec `while d * d < n` (inégalité stricte), la fonction déclare premiers 4, 9, 25 et, plus généralement, tous les carrés de nombres premiers, qui sont les seuls entiers composés mal classés : pour $n = 9$, le diviseur $d = 3$ n'est jamais testé.
 
 ## Erreurs classiques
 
