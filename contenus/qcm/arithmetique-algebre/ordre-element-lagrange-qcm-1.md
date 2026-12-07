@@ -1,6 +1,6 @@
 ---
 id: ordre-element-lagrange-qcm-1
-notions: [ordre-element-lagrange]
+notions: [anneaux-z-nz, ordre-element-lagrange]
 geste: appliquer
 difficulte: 1
 duree: 2

@@ -124,3 +124,22 @@ Problèmes dominants : exemples de dimension infinie pris dans $\mathbb{K}[X]$ (
 | homotheties-projections-symetries | fiche, carte `#matrices` | O | Matrices d'endomorphismes (étape « Matrices et déterminants »). | Images d'une base adaptée ; matrices diagonales en renvoi (ancre conservée). |
 | homotheties-projections-symetries | `exercices/…/homotheties-projections-symetries-calcul-1.md` | O | « Matrice dans la base canonique », trace. | Demande la matrice $A$ telle que $p(v)=Av$ (calcul matriciel) ; vérification par la trace retirée. |
 | formes-lineaires-hyperplans | fiche | O | Exemples par la trace et les polynômes de Lagrange. | Signalés « plus loin ». |
+
+### Étape « Groupes »
+
+Problème dominant : exemples pris dans $\mathbb{Z}/n\mathbb{Z}$ et $(\mathbb{Z}/n\mathbb{Z})^\times$ (étape « Congruences »), dans $\mathbb{K}[X]$ (étape « Polynômes ») et avec le déterminant. Remplacés par des groupes et anneaux déjà connus ($GL_2(\mathbb{R})$, $\mathbb{C}^*$, $\mathcal{F}(\mathbb{R},\mathbb{R})$, $\mathbb{Q}(\sqrt2)$), ou activités rattachées à `anneaux-z-nz`. `groupe-symetrique` et `actions-de-groupes` : rien à signaler (calculs de cycles, signatures et orbites vérifiés).
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| groupes-sous-groupes | `qcm/…/groupes-sous-groupes-qcm-3.md` | O | Contre-exemple dans $S_3$ (notion suivante). | Contre-exemple dans $GL_2(\mathbb{R})$, calculé. |
+| groupes-sous-groupes | `exercices/…/groupes-sous-groupes-vf-1.md` | O | Exemples $(\mathbb{Z}/2\mathbb{Z})^2$, $(\mathbb{Z}/8\mathbb{Z})^\times$. | Sous-groupe $\{\pm I_2, \pm\operatorname{diag}(1,-1)\}$ de $GL_2(\mathbb{R})$ ; $(\mathbb{Z}/8\mathbb{Z})^\times$ en renvoi. |
+| morphismes-groupes | fiche, carte `#exemples` | O | $\det$ et $SL_n$. | Remplacé par $z \mapsto \lvert z\rvert$ ; $\det$ en renvoi dans la fiche. |
+| ordre-element-lagrange | fiche | O | Preuve par les sous-groupes de $\mathbb{Z}$ ; exemple dans $\mathbb{Z}/12\mathbb{Z}$. | Preuve par division euclidienne ; exemple dans $\mathbb{C}^*$ ; renvois vers `groupe-symetrique`. |
+| ordre-element-lagrange | carte `#reciproque` | O | $A_4$, $S_3$. | Groupe de 4 matrices sans élément d'ordre 4 ; $A_4$ cité comme à venir. |
+| ordre-element-lagrange | `qcm/…/ordre-element-lagrange-qcm-1.md`, `exercices/…/ordre-element-lagrange-calcul-1.md` | O | Calculs dans $(\mathbb{Z}/7\mathbb{Z})^\times$ et $(\mathbb{Z}/11\mathbb{Z})^\times$. | Rattachés à `anneaux-z-nz` (puis `ordre-element-lagrange`). |
+| ordre-element-lagrange | `qcm/…/ordre-element-lagrange-qcm-2.md` | O | Exemple dans $\mathbb{Z}/15\mathbb{Z}$. | Exemple dans le groupe des racines 15-ièmes de l'unité. |
+| ordre-element-lagrange | `exercices/…/ordre-element-lagrange-vf-1.md` | O | Repose sur le calcul dans $S_3$. | Rattaché à `groupe-symetrique` en premier. |
+| anneaux-corps | fiche, cartes `#inversibles`, `#non-integre` | O | $\mathbb{Z}/6\mathbb{Z}$, $\mathbb{Z}/p\mathbb{Z}$, $\mathbb{K}[X]$. | Anneau non intègre $\mathcal{F}(\mathbb{R},\mathbb{R})$ (indicatrices) ; inversibles de $\mathcal{M}_n(\mathbb{K})$ ; le reste en renvoi. |
+| anneaux-corps | `qcm/…/anneaux-corps-qcm-1.md` | O | Choix $\mathbb{Z}/7\mathbb{Z}$ et $\mathbb{R}[X]$. | Remplacés par $\mathbb{Q}(\sqrt2)$ (corps) et $\mathcal{F}(\mathbb{R},\mathbb{R})$ (pas un corps) ; confusion `znz-corps-si-impair` retirée. |
+| anneaux-corps | `exercices/…/anneaux-corps-demo-1.md` | O | Application à $\mathbb{Z}/p\mathbb{Z}$. | Signalée « plus loin ». |
+| anneaux-corps | `exercices/…/anneaux-corps-vf-1.md` | O | Contre-exemple dans $\mathbb{Z}/4\mathbb{Z}$. | Rattaché à `anneaux-z-nz` en premier (il l'était en second). |

@@ -32,7 +32,7 @@ $A$ est commutatif et, étant intègre, $A \neq \{0\}$, donc $1 \neq 0$. Soit $a
 
 Tout élément non nul est inversible : $A$ est un corps.
 
-**Application.** Pour $p$ premier, $\mathbb{Z}/p\mathbb{Z}$ est intègre (lemme d'Euclide) et fini, donc c'est un corps.
+**Application (plus loin, [[anneaux-z-nz]]).** Pour $p$ premier, $\mathbb{Z}/p\mathbb{Z}$ est intègre (lemme d'Euclide) et fini, donc c'est un corps.
 
 ## Erreurs fréquentes
 - Oublier que l'hypothèse de finitude est indispensable : $\mathbb{Z}$ est intègre et n'est pas un corps.

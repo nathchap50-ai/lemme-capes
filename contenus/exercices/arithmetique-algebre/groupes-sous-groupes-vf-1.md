@@ -29,4 +29,4 @@ Soit $G$ un groupe de neutre $e$ tel que $x^2 = e$ pour tout $x \in G$. Vrai ou 
 $$
 xy = (xy)^{-1} = y^{-1}x^{-1} = yx.
 $$
-Exemple : $(\mathbb{Z}/2\mathbb{Z})^2$, ou $(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar 1, \bar 3, \bar 5, \bar 7\}$.
+Exemple : le sous-groupe $\{I_2, -I_2, \operatorname{diag}(1, -1), \operatorname{diag}(-1, 1)\}$ de $GL_2(\mathbb{R})$, dont tous les éléments ont pour carré $I_2$. (Plus loin : $(\mathbb{Z}/8\mathbb{Z})^\times = \{\bar 1, \bar 3, \bar 5, \bar 7\}$.)

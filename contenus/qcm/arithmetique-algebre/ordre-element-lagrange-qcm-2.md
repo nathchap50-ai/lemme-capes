@@ -20,4 +20,4 @@ Soit $G$ un groupe de cardinal $15$. Quels sont les ordres possibles de ses él�
 - [ ] Exactement $1$, $3$, $5$ et $15$, chacun étant atteint.
   > Faux : Lagrange ne garantit pas l'existence ; il borne seulement les possibilités.
 - [ ] Uniquement $15$, sauf pour le neutre.
-  > Faux en général : dans $\mathbb{Z}/15\mathbb{Z}$, $\bar 5$ est d'ordre $3$.
+  > Faux en général : dans le groupe $\{z \in \mathbb{C},\ z^{15} = 1\}$, l'élément $e^{2i\pi/3}$ est d'ordre $3$.
