@@ -23,7 +23,7 @@ Une **chaîne** (graphe non orienté) ou un **chemin** (graphe orienté) de long
 
 Preuve par récurrence sur $k$ : $(M^{k+1})_{ij}=\sum_{l=1}^{n}(M^k)_{il}\,m_{lj}$, et un chemin de longueur $k+1$ de $i$ à $j$ est un chemin de longueur $k$ de $i$ à un sommet $l$, suivi d'un arc de $l$ à $j$.
 
-Dans un graphe non orienté sans boucle, la somme des coefficients de la ligne $i$ est le degré du sommet $i$.
+Dans un graphe simple non orienté (sans boucle), la somme des coefficients de la ligne $i$ est le degré du sommet $i$ ; c'est aussi $(M^2)_{ii}=\sum_l m_{il}m_{li}=\sum_l m_{il}^2$ : chaque voisin de $i$ fournit un aller-retour.
 
 **Graphe probabiliste.** Lorsque chaque arc porte une probabilité de transition et que les poids des arcs issus d'un sommet ont pour somme $1$, la matrice de transition $P$ a des lignes de somme $1$, et la loi $\pi_m$ (vecteur ligne) au rang $m$ vérifie $\pi_{m+1}=\pi_mP$, d'où $\pi_m=\pi_0P^m$ ([[chaines-de-markov]]).
 

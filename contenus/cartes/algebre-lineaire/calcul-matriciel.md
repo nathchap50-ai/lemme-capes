@@ -20,4 +20,4 @@ $(A+B)^2=A^2+AB+BA+B^2$ ; on ne peut écrire $2AB$ que si $AB=BA$.
 $E_{ij}E_{kl}=\delta_{jk}E_{il}$ : il vaut $E_{il}$ si $j=k$ et $0$ sinon.
 
 ## Simplifier $AB=AC$ {#simplifier}
-On peut conclure $B=C$ si $A$ est inversible (multiplier à gauche par $A^{-1}$), pas en général.
+Pas en général : $E_{11}E_{21}=0=E_{11}\cdot 0$ avec $E_{21}\neq 0$. On le peut si $A$ est inversible (multiplier à gauche par $A^{-1}$, voir [[matrices-inversibles]]).

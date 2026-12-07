@@ -14,7 +14,7 @@ Pour quelles valeurs du réel $m$ la matrice $\begin{pmatrix}1&m\\m&4\end{pmatri
 
 ## Choix
 - [x] $m\notin\{-2,2\}$
-  > Juste : le déterminant vaut $4-m^2$, nul si et seulement si $m=\pm 2$.
+  > Juste : $ad-bc=4-m^2$, nul si et seulement si $m=\pm 2$.
 - [ ] $m\neq 2$
   > Faux : pour $m=-2$, la seconde ligne $(-2,4)$ vaut $-2$ fois la première $(1,-2)$.
 - [ ] $m\neq 0$

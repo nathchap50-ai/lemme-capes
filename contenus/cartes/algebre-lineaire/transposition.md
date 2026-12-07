@@ -11,10 +11,10 @@ $(AB)^{\top}=B^{\top}A^{\top}$ : l'ordre s'inverse.
 Si $A$ est inversible, $A^{\top}$ l'est et $(A^{\top})^{-1}=(A^{-1})^{\top}$.
 
 ## Qu'est-ce que la transposition conserve ? {#invariants}
-Le rang, le déterminant et la trace (pour une matrice carrée) : $\operatorname{rg}A^{\top}=\operatorname{rg}A$, $\det A^{\top}=\det A$, $\operatorname{tr}A^{\top}=\operatorname{tr}A$.
+Pour une matrice carrée, la diagonale (donc la somme des coefficients diagonaux) et l'inversibilité. Plus loin : le rang et le déterminant ($\operatorname{rg}A^{\top}=\operatorname{rg}A$, $\det A^{\top}=\det A$).
 
 ## Décomposition en parties symétrique et antisymétrique {#decomposition}
-$A=\frac{A+A^{\top}}{2}+\frac{A-A^{\top}}{2}$ ; $\mathcal{M}_n(\mathbb{K})=\mathcal{S}_n(\mathbb{K})\oplus\mathcal{A}_n(\mathbb{K})$, de dimensions $\frac{n(n+1)}{2}$ et $\frac{n(n-1)}{2}$.
+$A=\frac{A+A^{\top}}{2}+\frac{A-A^{\top}}{2}$, et c'est la seule écriture symétrique + antisymétrique : si $A=S+T$, alors $A^{\top}=S-T$. (Plus loin : $\mathcal{M}_n=\mathcal{S}_n\oplus\mathcal{A}_n$, de dimensions $\frac{n(n+1)}{2}$ et $\frac{n(n-1)}{2}$.)
 
 ## Le produit de deux matrices symétriques est-il symétrique ? {#produit-symetriques}
 Seulement si elles commutent, car $(AB)^{\top}=BA$.

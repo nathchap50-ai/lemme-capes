@@ -8,7 +8,7 @@ relecture: a-relire
 $A\in\mathcal{M}_n(\mathbb{K})$ est inversible s'il existe $B$ avec $AB=BA=I_n$. Pour des matrices carrées, $AB=I_n$ suffit : on a alors aussi $BA=I_n$.
 
 ## Critères d'inversibilité de $A\in\mathcal{M}_n(\mathbb{K})$ {#criteres}
-$\det A\neq 0$ ; $\operatorname{rg} A=n$ ; $AX=0\Rightarrow X=0$ ; les colonnes forment une base de $\mathcal{M}_{n,1}(\mathbb{K})$.
+$AX=0\Rightarrow X=0$ ; $AX=Y$ a une unique solution pour tout $Y$ ; le pivot de Gauss donne $n$ pivots ; il existe $B$ avec $AB=I_n$. (Plus loin : $\operatorname{rg}A=n$, $\det A\neq 0$.)
 
 ## Inverse d'une matrice $2\times 2$ {#inverse-2}
 Si $ad-bc\neq 0$ : $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.

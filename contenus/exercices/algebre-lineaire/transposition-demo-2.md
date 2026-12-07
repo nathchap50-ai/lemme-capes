@@ -2,7 +2,8 @@
 id: transposition-demo-2
 type: demonstration
 titre: "Noyau de AᵀA"
-notions: [transposition, rang-matrice]
+notions: [rang-matrice, transposition]
+utilise: [noyau-image, theoreme-du-rang]
 geste: rediger-preuve
 difficulte: 3
 duree: 20

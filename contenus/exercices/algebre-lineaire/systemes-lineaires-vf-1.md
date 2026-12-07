@@ -26,7 +26,7 @@ Distinguer système homogène (toujours compatible) et système avec second memb
 ## Corrigé
 **Faux.** Le système $x+y+z+t=0$, $x+y+z+t=1$, $x=0$ n'a aucune solution : les deux premières équations sont contradictoires.
 
-Ce qui est vrai : un système **homogène** de $3$ équations à $4$ inconnues a un noyau de dimension $4-\operatorname{rg}A\geq 1$, donc une infinité de solutions. Et un système compatible de ce type a lui aussi une infinité de solutions, de la forme $X_0+\operatorname{Ker}A$.
+Ce qui est vrai : un système **homogène** de $3$ équations à $4$ inconnues a une infinité de solutions (après échelonnement, au plus $3$ pivots pour $4$ inconnues : une inconnue au moins reste libre). Et un système compatible de ce type a lui aussi une infinité de solutions, de la forme $X_0+S_0$ où $S_0$ est l'ensemble des solutions du système homogène.
 
 ## Erreurs fréquentes
 - Appliquer à un système quelconque un résultat propre aux systèmes homogènes.

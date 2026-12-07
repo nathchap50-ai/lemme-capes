@@ -19,5 +19,5 @@ Soient $A,B\in GL_n(\mathbb{K})$. Quelles affirmations sont vraies ?
   > Faux en général : l'ordre doit être inversé. L'égalité a lieu si $A$ et $B$ commutent.
 - [ ] $A+B$ est inversible.
   > Faux : $B=-A$ donne $A+B=0$.
-- [x] $A^{\top}$ est inversible et $(A^{\top})^{-1}=(A^{-1})^{\top}$.
-  > Juste : $A^{\top}(A^{-1})^{\top}=(A^{-1}A)^{\top}=I_n$.
+- [x] $A^2$ est inversible et $(A^2)^{-1}=(A^{-1})^2$.
+  > Juste : $A^2(A^{-1})^2=A(AA^{-1})A^{-1}=AA^{-1}=I_n$.

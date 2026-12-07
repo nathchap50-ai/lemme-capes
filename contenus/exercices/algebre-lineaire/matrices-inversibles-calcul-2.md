@@ -31,7 +31,7 @@ donc $A^2-3A=-2I_2$. Ainsi $A(3I_2-A)=2I_2$, soit $A\cdot\frac{3I_2-A}{2}=I_2$. 
 $$
 A^{-1}=\frac{3I_2-A}{2}=\frac12\begin{pmatrix}3&-1\\2&0\end{pmatrix}.
 $$
-**Vérification** par la formule $2\times 2$ : $\det A=0\cdot 3-1\cdot(-2)=2$ et $A^{-1}=\frac12\begin{pmatrix}3&-1\\2&0\end{pmatrix}$.
+**Vérification** par la formule $2\times 2$ : $ad-bc=0\cdot 3-1\cdot(-2)=2$ et $A^{-1}=\frac12\begin{pmatrix}3&-1\\2&0\end{pmatrix}$.
 
 ## Erreurs fréquentes
 - Écrire $A(A-3)=-2$ en mélangeant scalaires et matrices : il faut $A(A-3I_2)=-2I_2$.

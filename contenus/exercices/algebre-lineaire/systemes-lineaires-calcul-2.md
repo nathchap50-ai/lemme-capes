@@ -29,12 +29,11 @@ La réponse attendue est la solution lorsqu'elle est unique.
 La somme des équations donne $(m+2)(x+y+z)=3$, et $L_1-L_2$ donne $(m-1)(z-y)=0$ : les valeurs $m=-2$ et $m=1$ apparaissent naturellement.
 
 ## Corrigé
-Le déterminant du système vaut $-(m-1)^2(m+2)$ (ajouter toutes les lignes à la première, mettre $m+2$ en facteur, puis soustraire la première colonne aux autres).
-
-**Cas $m\notin\{1,-2\}$.** Le système est de Cramer. $L_1-L_2$ donne $(1-m)y+(m-1)z=0$, donc $y=z$ ; $L_2-L_3$ donne $(1-m)x+(m-1)y=0$, donc $x=y$. Alors $x=y=z$ et $(m+2)x=1$ :
+**Cas $m\notin\{1,-2\}$.** Soit $(x,y,z)$ une solution. $L_1-L_2$ donne $(1-m)y+(m-1)z=0$, donc $y=z$ car $m\neq 1$ ; $L_2-L_3$ donne $(1-m)x+(m-1)y=0$, donc $x=y$. Alors $x=y=z$ et $L_1$ donne $(m+2)x=1$, d'où, comme $m\neq-2$,
 $$
 x=y=z=\frac{1}{m+2}.
 $$
+Réciproquement, ce triplet vérifie chaque équation : $\frac{1+1+m}{m+2}=1$. Le système a donc une unique solution (il est de Cramer).
 **Cas $m=1$.** Les trois équations valent $x+y+z=1$ : l'ensemble des solutions est le plan affine $\{(x,y,1-x-y),\ x,y\in\mathbb{R}\}$.
 
 **Cas $m=-2$.** La somme des trois équations donne $0=3$ : aucune solution.
