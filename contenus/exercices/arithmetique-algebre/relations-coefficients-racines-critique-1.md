@@ -17,7 +17,7 @@ relecture: a-relire
 Un élève calcule le produit des racines de $P = X^3 + 2X^2 - X + 5$. Trouve la ligne fautive et corrige.
 
 ## Raisonnement
-1. Par le théorème de d'Alembert-Gauss, $P$ a trois racines complexes $x_1, x_2, x_3$ comptées avec multiplicité.
+1. $P$ est réel de degré $3$ : il a une racine réelle (valeurs intermédiaires), et le quotient de degré $2$ a deux racines complexes ; d'où trois racines complexes $x_1, x_2, x_3$ comptées avec multiplicité.
 2. Comme $P$ est unitaire, $P = (X - x_1)(X - x_2)(X - x_3)$.
 3. Le coefficient constant de ce produit est $x_1x_2x_3$.
 4. Donc $x_1x_2x_3 = 5$.

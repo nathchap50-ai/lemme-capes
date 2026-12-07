@@ -2,7 +2,7 @@
 id: arithmetique-polynomes-demo-1
 type: demonstration
 titre: "PGCD de Xⁿ − 1 et Xᵐ − 1"
-notions: [arithmetique-polynomes, groupe-racines-unite]
+notions: [racines-multiplicite, arithmetique-polynomes, groupe-racines-unite]
 geste: rediger-preuve
 difficulte: 3
 duree: 25

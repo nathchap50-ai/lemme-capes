@@ -20,4 +20,4 @@ Non : $X^2 + 1$ n'a pas de racine réelle. Mais un polynôme réel de degré imp
 Non, c'est un résultat d'existence ; en degré $\geq 5$, il n'y a pas en général de formule par radicaux.
 
 ## Une conséquence en algèbre linéaire {#valeur-propre}
-Toute matrice de $\mathcal{M}_n(\mathbb{C})$ ($n \geq 1$) a une valeur propre : son polynôme caractéristique est de degré $n \geq 1$.
+Toute matrice $M \in \mathcal{M}_n(\mathbb{C})$ ($n \geq 1$) a une valeur propre : $\lambda \mapsto \det(\lambda I_n - M)$ est polynomiale de degré $n \geq 1$, donc s'annule en un $\lambda \in \mathbb{C}$.

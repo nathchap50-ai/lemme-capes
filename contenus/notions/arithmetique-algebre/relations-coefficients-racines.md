@@ -23,7 +23,7 @@ $$
 $$
 En particulier $\sigma_1 = x_1 + \cdots + x_n = -\dfrac{a_{n-1}}{a_n}$ et $\sigma_n = x_1 \cdots x_n = (-1)^n \dfrac{a_0}{a_n}$.
 
-On l'obtient en développant le produit $\prod (X - x_i)$ et en identifiant les coefficients. Sur $\mathbb{C}$, l'hypothèse « scindé » est toujours satisfaite ([[theoreme-dalembert-gauss]]).
+On l'obtient en développant le produit $\prod (X - x_i)$ et en identifiant les coefficients. Sur $\mathbb{C}$, l'hypothèse « scindé » est toujours satisfaite ([[theoreme-dalembert-gauss]], vu plus loin) ; en degré $2$ ou $3$ à coefficients réels, on le voit directement (discriminant, valeurs intermédiaires).
 
 ## Cas usuels
 

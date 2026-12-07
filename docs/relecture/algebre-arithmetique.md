@@ -180,3 +180,17 @@ Problèmes : $\mathbb{R}_2[X]$ encore utilisé (remplacé par $\mathcal{P}_2$), 
 | anneaux-z-nz | `exercices/…/anneaux-z-nz-vf-1.md` | O | Théorème chinois en alternative. | Signalé « plus loin ». |
 | groupe-racines-unite | `exercices/…/groupe-racines-unite-calcul-1.md` | O | Relations coefficients-racines (étape « Polynômes »). | Rattaché à `relations-coefficients-racines` en premier. |
 | groupe-racines-unite | `qcm/…/groupe-racines-unite-qcm-3.md` | O | « Racines de $X^n - 1$ ». | « Solutions de $z^n = 1$ ». |
+
+### Étape « Polynômes » (avec `decomposition-elements-simples`, étape « Intégrales généralisées »)
+
+Étape saine : divisions, Euclide-Bézout, multiplicités, relations coefficients-racines, factorisations, polynômes de Lagrange et éléments simples ont été recalculés ; tout est juste. Quelques usages anticipés de d'Alembert-Gauss et du polynôme caractéristique, et une formulation trompeuse. `polynomes-generalites`, `division-euclidienne-polynomes`, `racines-multiplicite`, `factorisation-r-c`, `interpolation-lagrange` : rien à signaler (`division-euclidienne-polynomes-calcul-2` porte déjà `racines-multiplicite` en notion secondaire et n'utilise que la dérivation, connue du lycée).
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| arithmetique-polynomes | fiche | O | Critère « premiers entre eux ⇔ pas de racine complexe commune » sans dire qu'il repose sur d'Alembert-Gauss (plus loin). | Sens direct justifié par Bézout ; réciproque renvoyée à `theoreme-dalembert-gauss`, « vu plus loin ». |
+| arithmetique-polynomes | `exercices/…/arithmetique-polynomes-demo-1.md` | O | Racines simples, polynôme scindé : multiplicité (notion suivante). | Rattaché à `racines-multiplicite` en premier. |
+| relations-coefficients-racines | fiche | O | « Scindé sur $\mathbb{C}$ » renvoyé à d'Alembert-Gauss (notion suivante). | « Vu plus loin » ; cas des degrés 2 et 3 réels justifié directement. |
+| relations-coefficients-racines | `exercices/…/relations-coefficients-racines-critique-1.md` | O | Ligne 1 invoque d'Alembert-Gauss. | Existence des trois racines justifiée par les valeurs intermédiaires puis un trinôme ; `ligne_fautive: 3` inchangée. |
+| theoreme-dalembert-gauss | carte `#valeur-propre` | O | Polynôme caractéristique (étape « Réduction »). | Formulée avec $\lambda \mapsto \det(\lambda I_n - M)$, polynomiale de degré $n$. |
+| theoreme-dalembert-gauss | `exercices/…/theoreme-dalembert-gauss-demo-2.md` | O | Démonstration entièrement fondée sur $\chi_M$. | Rattaché à `polynome-caracteristique` en premier. |
+| decomposition-elements-simples | `exercices/…/decomposition-elements-simples-critique-1.md` | E | « Coefficients justes par chance » : c'est en fait une règle (la partie entière n'a pas de pôle). | Corrigé reformulé. |
