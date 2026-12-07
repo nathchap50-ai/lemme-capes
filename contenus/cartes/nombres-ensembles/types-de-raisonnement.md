@@ -11,7 +11,7 @@ Contraposée : on démontre $\text{non}\,Q \Rightarrow \text{non}\,P$. Absurde :
 L'analyse suppose une solution et en déduit sa forme : conditions nécessaires, d'où l'unicité. La synthèse vérifie que les candidats conviennent : d'où l'existence.
 
 ## Disjonction de cas : un exemple {#disjonction}
-$3 \mid n(n^2 + 5)$ pour tout $n \in \mathbb{N}$ : on examine $n \equiv 0$, $1$, $2 \pmod 3$. Les cas doivent recouvrir toutes les possibilités.
+$3 \mid n(n^2 + 5)$ pour tout $n \in \mathbb{N}$ : on examine $n = 3k$, $3k + 1$, $3k + 2$. Les cas doivent recouvrir toutes les possibilités.
 
 ## Réfuter $\forall x \in E,\ P(x)$ {#contre-exemple}
 Un seul $x \in E$ tel que $P(x)$ soit fausse suffit. Il doit vérifier toutes les hypothèses de l'énoncé.

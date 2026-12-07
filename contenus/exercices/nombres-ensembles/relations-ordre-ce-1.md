@@ -24,7 +24,7 @@ Réfute l'affirmation : « dans un ensemble ordonné, toute partie finie non vid
 Prendre deux éléments non comparables : aucun des deux ne majore l'autre.
 
 ## Corrigé
-**Contre-exemple.** Dans $\mathcal{P}(\{1, 2\})$ ordonné par l'inclusion, $A = \{\{1\}, \{2\}\}$ est finie et non vide. Un plus grand élément de $A$ serait un élément de $A$ contenant les deux autres ; or $\{1\} \not\subset \{2\}$ et $\{2\} \not\subset \{1\}$. $A$ n'a pas de plus grand élément (sa borne supérieure est $\{1, 2\}$, qui n'est pas dans $A$).
+**Contre-exemple.** Dans $\mathcal{P}(\{1, 2\})$ ordonné par l'inclusion, $A = \{\{1\}, \{2\}\}$ est finie et non vide. Un plus grand élément de $A$ serait un élément de $A$ contenant l'autre ; or $\{1\} \not\subset \{2\}$ et $\{2\} \not\subset \{1\}$. $A$ n'a pas de plus grand élément (sa borne supérieure est $\{1, 2\}$, qui n'est pas dans $A$).
 
 Autre exemple : $\{4, 6\}$ dans $\mathbb{N}^*$ ordonné par la divisibilité.
 

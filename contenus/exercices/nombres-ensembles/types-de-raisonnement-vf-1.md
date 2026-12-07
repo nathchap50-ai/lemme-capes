@@ -25,13 +25,13 @@ Vrai ou faux : pour tout $n \in \mathbb{N}$, l'entier $n(n^2 + 5)$ est divisible
 3. Autre piste : $n^2 + 5 = (n^2 - 1) + 6$.
 
 ## Étape clé
-Une disjonction de cas selon $n \equiv 0$, $1$ ou $2 \pmod 3$, qui recouvre tous les entiers.
+Une disjonction de cas selon le reste de $n$ dans la division par $3$ ($n = 3k$, $3k + 1$ ou $3k + 2$), qui recouvre tous les entiers.
 
 ## Corrigé
-**Vrai.** Soit $n \in \mathbb{N}$.
-- Si $n \equiv 0 \pmod 3$, alors $3 \mid n$, donc $3 \mid n(n^2 + 5)$.
-- Si $n \equiv 1 \pmod 3$, alors $n^2 + 5 \equiv 1 + 5 = 6 \equiv 0 \pmod 3$.
-- Si $n \equiv 2 \pmod 3$, alors $n^2 + 5 \equiv 4 + 5 = 9 \equiv 0 \pmod 3$.
+**Vrai.** Soit $n \in \mathbb{N}$. Par division euclidienne par $3$, $n$ s'écrit $3k$, $3k + 1$ ou $3k + 2$ avec $k \in \mathbb{N}$ : ces trois cas recouvrent tous les entiers.
+- Si $n = 3k$, alors $3 \mid n$, donc $3 \mid n(n^2 + 5)$.
+- Si $n = 3k + 1$, alors $n^2 + 5 = 9k^2 + 6k + 6 = 3(3k^2 + 2k + 2)$.
+- Si $n = 3k + 2$, alors $n^2 + 5 = 9k^2 + 12k + 9 = 3(3k^2 + 4k + 3)$.
 
 Dans tous les cas, $3$ divise $n(n^2 + 5)$.
 

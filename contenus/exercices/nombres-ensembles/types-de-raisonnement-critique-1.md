@@ -1,43 +1,56 @@
 ---
 id: types-de-raisonnement-critique-1
 type: critique
-titre: "Une équation avec racine carrée"
+titre: "Une équation fonctionnelle et un cas oublié"
 notions: [types-de-raisonnement]
 geste: verifier-hypotheses
-difficulte: 1
-duree: 8
+difficulte: 2
+duree: 12
 profils: []
-confusions: [synthese-oubliee]
-ligne_fautive: 3
+confusions: [cas-oublie, synthese-oubliee]
+ligne_fautive: 2
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Un élève résout dans $\mathbb{R}$ l'équation $\sqrt{x + 2} = x$. Trouve la ligne fautive et donne l'ensemble des solutions.
+On cherche toutes les fonctions $f : \mathbb{R} \to \mathbb{R}$ telles que, pour tous réels $x$ et $y$,
+$$
+f(x)\,f(y) - f(xy) = x + y .
+$$
+Trouve la ligne fautive du raisonnement suivant, puis rédige une résolution complète en nommant les types de raisonnement utilisés.
 
 ## Raisonnement
-1. Si $x$ est solution, alors en élevant au carré, $x + 2 = x^2$.
-2. Donc $x^2 - x - 2 = 0$, c'est-à-dire $(x + 1)(x - 2) = 0$, soit $x = -1$ ou $x = 2$.
-3. L'ensemble des solutions est donc $\{-1, 2\}$.
+1. Soit $f$ une solution. Avec $x = y = 0$, on obtient $f(0)^2 - f(0) = 0$.
+2. Donc $f(0) = 1$.
+3. Avec $y = 0$ : pour tout réel $x$, $f(x) f(0) - f(0) = x$, soit $f(x) - 1 = x$, donc $f(x) = x + 1$.
+4. Réciproquement, pour $f(x) = x + 1$ : $(x + 1)(y + 1) - (xy + 1) = x + y$.
+5. L'unique solution est donc $x \mapsto x + 1$.
 
 ## Indices
-1. Remplace $x$ par $-1$ dans l'équation de départ.
-2. L'implication de la ligne 1 est-elle une équivalence ?
-3. Quel est le signe de $\sqrt{x + 2}$ ?
+1. Résous complètement l'équation $a^2 - a = 0$.
+2. Que donne la ligne 3 si $f(0) = 0$ ?
+3. Quelles lignes forment l'analyse ? la synthèse ?
 
 ## Étape clé
-Les lignes 1 et 2 ne donnent que des conditions nécessaires ; il manque la synthèse.
+$f(0)^2 = f(0)$ donne deux cas, $f(0) = 0$ ou $f(0) = 1$ ; le premier s'élimine par l'absurde.
 
 ## Corrigé
-**La ligne 3 est fausse.** Élever au carré donne une implication, pas une équivalence : les lignes 1 et 2 montrent seulement que toute solution est dans $\{-1, 2\}$. Il faut vérifier les candidats.
-- $x = -1$ : $\sqrt{1} = 1 \neq -1$, ce n'est pas une solution.
-- $x = 2$ : $\sqrt{4} = 2$, c'est une solution.
+**La ligne 2 est fausse** : $f(0)^2 - f(0) = 0$ donne $f(0) = 0$ **ou** $f(0) = 1$. La conclusion finale est juste, mais la preuve est incomplète : un cas a été oublié.
 
-L'ensemble des solutions est $\{2\}$.
+**Résolution complète.**
 
-On peut aussi raisonner par équivalences : $\sqrt{x + 2} = x \iff (x \geq 0 \text{ et } x + 2 = x^2)$, car une racine carrée est positive.
+*Analyse.* Soit $f$ une solution. Avec $x = y = 0$, $f(0)\big(f(0) - 1\big) = 0$, d'où deux cas (disjonction de cas).
+- Si $f(0) = 0$, l'équation avec $y = 0$ donne $0 = x$ pour tout réel $x$ ; avec $x = 1$, c'est absurde. Ce cas est impossible.
+- Si $f(0) = 1$, l'équation avec $y = 0$ donne $f(x) - 1 = x$ pour tout $x$, donc $f(x) = x + 1$.
+
+Une solution, si elle existe, est donc $x \mapsto x + 1$ : unicité.
+
+*Synthèse.* Pour $f(x) = x + 1$ et tous réels $x, y$ : $(x + 1)(y + 1) - (xy + 1) = x + y$. La fonction convient : existence.
+
+Conclusion : l'unique solution est $x \mapsto x + 1$. On a utilisé une analyse-synthèse, une disjonction de cas et un raisonnement par l'absurde.
 
 ## Erreurs fréquentes
-- Accuser la ligne 1 : l'implication est juste ; c'est la conclusion qui la traite comme une équivalence.
-- Oublier la condition $x + 2 \geq 0$ ou $x \geq 0$ lorsqu'on raisonne par équivalences.
+- Accuser la ligne 5 : la conclusion est juste, c'est la justification qui manque.
+- S'arrêter à la ligne 3 sans synthèse : on n'aurait alors prouvé que l'unicité.
+- Ne pas dire pourquoi le cas $f(0) = 0$ est impossible : il faut produire une valeur de $x$ qui contredit l'égalité.

@@ -324,3 +324,8 @@
   libelle: "Soustraire des inégalités membre à membre"
   notions: [valeur-absolue-intervalles]
   explication: "De 1 ≤ x ≤ 5 et 2 ≤ y ≤ 3, on ne tire pas −1 ≤ x − y ≤ 2 (x = 1, y = 3 donne −2). On encadre −y, puis on additionne : −2 ≤ x − y ≤ 3."
+
+- id: cas-oublie
+  libelle: "Oublier un cas dans une disjonction"
+  notions: [types-de-raisonnement]
+  explication: "De a² = a on tire a = 0 ou a = 1 : il faut traiter les deux cas, quitte à en éliminer un par l'absurde. Garder seulement le cas « attendu » laisse la preuve incomplète, même si la conclusion est juste."

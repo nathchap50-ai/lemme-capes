@@ -2,7 +2,8 @@
 id: ensembles-operations-calcul-1
 type: calcul
 titre: "Compter les couples de parties emboîtées"
-notions: [ensembles-operations]
+notions: [cardinal-ensemble-fini, ensembles-operations]
+utilise: [formule-du-binome]
 geste: appliquer
 difficulte: 2
 duree: 15

@@ -29,7 +29,7 @@ Sur $\mathbb{Z}$, on pose $a \sim b \iff 5 \mid a^2 - b^2$.
 
 ## Corrigé
 1. Notons $f(a)$ le reste de la division euclidienne de $a^2$ par $5$. Alors $a \sim b \iff f(a) = f(b)$. Une relation de la forme « $f(a) = f(b)$ » est réflexive, symétrique et transitive, puisque l'égalité l'est.
-2. Le reste de $a^2$ modulo $5$ ne dépend que du reste $r$ de $a$ modulo $5$ :
+2. Le reste de $a^2$ modulo $5$ ne dépend que du reste $r$ de $a$ modulo $5$ : si $a = 5q + r$, alors $a^2 = 5(5q^2 + 2qr) + r^2$, donc $a^2 \equiv r^2 \pmod 5$.
 
 | $r$ | $0$ | $1$ | $2$ | $3$ | $4$ |
 |---|---|---|---|---|---|
