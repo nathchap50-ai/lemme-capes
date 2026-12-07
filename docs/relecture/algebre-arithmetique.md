@@ -194,3 +194,15 @@ Problèmes : $\mathbb{R}_2[X]$ encore utilisé (remplacé par $\mathcal{P}_2$), 
 | theoreme-dalembert-gauss | carte `#valeur-propre` | O | Polynôme caractéristique (étape « Réduction »). | Formulée avec $\lambda \mapsto \det(\lambda I_n - M)$, polynomiale de degré $n$. |
 | theoreme-dalembert-gauss | `exercices/…/theoreme-dalembert-gauss-demo-2.md` | O | Démonstration entièrement fondée sur $\chi_M$. | Rattaché à `polynome-caracteristique` en premier. |
 | decomposition-elements-simples | `exercices/…/decomposition-elements-simples-critique-1.md` | E | « Coefficients justes par chance » : c'est en fait une règle (la partie entière n'a pas de pôle). | Corrigé reformulé. |
+
+### Étape « Réduction » (avec `trace`, `polynomes-endomorphisme` du chemin bac+3, et `matrices-symetriques-reelles`, étape « Espaces euclidiens » bac+3)
+
+Étape saine : polynômes caractéristiques, diagonalisations, trigonalisations, puissances et décompositions spectrales recalculés et justes. `chaines-de-markov` appartient au domaine probabilités et n'est pas relue ici. `polynome-caracteristique`, `puissances-matrices`, `matrices-symetriques-reelles` : rien à signaler. Les matrices orthogonales, définies seulement à l'étape « Isométries », sont redéfinies dans la fiche `matrices-symetriques-reelles` ($O^\top O = I_n$) : pas de dépendance cachée.
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| trace | fiche, carte `#valeurs-propres` | O | $\chi_A$ (notion suivante du chemin bac+3). | Signalé « notion suivante » ; ancre conservée. |
+| trace | `qcm/…/trace-qcm-3.md` | O | Question entièrement fondée sur $\chi_A$. | Rattaché à `polynome-caracteristique` en premier. |
+| diagonalisation | `exercices/…/diagonalisation-vf-1.md` | O | Théorème de trigonalisation (notion suivante) invoqué en conclusion. | Signalé « notion suivante », avec lien. |
+| trigonalisation | `exercices/…/trigonalisation-demo-1.md` | O | Remarque finale par Cayley-Hamilton, absent du chemin bac+5 et postérieur dans le chemin bac+3. | Marquée « pour aller plus loin », avec lien. |
+| polynomes-endomorphisme | `exercices/…/polynomes-endomorphisme-calcul-2.md` | E | `reponse` écrite avec $A^n$ et $2^n$ alors que l'énoncé note l'exposant $k$ ($n$ est la taille). | `reponse: 'A^k=(2^k-1)A+(2-2^k)I_n'`. |

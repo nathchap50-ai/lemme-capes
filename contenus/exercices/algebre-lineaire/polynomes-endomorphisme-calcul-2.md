@@ -8,7 +8,7 @@ difficulte: 2
 duree: 15
 profils: [capes-ext-bac3-2027]
 confusions: [terme-constant-scalaire]
-reponse: 'A^n=(2^n-1)A+(2-2^n)I_n'
+reponse: 'A^k=(2^k-1)A+(2-2^k)I_n'
 origine: lemme
 relecture: a-relire
 ---

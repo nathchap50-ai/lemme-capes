@@ -20,7 +20,7 @@ La **trace** de $A=(a_{ij})\in\mathcal{M}_n(\mathbb{K})$ est la somme de ses coe
 - $\operatorname{tr}$ est une forme linéaire sur $\mathcal{M}_n(\mathbb{K})$.
 - Pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$ et $B\in\mathcal{M}_{p,n}(\mathbb{K})$ : $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
 - Deux matrices semblables ont la même trace : $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr} A$. On définit donc la **trace d'un endomorphisme** $f$ d'un espace de dimension finie comme la trace de sa matrice dans n'importe quelle base.
-- Le [[polynome-caracteristique]] s'écrit $\chi_A=X^n-(\operatorname{tr} A)X^{n-1}+\dots+(-1)^n\det A$. Sur $\mathbb{C}$, $\operatorname{tr} A$ est donc la somme des valeurs propres comptées avec leur multiplicité.
+- Plus loin, le [[polynome-caracteristique]] (notion suivante) s'écrit $\chi_A=X^n-(\operatorname{tr} A)X^{n-1}+\dots+(-1)^n\det A$. Sur $\mathbb{C}$, $\operatorname{tr} A$ est donc la somme des valeurs propres comptées avec leur multiplicité.
 - La trace d'un projecteur est égale à son rang (dans une base adaptée, sa matrice est $\operatorname{diag}(1,\dots,1,0,\dots,0)$).
 
 ## Exemples et contre-exemples

@@ -15,7 +15,7 @@ Pour $A\in\mathcal{M}_{n,p}(\mathbb{K})$ et $B\in\mathcal{M}_{p,n}(\mathbb{K})$ 
 Deux matrices de $f$ sont semblables, et $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$.
 
 ## Trace et valeurs propres {#valeurs-propres}
-$\chi_A=X^n-(\operatorname{tr}A)X^{n-1}+\dots+(-1)^n\det A$. Sur $\mathbb{C}$, $\operatorname{tr}A$ est la somme des valeurs propres comptées avec multiplicité.
+Avec le polynôme caractéristique (notion suivante) : $\chi_A=X^n-(\operatorname{tr}A)X^{n-1}+\dots+(-1)^n\det A$. Sur $\mathbb{C}$, $\operatorname{tr}A$ est la somme des valeurs propres comptées avec multiplicité.
 
 ## Trace d'un projecteur {#projecteur}
 Elle est égale à son rang : dans une base adaptée à $\operatorname{Im}p\oplus\operatorname{Ker}p$, sa matrice est $\operatorname{diag}(1,\dots,1,0,\dots,0)$.
