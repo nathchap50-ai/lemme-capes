@@ -167,3 +167,16 @@ Problèmes : $\mathbb{R}_2[X]$ encore utilisé (remplacé par $\mathcal{P}_2$), 
 | elements-propres | fiche, carte `#annulateur` | O | « $P(f)=0$ » (polynômes d'endomorphismes). | Relation $a_0\mathrm{id}+\dots+a_mf^m=0$ écrite en clair ; renvoi. |
 | elements-propres | `qcm/…/elements-propres-qcm-1.md`, `…-qcm-2.md` | O | Trace et déterminant comme somme et produit des valeurs propres ; polynôme caractéristique. | Explications directes ($A-5I_2$ inversible, vecteur propre $(1,-i)$ calculé). |
 | elements-propres | `exercices/…/elements-propres-calcul-1.md` | O | $\mathbb{R}_n[X]$. | $\mathcal{P}_n$. |
+
+### Étape « Congruences »
+
+Étape saine : tous les calculs (puissances modulaires, inverses, Euclide étendu, restes chinois, indicatrice) ont été refaits et sont justes. Seules quelques références anticipées ont été reprises. `congruences` (fiche), `sous-groupes-de-z`, `theoreme-chinois`, `groupes-cycliques`, `indicatrice-euler` : rien à signaler.
+
+| Notion | Fichier | Type | Problème | Décision |
+|---|---|---|---|---|
+| congruences | `qcm/…/congruences-qcm-2.md` | O | « $\mathbb{Z}/8\mathbb{Z}$ n'est pas intègre » (notion postérieure). | Justification par $8 \mid (a-b)(a+b)$. |
+| petit-theoreme-fermat | fiche, carte `#lagrange` | O | Preuve dans $(\mathbb{Z}/p\mathbb{Z})^\times$ (notion postérieure). | Groupe des restes non nuls modulo $p$ décrit directement ; notation $(\mathbb{Z}/p\mathbb{Z})^\times$ en renvoi. |
+| anneaux-z-nz | fiche, carte `#z8` | O | « Cyclique » (notion postérieure de l'étape). | « Engendré par un seul élément » (ancre conservée) ; renvoi dans la fiche. |
+| anneaux-z-nz | `exercices/…/anneaux-z-nz-vf-1.md` | O | Théorème chinois en alternative. | Signalé « plus loin ». |
+| groupe-racines-unite | `exercices/…/groupe-racines-unite-calcul-1.md` | O | Relations coefficients-racines (étape « Polynômes »). | Rattaché à `relations-coefficients-racines` en premier. |
+| groupe-racines-unite | `qcm/…/groupe-racines-unite-qcm-3.md` | O | « Racines de $X^n - 1$ ». | « Solutions de $z^n = 1$ ». |

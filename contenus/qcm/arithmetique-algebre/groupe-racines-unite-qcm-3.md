@@ -14,7 +14,7 @@ Quelle écriture décrit exactement l'ensemble $\mathbb{U}_n$ des racines $n$-i�
 
 ## Choix
 - [x] $\{e^{2ik\pi/n},\ k \in \llbracket 0, n - 1 \rrbracket\}$
-  > Juste : $n$ nombres distincts, qui sont toutes les racines de $X^n - 1$.
+  > Juste : $n$ nombres distincts, qui sont toutes les solutions de $z^n = 1$.
 - [ ] $\{e^{2ik\pi/n},\ k \in \llbracket 0, n \rrbracket\}$
   > Faux comme liste : $k = 0$ et $k = n$ donnent la même racine $1$ ; on compterait $n + 1$ racines.
 - [ ] $\{e^{ik\pi/n},\ k \in \llbracket 0, n - 1 \rrbracket\}$
