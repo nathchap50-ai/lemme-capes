@@ -15,7 +15,23 @@ Corrections, par ordre de préférence : changer `notions:` (rattacher à la bon
 
 ## Décompte
 
-_(mis à jour à la fin de la relecture, voir plus bas)_
+- **Relu** : 408 activités (QCM et exercices), 68 fiches, 68 fichiers de cartes (402 cartes), les 2 fichiers de confusions.
+- **Corrigé** : 98 activités (36 QCM, 62 exercices), 30 fiches, 25 fichiers de cartes. Aucun fichier, `id` ni ancre renommé ; 3 activités déclarent un `utilise:`.
+- **Par type** (120 lignes ci-dessous, une ligne pouvant cumuler plusieurs types) : **O** ordre 112, **E** exactitude 8, **N** niveau 5, **T** titre 3.
+
+**Problèmes les plus fréquents.**
+
+1. Notions utilisées avant d'être vues, de loin le premier problème. En tête : $\mathbb{K}[X]$ et $\mathbb{K}_n[X]$ avant l'étape « Polynômes » (remplacés par $\mathcal{P}_n$, fonctions polynomiales de degré au plus $n$). Viennent ensuite le rang, le noyau, le déterminant, la trace, les valeurs propres et $\chi_A$ dans les étapes d'algèbre linéaire qui les précèdent. Puis $\mathbb{Z}/n\mathbb{Z}$, les groupes et Gauss avant leurs étapes, et d'Alembert-Gauss avant sa notion.
+2. Peu d'erreurs mathématiques. Une seule erreur de calcul (`changement-de-base-critique-1`, produit intermédiaire faux). Une `reponse` incohérente avec l'énoncé (`polynomes-endomorphisme-calcul-2`). Une formulation trompeuse (`decomposition-elements-simples-critique-1`). Les autres lignes **E** sont des définitions manquantes (trace, $F + G$, $E_{ij}$) ou des justifications incomplètes.
+3. Niveau : quelques questions de collège ou de seconde, relevées ou réécrites.
+
+**Cas ouverts** (non tranchés ici, ou relevant du parcours, qui n'a pas été modifié).
+
+- `nombres-premiers` : la fiche démontre le lemme d'Euclide par le lemme de Gauss, vu deux étapes plus loin. On pourrait le démontrer sans Gauss.
+- Chemin bac+5 : `trace` et `polynomes-endomorphisme` (Cayley-Hamilton) n'y figurent pas. La trace est désormais définie dans `matrices-equivalentes-semblables`. La méthode « polynôme annulateur » de `puissances-matrices` renvoie à une notion absente du chemin : ajouter ces deux notions à l'étape « Réduction » du parcours bac+5 serait plus propre.
+- Chemin bac+3 : `matrices-symetriques-reelles` (étape « Espaces euclidiens ») précède `isometries-vectorielles`, où sont vues les matrices orthogonales. La fiche les redéfinit, ce qui suffit. On pourrait aussi déplacer la notion après l'étape « Isométries ».
+- Confusions inutilisées (déjà avant la relecture) : `generatrice-libre-confondues`, `colonnes-pour-resoudre` (algèbre linéaire), `polynome-egal-fonction` (arithmétique et algèbre). Elles peuvent servir à de futures activités ou être retirées.
+- Plusieurs activités sont rattachées à une notion postérieure, placée en premier dans `notions:`. Elles ne seront donc proposées qu'à cette étape. C'est voulu, mais à vérifier quand le moteur choisira les activités d'une séance.
 
 ## Détail par notion
 
