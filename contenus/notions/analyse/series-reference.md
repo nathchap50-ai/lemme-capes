@@ -28,7 +28,7 @@ Ces deux familles servent d'étalons : on détermine la nature d'une série à t
 ## Hypothèses à vérifier
 
 - **$|q|<1$ strictement.** Pour $q=1$, $\sum_{k=0}^{n}1=n+1\to+\infty$. Pour $q=-1$, le terme général $(-1)^n$ ne tend pas vers $0$. Pour $q=e^{i\theta}$, $|q^n|=1$ : divergence grossière.
-- **L'exposant $\alpha$ est une constante.** Pour $n\geq1$, $u_n=\frac{1}{n^{1+1/n}}$ a un exposant strictement supérieur à $1$, et pourtant $\sum u_n$ diverge : $n^{1/n}=e^{\ln(n)/n}\to1$, donc $u_n=\frac{1}{n\cdot n^{1/n}}\sim\frac1n$, et la comparaison par équivalents de séries à termes positifs conclut à la divergence.
+- **L'exposant $\alpha$ est une constante.** Pour $n\geq1$, $u_n=\frac{1}{n^{1+1/n}}$ a un exposant strictement supérieur à $1$, et pourtant $\sum u_n$ diverge : $n^{1/n}\leq2$ (car $n\leq2^n$), donc $u_n=\frac{1}{n\cdot n^{1/n}}\geq\frac{1}{2n}$, et les sommes partielles sont minorées par $\frac12H_N\to+\infty$.
 - **Indice de départ.** La série de Riemann commence à $n=1$ ; la somme géométrique dépend de $n_0$ : $\sum_{n=1}^{+\infty}\frac{1}{2^n}=1$, alors que $\sum_{n=0}^{+\infty}\frac{1}{2^n}=2$.
 
 ## Démonstration

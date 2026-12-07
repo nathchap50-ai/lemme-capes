@@ -1,43 +1,52 @@
 ---
 id: comparaison-serie-integrale-ce-1
 type: contre-exemple
-titre: "Sans décroissance, série et intégrale divergent l'une de l'autre"
+titre: "Une intégrale qui a une limite, une série qui diverge grossièrement"
 notions: [comparaison-serie-integrale]
 geste: verifier-hypotheses
-difficulte: 2
-duree: 12
+difficulte: 3
+duree: 20
 profils: []
-confusions: [serie-integrale-sans-monotonie]
+confusions: [serie-integrale-sans-monotonie, integrale-converge-donc-f-tend-vers-0]
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Trouve une fonction $f:[1,+\infty[\,\to\mathbb{R}$ **continue et positive** telle que la série $\sum_{n\geq1}f(n)$ converge, mais que $\int_1^{x}f(t)\,dt$ tende vers $+\infty$ quand $x\to+\infty$. Vérifie toutes les propriétés, puis indique quelle hypothèse du théorème de comparaison série-intégrale fait défaut.
+La fiche donne $\sin^2(\pi x)$ : série convergente, intégrale divergente. On cherche l'inverse, en plus fort.
+
+Trouve une fonction $g:[1,+\infty[\,\to\mathbb{R}$ **continue et positive** telle que $x\mapsto\int_1^{x}g(t)\,dt$ ait une limite finie en $+\infty$, mais que $g(n)\to+\infty$ (donc que $\sum g(n)$ diverge grossièrement). Vérifie toutes les propriétés, puis indique quelle hypothèse du théorème de comparaison série-intégrale fait défaut.
 
 ## Indices
-1. Le plus simple : une fonction nulle en chaque entier.
-2. Une fonction périodique de période $1$, positive et non nulle, a une intégrale sur $[1,x]$ qui croît à peu près linéairement.
-3. Essaie $f(x)=\sin^2(\pi x)$ et linéarise.
+1. L'intégrale ne voit que des aires : $g$ peut être très grande sur des intervalles très courts.
+2. Place en chaque entier $n\geq2$ une « bosse » triangulaire de hauteur $n$, nulle ailleurs.
+3. Choisis la demi-largeur de la bosse pour que son aire soit $\frac1{n^2}$.
 
 ## Étape clé
-Comprendre que les valeurs de $f$ aux entiers ne contrôlent l'intégrale que si $f$ est monotone entre deux entiers consécutifs.
+Une bosse triangulaire de hauteur $n$ et de base $\left[n-\frac{1}{n^3},n+\frac{1}{n^3}\right]$ a pour aire $\frac12\cdot\frac{2}{n^3}\cdot n=\frac{1}{n^2}$ : la somme des aires converge, alors que les hauteurs tendent vers $+\infty$.
 
 ## Corrigé
-Soit $f(x)=\sin^2(\pi x)$ sur $[1,+\infty[$.
-
-- $f$ est continue (composée de fonctions continues) et positive (carré).
-- Pour tout entier $n\geq1$, $\sin(\pi n)=0$, donc $f(n)=0$ : la série $\sum f(n)$ est la série nulle, qui converge (de somme $0$).
-- Par linéarisation, $\sin^2(\pi t)=\frac{1-\cos(2\pi t)}{2}$, donc pour $x\geq1$ :
+Pour $n\geq2$, notons $B_n=\left[n-\frac1{n^3},n+\frac1{n^3}\right]$. Comme $\frac1{n^3}\leq\frac18<\frac12$, ces intervalles sont deux à deux disjoints et inclus dans $[1,+\infty[$. On pose
 
 $$
-\int_1^x\sin^2(\pi t)\,dt=\left[\frac t2-\frac{\sin(2\pi t)}{4\pi}\right]_1^x=\frac{x-1}{2}-\frac{\sin(2\pi x)}{4\pi}\geq\frac{x-1}{2}-\frac{1}{4\pi}\xrightarrow[x\to+\infty]{}+\infty .
+g(x)=n\bigl(1-n^3\lvert x-n\rvert\bigr)\ \text{ si } x\in B_n\ (n\geq2),\qquad g(x)=0\ \text{ sinon}.
 $$
 
-L'hypothèse manquante est la **décroissance** : $f$ oscille entre $0$ et $1$ sur chaque intervalle $[n,n+1]$, donc l'inégalité $\int_n^{n+1}f\leq f(n)$ est fausse ($\frac12>0$).
+- **Continuité et positivité.** Sur $B_n$, $g$ est affine par morceaux, positive, et vaut $0$ aux extrémités de $B_n$ ; elle est nulle et continue en dehors des $B_n$. Elle est donc continue et positive sur $[1,+\infty[$.
+- **Valeurs aux entiers.** $g(1)=0$ et $g(n)=n$ pour $n\geq2$ : $g(n)\to+\infty$, la série $\sum g(n)$ diverge grossièrement.
+- **Intégrale.** L'intégrale de $g$ sur $B_n$ est l'aire d'un triangle de base $\frac{2}{n^3}$ et de hauteur $n$, soit $\frac{1}{n^2}$. La fonction $G:x\mapsto\int_1^xg(t)\,dt$ est croissante ($g\geq0$) et, pour tout $x\geq1$, $G(x)$ est au plus la somme des aires des bosses rencontrées :
 
-**Variante dans l'autre sens.** Pour obtenir une intégrale convergente et une série divergente, on place en chaque entier $n\geq2$ une « bosse » triangulaire de hauteur $1$ et de base $\left[n-\frac1{n^2},n+\frac1{n^2}\right]$ (ces bases sont deux à deux disjointes), la fonction $g$ étant nulle ailleurs. Alors $g$ est continue et positive, $g(n)=1$ pour $n\geq2$, donc $\sum g(n)$ diverge grossièrement ; la bosse en $n$ a pour aire $\frac1{n^2}$, donc $x\mapsto\int_1^xg$ est croissante et majorée par $\sum_{n=2}^{+\infty}\frac1{n^2}$ : elle a une limite finie.
+$$
+G(x)\leq\sum_{n=2}^{N}\frac{1}{n^2}\leq\sum_{n=2}^{+\infty}\frac{1}{n^2}\quad\text{avec } N=\lfloor x\rfloor+1 .
+$$
+
+Croissante et majorée, $G$ a une limite finie en $+\infty$ (théorème de la limite monotone).
+
+**Hypothèse manquante : la décroissance.** Pour une fonction décroissante, $f(k)\leq\int_{k-1}^kf$ interdit à $f(k)$ d'être grand quand l'intégrale est petite. Ici $g$ monte et redescend sur chaque $B_n$.
+
+**À retenir.** Même continue et positive, une fonction dont l'intégrale sur $[1,+\infty[$ a une limite finie peut ne pas tendre vers $0$, et même ne pas être bornée.
 
 ## Erreurs fréquentes
-- Proposer une fonction qui n'est pas positive (par exemple $\sin(\pi x)$) : l'intégrale de $\sin(\pi t)$ reste bornée et ne tend pas vers $+\infty$.
-- Oublier de vérifier la continuité ou de calculer réellement l'intégrale.
+- Choisir des bosses de hauteur $n$ et de demi-largeur $\frac1{n^2}$ : l'aire vaut alors $\frac1n$, et l'intégrale tend vers $+\infty$.
+- Oublier de vérifier que les bosses ne se chevauchent pas.
+- Conclure à la convergence de l'intégrale sans argument de monotonie : c'est la positivité de $g$ qui rend $G$ croissante.

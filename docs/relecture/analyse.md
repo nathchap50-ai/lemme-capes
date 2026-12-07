@@ -334,3 +334,43 @@ Les QCM de difficulté 1 (`qcm-1`, `qcm-3`) sont des rappels : conservés.
 | `exercices/…/taylor-reste-integral-calcul-1.md` | niveau | « Combien de termes pour approcher $e$ ? » : exemple de la fiche et carte `#calcul-e`, même réponse. | Réécrit : approcher $\ln\frac32$ à $10^{-3}$ par Taylor-Lagrange ($n = 7$, majoration non optimale), comparaison avec $\ln 2$ ($n = 999$). |
 
 **Cas ouvert.** `taylor-reste-integral-annale-1` cite, dans « Erreurs fréquentes », la confusion entre DL et développement en série entière relevée par le jury : conservé (citation du rapport), bien que la notion soit postérieure.
+
+### Étape « Séries numériques »
+
+**Cas ouvert (parcours).** Le critère des séries alternées (`series-alternees`) n'existe que dans le parcours bac+3. Plusieurs contenus de la voie bac+5 l'utilisent pour affirmer que $\sum\frac{(-1)^n}{\sqrt n}$ converge : fiches `series-termes-positifs` et `series-absolument-convergentes`, `series-absolument-convergentes-qcm-2` et `qcm-3`, `series-termes-positifs-vf-1`, et plus loin la fiche `series-de-fonctions`. Dans la fiche `series-termes-positifs`, un argument direct a été ajouté (regroupement des termes deux à deux et accroissements finis). Il reste à décider si la voie bac+5 doit inclure `series-alternees`.
+
+#### series-numeriques
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/series-numeriques-calcul-1.md` | niveau | Télescopage de $\frac{1}{n(n+1)(n+2)}$ : variante immédiate de l'exemple $\frac{1}{n(n+1)}$ de la fiche. | Réécrit : $\sum_{n\geq0}\arctan\frac{1}{n^2+n+1}=\frac\pi2$ (formule $\arctan a-\arctan b$ démontrée, puis télescopage). `utilise: [fonctions-trigonometriques-reciproques]`, nouveau titre, nouvelle réponse. |
+
+#### series-reference
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/series-reference.md`, carte `#exposant-variable`, `qcm-3` | ordre | La divergence de $\sum\frac{1}{n^{1+1/n}}$ reposait sur la comparaison par équivalents (fiche suivante, `series-termes-positifs`). | Remplacée par $n^{1/n}\leq2$, donc terme $\geq\frac{1}{2n}$ et sommes partielles $\geq\frac12H_N$. |
+| `exercices/…/series-reference-vf-1.md` | niveau, ordre | Même exemple que la fiche, la carte et `qcm-3`, même argument par équivalents. | Réécrit : si $\alpha_n>1$ et $(\alpha_n-1)\ln n\to0$, la série $\sum\frac{1}{n^{\alpha_n}}$ diverge (vrai), avec $\alpha_n=1+\frac1n$ et $1+\frac1{\sqrt n}$ en application. Geste `rediger-preuve`. |
+| `exercices/…/series-reference-calcul-1.md` | niveau | Somme de deux séries géométriques, difficulté 1. | Réécrit : $\sum\frac{n}{2^n}=2$ par la manipulation $S_N-\frac12S_N$ sur les sommes partielles. Difficulté 2. |
+
+#### series-termes-positifs
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/series-termes-positifs.md`, carte `#equivalents-signe` | ordre | Convergence de $\sum\frac{(-1)^n}{\sqrt n}$ par le critère des séries alternées (bac+3). | Argument direct ajouté (voir le cas ouvert ci-dessus). |
+
+`critique-1` et `vf-1` (difficulté 1) ciblent des erreurs classiques sur le signe : conservés.
+
+#### comparaison-serie-integrale
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/comparaison-serie-integrale-ce-1.md` | niveau | $\sin^2(\pi x)$ : exemple de la fiche, de la carte `#sans-decroissance` et de `qcm-1`. | Réécrit dans l'autre sens et plus fort : fonction continue positive à bosses triangulaires, intégrale de limite finie, $g(n)=n\to+\infty$. Difficulté 3, confusion `integrale-converge-donc-f-tend-vers-0` ajoutée. |
+
+**Doublon.** `comparaison-serie-integrale-annale-1` et `equivalents-usuels-annale-1` reprennent toutes deux les questions 5 et 7 de l'exercice 2 de l'épreuve 1 bac+3 2026 ($H_n-\ln n$). Les deux sont conservées (annale réelle, deux éclairages : encadrement intégral seul, puis comparaison série-intégrale) ; à fusionner si l'on veut éviter la répétition.
+
+#### series-absolument-convergentes
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `notions/analyse/series-absolument-convergentes.md` | ordre | Convergence de $\sum\frac{z^n}{n!}$ « par la règle de d'Alembert » (fiche suivante). | Comparaison directe à une série géométrique pour $n\geq2\lvert z\rvert$ ; la règle est citée comme prolongement. |
+
+#### regle-de-dalembert
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/regle-de-dalembert-vf-1.md` | niveau | « $\frac{u_{n+1}}{u_n}<1$ donc convergence ? » avec $\frac1n$ : déjà dans la fiche, la carte `#rapport-inferieur-a-un` et `qcm-1`. | Réécrit : $\frac{u_{n+1}}{u_n}\leq1-\frac2n$ entraîne la convergence (comparaison des rapports avec $\frac{1}{(n-1)^2}$), alors que $1-\frac1n$ ne permet pas de conclure. Réponse « vrai », difficulté 3. |

@@ -20,7 +20,7 @@ Pour $\alpha\in\mathbb{R}$, $\sum_{n\geq1}\frac1{n^\alpha}$ converge si et seule
 Accroissements finis sur $[n-1,n]$ : $\frac1{n^\alpha}\leq\frac1{\alpha-1}\left(\frac1{(n-1)^{\alpha-1}}-\frac1{n^{\alpha-1}}\right)$. Les sommes partielles, croissantes, sont majorées par $\frac{\alpha}{\alpha-1}$.
 
 ## $\sum_{n\geq1}\frac{1}{n^{1+1/n}}$ converge-t-elle ? {#exposant-variable}
-Non : $n^{1/n}\to1$, donc le terme est équivalent à $\frac1n$, positif ; la série diverge. Le critère de Riemann exige un exposant constant.
+Non : $n^{1/n}\leq2$, donc le terme est minoré par $\frac{1}{2n}$ et les sommes partielles par $\frac12H_N\to+\infty$. Le critère de Riemann exige un exposant constant.
 
 ## Série de Riemann et somme de Riemann : quelle différence ? {#riemann-vs-somme}
 Série de Riemann : $\sum\frac1{n^\alpha}$, une série numérique. Somme de Riemann : $\frac{b-a}{n}\sum_{k}f(x_k)$, qui approche $\int_a^bf$.

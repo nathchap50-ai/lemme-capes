@@ -17,7 +17,7 @@ $-\frac1n\leq\frac1{n^2}$ et $\sum\frac1{n^2}$ converge, mais $\sum\left(-\frac1
 Si $v_n>0$ à partir d'un certain rang et $u_n\sim v_n$, alors $\sum u_n$ et $\sum v_n$ ont même nature.
 
 ## Contre-exemple à la comparaison par équivalents sans signe constant ? {#equivalents-signe}
-$v_n=\frac{(-1)^n}{\sqrt n}$ et $u_n=v_n+\frac1n$ : $u_n\sim v_n$, $\sum v_n$ converge (série alternée), $\sum u_n$ diverge.
+$v_n=\frac{(-1)^n}{\sqrt n}$ et $u_n=v_n+\frac1n$ : $u_n\sim v_n$, $\sum v_n$ converge (série alternée ; ou regrouper les termes deux à deux), $\sum u_n$ diverge.
 
 ## Nature de $\sum\sin\frac1n$ ? {#sin-1-sur-n}
 Divergente : $\sin\frac1n>0$ et $\sin\frac1n\sim\frac1n$, terme d'une série de Riemann divergente.
