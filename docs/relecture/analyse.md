@@ -19,7 +19,36 @@ Convention : les savoirs de terminale (fonctions exponentielle et logarithme, d�
 
 ## Décompte
 
-<!-- DECOMPTE -->
+**Relu** : 83 fiches, 654 cartes (83 fichiers), 235 QCM, 266 exercices (60 calculs, 50 démonstrations, 48 vrai-faux, 44 questions d'annales, 37 critiques, 27 contre-exemples) et les 119 confusions de `analyse.yaml`.
+
+**Modifié** : 109 fichiers, soit 78 exercices, 8 QCM, 15 fiches, 7 fichiers de cartes et le fichier des confusions. Aucun fichier, `id` ni ancre n'a été renommé, et aucun contenu n'a été supprimé.
+
+**Lignes des tableaux** : une ligne compte pour chacun de ses types.
+
+| Type | Lignes |
+|---|---|
+| niveau | 56 |
+| ordre | 39 |
+| fiche | 5 |
+| rattachement | 3 (dont 1 pour les confusions) |
+| exactitude | 2 (explications de confusions) |
+| titre | 0 (un titre n'a changé qu'avec la réécriture de son activité) |
+
+**Problèmes fréquents**
+
+1. **Exemple déjà vu ailleurs** (presque toutes les lignes « niveau ») : beaucoup d'exercices reprenaient l'exemple de la fiche, d'une carte ou d'un QCM, ou se réduisaient à un calcul de lycée. Ils ont été réécrits au niveau du concours, avec un nouvel exemple vérifié numériquement. Les QCM de rappel et les questions d'annales ont été gardés.
+2. **Outil d'une notion postérieure** (lignes « ordre ») : équivalents, $o$ et développements limités avant l'étape « Analyse asymptotique » ; $\arctan$ avant sa fiche ; règle de d'Alembert ou comparaison série-intégrale avant les séries. L'argument a été remplacé par un argument disponible à cet endroit du chemin, ou la notion a été déclarée dans `utilise:` quand elle était antérieure.
+3. **Fiche incomplète** (lignes « fiche ») : un résultat utilisé par plusieurs activités manquait à la fiche, par exemple la composée d'une fonction avec une suite ou les fonctions additives. Il a été ajouté.
+
+**Cas ouverts** (décision qui touche le parcours ou plusieurs domaines, laissée à un humain)
+
+- **Séries alternées** : la notion `series-alternees` n'existe que dans le parcours bac+3. Plusieurs fiches et activités de la voie bac+5 s'en servent pourtant (étape « Séries numériques »).
+- **Théorème de Heine** : la fiche `continuite-uniforme` n'est que dans le parcours bac+3, alors que l'intégrale du parcours bac+5 s'appuie sur ce théorème (étape « Intégration »).
+- **Courbes paramétrées** : la classification des points par $p$ et $q$ demande Taylor-Young, qui vient plus loin dans le chemin.
+- **Fiche `continuite-uniforme`** : elle cite `[[accroissements-finis]]`, qui vient après elle dans le parcours bac+3.
+- **Questions d'annales en double** : $H_n - \ln n$ (`comparaison-serie-integrale-annale-1` et `equivalents-usuels-annale-1`), la question 14 du vrai-faux de 2025 (`continuite-annale-1` et `derivabilite-annale-1`) et la question 10 du vrai-faux bac+5 de 2026 (`fonctions-generalites-annale-1` et `operations-derivees-annale-1`). Ils sont conservés, car ils éclairent la question différemment ; fusionner ou supprimer est une décision éditoriale.
+- **Petits écarts d'ordre laissés en place** : la carte `continuite--carre-un` utilise le TVI, la fiche `rolle` évoque le Rolle itéré et `taylor-reste-integral-annale-1` cite le rapport du jury sur les séries entières.
+- **Confusions en double** : `puissance-variable-derivee` et `derivee-exposant-variable` ne sont pas fusionnées.
 
 ## Détail par notion
 
@@ -505,3 +534,15 @@ Rien à corriger : `calcul-1` ($x^3 + y^3 - 3xy$), `critique-1` (cas douteux tra
 |---|---|---|---|
 | `exercices/…/longueur-arc-calcul-1.md` | niveau | Arche de cycloïde : exemple de la fiche et carte `#cycloide`. | Réécrit : spirale logarithmique $\rho = e^{-k\theta}$, infinité de tours en longueur finie $\frac{\sqrt{1+k^2}}{k}$ ; comparaison avec la spirale hyperbolique. `utilise: [integrales-generalisees]`. |
 | `exercices/…/longueur-arc-critique-1.md` | niveau | Cardioïde de longueur nulle (valeur absolue oubliée) : fiche, carte `#cardioide` ; difficulté 1. | Réécrit : invariance par changement de paramètre appliquée à $\varphi(u) = u^2$, non bijectif ; la longueur vaut $4\pi$. |
+
+### Confusions (`contenus/confusions/analyse.yaml`)
+
+Les 119 confusions ont été relues (exemple, contre-exemple, renvoi aux rapports du jury).
+
+| Confusion | Type | Problème | Décision |
+|---|---|---|---|
+| `croissante-donc-pas-extremum` | exactitude | « Seule une fonction strictement monotone… n'a pas d'extremum local » : formulation qui affirme une réciproque non démontrée. | Reformulé : une fonction strictement monotone sur un intervalle ouvert n'a aucun extremum local. |
+| `image-segment-extremites` | exactitude | « L'égalité avec $[f(a), f(b)]$ n'est vraie que si $f$ est croissante » : faux ($f(a)$ minimum et $f(b)$ maximum suffisent). | Reformulé avec la condition exacte. |
+| `uniformement-continue-donc-lipschitzienne` | rattachement | Plus aucune activité ne la citait après la réécriture des exercices de `continuite-uniforme`. | Ajoutée à `continuite-uniforme-demo-1`, qui montre une fonction uniformément continue non lipschitzienne. |
+
+Toutes les confusions sont citées par au moins une activité. Doublon signalé, non fusionné (ce serait modifier des activités de plusieurs notions) : `puissance-variable-derivee` (lot 3, citée par `operations-derivees-qcm-1`) et `derivee-exposant-variable` (lot 5, citée par trois activités) décrivent la même erreur, $(a^x)' = x\,a^{x-1}$.

@@ -7,7 +7,7 @@ geste: rediger-preuve
 difficulte: 2
 duree: 25
 profils: []
-confusions: [continue-donc-uniformement-continue]
+confusions: [continue-donc-uniformement-continue, uniformement-continue-donc-lipschitzienne]
 origine: lemme
 relecture: a-relire
 ---
