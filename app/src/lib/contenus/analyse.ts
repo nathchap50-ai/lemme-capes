@@ -155,8 +155,10 @@ export function analyserNotion(chemin: string, source: string): Analyse<Notion> 
 function lireCommun(e: Record<string, unknown>, chemin: string, av: string[], gesteDefaut: Geste) {
   const notions = listeIds(e.notions ?? e.notion);
   if (notions.length === 0) av.push(`${chemin} : aucune notion rattachée.`);
+  const utilise = listeIds(e.utilise);
   return {
     notions,
+    ...(utilise.length ? { utilise } : {}),
     geste: lireGeste(e.geste, gesteDefaut, chemin, av),
     difficulte: lireDifficulte(e.difficulte),
     dureeMinutes: nombre(e.duree) ?? nombre(e.duree_minutes) ?? 5,

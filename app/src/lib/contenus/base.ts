@@ -150,6 +150,7 @@ function verifier(base: BaseContenus) {
   }
   for (const a of base.activites.values()) {
     for (const c of a.notions) if (!existe(c)) av.push(`${a.chemin} : notion inconnue « ${c} ».`);
+    for (const c of a.utilise ?? []) if (!existe(c)) av.push(`${a.chemin} : notion inconnue dans « utilise » « ${c} ».`);
     for (const c of a.confusions) if (!base.confusions.has(c)) av.push(`${a.chemin} : confusion inconnue « ${c} ».`);
   }
   for (const p of base.parcours.values()) {

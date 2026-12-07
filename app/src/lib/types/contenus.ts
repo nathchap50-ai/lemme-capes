@@ -104,6 +104,11 @@ interface ActiviteCommune extends Provenance {
   profils: IdProfil[];
   /** Confusions que cette activité met à l'épreuve (ids de `Confusion`). */
   confusions: string[];
+  /**
+   * Notions dont l'activité se sert en plus des siennes (`notions`), quand ce n'est pas évident
+   * (en-tête `utilise:`). Sert à vérifier l'ordre du chemin : elles doivent être vues avant.
+   */
+  utilise?: string[];
   chemin: string;
 }
 

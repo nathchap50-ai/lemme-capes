@@ -103,6 +103,17 @@ relecture: a-relire
 
 Plusieurs bonnes réponses possibles (cases `[x]`).
 
+## Notions utilisées et ordre du chemin (QCM et exercices)
+
+`notions:` liste les notions que l'activité travaille ; **la première est sa notion principale**, celle qui la place dans le chemin. Le champ facultatif `utilise:` liste les notions dont l'activité **se sert** sans les travailler, quand ce n'est pas évident (une définition prise dans une autre fiche, un théorème appliqué en passant). Les bases du collège et du lycée n'ont pas à y figurer.
+
+```yaml
+notions: [negation-contraposee, logique-connecteurs]
+utilise: [quantificateurs]
+```
+
+Règle vérifiée par `app/src/lib/contenus/ordre.test.ts`, pour chaque parcours : aucune notion de `notions` ou de `utilise` ne doit appartenir à une étape **postérieure** à celle de la notion principale. Les notions absentes du parcours sont ignorées. Si le test échoue, il liste chaque activité concernée ; on corrige en rattachant l'activité à une notion plus tardive, en complétant la fiche, ou en réécrivant l'énoncé. Une notion inconnue dans `utilise` est signalée par `validite.test.ts`.
+
 ## Exercice
 
 ```markdown
