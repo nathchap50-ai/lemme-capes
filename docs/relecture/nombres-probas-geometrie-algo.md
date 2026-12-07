@@ -205,3 +205,23 @@ Les QCM et critiques reprennent des erreurs d'élèves de lycée : c'est le form
 | simulation-aleatoire | 3 QCM, vrai-faux, cartes | RAS. La fiche cite `loi-grands-nombres`, présentée à l'étape suivante (simple lien, aucune activité ne s'en sert) | — | — |
 | graphes-parcours | `graphes-parcours-calcul-1` | **niveau** : application du théorème d'Euler | Ajout : démonstration de la condition nécessaire sur les degrés ; titre | `exercices/algorithmique/graphes-parcours-calcul-1.md` |
 | graphes-parcours | 3 QCM, critique, démonstration, cartes | RAS | — | — |
+
+### Étape « Lois discrètes, lois à densité, grands nombres »
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| variables-discretes | toutes (calcul, contre-exemple, vrai-faux, 2 QCM, cartes) | RAS ($P(X=k)=\frac{2k+1}{k^2(k+1)^2}$ et équivalents vérifiés) | — | — |
+| loi-geometrique | toutes (calcul, démonstration, vrai-faux, 3 QCM, cartes) | RAS ($\frac{1-p}{2-p}$ vérifié) | — | — |
+| loi-de-poisson | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS ($8{,}5\,e^{-3}\approx 0{,}423$, $0{,}98^{100}\approx 0{,}133$ vérifiés) | — | — |
+| inegalite-bienayme-tchebychev | `inegalite-bienayme-tchebychev-calcul-1` | **niveau** : application directe de l'inégalité | Ajout : majoration unilatérale par Markov appliquée à $(X-50+t)^2$, optimisation en $t$, $P(X\geq 60)\leq\frac15$ (Cantelli) ; titre, difficulté 2 | `exercices/probabilites-statistiques/inegalite-bienayme-tchebychev-calcul-1.md` |
+| inegalite-bienayme-tchebychev | `echantillonnage-critique-1` (rattachée ici depuis l'étape Statistiques) | RAS | — | — |
+| inegalite-bienayme-tchebychev | contre-exemple, démonstration, 2 QCM, cartes | RAS ($P(\lvert X-50\rvert\geq 10)\approx 0{,}057$ vérifié) | — | — |
+| loi-grands-nombres | `loi-grands-nombres-calcul-1` | **niveau** : calcul de terminale | Ajout : les six faces simultanément, majoration d'une réunion, $n=166\,667$ ; titre | `exercices/probabilites-statistiques/loi-grands-nombres-calcul-1.md` |
+| loi-grands-nombres | critique, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| variables-a-densite | `variables-a-densite-calcul-1` | **niveau** : intégrales de polynômes | Ajout : loi de $-\ln X$, qui suit $\mathcal{E}(3)$ ; `utilise: [loi-exponentielle]` (même étape) ; titre, difficulté 2 | `exercices/probabilites-statistiques/variables-a-densite-calcul-1.md` |
+| variables-a-densite | contre-exemple, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| loi-uniforme-continue | `loi-uniforme-continue-calcul-1` | **niveau** : longueur d'intervalle | Ajout : fonction de répartition et densité de $X^2$ (deux morceaux, densité non bornée), $E(X^2)$ retrouvée ; titre, difficulté 2 | `exercices/probabilites-statistiques/loi-uniforme-continue-calcul-1.md` |
+| loi-uniforme-continue | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
+| loi-exponentielle | `loi-exponentielle-vf-1` | **exactitude** : « $P(M\leq t)\leq P(X\leq t)$ » pour le minimum $M$, alors que $(M\leq t)$ est une réunion | $P(M\leq t)\leq P(X\leq t)+P(Y\leq t)=0$ | `exercices/probabilites-statistiques/loi-exponentielle-vf-1.md` |
+| loi-exponentielle | `loi-exponentielle-calcul-1` | **niveau** : résolution de $e^{-\lambda m}=\frac12$ | Ajout : simulation par inversion, et pourquoi `1 - random()` ; `utilise: [loi-uniforme-continue, simulation-aleatoire]` ; titre, difficulté 2 | `exercices/probabilites-statistiques/loi-exponentielle-calcul-1.md` |
+| loi-exponentielle | démonstration, 2 QCM, cartes | RAS | — | — |

@@ -29,7 +29,7 @@ L'égalité d'événements $(\min(X,Y)>t)=(X>t)\cap(Y>t)$.
 $$
 P(M>t)=P(X>t)P(Y>t)=e^{-\lambda t}e^{-\mu t}=e^{-(\lambda+\mu)t}.
 $$
-Pour $t<0$, $P(M\leq t)\leq P(X\leq t)=0$. La fonction de répartition de $M$ est donc $t\mapsto 1-e^{-(\lambda+\mu)t}$ sur $[0,+\infty[$ et $0$ avant : c'est celle de $\mathcal{E}(\lambda+\mu)$, et la loi est déterminée par la fonction de répartition.
+Pour $t<0$, $(M\leq t)=(X\leq t)\cup(Y\leq t)$, donc $P(M\leq t)\leq P(X\leq t)+P(Y\leq t)=0$. La fonction de répartition de $M$ est donc $t\mapsto 1-e^{-(\lambda+\mu)t}$ sur $[0,+\infty[$ et $0$ avant : c'est celle de $\mathcal{E}(\lambda+\mu)$, et la loi est déterminée par la fonction de répartition.
 
 Interprétation : un système de deux composants en série tombe en panne au premier défaut ; sa durée de vie moyenne est $\frac{1}{\lambda+\mu}$.
 
