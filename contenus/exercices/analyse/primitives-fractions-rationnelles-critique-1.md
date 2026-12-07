@@ -1,53 +1,60 @@
 ---
 id: primitives-fractions-rationnelles-critique-1
 type: critique
-titre: "Un arc tangente mal normalisé"
+titre: "Un pôle double à qui il manque un terme"
 notions: [primitives-fractions-rationnelles]
 geste: verifier-hypotheses
-difficulte: 1
-duree: 8
+difficulte: 2
+duree: 15
 profils: []
-confusions: [arctan-sans-coefficient]
-ligne_fautive: 4
+confusions: []
+ligne_fautive: 2
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Un candidat calcule $L = \displaystyle\int_1^3 \frac{\mathrm{d}x}{x^2-2x+5}$. Repère la ligne fausse, explique l'erreur et donne la valeur de $L$.
+Un candidat calcule $I = \displaystyle\int_0^1 \frac{\mathrm{d}x}{(x+1)^2(x+2)}$. Repère la ligne fausse, explique l'erreur et donne la valeur de $I$.
 
 ## Raisonnement
-1. Le discriminant de $x^2 - 2x + 5$ vaut $-16 < 0$ : le trinôme ne s'annule pas, l'intégrande est continu sur $[1,3]$.
-2. Forme canonique : $x^2 - 2x + 5 = (x-1)^2 + 4 = 4\left(1 + \left(\frac{x-1}{2}\right)^2\right)$.
-3. Donc $\dfrac{1}{x^2-2x+5} = \dfrac14\cdot\dfrac{1}{1+\left(\frac{x-1}{2}\right)^2}$.
-4. Une primitive de $x \mapsto \dfrac{1}{1+\left(\frac{x-1}{2}\right)^2}$ est $x \mapsto \arctan\dfrac{x-1}{2}$.
-5. Ainsi $L = \dfrac14\left(\arctan 1 - \arctan 0\right) = \dfrac{\pi}{16}$.
+1. Les pôles $-1$ et $-2$ ne sont pas dans $[0,1]$ : l'intégrande est continu sur $[0,1]$.
+2. Il existe deux réels $a$ et $b$ tels que $\dfrac{1}{(x+1)^2(x+2)} = \dfrac{a}{(x+1)^2} + \dfrac{b}{x+2}$.
+3. En multipliant par $(x+1)^2$ et en faisant $x = -1$ : $a = 1$. En multipliant par $x+2$ et en faisant $x = -2$ : $b = 1$.
+4. Une primitive sur $[0,1]$ est donc $x \mapsto -\dfrac{1}{x+1} + \ln(x+2)$.
+5. Ainsi $I = \left(-\dfrac12 + \ln 3\right) - (-1 + \ln 2) = \dfrac12 + \ln\dfrac32$.
 
 ## Indices
-1. Dérive la fonction proposée à la ligne 4.
-2. Si $u(x) = \frac{x-1}{2}$, la dérivée de $\arctan u$ est $\frac{u'}{1+u^2}$. Que vaut $u'$ ?
-3. Corrige la ligne 4 en multipliant par le bon facteur, puis reprends la ligne 5.
+1. Teste l'égalité de la ligne 2 en $x = 0$ avec les valeurs de la ligne 3.
+2. Combien de termes un pôle double apporte-t-il dans la décomposition en éléments simples ?
+3. Pour le coefficient manquant, multiplie par $x$ et fais tendre $x$ vers $+\infty$.
 
 ## Étape clé
-La dérivée d'une composée $\arctan\circ u$ fait apparaître $u'(x) = \frac12$ : il faut compenser ce facteur.
+Le facteur $(x+1)^2$ apporte **deux** termes, $\frac{\alpha}{x+1}$ et $\frac{\beta}{(x+1)^2}$. La méthode « multiplier puis évaluer au pôle » donne $\beta$ et le coefficient de $\frac{1}{x+2}$, mais pas $\alpha$, qu'il faut obtenir autrement.
 
 ## Corrigé
-Les lignes 1 à 3 sont justes. La **ligne 4** est fausse : la dérivée de $x \mapsto \arctan\frac{x-1}{2}$ est
+**La ligne 2 est fausse.** La forme proposée oublie le terme en $\frac{1}{x+1}$. Avec $a = b = 1$, elle donnerait en $x = 0$ : $1 + \frac12 = \frac32$, alors que $\frac{1}{1^2 \cdot 2} = \frac12$. La ligne 3 applique correctement la méthode, mais à une forme impossible ; les lignes 4 et 5 en héritent. La ligne 1 est juste.
+
+**Décomposition correcte.** Il existe des réels $\alpha, \beta, \gamma$ tels que
 
 $$
-\frac{1/2}{1 + \left(\frac{x-1}{2}\right)^2},
+\frac{1}{(x+1)^2(x+2)} = \frac{\alpha}{x+1} + \frac{\beta}{(x+1)^2} + \frac{\gamma}{x+2} .
 $$
 
-soit la moitié de la fonction voulue. Une primitive correcte est $x \mapsto 2\arctan\dfrac{x-1}{2}$.
+- Multiplier par $(x+1)^2$ et faire $x = -1$ : $\beta = 1$.
+- Multiplier par $x+2$ et faire $x = -2$ : $\gamma = \frac{1}{(-1)^2} = 1$.
+- Multiplier par $x$ et faire tendre $x$ vers $+\infty$ : $0 = \alpha + \gamma$, donc $\alpha = -1$.
 
-Correction de la ligne 5 :
+Contrôle en $x = 0$ : $-1 + 1 + \frac12 = \frac12$.
+
+**Calcul.** Sur $[0,1]$, une primitive est $G(x) = -\ln(x+1) - \dfrac{1}{x+1} + \ln(x+2)$, d'où
 
 $$
-L = \frac14\cdot 2\left(\arctan 1 - \arctan 0\right) = \frac12\cdot\frac\pi4 = \frac\pi8 .
+I = G(1) - G(0) = \left(-\ln 2 - \frac12 + \ln 3\right) - (0 - 1 + \ln 2) = \frac12 + \ln\frac34 \approx 0{,}212 .
 $$
 
-On retrouve la règle générale : une primitive de $\frac{1}{(x-u)^2 + \beta^2}$ est $\frac1\beta\arctan\frac{x-u}{\beta}$, ici avec $u = 1$ et $\beta = 2$.
+**Vraisemblance.** L'intégrande est compris entre $\frac{1}{12}$ et $\frac12$ sur $[0,1]$ : la valeur trouvée par le candidat, environ $0{,}905$, était impossible.
 
 ## Erreurs fréquentes
-- Retenir « primitive de $\frac{1}{x^2+a^2}$ égale $\arctan\frac xa$ » sans le facteur $\frac1a$.
-- Vérifier une primitive « de tête » sans dériver : la dérivation prend dix secondes et détecte l'erreur.
+- Accuser la ligne 3 : le calcul y est juste, c'est la forme de départ qui ne convient pas.
+- Chercher $\alpha$ en évaluant en $x = -1$ après multiplication par $x+1$ : l'expression reste infinie.
+- Oublier de contrôler la décomposition en un point simple, comme $x = 0$.

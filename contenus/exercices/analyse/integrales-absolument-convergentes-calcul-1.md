@@ -1,49 +1,61 @@
 ---
 id: integrales-absolument-convergentes-calcul-1
 type: calcul
-titre: "Exponentielle amortie et cosinus"
+titre: "Exponentielle amortie et sinus en valeur absolue"
 notions: [integrales-absolument-convergentes]
+utilise: [series-reference]
 geste: appliquer
-difficulte: 2
-duree: 15
+difficulte: 3
+duree: 25
 profils: []
 confusions: []
-reponse: '\frac{2}{13}'
+reponse: '\frac{1+e^{-\pi}}{2(1-e^{-\pi})}'
 origine: lemme
 relecture: a-relire
 ---
 
 ## Énoncé
-Montre que $K = \displaystyle\int_0^{+\infty} e^{-2t}\cos(3t)\,\mathrm{d}t$ converge, puis calcule sa valeur.
+On pose $K = \displaystyle\int_0^{+\infty} e^{-t}\lvert\sin t\rvert\,\mathrm{d}t$.
+
+1. Montre que $K$ converge.
+2. Calcule $c = \displaystyle\int_0^{\pi} e^{-s}\sin s\,\mathrm{d}s$.
+3. Pour $k \in \mathbb{N}$, exprime $\displaystyle\int_{k\pi}^{(k+1)\pi} e^{-t}\lvert\sin t\rvert\,\mathrm{d}t$ à l'aide de $c$, puis calcule $K$.
 
 ## Indices
-1. Majore $\lvert e^{-2t}\cos(3t)\rvert$ par une fonction positive d'intégrale convergente.
-2. Écris $\cos(3t) = \mathrm{Re}(e^{3it})$ et intègre $t \mapsto e^{(-2+3i)t}$ sur $[0,x]$.
-3. Que vaut $\lvert e^{(-2+3i)x}\rvert$ ? Et $\frac{1}{2-3i}$ sous forme algébrique ?
+1. Majore l'intégrande par une fonction positive d'intégrale convergente.
+2. Pour $c$, écris $\sin s = \mathrm{Im}(e^{is})$ et intègre $s \mapsto e^{(-1+i)s}$.
+3. Sur $[k\pi, (k+1)\pi]$, pose $t = k\pi + s$ : que vaut $\lvert\sin(k\pi + s)\rvert$ ?
+4. L'intégrande est positif : il suffit de calculer la limite de $\int_0^{n\pi}$, qui est une somme géométrique.
 
 ## Étape clé
-Justifier la convergence par la valeur absolue (la fonction change de signe), puis passer par l'exponentielle complexe pour éviter deux intégrations par parties.
+Découper $[0, n\pi]$ en intervalles de longueur $\pi$ : chaque morceau vaut $e^{-k\pi}c$, et l'on somme une série géométrique de raison $e^{-\pi}$. La positivité de l'intégrande permet de passer de la limite le long des $n\pi$ à la limite en $+\infty$.
 
 ## Corrigé
-**Convergence.** La fonction $h : t \mapsto e^{-2t}\cos(3t)$ est continue sur $[0,+\infty[$ et $\lvert h(t)\rvert \leq e^{-2t}$. Comme $\int_0^{+\infty} e^{-2t}\,\mathrm{d}t$ converge (elle vaut $\frac12$), $K$ est absolument convergente, donc convergente.
+**1.** $h : t \mapsto e^{-t}\lvert\sin t\rvert$ est continue et positive sur $[0,+\infty[$, et $0 \leq h(t) \leq e^{-t}$. Comme $\int_0^{+\infty} e^{-t}\,\mathrm{d}t$ converge, $K$ converge par comparaison.
 
-**Calcul.** Pour $x > 0$, $h(t) = \mathrm{Re}\left(e^{(-2+3i)t}\right)$ et une primitive de $t \mapsto e^{(-2+3i)t}$ est $t \mapsto \frac{e^{(-2+3i)t}}{-2+3i}$. Donc
+**2.** $\int_0^\pi e^{(-1+i)s}\,\mathrm{d}s = \dfrac{e^{(-1+i)\pi} - 1}{-1+i} = \dfrac{-e^{-\pi} - 1}{-1+i} = \dfrac{1 + e^{-\pi}}{1 - i} = \dfrac{(1 + e^{-\pi})(1 + i)}{2}$. En prenant la partie imaginaire, $c = \dfrac{1 + e^{-\pi}}{2}$.
 
-$$
-\int_0^x e^{(-2+3i)t}\,\mathrm{d}t = \frac{e^{(-2+3i)x} - 1}{-2+3i} = \frac{1 - e^{(-2+3i)x}}{2-3i} .
-$$
-
-Comme $\lvert e^{(-2+3i)x}\rvert = e^{-2x} \to 0$, ce nombre tend vers $\frac{1}{2-3i} = \frac{2+3i}{13}$. En prenant la partie réelle (qui commute avec l'intégrale et la limite) :
+**3.** Avec $t = k\pi + s$, $s \in [0, \pi]$ : $\lvert\sin(k\pi + s)\rvert = \lvert(-1)^k\sin s\rvert = \sin s$, donc
 
 $$
-K = \mathrm{Re}\,\frac{2+3i}{13} = \frac{2}{13} .
+\int_{k\pi}^{(k+1)\pi} e^{-t}\lvert\sin t\rvert\,\mathrm{d}t = \int_0^\pi e^{-k\pi - s}\sin s\,\mathrm{d}s = e^{-k\pi}c .
 $$
 
-Au passage, $\int_0^{+\infty} e^{-2t}\sin(3t)\,\mathrm{d}t = \frac{3}{13}$ (partie imaginaire).
+Par la relation de Chasles, pour $n \in \mathbb{N}$,
 
-**Contrôle.** La formule générale $\int_0^{+\infty} e^{-at}\cos(bt)\,\mathrm{d}t = \frac{a}{a^2+b^2}$ (pour $a > 0$) redonne $\frac{2}{4+9}$.
+$$
+\int_0^{n\pi} h = c\sum_{k=0}^{n-1}\left(e^{-\pi}\right)^k = c\,\frac{1 - e^{-n\pi}}{1 - e^{-\pi}} \xrightarrow[n\to+\infty]{} \frac{c}{1 - e^{-\pi}} .
+$$
+
+Comme $K$ converge (question 1), $\int_0^x h \to K$ quand $x \to +\infty$, et en particulier le long de $x = n\pi$. Donc
+
+$$
+K = \frac{1 + e^{-\pi}}{2(1 - e^{-\pi})} \approx 0{,}545 .
+$$
+
+**Contrôle.** $K \leq \int_0^{+\infty} e^{-t}\,\mathrm{d}t = 1$ et $K \geq \int_0^{+\infty} e^{-t}\sin^2 t\,\mathrm{d}t = \frac12 - \frac12\cdot\frac15 = \frac25$ : la valeur trouvée est cohérente.
 
 ## Erreurs fréquentes
-- Justifier la convergence par « $e^{-2t}\cos(3t) \leq e^{-2t}$ » : sans valeur absolue, la comparaison ne vaut rien (la fonction change de signe).
-- Oublier que $\lvert e^{3ix}\rvert = 1$ et croire que $e^{(-2+3i)x}$ n'a pas de limite.
-- Se tromper dans $\frac{1}{2-3i}$ : on multiplie par le conjugué, $\frac{2+3i}{4+9}$.
+- Justifier la convergence de $\int_0^{+\infty} e^{-t}\sin t\,\mathrm{d}t$ par « $e^{-t}\sin t \leq e^{-t}$ » : sans valeur absolue, la comparaison ne vaut rien. Ici l'intégrande est positif, ce qui règle la question.
+- Conclure $K = \lim \int_0^{n\pi} h$ sans avoir établi la convergence de $K$ : une limite le long d'une suite ne suffit pas en général.
+- Oublier que $\lvert\sin(k\pi + s)\rvert = \sin s$ pour $s \in [0,\pi]$ et garder un facteur $(-1)^k$.

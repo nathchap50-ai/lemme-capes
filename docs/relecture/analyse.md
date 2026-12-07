@@ -374,3 +374,31 @@ Les QCM de difficulté 1 (`qcm-1`, `qcm-3`) sont des rappels : conservés.
 | Fichier | Type | Problème | Décision |
 |---|---|---|---|
 | `exercices/…/regle-de-dalembert-vf-1.md` | niveau | « $\frac{u_{n+1}}{u_n}<1$ donc convergence ? » avec $\frac1n$ : déjà dans la fiche, la carte `#rapport-inferieur-a-un` et `qcm-1`. | Réécrit : $\frac{u_{n+1}}{u_n}\leq1-\frac2n$ entraîne la convergence (comparaison des rapports avec $\frac{1}{(n-1)^2}$), alors que $1-\frac1n$ ne permet pas de conclure. Réponse « vrai », difficulté 3. |
+
+### Étape « Intégrales généralisées »
+
+#### primitives-fractions-rationnelles
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/primitives-fractions-rationnelles-critique-1.md` | niveau | Facteur $\frac1\beta$ oublié devant $\arctan$ (difficulté 1) : déjà dans la fiche, la carte `#arctan` et `qcm-1`. | Réécrit : $\int_0^1\frac{\mathrm{d}x}{(x+1)^2(x+2)}$, ligne fautive « décomposition sans le terme $\frac{1}{x+1}$ » ; réponse $\frac12+\ln\frac34$. Difficulté 2. |
+
+`annale-1` recoupe l'exemple de la fiche ($I_2=\ln\frac43$) et `series-termes-positifs-annale-1` (mêmes intégrales $I_n$) : conservée, c'est une annale.
+
+#### integrales-generalisees
+Rien à corriger. `calcul-1` et `annale-1` sont simples mais complets ; `vf-1` reprend la carte `#limite-nulle` sous forme de preuve rédigée.
+
+#### integrales-generalisees-positives
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/integrales-generalisees-positives-ce-1.md` | niveau | Fonction « triangles » non bornée d'intégrale convergente : construction donnée dans la fiche (dernier exemple). | Réécrit : sur $[1,+\infty[$, $\int f$ convergente et $\int f^2$ divergente ; preuve qu'il faut $f$ non bornée, puis triangles de hauteur $n$ et demi-base $\frac1{n^3}$ ($\int_{B_n}f^2=\frac{2}{3n}$). |
+
+`demo-1` (fonction $\Gamma$) développe en preuve complète un résultat esquissé dans la fiche : conservée. `qcm-3` reprend des exemples de la fiche : conservé (rappel).
+
+#### integrales-absolument-convergentes
+| Fichier | Type | Problème | Décision |
+|---|---|---|---|
+| `exercices/…/integrales-absolument-convergentes-calcul-1.md` | niveau | $\int_0^{+\infty}e^{-2t}\cos 3t$ : même calcul que l'exemple de la fiche ($e^{-t}\cos t$). | Réécrit : $\int_0^{+\infty}e^{-t}\lvert\sin t\rvert\,\mathrm{d}t=\frac{1+e^{-\pi}}{2(1-e^{-\pi})}$, découpage en périodes et série géométrique. `utilise: [series-reference]`, difficulté 3. |
+| `exercices/…/integrales-absolument-convergentes-vf-1.md` | niveau | Contre-exemple aux équivalents sans signe : celui de la fiche et de la carte `#equivalents-signe`, avec les deux faits clés admis. | Réécrit : si $\int f$ et $\int\lvert f'\rvert$ convergent, alors $f\to0$ (vrai), et pourquoi la seule convergence de $\int f$ ne suffit pas. |
+
+#### Retour sur `comparaison-serie-integrale-ce-1`
+La première réécriture de l'étape « Séries numériques » (bosses de hauteur $n$) reprenait la construction de `integrales-generalisees-positives-ce-1`. Elle utilise maintenant des bosses de hauteur $\frac1n$ : fonction de limite nulle, intégrale convergente, série $\sum g(n)$ divergente.
