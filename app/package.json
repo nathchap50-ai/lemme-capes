@@ -47,5 +47,10 @@
     "typescript": "~6.0.3",
     "vite": "^8.0.16",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@vscode/markdown-it-katex": {
+      "katex": "$katex"
+    }
   }
 }
