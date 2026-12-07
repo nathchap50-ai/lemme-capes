@@ -32,7 +32,7 @@ Reconnaître dans $\sum_{k \in A} 2^k$ l'écriture binaire d'un entier, dont les
 
 Donc $\Phi$ est une bijection de $\mathcal{F}$ sur $\mathbb{N}$, et $\mathcal{F}$ est dénombrable. Par exemple $\Phi(\{0, 2, 3\}) = 1 + 4 + 8 = 13$, qui s'écrit $1101$ en base $2$.
 
-Ce n'est pas contradictoire avec la non-dénombrabilité de $\mathcal{P}(\mathbb{N})$ : les parties infinies de $\mathbb{N}$ ne sont pas dénombrables.
+Ce n'est pas contradictoire avec la non-dénombrabilité de $\mathcal{P}(\mathbb{N})$ : c'est l'**ensemble** des parties infinies de $\mathbb{N}$, $\mathcal{P}(\mathbb{N}) \setminus \mathcal{F}$, qui n'est pas dénombrable (sinon $\mathcal{P}(\mathbb{N})$ serait réunion de deux ensembles dénombrables), alors que chaque partie infinie de $\mathbb{N}$, prise isolément, est dénombrable.
 
 ## Erreurs fréquentes
 - Répondre « faux » par analogie avec $\mathcal{P}(\mathbb{N})$.

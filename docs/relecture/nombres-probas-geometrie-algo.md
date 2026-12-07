@@ -294,3 +294,18 @@ Même principe que pour le calcul : les démonstrations, contre-exemples, critiq
 | perimetres-aires-volumes | démonstration, vrai-faux, 2 QCM, cartes | RAS | — | — |
 | solides-espace | `solides-espace-calcul-1` | **niveau** : section d'une boule | Ajout : section d'un cube par le plan médiateur d'une grande diagonale, hexagone régulier d'aire $\frac{3\sqrt3}4a^2$ ; titre, difficulté 2 | `exercices/geometrie/solides-espace-calcul-1.md` |
 | solides-espace | contre-exemple, vrai-faux, 2 QCM, cartes | RAS | — | — |
+
+### Notions hors du chemin écrit 1 (parcours bac+3)
+
+`ensembles-denombrables`, `covariance`, `espaces-probabilises-generaux`, `barycentres` et `applications-affines` ne figurent que dans le parcours bac+3 ; elles ont été relues après les autres, avec le test d'ordre de ce parcours.
+
+| Notion | Activité | Problème | Décision | Fichier modifié |
+|---|---|---|---|---|
+| ensembles-denombrables | `ensembles-denombrables-vf-1` | **exactitude** : « les parties infinies de $\mathbb N$ ne sont pas dénombrables » (chacune l'est ; c'est leur **ensemble** qui ne l'est pas) | Phrase corrigée, avec la justification par la réunion | `exercices/nombres-ensembles/ensembles-denombrables-vf-1.md` |
+| ensembles-denombrables | contre-exemple, démonstration, 3 QCM, cartes | RAS | — | — |
+| covariance | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS ($-\frac3{50}$, $\frac9{25}$, $\frac89$ vérifiés) | — | — |
+| espaces-probabilises-generaux | `espaces-probabilises-generaux-calcul-1` | **ordre** (bac+3) : `loi-geometrique` en notion secondaire, étape postérieure ; l'exercice recalcule $P(T_k)$ par indépendance sans utiliser la loi géométrique | `loi-geometrique` retirée de `notions` | `exercices/probabilites-statistiques/espaces-probabilises-generaux-calcul-1.md` |
+| espaces-probabilises-generaux | démonstration, vrai-faux, 3 QCM, cartes | RAS | — | — |
+| barycentres | `barycentres-calcul-1` | **niveau** : coordonnées d'un barycentre (lycée) | Ajout : relation de Leibniz démontrée, ligne de niveau $2MA^2+3MB^2-MC^2=19$, cercle de centre $G$ et de rayon $3$ ; titre, difficulté 2 | `exercices/geometrie/barycentres-calcul-1.md` |
+| barycentres | critique, démonstration, 2 QCM, cartes | RAS | — | — |
+| applications-affines | toutes (calcul, démonstration, vrai-faux, 2 QCM, cartes) | RAS (point fixe $(4,-3)$ vérifié) | — | — |

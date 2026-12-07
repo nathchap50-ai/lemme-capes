@@ -2,7 +2,7 @@
 id: espaces-probabilises-generaux-calcul-1
 type: calcul
 titre: "Premier six à un rang pair"
-notions: [espaces-probabilises-generaux, loi-geometrique]
+notions: [espaces-probabilises-generaux]
 geste: appliquer
 difficulte: 2
 duree: 15
