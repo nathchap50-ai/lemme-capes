@@ -10,7 +10,7 @@ Application de bureau en français pour préparer le CAPES externe de mathémati
 
 ## Télécharger
 
-La dernière version, pour Windows et Mac, est toujours ici : **[https://github.com/nathchap50-ai/lemme-capes/releases/latest](https://github.com/nathchap50-ai/lemme-capes/releases/latest)**. Pour mettre à jour, on installe la nouvelle version par-dessus l'ancienne : les données sont conservées. Installation pas à pas : [GUIDE.md](GUIDE.md).
+La dernière version, pour Windows et Mac, est toujours sur **[capes.lepixelai.fr](https://capes.lepixelai.fr/#lemme)**. Pour mettre à jour, on installe la nouvelle version par-dessus l'ancienne : les données sont conservées. Installation pas à pas : [GUIDE.md](GUIDE.md).
 
 ## Lancer l'application (développeurs)
 
@@ -31,8 +31,10 @@ Les installateurs Mac et Windows sont produits par GitHub Actions ([.github/work
 ```bash
 cd app
 npm run publier -- X.Y.Z      # numéro de version partout, tests, typage, commit et étiquette
-git push origin main vX.Y.Z   # la construction publie la version si les trois installateurs sont prêts
+git push origin main vX.Y.Z   # la construction publie la version si les installateurs sont prêts
 ```
+
+Puis, dans le dépôt du site (`capes-maths-site`) : `npm run publier-lemme -- X.Y.Z` et `git push`, pour que la version soit proposée sur capes.lepixelai.fr.
 
 ## Assistant IA
 

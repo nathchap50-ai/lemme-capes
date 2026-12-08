@@ -8,8 +8,8 @@
  * 4. commite « Publie la version X » et pose l'étiquette vX.
  *
  * Il reste à pousser : `git push origin main vX`. La construction GitHub « Installateurs » publie alors
- * la version sur https://github.com/nathchap50-ai/lemme-capes/releases/latest, si les trois installateurs
- * sont construits.
+ * la version de ce dépôt, si les installateurs sont construits. Enfin, dans le dépôt du site :
+ * `npm run publier-lemme -- X` puis `git push`, pour la proposer sur capes.lepixelai.fr.
  */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -58,4 +58,5 @@ sh('npm run check', app);
 sh('git add app/package.json app/package-lock.json app/src-tauri/tauri.conf.json app/src-tauri/Cargo.toml app/src-tauri/Cargo.lock');
 sh(`git commit -m "Publie la version ${version}"`);
 sh(`git tag -a ${etiquette} -m "Lemme ${version}"`);
-console.log(`\nVersion ${version} prête. Pour la publier : git push origin main ${etiquette}\n`);
+console.log(`\nVersion ${version} prête. Pour la publier : git push origin main ${etiquette}`);
+console.log(`Une fois la construction finie : dans le dépôt du site, npm run publier-lemme -- ${version} puis git push.\n`);

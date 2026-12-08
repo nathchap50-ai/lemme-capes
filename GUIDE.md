@@ -4,7 +4,7 @@ Ce guide tient en quelques minutes de lecture. L'application se veut assez simpl
 
 ## Installer
 
-Télécharge la dernière version sur **[https://github.com/nathchap50-ai/lemme-capes/releases/latest](https://github.com/nathchap50-ai/lemme-capes/releases/latest)**, dans « Assets » : le fichier `…x64-setup.exe` pour Windows, le `.dmg` pour Mac (`aarch64` pour une puce Apple, `x64` pour un Mac Intel).
+Télécharge la dernière version sur **[capes.lepixelai.fr](https://capes.lepixelai.fr/#lemme)** : le bouton propose le fichier qui correspond à ton ordinateur (`.exe` pour Windows, `.dmg` pour Mac).
 
 **Sur Mac.** Ouvre le fichier `.dmg`, fais glisser Lemme dans le dossier Applications. Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur (l'application n'est pas signée par un certificat payant). Dans ce cas : *Réglages Système › Confidentialité et sécurité*, en bas de la page, bouton **Ouvrir quand même**. Ce n'est à faire qu'une fois.
 
@@ -12,7 +12,7 @@ Télécharge la dernière version sur **[https://github.com/nathchap50-ai/lemme-
 
 L'application fonctionne sans connexion internet. Tes données restent sur ton ordinateur.
 
-**Mettre à jour.** Retourne sur la même page, télécharge la nouvelle version et installe-la par-dessus l'ancienne, sans désinstaller : ton chemin, tes séances et ton carnet sont conservés. Le numéro de ta version est en bas de **Réglages**, avec un lien vers la dernière.
+**Mettre à jour.** Retourne sur capes.lepixelai.fr, télécharge la nouvelle version et installe-la par-dessus l'ancienne, sans désinstaller : ton chemin, tes séances et ton carnet sont conservés. Le numéro de ta version est en bas de **Réglages**, avec un lien vers la dernière.
 
 ## La première ouverture
 

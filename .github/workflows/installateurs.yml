@@ -1,9 +1,11 @@
 name: Installateurs
 
-# Construit l'application pour Mac (Apple Silicon et Intel) et Windows.
+# Construit l'application pour Mac (universelle : Apple Silicon et Intel) et Windows.
+# La candidate télécharge sur capes.lepixelai.fr : après publication ici, `npm run publier-lemme -- X.Y.Z`
+# dans le dépôt du site y recopie les fichiers et met la page à jour.
 # - à la main : onglet Actions → Installateurs → Run workflow (fichiers dans « Artifacts », compte GitHub requis) ;
-# - sur une étiquette v* (ex. v0.2.0, posée par `npm run publier`) : version publique sur la page
-#   https://github.com/<dépôt>/releases/latest, publiée seulement si les trois installateurs sont construits.
+# - sur une étiquette v* (ex. v0.2.0, posée par `npm run publier`) : version publique de ce dépôt,
+#   publiée seulement si les installateurs Windows et Mac sont construits.
 #   Les notes viennent de `notes-de-version/<étiquette>.md`.
 on:
   workflow_dispatch:
@@ -53,12 +55,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Un seul .dmg universel (Apple Silicon et Intel), celui que propose capes.lepixelai.fr.
           - plateforme: macos-latest
-            args: --target aarch64-apple-darwin
-            nom: mac-apple-silicon
-          - plateforme: macos-latest
-            args: --target x86_64-apple-darwin
-            nom: mac-intel
+            args: --target universal-apple-darwin
+            nom: mac-universel
           - plateforme: windows-latest
             args: ''
             nom: windows
@@ -112,7 +112,7 @@ jobs:
         run: |
           noms=$(gh release view "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
           echo "$noms"
-          for motif in 'x64-setup.exe$' 'aarch64.dmg$' 'x64.dmg$'; do
+          for motif in 'x64-setup.exe$' 'universal.dmg$'; do
             if ! echo "$noms" | grep -q "$motif"; then
               echo "Installateur manquant ($motif) : la version reste en brouillon." >&2
               exit 1
