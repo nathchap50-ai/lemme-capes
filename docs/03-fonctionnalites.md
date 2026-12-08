@@ -30,6 +30,9 @@ Quatre étapes, chacune tient sur un écran et chaque réglage reste modifiable 
 
 - Une barre d'étapes en haut, avec retour à l'accueil possible à tout moment (la progression est sauvegardée).
 - Chaque étape correspond à une **activité** (§ 3.4).
+- **Se tester d'abord** (chemins de mathématiques) : la séance d'une notion commence par « Te tester » (QCM, vrai-faux). L'étape « Fiche si besoin » saute les fiches des notions réussies (« Réussi au test : … Pas besoin de relire ») et n'ouvre que celles des notions manquées. Viennent ensuite de vrais exercices de niveau concours.
+- **La fiche en séance** montre l'essentiel (définition, énoncé, hypothèses, méthode) ; exemples, erreurs classiques, oral et démonstration sont repliés.
+- **« Revoir la fiche »** sous la correction d'un QCM et dans la colonne d'aide d'un exercice ouvre la fiche de la notion par-dessus l'activité, sans quitter la séance (pour un vrai-faux, seulement après la réponse).
 - La **fin de séance** affiche le temps passé, la part réussie seul, ce qui a changé (acquis, à revoir) et la date du prochain retour de la notion. Elle propose « Continuer : séance N+1 · X min » pour enchaîner le jour même (sans refaire les révisions déjà faites), ou de s'arrêter là.
 
 ## 3.3 Réorganisation automatique
@@ -41,7 +44,7 @@ Quatre étapes, chacune tient sur un écran et chaque réglage reste modifiable 
 | Semaine allégée | Les nouveautés sont décalées, la date cible reste la même et les phases se resserrent |
 | Retour après une absence (> 3 jours) | Une **séance de reprise** courte (rappels des notions les plus anciennes) puis une montée en charge sur 3 à 5 jours, jamais un mur de retard |
 | Difficulté de compréhension | Selon le cas : une autre explication, un exemple plus simple ou le **prérequis** (via le graphe de notions) avant de revenir |
-| Écart persistant au planning | L'app propose une version réaliste : tel domaine sera vu en survol, et elle explique ce choix |
+| Écart persistant au planning | L'app propose une version réaliste : telles notions n'auront pas de séance à elles mais seront testées dans une séance de leur étape, et elle explique ce choix |
 
 Le détail des règles se trouve dans [04-moteur-de-parcours.md](04-moteur-de-parcours.md).
 

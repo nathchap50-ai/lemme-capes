@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ajouterJours } from '$lib/outils/dates';
 import type { EtatMemoire, Jour, Plan, SeancePrevue } from '$lib/types';
 import { calculerPlan, dernierJourPlanifie, minutesDuJour, seanceSuivante } from '..';
+import { TYPES_EXERCICES } from '../seance';
 import { baseRealiste, entree, P3, P5, suivreLePlan, tentative } from './fixtures';
 
 const base = baseRealiste();
@@ -175,10 +176,11 @@ describe('micro : la séance', () => {
     expect(remplies.length / suite(plan).length).toBeGreaterThan(0.8);
   });
 
-  it('commence une notion jamais abordée au niveau 2', () => {
+  it('commence une notion jamais abordée au niveau 2 au moins, par un vrai exercice', () => {
     const s = calculerPlan(entree(base)).prochaine!;
     const exos = s.etapes.find((x) => x.type === 'exercice')!.activites.map((id) => base.activites.get(id)!);
-    expect(exos[0].difficulte).toBe(2);
+    expect(exos[0].difficulte).toBeGreaterThanOrEqual(2);
+    expect(TYPES_EXERCICES).toContain(exos[0].type);
   });
 
   it('plafonne les révisions à ~40 % : cartes une à une, notions par un exercice', () => {
@@ -374,7 +376,7 @@ describe('réorganisation', () => {
   it('dit quelles notions survoler quand le temps ne suffit plus', () => {
     const p = calculerPlan(entree(base, { aujourdhui: '2027-02-22', reglages: { dateDebut: '2027-02-22', minutesParJour: 20 } }));
     expect(p.survol?.notions.length).toBeGreaterThan(0);
-    expect(p.survol!.message).toMatch(/survol/);
+    expect(p.survol!.message).toMatch(/seulement par un test/);
     for (const n of p.survol!.notions) expect(suite(p).some((s) => s.type === 'nouveaute' && s.notionPrincipale === n)).toBe(false);
     // Les prérequis des autres notions ne partent pas en survol.
     expect(p.survol!.notions).not.toContain('derivabilite');

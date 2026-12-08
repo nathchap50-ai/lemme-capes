@@ -212,7 +212,7 @@
         {#if plan && profil && plan.phases.length}
           <p class="intro">
             {#if cheminChoisi && chemins.length > 1}<strong>{cheminChoisi.titre}</strong>{'\u00a0: '}{/if}<strong>{nbSeances} séances</strong> numérotées, en {plan.etapes.length}
-            étape{plan.etapes.length > 1 ? 's' : ''}, puis les phases Croiser et Sujets. À environ {nombre(seancesParSemaine)} séance{seancesParSemaine >= 2 ? 's' : ''} par semaine, tu
+            étape{plan.etapes.length > 1 ? 's' : ''}, puis les phases Mélanges et Sujets. À environ {nombre(seancesParSemaine)} séance{seancesParSemaine >= 2 ? 's' : ''} par semaine, tu
             le finis avant les écrits du {formatJourMois(profil.dateEcrits)}. Les dates ne sont que des repères.
           </p>
           <Frise phases={plan.phases} debut={dateDebut} dateEcrits={profil.dateEcrits} aujourdhui={dejaCommence ? app.aujourdhui : dateDebut} jalons={plan.phases.slice(1).map((p) => p.debut)} />

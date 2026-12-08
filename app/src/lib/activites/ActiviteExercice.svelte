@@ -13,6 +13,7 @@
   import Contenu from '$lib/ui/Contenu.svelte';
   import EtiquetteOrigine from '$lib/ui/EtiquetteOrigine.svelte';
   import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
+  import RevoirFiche from '$lib/ui/RevoirFiche.svelte';
   import { LIBELLES_ACTIVITES, type BrouillonReponse, type ErreurCarnet, type Exercice, type PhotoCopie, type Resultat, type Tentative } from '$lib/types';
   import ClavierMath from '$lib/clavier/ClavierMath.svelte';
   import Conclusion from './Conclusion.svelte';
@@ -244,6 +245,10 @@
         <Bouton variante="pastille" actif={ouvert === 3} onclick={() => ouvrir(3)}>{LIBELLES_AIDES[3]}</Bouton>
       </div>
     </div>
+    <!-- Un vrai-faux se tranche sans la fiche ; elle s'ouvre une fois la correction affichée. -->
+    {#if phase === 'correction' || type !== 'vrai-faux'}
+      <RevoirFiche notions={activite.notions.slice(0, 2)} />
+    {/if}
 
     <ActionsAssistant
       {activite}

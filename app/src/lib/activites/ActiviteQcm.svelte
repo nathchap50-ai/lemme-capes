@@ -14,6 +14,7 @@
   import { qcmMultiple, resultatQcm } from './logique';
   import BoutonDemander from '$lib/assistant/BoutonDemander.svelte';
   import BoutonSignaler from '$lib/signalements/BoutonSignaler.svelte';
+  import RevoirFiche from '$lib/ui/RevoirFiche.svelte';
 
   /** Les choix cochés, en clair, pour les joindre à une question à l'assistant. */
   const reponseQcm = () => `Choix cochés : ${selection.map((i) => `${i + 1}. ${qcm.choix[i].texte}`).join(' ; ') || 'aucun'}.`;
@@ -128,6 +129,7 @@
         {resultat === 'reussi' ? 'Juste.' : resultat === 'partiel' ? 'En partie juste.' : "Ce n'est pas ça."}
       </h2>
       <div><BoutonDemander demande={() => ({ objet: { type: 'activite', id: qcm.id }, phase: 'apres', reponse: reponseQcm() })} /></div>
+      <RevoirFiche notions={qcm.notions.slice(0, 2)} />
       <Conclusion
         activite={qcm}
         resultatPropose={resultat}

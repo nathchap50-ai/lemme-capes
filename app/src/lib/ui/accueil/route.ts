@@ -71,7 +71,7 @@ export function construireRoute(plan: Plan, aujourdhui: Jour, dateEcrits: Jour):
   const bruts: Omit<Jalon, 'x' | 'y' | 'cote' | 'statut'>[] = [
     { id: 'depart', type: 'depart', titre: 'Départ' },
     ...plan.etapes.map((e) => ({ id: `etape-${e.id}`, type: 'etape' as const, titre: e.titre, numero: e.numero, etape: e })),
-    ...phasesSuivantes.map((p) => ({ id: `phase-${p.id}`, type: 'phase' as const, titre: p.id === 'croiser' ? 'Croiser les chapitres' : 'Sujets en conditions réelles', phase: p })),
+    ...phasesSuivantes.map((p) => ({ id: `phase-${p.id}`, type: 'phase' as const, titre: p.id === 'croiser' ? 'Mélanger les chapitres' : 'Sujets en conditions réelles', phase: p })),
     { id: 'ecrits', type: 'ecrits', titre: 'Écrits' }
   ];
   const courant = indexCourant(bruts, aujourdhui, dateEcrits, plan.prochaine?.phase);

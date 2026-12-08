@@ -33,10 +33,11 @@ describe('raccourcir', () => {
     expect(new Set([...ids(courte), ...reportes])).toEqual(new Set(ids(seance)));
   });
 
-  it('garde la fiche d’une nouveauté', () => {
+  it('garde le test et la fiche d’une nouveauté', () => {
     const premier = calculerPlan(entree(base)).prochaine!;
     const courte = ajusterSeance(entree(base), premier, { type: 'raccourcir', minutes: 10 });
-    expect(courte.etapes[0]).toMatchObject({ type: 'nouveaute', activites: ['notion:derivabilite'] });
+    expect(courte.etapes[0].type).toBe('test');
+    expect(courte.etapes.find((x) => x.type === 'nouveaute')).toMatchObject({ activites: ['notion:derivabilite'], siBesoin: true });
     expect(courte.minutes).toBeLessThanOrEqual(10);
   });
 });

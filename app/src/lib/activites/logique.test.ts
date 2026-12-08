@@ -8,6 +8,7 @@ import {
   choisirARetenter,
   composerSerie,
   erreurApresTentative,
+  fichesSiBesoin,
   grouperErreurs,
   questionsEnSuspens,
   resultatQcm
@@ -139,5 +140,16 @@ describe('entraînement libre', () => {
     expect(cartesDues(base, memoire, '2026-12-07')).toEqual(['extremum-local--cn']);
     const ts: Tentative[] = [tentative({ activiteId: 'ex-vf', resultat: 'echoue' }), tentative({ activiteId: 'qcm-simple', resultat: 'reussi' })];
     expect(questionsEnSuspens(base, ts)).toEqual(['ex-vf']);
+  });
+});
+
+describe('fichesSiBesoin', () => {
+  const t = (notion: string, resultat: Tentative['resultat'], test = true) => ({ notions: [notion], resultat, test });
+  it('saute la fiche d’une notion réussie au test, garde celles manquées ou non testées', () => {
+    const r = fichesSiBesoin(['notion:a', 'notion:b', 'notion:c'], [t('a', 'reussi'), t('a', 'reussi'), t('b', 'reussi'), t('b', 'echoue')]);
+    expect(r).toEqual({ gardees: ['notion:b', 'notion:c'], passees: ['notion:a'] });
+  });
+  it('ignore les tentatives hors test', () => {
+    expect(fichesSiBesoin(['notion:a'], [t('a', 'reussi', false)]).gardees).toEqual(['notion:a']);
   });
 });

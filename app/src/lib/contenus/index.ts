@@ -1,6 +1,7 @@
 export { contenus } from './charger';
 export { construireBase, activitesDe } from './base';
 export { rendreMarkdown, texteBrut, type OptionsRendu } from './rendu';
+export { decouperFiche, type ComplementFiche, type FicheDecoupee } from './fiche';
 export {
   analyserNotion,
   analyserExercice,

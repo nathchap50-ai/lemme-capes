@@ -12,6 +12,7 @@ import { reglagesParDefaut } from '$lib/donnees/reglages';
 import type { Plan, Reglages } from '$lib/types';
 import { apercuChemins, calculerPlan } from '..';
 import type { EntreeMoteur } from '../contrat';
+import { TYPES_EXERCICES } from '../seance';
 
 const RACINE = join(__dirname, '../../../../../contenus');
 
@@ -221,11 +222,56 @@ describe('vrais contenus : les chemins', () => {
     expect(new Set(questions).size).toBe(questions.length);
   });
 
+  it('chemins de mathématiques : se tester d’abord, la fiche si besoin, puis de vrais exercices', () => {
+    for (const chemin of ['general', 'ecrit-1']) {
+      const p = planDe(chemin);
+      const nouveautes = (p.suite ?? []).filter((s) => s.type === 'nouveaute');
+      expect(nouveautes.length).toBeGreaterThan(10);
+      for (const s of nouveautes) {
+        const iTest = s.etapes.findIndex((x) => x.type === 'test');
+        const iFiche = s.etapes.findIndex((x) => x.type === 'nouveaute');
+        expect(iTest, `${chemin} ${s.titre}`).toBeGreaterThanOrEqual(0);
+        expect(iFiche, `${chemin} ${s.titre}`).toBeGreaterThan(iTest);
+        expect(s.etapes[iFiche].siBesoin).toBe(true);
+        const test = s.etapes[iTest].activites.map((id) => base.activites.get(id)!);
+        expect(test.every((a) => a.type === 'qcm' || a.type === 'vrai-faux')).toBe(true);
+      }
+      // Presque chaque séance a un exercice à chercher (démonstration, calcul, contre-exemple…) de niveau 2 au moins.
+      // (La didactique se travaille par des productions d'élèves et l'oral, à part.)
+      const maths = nouveautes.filter((s) => base.notions.get(s.notionPrincipale)?.domaine !== 'didactique');
+      const avecExo = maths.filter((s) =>
+        s.etapes.some((x) => x.type === 'exercice' && x.activites.some((id) => {
+          const a = base.activites.get(id);
+          return a != null && TYPES_EXERCICES.includes(a.type) && a.difficulte >= 2;
+        }))
+      );
+      expect(avecExo.length / maths.length, chemin).toBeGreaterThan(0.9);
+    }
+  });
+
+  it('aucune notion du chemin n’est laissée de côté : séance, test ou fiche', () => {
+    for (const chemin of ['general', 'ecrit-1']) {
+      const p = planDe(chemin);
+      const vues = new Set<string>();
+      for (const s of p.suite ?? []) {
+        for (const x of s.etapes) {
+          for (const id of x.activites) {
+            if (id.startsWith('notion:')) vues.add(id.slice(7));
+            else if (base.activites.get(id)?.type !== 'flashcard') base.activites.get(id)?.notions.forEach((n) => vues.add(n));
+          }
+        }
+      }
+      const oubliees = p.etapes.flatMap((e) => e.notions).filter((n) => !vues.has(n));
+      expect(oubliees, chemin).toEqual([]);
+    }
+  });
+
   it('le lycée utile au concours revient en rappel court, puis au niveau du concours', () => {
     const p = planDe('ecrit-1');
     const rappel = (p.suite ?? []).find((s) => s.type === 'nouveaute' && rappels.has(s.notionPrincipale))!;
     const et = rappel.etapes.find((x) => x.type === 'nouveaute')!;
-    expect(et.titre).toBe('Rappel de cours');
+    // Test d'abord : le rappel ne s'ouvre que pour une question manquée.
+    expect(et.titre).toBe('Rappel si besoin');
     // Cinq minutes par fiche rappelée ; les notions nouvelles de la séance gardent leur fiche entière.
     const nouvelles = et.activites.filter((id) => !rappels.has(id.replace('notion:', ''))).length;
     expect(et.minutes).toBeLessThanOrEqual(5 * (et.activites.length - nouvelles) + 15 * nouvelles);

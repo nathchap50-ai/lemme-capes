@@ -40,7 +40,8 @@ export interface PointChemin {
   numero?: number;
 }
 
-export type TypeEtapeSeance = 'rappel' | 'nouveaute' | 'exercice' | 'reprise' | 'revision' | 'bilan';
+/** `test` : questions courtes posées avant la fiche (« se tester d'abord »). */
+export type TypeEtapeSeance = 'rappel' | 'nouveaute' | 'exercice' | 'reprise' | 'revision' | 'bilan' | 'test';
 
 /** Une étape à l'intérieur d'une séance (« 5 min · Rappel — 6 cartes »). */
 export interface EtapeSeance {
@@ -54,6 +55,11 @@ export interface EtapeSeance {
   notion?: string;
   /** Étape de remédiation après deux échecs (docs/04 § 4.6) : autre explication, exemple simple, prérequis. */
   remediation?: 'autre-explication' | 'exemple-simple' | 'prerequis';
+  /**
+   * Fiches « si besoin » (étape `nouveaute` après un test) : le lecteur n'ouvre que celles des notions
+   * dont une question du test a été manquée, ou qui n'ont pas eu de question.
+   */
+  siBesoin?: boolean;
 }
 
 /** La séance proposée pour un jour donné. */

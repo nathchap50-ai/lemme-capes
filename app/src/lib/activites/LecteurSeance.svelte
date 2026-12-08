@@ -1,6 +1,7 @@
 <!--
-  Lecteur de séance : joue les étapes de la séance dans l'ordre (Rappel, Nouveauté, Exercice, Reprise, Bilan),
-  avec la barre d'étapes et le temps de travail. Pause et reprise : l'avancement est enregistré
+  Lecteur de séance : joue les étapes de la séance dans l'ordre (Rappel, Test, Fiche, Exercice, Reprise, Bilan),
+  avec la barre d'étapes et le temps de travail. Après un test, la fiche ne s'ouvre que pour les notions
+  dont une question a été manquée. Pause et reprise : l'avancement est enregistré
   dans la collection `seances` (étapes figées au démarrage, brouillons des réponses, temps passé).
 -->
 <script lang="ts">
@@ -11,6 +12,7 @@
   import Icone from '$lib/ui/Icone.svelte';
   import type { AvancementSeance, BrouillonReponse, EtapeSeance, SeancePrevue } from '$lib/types';
   import JouerActivite from './JouerActivite.svelte';
+  import { fichesSiBesoin } from './logique';
   import PisteSeance from './PisteSeance.svelte';
 
   let {
@@ -60,6 +62,8 @@
   let visible = $state(true);
   let boutonReprendre = $state<HTMLButtonElement>();
   let cleActivite = $state(0);
+  /** Message après un test réussi : fiches passées. */
+  let fichesPassees = $state<string | null>(null);
 
   const etape = $derived(av ? av.etapes[av.etape] : undefined);
   const element = $derived(etape ? etape.activites[av!.position] : undefined);
@@ -125,6 +129,7 @@
     } else {
       av.etape += 1;
       av.position = 0;
+      filtrerFiches();
     }
     cleActivite += 1;
     if (av.etape >= av.etapes.length) {
@@ -133,6 +138,29 @@
     }
     enregistrer();
     if (typeof window !== 'undefined') window.scrollTo?.({ top: 0 });
+  }
+
+  /** Étape « fiche si besoin » : ne garde que les fiches des notions manquées au test ; sinon on la passe. */
+  function filtrerFiches() {
+    if (!av) return;
+    fichesPassees = null;
+    while (av.etape < av.etapes.length && av.etapes[av.etape].siBesoin) {
+      const ids = new Set(av.tentatives);
+      const siennes = app.tentatives.filter((t) => ids.has(t.id));
+      const { gardees, passees } = fichesSiBesoin(av.etapes[av.etape].activites, siennes);
+      if (passees.length) {
+        const titres = passees.map((el) => app.titreNotion(el.slice(7)) ?? el.slice(7));
+        const ou = passees.length > 1 ? 'ces fiches restent' : 'sa fiche reste';
+        fichesPassees = gardees.length
+          ? `Réussi au test : ${titres.join(', ')}. Pas besoin de relire, ${ou} dans Cours et notions.`
+          : `Test réussi : pas de fiche à lire, on passe aux exercices. Les fiches restent dans Cours et notions.`;
+      }
+      if (gardees.length) {
+        av.etapes[av.etape] = { ...av.etapes[av.etape], activites: gardees, siBesoin: false };
+        break;
+      }
+      av.etape += 1;
+    }
   }
 
   function terminer() {
@@ -184,18 +212,22 @@
       {#if reprise && av.tentatives.length + av.etape + av.position > 0 && cleActivite === 0}
         <p class="reprise" role="status">On reprend où tu en étais.</p>
       {/if}
+      {#if fichesPassees}
+        <p class="reprise" role="status">{fichesPassees}</p>
+      {/if}
       {#if !compteCartes && etape && etape.activites.length > 1}
         <p class="compteur discret">{etape.titre} · {av.position + 1} sur {etape.activites.length}</p>
       {/if}
       {#key cleActivite}
         <JouerActivite
           {element}
-          ctx={{ contexte: 'seance', seanceId: av.id }}
+          ctx={{ contexte: 'seance', seanceId: av.id, ...(etape?.type === 'test' ? { test: true } : {}) }}
           brouillon={av.brouillons?.[cleBrouillon]}
           onbrouillon={brouillon}
           ontermine={suivant}
           position={compteCartes ? av.position + 1 : undefined}
           total={compteCartes ? etape?.activites.length : undefined}
+          surtitreFiche={etape?.titre.startsWith('Rappel') ? 'Rappel de cours' : 'Fiche'}
           libelleSuite={av.etape === av.etapes.length - 1 && av.position === etape!.activites.length - 1 ? 'Terminer la séance' : 'Étape suivante'}
         />
       {/key}

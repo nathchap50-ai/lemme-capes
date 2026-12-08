@@ -84,6 +84,8 @@ export interface Tentative {
   reponse?: { texte?: string; photos?: string[]; choix?: number[]; precisions?: string[]; expression?: string };
   correctionOrigine?: Origine;
   dureeSecondes?: number;
+  /** Question du test posé avant la fiche : un échec ne vaut pas introduction de la notion. */
+  test?: boolean;
 }
 
 /** État de mémoire d'un élément révisable (carte ou notion), géré par FSRS. */

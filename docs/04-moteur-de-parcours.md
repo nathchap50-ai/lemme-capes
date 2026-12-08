@@ -18,17 +18,17 @@ Le moteur est fait de fonctions pures (`app/src/lib/moteur/`) : une seule entré
 
 **Macro : les phases jusqu'au concours.** Le temps disponible est découpé en trois phases, dont les proportions s'adaptent :
 
-1. *Découvrir* (~45 %) : parcourir toutes les notions du périmètre, dans l'ordre des prérequis, en alternant les domaines.
-2. *Croiser* (~30 %) : exercices qui mêlent plusieurs chapitres, démonstrations longues, premières questions d'annales.
+1. *Programme* (~45 %, identifiant `decouvrir`) : passer toutes les notions du périmètre, dans l'ordre des prérequis, en alternant les domaines. La candidate connaît déjà l'essentiel : chaque notion est d'abord **testée**, la fiche ne sert qu'en cas de question manquée.
+2. *Mélanges* (~30 %, identifiant `croiser`) : exercices qui mêlent plusieurs chapitres, démonstrations longues, premières questions d'annales.
 3. *Sujets* (~25 %) : annales chronométrées, oraux blancs, reprises ciblées. Une marge de 1 à 2 jours est réservée avant les écrits.
 
-Le temps accordé à chaque domaine est pondéré par son poids dans les épreuves et par les faiblesses mesurées. En Croiser et Sujets, chaque domaine reçoit une part des séances proportionnelle à poids × (1 + faiblesse) × nombre de notions vues ; le jour revient au domaine le plus en retard sur sa part, jamais deux jours de suite le même quand il y a le choix. Tous les domaines reviennent donc, l'analyse plus souvent.
+Le temps accordé à chaque domaine est pondéré par son poids dans les épreuves et par les faiblesses mesurées. En Croiser et Sujets, chaque domaine reçoit une part des séances proportionnelle à poids × (1 + faiblesse) × √(nombre de notions vues) (la racine évite qu'un grand domaine étouffe les petits, comme l'algorithmique) ; le jour revient au domaine le plus en retard sur sa part, jamais deux jours de suite le même quand il y a le choix. Tous les domaines reviennent donc, l'analyse plus souvent.
 
 **Micro : la séance du jour.** On assemble 2 à 4 étapes dans le budget de temps, dans cet ordre de priorité :
 
 1. les **révisions arrivées à échéance** (répétition espacée), plafonnées à environ 40 % du temps ;
 2. les **erreurs à retenter** dont la date est venue ;
-3. la **nouveauté** prévue par la phase ;
+3. la **nouveauté** prévue par la phase. Dans les chemins de mathématiques, elle suit l'ordre « **se tester d'abord** » : une ou deux questions courtes (QCM, vrai-faux) par notion (« Te tester », au plus ~35 % du temps), puis « Fiche si besoin » (la fiche ne s'ouvre que pour une notion manquée au test ou sans question ; elle montre l'essentiel, exemples, erreurs et oral restant repliés), puis **de vrais exercices** (démonstration, calcul, contre-exemple, annale) de difficulté 2 au moins, avec 25 minutes gardées pour eux. Le chemin « enseigner » garde la lecture de la fiche d'abord ;
 4. une **activité de geste** (rédaction, oral) si la semaine en manque.
 
 La séance garde **une seule notion principale**, pour que son titre reste lisible.
@@ -39,7 +39,7 @@ La séance garde **une seule notion principale**, pour que son titre reste lisib
 
 - **Une notion travaillée dans un chemin compte dans tous** : historique, mémoire (FSRS), progression et erreurs sont communs. Changer de chemin reprend là où il en était.
 - **Bases du collège et du lycée** (`bases`) : réputées acquises, sans séance de découverte. Elles reviennent dans l'écrit 2 sous l'angle « Enseigner la notion », et en exercices quand une démonstration les mobilise.
-- **Lycée utile au concours** (`rappels`) : un « Rappel de cours » de 5 minutes par fiche, puis des démonstrations et exercices de niveau concours.
+- **Lycée utile au concours** (`rappels`) : un test, un « Rappel si besoin » de 5 minutes, puis des démonstrations et exercices de niveau concours.
 - **À consulter** (`a_consulter`) : la rubrique « Le concours » (épreuves, attentes du jury, rédaction de la copie). Rien de cela n'occupe les séances quotidiennes, sauf la copie qui ferme l'écrit 1.
 - **Écrit 1** : les mathématiques sans la didactique ni les activités propres à l'enseignement (analyse de productions, oral) ; il se termine par les exercices croisés puis par les **sujets officiels de l'écrit 1 en temps limité**, découpés en séances. Les chemins d'oral n'ont pas de question d'annale d'écrit ; une question d'annale n'apparaît que dans un chemin qui vise son épreuve.
 
@@ -90,7 +90,7 @@ Un « Acquis » redescend à « En cours » après un échec sur la même notion
 ## 4.6 Réorganisation
 
 - **Séance non faite** : rien n'est perdu, elle reste la prochaine. Les révisions arrivées à échéance passent avant les nouveautés et la charge d'une séance reste plafonnée (1,3 fois le budget).
-- **Absence de N jours** : 1 séance de reprise (rappels ciblés), puis une montée progressive (60 %, 80 %, 100 % du budget). Si le retard devient irréaliste, l'app propose explicitement de survoler certaines notions et dit lesquelles.
+- **Absence de N jours** : 1 séance de reprise (rappels ciblés), puis une montée progressive (60 %, 80 %, 100 % du budget). Si le retard devient irréaliste, l'app dit quelles notions n'auront pas de séance à elles : chacune est alors **testée** dans une séance de son étape (ou à son bilan). Réussie, elle est validée ; manquée, sa fiche s'ouvre et elle revient en révision. Aucune notion du chemin n'est laissée de côté.
 - **Difficulté** : après 2 échecs sur une notion, la prochaine étape propose dans l'ordre une autre explication, un exemple plus simple, puis le prérequis le plus faible du graphe.
 - **Changement de profil** : l'historique est conservé et le plan futur recalculé.
 

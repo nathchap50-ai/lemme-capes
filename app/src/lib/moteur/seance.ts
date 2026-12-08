@@ -2,7 +2,9 @@
  * Assemblage d'une séance (échelle micro, docs/04 § 4.2), dans cet ordre de priorité :
  * 1. révisions arrivées à échéance (cartes une à une, notions par un exercice), ≤ ~40 % du temps ;
  * 2. erreurs à retenter dont la date est venue (et remédiation après deux échecs) ;
- * 3. la nouveauté ou le travail prévu par la phase, sur une seule notion principale ;
+ * 3. la nouveauté ou le travail prévu par la phase, sur une seule notion principale. Dans un chemin de
+ *    mathématiques, la nouveauté commence par un test (deux questions par notion) ; la fiche ne s'ouvre
+ *    que pour les notions manquées, et le temps va à de vrais exercices (démonstration, contre-exemple…) ;
  * 4. une activité de geste (rédaction, oral) si la semaine en manque ;
  * puis on remplit le budget avec d'autres exercices de la notion, s'il en reste.
  */
@@ -39,6 +41,11 @@ export interface Commande {
   notion: string;
   /** Notions nouvelles en plus de la principale (fiches seulement). */
   secondaires: string[];
+  /**
+   * Notions de l'étape sans séance dédiée (temps trop court) : testées dans cette séance, leur fiche
+   * ne s'ouvre que si une question est manquée.
+   */
+  aTester?: string[];
   budget: number;
   /** Minutes au plus pour les révisions espacées. */
   capRevisions: number;
@@ -92,6 +99,19 @@ export const TYPES_ENSEIGNER: readonly TypeActivite[] = ['analyse-production', '
 
 /** Minutes du rappel de cours d'une notion du lycée (pas de découverte). */
 export const MINUTES_RAPPEL = 5;
+
+/** Questions du test posé avant la fiche : courtes, à réponse immédiate. */
+export const TYPES_TEST: readonly TypeActivite[] = ['qcm', 'vrai-faux'];
+/** Vrais exercices de niveau concours, à privilégier une fois le test passé. */
+export const TYPES_EXERCICES: readonly TypeActivite[] = ['demonstration', 'contre-exemple', 'critique', 'calcul', 'annale-question'];
+/** Part du temps de la séance laissée au test, au plus. */
+const PART_TEST = 0.35;
+/** Minutes gardées pour les exercices après le test et la fiche (une démonstration tient en 25 min). */
+const MINUTES_EXERCICES = 25;
+
+/** Préférence des exercices après un test : les vrais exercices (ou productions d'élèves, oral) d'abord, au moins de difficulté 2. */
+export const preferenceExercices = (a: Activite): number =>
+  (TYPES_EXERCICES.includes(a.type) || TYPES_ENSEIGNER.includes(a.type) ? 4 : a.type === 'vrai-faux' ? 1 : 0) + (a.type === 'demonstration' || a.type === 'annale-question' ? 1 : 0) + (a.difficulte >= 2 ? 1 : 0);
 
 /** Exercices classés : jamais faits ni prévus d'abord, puis proches de la difficulté visée, puis courts. */
 interface Classee {
@@ -158,6 +178,9 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
   const enRappel = (id: string) => !enseigner && ctx.rappels.has(id);
   const rappel = c.type === 'nouveaute' && enRappel(c.notion);
   const minutesFicheDe = (id: string) => (enRappel(id) ? MINUTES_RAPPEL : fiche);
+  // Chemin de mathématiques : se tester d'abord, la fiche seulement si besoin, puis de vrais exercices.
+  const aTester = (c.aTester ?? []).filter((id) => id !== c.notion && !c.secondaires.includes(id) && ctx.notion(id));
+  let testerDabord = c.type === 'nouveaute' && !enseigner;
   const etapes: EtapeSeance[] = [];
   const dansSeance = new Set<string>();
   const res = { cartes: new Set<string>(), notions: new Set<string>(), erreurs: new Set<string>(), geste: false };
@@ -167,11 +190,15 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     if (GESTES_ECRITS_ORAUX.includes(a.geste)) res.geste = true;
   };
   // Une activité ne mobilise que des notions déjà introduites (ou introduites aujourd'hui).
-  const permise = (n: string) => r.introduites.has(n) || n === c.notion || c.secondaires.includes(n) || ctx.horsChemin(n);
+  const permise = (n: string) => r.introduites.has(n) || n === c.notion || c.secondaires.includes(n) || aTester.includes(n) || ctx.horsChemin(n);
   const libre = (a: Activite) => !dansSeance.has(a.id) && a.notions.every(permise) && (avecPropres || !TYPES_ENSEIGNER.includes(a.type)) && ctx.pourLeChemin(a);
 
   // Place gardée pour le cœur de la séance (fiche ou premier exercice).
-  const coeur = c.type === 'nouveaute' ? Math.min(reste, [c.notion, ...c.secondaires].reduce((t, id) => t + minutesFicheDe(id), 0)) : Math.min(reste, 5);
+  const coeur = testerDabord
+    ? Math.min(reste, MINUTES_EXERCICES)
+    : c.type === 'nouveaute'
+      ? Math.min(reste, [c.notion, ...c.secondaires].reduce((t, id) => t + minutesFicheDe(id), 0))
+      : Math.min(reste, 5);
   const capRev = c.type === 'reprise' ? Math.max(0, budget - coeur) : Math.min(c.capRevisions, Math.max(0, budget - coeur));
 
   // 1. Révisions : cartes une à une…
@@ -294,7 +321,57 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     return choisis.length;
   };
 
-  if (c.type === 'nouveaute') {
+  // Test : deux questions par notion (la principale, les fiches du jour, puis les notions à tester).
+  const test: Activite[] = [];
+  if (testerDabord) {
+    const ids = [c.notion, ...c.secondaires, ...aTester];
+    // Au moins une question par notion testée ; la part du test grandit avec le nombre de notions,
+    // sans prendre le temps gardé pour les exercices.
+    const plafond = Math.max(6, Math.min(reste - MINUTES_EXERCICES - 5, Math.max(Math.round(budget * PART_TEST), 3 * ids.length)));
+    for (let tour = 0; tour < 2; tour++) {
+      for (const id of ids) {
+        const pool = ctx.exercices(id).filter((a) => libre(a) && TYPES_TEST.includes(a.type) && a.notions[0] === id && a.dureeMinutes <= 6);
+        const a = meilleur(ctx, pool, jour, r.utilisees, 2, (x) => (x.type === 'qcm' ? 2 : 0) + (x.difficulte >= 2 ? 1 : 0));
+        if (!a || (test.length > 0 && minutesActs([...test, a]) > plafond)) continue;
+        test.push(a);
+        prendre(a);
+      }
+    }
+    // Sans question disponible, la séance garde sa forme habituelle (fiche puis exercices).
+    if (!test.length) testerDabord = false;
+    else {
+      test.sort((x, y) => ids.indexOf(x.notions[0]) - ids.indexOf(y.notions[0]));
+      const nb = new Set(test.map((a) => a.notions[0])).size;
+      const m = minutesActs(test);
+      etapes.push({
+        type: 'test',
+        titre: 'Te tester',
+        detail: `${pluriel(test.length, 'question')} sur ${pluriel(nb, 'notion')}, avant toute fiche`,
+        minutes: m,
+        activites: test.map((a) => a.id),
+        ...(test.every((a) => a.type === 'qcm') ? { typeActivite: 'qcm' as const } : {})
+      });
+      reste -= m;
+    }
+  }
+
+  if (c.type === 'nouveaute' && testerDabord) {
+    // Fiches : celles du jour et celles des notions à tester. Une notion testée et réussie voit sa fiche
+    // sautée ; une notion sans question garde sa fiche (c'est alors sa seule place dans le chemin).
+    const ids = [c.notion, ...c.secondaires, ...aTester];
+    const titres = ids.map((id) => ctx.notion(id)?.titre ?? id);
+    const m = Math.min(reste, MINUTES_RAPPEL);
+    etapes.push({
+      type: 'nouveaute',
+      titre: rappel ? 'Rappel si besoin' : 'Fiche si besoin',
+      detail: `${titres.length === 1 ? `Fiche : ${titres[0]}` : titres.length === 2 ? `Fiches : ${titres.join(', ')}` : `${titres.length} fiches`}, seulement pour une question manquée`,
+      minutes: m,
+      activites: ids.map((id) => `notion:${id}`),
+      siBesoin: true
+    });
+    reste -= m;
+    ajouterExercices([c.notion, ...c.secondaires], 2, preferenceExercices);
+  } else if (c.type === 'nouveaute') {
     const ids = [c.notion, ...c.secondaires];
     const m = Math.min(reste, ids.reduce((t, id) => t + minutesFicheDe(id), 0));
     const titres = ids.map((id) => ctx.notion(id)?.titre ?? id);
@@ -432,7 +509,7 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     const autres = c.type === 'reprise' ? [c.notion] : [c.notion, ...c.secondaires, ...voisines];
     const choisis: Activite[] = [];
     for (const id of autres) {
-      for (const a of classer(ctx, ctx.exercices(id).filter(libre), jour, r.utilisees, cible)) {
+      for (const a of classer(ctx, ctx.exercices(id).filter(libre), jour, r.utilisees, cible, testerDabord ? preferenceExercices : undefined)) {
         if (minutesActs([...choisis, a]) > reste) continue;
         choisis.push(a);
         prendre(a);
@@ -447,7 +524,8 @@ export function composerSeance(ctx: Contexte, c: Commande, r: Ressources): Compo
     }
   }
 
-  const finales = limiterEtapes(etapes);
+  // Avec un test, la séance garde ses cinq temps : révisions, test, fiche si besoin, exercices, rédaction.
+  const finales = limiterEtapes(etapes, test.length ? 5 : 4);
   const sujet = c.annale ? ctx.e.base.annales?.get(c.annale.id) : undefined;
   const titre = c.type === 'bilan' ? `Bilan : ${ctx.etapes[c.etape].titre}` : c.annale ? `Sujet ${sujet?.session ?? ''} en temps limité`.replace('  ', ' ') : notion.titre;
   const seance: SeancePrevue = {

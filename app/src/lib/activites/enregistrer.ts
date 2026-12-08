@@ -11,6 +11,8 @@ import { choisirARetenter, erreurApresTentative, estInedit } from './logique';
 export interface ContexteActivite {
   contexte: Tentative['contexte'];
   seanceId?: string;
+  /** Question du test posé avant la fiche (voir `Tentative.test`). */
+  test?: boolean;
 }
 
 /** Ce qu'une activité rapporte quand le candidat a terminé. */
@@ -52,7 +54,8 @@ export async function enregistrerIssue(
       confusions: issue.confusions,
       reponse: issue.reponse,
       correctionOrigine: issue.correctionOrigine,
-      dureeSecondes: issue.dureeSecondes
+      dureeSecondes: issue.dureeSecondes,
+      ...(ctx.test ? { test: true } : {})
     },
     { reviserNotion: activite.type !== 'flashcard' }
   );

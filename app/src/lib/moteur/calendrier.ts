@@ -16,7 +16,8 @@ export const PART_MIN = { croiser: 0.2, sujets: 0.2 };
 /** Planchers de dernier recours, pour que chaque étape du parcours ait au moins un jour de Découvrir. */
 export const PART_PLANCHER = { croiser: 0.1, sujets: 0.15 };
 
-export const TITRES_PHASES: Record<IdPhase, string> = { decouvrir: 'Découvrir', croiser: 'Croiser', sujets: 'Sujets' };
+/** Noms affichés des phases (les identifiants internes restent `decouvrir`, `croiser`, `sujets`). */
+export const TITRES_PHASES: Record<IdPhase, string> = { decouvrir: 'Programme', croiser: 'Mélanges', sujets: 'Sujets' };
 
 const feries = new Map<number, Set<Jour>>();
 function estFerieRapide(jour: Jour): boolean {

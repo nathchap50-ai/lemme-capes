@@ -280,3 +280,26 @@ export function questionsEnSuspens(base: BaseContenus, tentatives: Tentative[]):
     .sort((a, b) => b.instant.localeCompare(a.instant))
     .map((t) => t.activiteId);
 }
+
+/**
+ * Fiches « si besoin » après le test d'une séance : on garde la fiche d'une notion dont une question
+ * du test a été manquée (ou passée), et celle d'une notion qui n'a pas eu de question. Les fiches des
+ * notions réussies sont passées : elles restent dans « Cours et notions ».
+ */
+export function fichesSiBesoin(elements: string[], tentatives: Pick<Tentative, 'notions' | 'resultat' | 'test'>[]): { gardees: string[]; passees: string[] } {
+  const testees = new Set<string>();
+  const manquees = new Set<string>();
+  for (const t of tentatives) {
+    if (!t.test || !t.notions[0]) continue;
+    testees.add(t.notions[0]);
+    if (t.resultat !== 'reussi') manquees.add(t.notions[0]);
+  }
+  const gardees: string[] = [];
+  const passees: string[] = [];
+  for (const el of elements) {
+    const id = el.startsWith('notion:') ? el.slice(7) : undefined;
+    if (id && testees.has(id) && !manquees.has(id)) passees.push(el);
+    else gardees.push(el);
+  }
+  return { gardees, passees };
+}

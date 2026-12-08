@@ -22,7 +22,8 @@
     ontermine,
     position,
     total,
-    libelleSuite = 'Continuer'
+    libelleSuite = 'Continuer',
+    surtitreFiche
   }: {
     /** id d'activité, ou `notion:<id>` pour lire une fiche. */
     element: string;
@@ -33,6 +34,8 @@
     position?: number;
     total?: number;
     libelleSuite?: string;
+    /** Surtitre d'une fiche lue (« Fiche », « Rappel de cours »). */
+    surtitreFiche?: string;
   } = $props();
 
   const debut = Date.now();
@@ -57,7 +60,7 @@
 </script>
 
 {#if notion}
-  <LectureFiche {notion} onlu={() => ontermine({})} />
+  <LectureFiche {notion} surtitre={surtitreFiche} onlu={() => ontermine({})} />
 {:else if activite?.type === 'flashcard'}
   <CarteRevision carte={activite} onnote={noter} {position} {total} />
 {:else if activite?.type === 'qcm'}

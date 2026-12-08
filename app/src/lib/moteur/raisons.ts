@@ -26,13 +26,18 @@ export function point(phrase: string): string {
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 export const raisons = {
-  nouveaute(etape: string, secondaires: number): string {
+  nouveaute(etape: string, secondaires: number, tester = false): string {
+    if (tester) {
+      const base = `Étape « ${etape} » : un test d'abord, la fiche seulement pour une question manquée, puis des exercices.`;
+      if (secondaires === 0) return base;
+      return `${base} ${secondaires === 1 ? 'Une autre notion est testée' : `${secondaires} autres notions sont testées`} dans la même séance pour tenir le calendrier.`;
+    }
     const base = `Nouvelle notion de l'étape « ${etape} ».`;
     if (secondaires === 0) return base;
     return `${base} ${secondaires === 1 ? 'Une autre fiche courte suit' : `${secondaires} autres fiches courtes suivent`} pour tenir le calendrier.`;
   },
   rappel(etape: string): string {
-    return `Notion du lycée de l'étape « ${etape} » : un rappel court, puis le niveau concours.`;
+    return `Notion du lycée de l'étape « ${etape} » : un test, un rappel seulement si besoin, puis le niveau concours.`;
   },
   sujetOfficiel(): string {
     return 'Fin du chemin : un sujet officiel, question après question, en temps limité.';

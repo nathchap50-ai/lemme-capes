@@ -68,12 +68,12 @@ export interface Cadre {
 /** Au-delà de quelques notions, on donne le nombre plutôt que la liste (l'écran peut la déplier). */
 export function messageSurvol(titres: string[]): string {
   const n = titres.length;
-  const quoi = n > 1 ? `${n} notions seront vues` : 'une notion sera vue';
+  const quoi = n > 1 ? `${n} notions seront vues seulement par un test, dans une séance de leur étape` : 'une notion sera vue seulement par un test, dans une séance de son étape';
   const liste = n <= 8 ? ` : ${titres.join(', ')}` : '';
   return (
-    `Le temps restant ne suffit pas pour tout voir en détail. Chaque étape garde au moins une séance, mais ${quoi} en survol, ` +
-    `sans séance dédiée (fiche et cartes en entraînement libre)${liste}. Restent en séance d'abord les notions dont d'autres dépendent ` +
-    `et celles qui pèsent le plus aux écrits. Plus de temps par semaine réduit cette liste.`
+    `Le temps restant ne suffit pas pour une séance par notion : ${quoi}${liste}. ` +
+    `Si tu réponds juste, la notion est validée ; sinon sa fiche s'ouvre et elle revient en révision. ` +
+    `Les notions dont d'autres dépendent et celles qui pèsent le plus aux écrits gardent leur séance. Plus de temps par semaine réduit cette liste.`
   );
 }
 
@@ -175,7 +175,8 @@ function appliquerPositionnement(c: Cadre, etat: Etat) {
 function absorber(c: Cadre, etat: Etat, t: Tentative, index: number) {
   const enSujets = etat.finDecouvrir >= 0 && index >= debutSujets(c, etat.finDecouvrir);
   // Un échec hors séance (positionnement, entraînement) ne vaut pas introduction de la notion.
-  const introduit = t.resultat !== 'echoue' || t.contexte === 'seance' || !!t.seanceId;
+  // Une question manquée au test d'une séance non plus : la notion reste à travailler.
+  const introduit = t.resultat !== 'echoue' || (!t.test && (t.contexte === 'seance' || !!t.seanceId));
   for (const n of t.notions) {
     if (!c.ctx.rang.has(n)) continue;
     if (introduit) etat.dec.introduites.add(n);
@@ -232,7 +233,9 @@ function choisirNotion(c: Cadre, etat: Etat, jour: Jour, phase: IdPhase, exclure
     if (!notionsPar.has(d)) notionsPar.set(d, []);
     notionsPar.get(d)!.push(n);
   }
-  const parts = new Map([...notionsPar].map(([d, ns]) => [d, ctx.poids(d) * (1 + ctx.faiblesseDomaine(d)) * ns.length]));
+  // Racine du nombre de notions : un grand domaine revient plus souvent sans étouffer les petits
+  // (l'algorithmique, quelques notions, revient aussi en Croiser et Sujets).
+  const parts = new Map([...notionsPar].map(([d, ns]) => [d, ctx.poids(d) * (1 + ctx.faiblesseDomaine(d)) * Math.sqrt(ns.length)]));
   const somme = [...parts.values()].reduce((a, b) => a + b, 0) || 1;
   const faites = [...notionsPar.keys()].reduce((t, d) => t + (etat.parDomaine.get(d) ?? 0), 0);
   let domaine: Domaine | undefined;
@@ -308,7 +311,7 @@ function commandePour(
     if (groupe.type === 'nouveaute') {
       const [notion, ...secondaires] = groupe.notions;
       const rappel = groupe.notions.every((n) => c.ctx.rappels.has(n)) && c.ctx.chemin.angle !== 'enseigner';
-      return { ...base, type: 'nouveaute', phase: 'decouvrir', etape: groupe.etape, notion, secondaires, raison: rappel ? raisons.rappel(et.titre) : raisons.nouveaute(et.titre, secondaires.length), rotation: 0 };
+      return { ...base, type: 'nouveaute', phase: 'decouvrir', etape: groupe.etape, notion, secondaires, raison: rappel ? raisons.rappel(et.titre) : raisons.nouveaute(et.titre, secondaires.length, c.ctx.chemin.angle !== 'enseigner'), rotation: 0 };
     }
     if (groupe.type === 'bilan') {
       return { ...base, type: 'bilan', phase: 'decouvrir', etape: groupe.etape, notion: notionDuBilan(c, etat, groupe.etape), raison: raisons.bilan(et.titre), rotation: 0 };
@@ -347,7 +350,9 @@ function appliquer(c: Cadre, etat: Etat, i: number, cmd: Commande, groupe: Group
     const d = c.ctx.notion(cmd.notion)?.domaine;
     if (d) etat.parDomaine.set(d, (etat.parDomaine.get(d) ?? 0) + 1);
   }
-  for (const n of [cmd.notion, ...cmd.secondaires]) {
+  // Notions testées : supposées validées pour la suite du plan (le test réel en décide ensuite).
+  for (const n of cmd.aTester ?? []) etat.dec.introduites.add(n);
+  for (const n of [cmd.notion, ...cmd.secondaires, ...(cmd.aTester ?? [])]) {
     etat.derniereVue.set(n, cmd.jour);
     etat.dernierPrincipal.set(n, cmd.jour);
     if (cmd.phase === 'sujets') etat.vuesSujets.add(n);
@@ -598,6 +603,7 @@ export function calculerPlan(e: EntreeMoteur): Plan {
   );
   const survol = ajustement.survol;
   const groupes = [...ajustement.groupes];
+  const aTesterPar = repartirATester(ctx, groupes, survol);
   // Départ plus tard que prévu : les repères commencent au début déclaré (la séance reste disponible).
   const reperes = joursDeRepere(e.reglages, maxJ(aujourdhui, e.reglages.dateDebut), c.fin, total - k);
 
@@ -619,6 +625,13 @@ export function calculerPlan(e: EntreeMoteur): Plan {
     const groupe = !sp && enDecouvrir ? groupes.shift() : undefined;
     const cs = i === k && enCours ? cadreAvant(enCours.debut, jour) : c;
     const cmd = commandePour(cs, etat, i, jour, budget, groupe, sp, enDecouvrir && groupes.length > 0, groupes[0]?.etape);
+    const testees = groupe ? aTesterPar.get(groupe) : undefined;
+    if (testees?.length && (cmd.type === 'nouveaute' || cmd.type === 'bilan')) {
+      cmd.aTester = testees;
+      // La raison compte aussi les notions testées sans séance à elles.
+      const titreEtape = ctx.etapes[cmd.etape]?.titre ?? '';
+      if (cmd.raison === raisons.nouveaute(titreEtape, cmd.secondaires.length, true)) cmd.raison = raisons.nouveaute(titreEtape, cmd.secondaires.length + testees.length, true);
+    }
     const raisonsAvant: string[] = [];
     if (facteur !== 1 && cmd.type !== 'reprise') raisonsAvant.push(raisons.palier(facteur));
     if (i === k && remediation && remediation.niveau < 3) {
@@ -646,7 +659,7 @@ export function calculerPlan(e: EntreeMoteur): Plan {
       erreurs: dues,
       geste: !etat.semainesGeste.has(lundiDe(jour)),
       utilisees: etat.utilisees,
-      introduites: new Set([...etat.dec.introduites, cmd.notion, ...cmd.secondaires])
+      introduites: new Set([...etat.dec.introduites, cmd.notion, ...cmd.secondaires, ...(cmd.aTester ?? [])])
     });
     fileCartes.retirer(comp.cartes);
     fileNotions.retirer(comp.notions);
@@ -718,6 +731,34 @@ export function calculerPlan(e: EntreeMoteur): Plan {
     };
   }
   return plan;
+}
+
+/**
+ * Notions sans séance dédiée (survol) : chacune est testée dans une séance de nouveauté de son étape,
+ * à parts égales, sinon dans la première séance de nouveauté qui suit (aucune n'est laissée de côté).
+ */
+export function repartirATester(ctx: Contexte, groupes: Groupe[], survol: string[]): Map<Groupe, string[]> {
+  const res = new Map<Groupe, string[]>();
+  if (!survol.length) return res;
+  const nouveautes = groupes.filter((g) => g.type === 'nouveaute' || g.type === 'bilan');
+  if (!nouveautes.length) return res;
+  const parEtape = new Map<number, string[]>();
+  for (const n of [...survol].sort((a, b) => (ctx.rang.get(a) ?? 0) - (ctx.rang.get(b) ?? 0))) {
+    const e = ctx.etapeDe.get(n) ?? -1;
+    if (!parEtape.has(e)) parEtape.set(e, []);
+    parEtape.get(e)!.push(n);
+  }
+  for (const [e, notions] of parEtape) {
+    const memes = nouveautes.filter((g) => g.etape === e && g.type === 'nouveaute');
+    const bilan = nouveautes.filter((g) => g.etape === e);
+    const suivante = nouveautes.find((g) => g.etape > e);
+    const liste = memes.length ? memes : bilan.length ? bilan : [suivante ?? nouveautes[0]];
+    notions.forEach((n, k) => {
+      const g = liste[Math.floor((k * liste.length) / notions.length)];
+      res.set(g, [...(res.get(g) ?? []), n]);
+    });
+  }
+  return res;
 }
 
 /** Sujets officiels qui ferment le chemin (épreuve `annales` du chemin), du plus récent au plus ancien, avec leurs questions. */
