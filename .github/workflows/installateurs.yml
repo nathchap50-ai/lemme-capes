@@ -33,9 +33,15 @@ jobs:
           # Un brouillon par étiquette : relancer la construction réutilise le même.
           id=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --jq ".[] | select(.tag_name == \"${ETIQUETTE}\") | .id" | head -n 1)
           if [ -z "$id" ]; then
-            gh release create "$ETIQUETTE" --draft --verify-tag --title "Lemme ${ETIQUETTE#v}" --notes-file "$notes"
-            id=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --jq ".[] | select(.tag_name == \"${ETIQUETTE}\") | .id" | head -n 1)
+            # L'identifiant vient de la réponse de création : la liste des versions peut ne pas le montrer tout de suite.
+            id=$(gh api -X POST "repos/${GITHUB_REPOSITORY}/releases" \
+              -f tag_name="$ETIQUETTE" -f name="Lemme ${ETIQUETTE#v}" -F draft=true -F body=@"$notes" --jq .id)
           fi
+          if [ -z "$id" ]; then
+            echo "Brouillon de version introuvable pour $ETIQUETTE" >&2
+            exit 1
+          fi
+          echo "Brouillon $id"
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
   construire:
@@ -72,6 +78,10 @@ jobs:
           workspaces: app/src-tauri -> target
       - run: npm ci
         working-directory: app
+      - if: startsWith(github.ref, 'refs/tags/') && needs.preparer.outputs.id == ''
+        run: |
+          echo "Pas d'identifiant de version : rien ne serait joint à la page." >&2
+          exit 1
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -99,4 +109,13 @@ jobs:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ETIQUETTE: ${{ github.ref_name }}
-        run: gh release edit "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+        run: |
+          noms=$(gh release view "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          echo "$noms"
+          for motif in 'x64-setup.exe$' 'aarch64.dmg$' 'x64.dmg$'; do
+            if ! echo "$noms" | grep -q "$motif"; then
+              echo "Installateur manquant ($motif) : la version reste en brouillon." >&2
+              exit 1
+            fi
+          done
+          gh release edit "$ETIQUETTE" --repo "$GITHUB_REPOSITORY" --draft=false --latest
