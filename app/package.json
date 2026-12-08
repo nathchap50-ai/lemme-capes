@@ -1,6 +1,6 @@
 {
   "name": "lemme",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lemme — préparer le CAPES de mathématiques",
   "type": "module",
   "scripts": {
