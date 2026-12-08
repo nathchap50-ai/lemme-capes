@@ -201,6 +201,11 @@ export interface AvancementSeance {
   termineeLe?: string;
   statut: 'en-cours' | 'terminee';
   brouillons?: Record<string, BrouillonReponse>;
+  /**
+   * Éléments faits (clés `étape:position`). La séance se parcourt librement : `etape` et `position`
+   * désignent l'élément affiché. Absent dans une séance commencée avant : tout ce qui précède est fait.
+   */
+  faits?: string[];
 }
 
 /**

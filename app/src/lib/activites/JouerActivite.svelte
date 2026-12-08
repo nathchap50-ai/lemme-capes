@@ -53,7 +53,7 @@
 
   async function noter(note: NoteRevision) {
     if (!activite) return;
-    await app.reviserElement(activite.id, note);
+    if (!ctx.revoir) await app.reviserElement(activite.id, note);
     const t = await enregistrer({ resultat: resultatDepuisNote(note), autonomie: 'seul', confusions: [], correctionOrigine: activite.origine });
     ontermine({ tentative: t });
   }

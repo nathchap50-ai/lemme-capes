@@ -164,6 +164,32 @@ describe('séance', () => {
     expect(app.memoire['notion:extremum-local']).toBeDefined();
   });
 
+  it('se parcourt librement : saut d’étape, retour sur un élément fait sans le compter deux fois', async () => {
+    const libre: SeancePrevue = { ...seance, id: 'seance-2026-12-10' };
+    const onfin = vi.fn();
+    render(LecteurSeance, { id: libre.id, seance: libre, onfin });
+    // Saut direct à la fiche par la barre d'étapes.
+    await fireEvent.click(screen.getByRole('button', { name: /Nouveauté/ }));
+    expect(screen.getByRole('button', { name: "J'ai lu, je passe à la suite" })).toBeInTheDocument();
+    await fireEvent.click(screen.getByRole('button', { name: "J'ai lu, je passe à la suite" }));
+    await attendre();
+    // Puis on continue au prochain élément à faire : le QCM. Retour sur la fiche par « Précédent ».
+    expect(screen.getByRole('button', { name: 'Valider' })).toBeInTheDocument();
+    await fireEvent.click(screen.getByRole('button', { name: 'Précédent' }));
+    expect(screen.getByText('Déjà fait')).toBeInTheDocument();
+    // Relire la fiche ne compte pas une deuxième fois.
+    await fireEvent.click(screen.getByRole('button', { name: "J'ai lu, je passe à la suite" }));
+    await attendre();
+    expect(app.avancements[libre.id].faits).toEqual(['1:0']);
+    // Le QCM fait, la séance revient aux cartes laissées de côté.
+    await fireEvent.click(screen.getAllByRole('radio')[1]);
+    await fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Continuer' }));
+    await attendre();
+    expect(screen.getByText(/Carte 1 sur 2/)).toBeInTheDocument();
+    expect(onfin).not.toHaveBeenCalled();
+  });
+
   it('garde le brouillon d’un exercice en cours sans boucler', async () => {
     const erreurs = vi.spyOn(console, 'error');
     const avecExercice: SeancePrevue = {

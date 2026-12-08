@@ -30,6 +30,7 @@ Quatre étapes, chacune tient sur un écran et chaque réglage reste modifiable 
 
 - Une barre d'étapes en haut, avec retour à l'accueil possible à tout moment (la progression est sauvegardée).
 - Chaque étape correspond à une **activité** (§ 3.4).
+- **Séance libre** : chaque étape de la barre se choisit d'un clic, « Précédent » et « Suivant » passent d'un élément à l'autre. Un élément déjà fait se revoit, avec la réponse donnée ; une nouvelle réponse est gardée en entraînement libre, sans compter dans la séance. Un élément terminé mène au prochain élément à faire ; la séance se termine quand tout est fait.
 - **Se tester d'abord** (chemins de mathématiques) : la séance d'une notion commence par « Te tester » (QCM, vrai-faux). L'étape « Fiche si besoin » saute les fiches des notions réussies (« Réussi au test : … Pas besoin de relire ») et n'ouvre que celles des notions manquées. Viennent ensuite de vrais exercices de niveau concours.
 - **La fiche en séance** montre l'essentiel (définition, énoncé, hypothèses, méthode) ; exemples, erreurs classiques, oral et démonstration sont repliés.
 - **« Revoir la fiche »** sous la correction d'un QCM et dans la colonne d'aide d'un exercice ouvre la fiche de la notion par-dessus l'activité, sans quitter la séance (pour un vrai-faux, seulement après la réponse).

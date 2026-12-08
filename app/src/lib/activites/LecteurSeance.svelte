@@ -1,8 +1,10 @@
 <!--
-  Lecteur de séance : joue les étapes de la séance dans l'ordre (Rappel, Test, Fiche, Exercice, Reprise, Bilan),
-  avec la barre d'étapes et le temps de travail. Après un test, la fiche ne s'ouvre que pour les notions
-  dont une question a été manquée. Pause et reprise : l'avancement est enregistré
-  dans la collection `seances` (étapes figées au démarrage, brouillons des réponses, temps passé).
+  Lecteur de séance : propose les étapes dans l'ordre (Rappel, Test, Fiche, Exercice, Reprise, Bilan), avec la barre
+  d'étapes et le temps de travail. La séance se parcourt librement : une étape se choisit dans la barre, « Précédent »
+  et « Suivant » passent d'un élément à l'autre, un élément déjà fait se revoit (sa nouvelle réponse ne compte pas
+  dans la séance). Après un test, la fiche ne s'ouvre que pour les notions dont une question a été manquée.
+  Pause et reprise : l'avancement est enregistré dans la collection `seances` (étapes figées au démarrage,
+  éléments faits, brouillons des réponses, temps passé).
 -->
 <script lang="ts">
   import { onDestroy } from 'svelte';
@@ -12,7 +14,7 @@
   import Icone from '$lib/ui/Icone.svelte';
   import type { AvancementSeance, BrouillonReponse, EtapeSeance, SeancePrevue } from '$lib/types';
   import JouerActivite from './JouerActivite.svelte';
-  import { fichesSiBesoin } from './logique';
+  import { cleElement, entreeEtape, etapeFaite, faitsAvant, fichesSiBesoin, prochainAFaire, voisin, type PlaceSeance } from './logique';
   import PisteSeance from './PisteSeance.svelte';
 
   let {
@@ -37,7 +39,12 @@
 
   function demarrer(): AvancementSeance | undefined {
     const deja = app.avancements[id];
-    if (deja) return JSON.parse(JSON.stringify(deja)) as AvancementSeance;
+    if (deja) {
+      const copie = JSON.parse(JSON.stringify(deja)) as AvancementSeance;
+      // Séance commencée avant la navigation libre : tout ce qui précède l'élément courant est fait.
+      copie.faits ??= faitsAvant(copie.etapes, copie);
+      return copie;
+    }
     if (!seance) return undefined;
     return {
       id: seance.id,
@@ -51,7 +58,8 @@
       secondes: 0,
       commenceeLe: new Date().toISOString(),
       statut: 'en-cours',
-      brouillons: {}
+      brouillons: {},
+      faits: []
     };
   }
 
@@ -70,6 +78,22 @@
   const cleBrouillon = $derived(av ? `${av.etape}:${av.position}` : '');
   const minutes = $derived(av ? Math.floor(av.secondes / 60) : 0);
   const compteCartes = $derived(etape?.typeActivite === 'flashcard' || etape?.type === 'rappel');
+  const faits = $derived(new Set(av?.faits ?? []));
+  const dejaFait = $derived(av ? faits.has(cleBrouillon) : false);
+  const faites = $derived(av ? av.etapes.map((_, i) => etapeFaite(av!.etapes, faits, i)) : []);
+  const precedent = $derived(av ? voisin(av.etapes, av, -1) : null);
+  const suivantVoisin = $derived(av ? voisin(av.etapes, av, 1) : null);
+  /** Élément à faire où reprendre le fil de la séance, quand l'élément affiché est déjà fait. */
+  const aReprendre = $derived(av && dejaFait ? prochainAFaire(av.etapes, faits, av) : null);
+  /** Réponse donnée dans la séance à un élément déjà fait : elle préremplit l'élément revu. */
+  const reponseDonnee = $derived.by((): BrouillonReponse | undefined => {
+    if (!av || !dejaFait || !element) return undefined;
+    const ids = new Set(av.tentatives);
+    const r = app.tentatives.find((t) => ids.has(t.id) && t.activiteId === element)?.reponse;
+    return r ? { texte: r.texte, photos: r.photos, choix: r.choix, expression: r.expression } : undefined;
+  });
+  /** Dernier élément à faire : le terminer termine la séance. */
+  const dernier = $derived(av ? !dejaFait && av.etapes.every((e, i) => e.activites.every((_, p) => (i === av!.etape && p === av!.position) || faits.has(cleElement({ etape: i, position: p })))) : false);
 
   /* ---------- Enregistrement ---------- */
 
@@ -118,49 +142,66 @@
     enregistrerBientot();
   }
 
+  /** Élément terminé : il compte comme fait (la première fois), puis on va au prochain élément à faire. */
   function suivant(r: { tentative?: { id: string } }) {
     if (!av) return;
     const brouillons = { ...(av.brouillons ?? {}) };
     delete brouillons[cleBrouillon];
     av.brouillons = brouillons;
-    if (r.tentative) av.tentatives = [...av.tentatives, r.tentative.id];
-    if (av.position + 1 < av.etapes[av.etape].activites.length) {
-      av.position += 1;
-    } else {
-      av.etape += 1;
-      av.position = 0;
-      filtrerFiches();
+    fichesPassees = null;
+    if (!dejaFait) {
+      if (r.tentative) av.tentatives = [...av.tentatives, r.tentative.id];
+      av.faits = [...(av.faits ?? []), cleBrouillon];
     }
-    cleActivite += 1;
-    if (av.etape >= av.etapes.length) {
+    let cible = prochainAFaire(av.etapes, new Set(av.faits), av);
+    // Fiches « si besoin » : celles des notions réussies au test comptent comme faites.
+    while (cible && filtrerFiches(cible.etape)) cible = prochainAFaire(av.etapes, new Set(av.faits), av);
+    if (!cible) {
       terminer();
       return;
     }
+    aller(cible, false);
+  }
+
+  /** Affiche un élément de la séance (choisi dans la barre, par « Précédent », « Suivant », ou au fil de la séance). */
+  function aller(p: PlaceSeance, choisi = true) {
+    if (!av) return;
+    if (choisi) fichesPassees = null;
+    av.etape = p.etape;
+    av.position = p.position;
+    if (choisi && filtrerFiches(p.etape)) {
+      const q = entreeEtape(av.etapes, new Set(av.faits), p.etape);
+      av.position = q.position;
+    }
+    cleActivite += 1;
     enregistrer();
     if (typeof window !== 'undefined') window.scrollTo?.({ top: 0 });
   }
 
-  /** Étape « fiche si besoin » : ne garde que les fiches des notions manquées au test ; sinon on la passe. */
-  function filtrerFiches() {
-    if (!av) return;
-    fichesPassees = null;
-    while (av.etape < av.etapes.length && av.etapes[av.etape].siBesoin) {
-      const ids = new Set(av.tentatives);
-      const siennes = app.tentatives.filter((t) => ids.has(t.id));
-      const { gardees, passees } = fichesSiBesoin(av.etapes[av.etape].activites, siennes);
-      if (passees.length) {
-        const titres = passees.map((el) => app.titreNotion(el.slice(7)) ?? el.slice(7));
-        const ou = passees.length > 1 ? 'ces fiches restent' : 'sa fiche reste';
-        fichesPassees = gardees.length
-          ? `Réussi au test : ${titres.join(', ')}. Pas besoin de relire, ${ou} dans Cours et notions.`
-          : `Test réussi : pas de fiche à lire, on passe aux exercices. Les fiches restent dans Cours et notions.`;
-      }
-      if (gardees.length) {
-        av.etapes[av.etape] = { ...av.etapes[av.etape], activites: gardees, siBesoin: false };
-        break;
-      }
-      av.etape += 1;
-    }
+  /**
+   * Étape « fiche si besoin », une fois le test entièrement fait : les fiches des notions réussies comptent
+   * comme faites (elles restent consultables). Renvoie vrai si des fiches viennent d'être passées.
+   */
+  function filtrerFiches(i: number): boolean {
+    if (!av) return false;
+    const et = av.etapes[i];
+    if (!et?.siBesoin) return false;
+    const testFait = av.etapes.every((e, k) => e.type !== 'test' || etapeFaite(av!.etapes, new Set(av!.faits), k));
+    if (!testFait) return false;
+    const ids = new Set(av.tentatives);
+    const siennes = app.tentatives.filter((t) => ids.has(t.id));
+    const { gardees, passees } = fichesSiBesoin(et.activites, siennes);
+    av.etapes[i] = { ...et, siBesoin: false };
+    if (!passees.length) return false;
+    const titres = passees.map((el) => app.titreNotion(el.slice(7)) ?? el.slice(7));
+    const ou = passees.length > 1 ? 'ces fiches restent' : 'sa fiche reste';
+    fichesPassees = gardees.length
+      ? `Réussi au test : ${titres.join(', ')}. Pas besoin de relire, ${ou} consultable${passees.length > 1 ? 's' : ''} dans la barre d'étapes.`
+      : `Test réussi : pas de fiche à lire, on passe aux exercices. Les fiches restent consultables dans la barre d'étapes.`;
+    const passeesSet = new Set(passees);
+    const nouvelles = et.activites.flatMap((el, position) => (passeesSet.has(el) ? [cleElement({ etape: i, position })] : []));
+    av.faits = [...new Set([...(av.faits ?? []), ...nouvelles])];
+    return true;
   }
 
   function terminer() {
@@ -179,7 +220,7 @@
   <header class="barre">
     <a href={lienRetour} class="retour" onclick={enregistrer}><Icone nom="retour" taille={18} />Aujourd'hui</a>
     {#if av && av.statut === 'en-cours' && av.etapes.length}
-      <PisteSeance etapes={av.etapes} courante={av.etape} />
+      <PisteSeance etapes={av.etapes} courante={av.etape} {faites} onchoisir={(i) => aller(entreeEtape(av!.etapes, faits, i))} />
       <span class="temps serif" aria-label="Temps de travail : {minutes} minute{minutes > 1 ? 's' : ''}">{minutes} min</span>
       <button type="button" class="pause" onclick={pause}><Icone nom="pause" taille={16} />Pause</button>
     {/if}
@@ -215,20 +256,37 @@
       {#if fichesPassees}
         <p class="reprise" role="status">{fichesPassees}</p>
       {/if}
-      {#if !compteCartes && etape && etape.activites.length > 1}
-        <p class="compteur discret">{etape.titre} · {av.position + 1} sur {etape.activites.length}</p>
+      <nav class="navigation" aria-label="Parcourir la séance">
+        <button type="button" class="nav" onclick={() => precedent && aller(precedent)} disabled={!precedent}>
+          <Icone nom="retour" taille={16} />Précédent
+        </button>
+        <p class="compteur discret">
+          {#if !compteCartes && etape && etape.activites.length > 1}{etape.titre} · {av.position + 1} sur {etape.activites.length}{/if}
+          {#if dejaFait}<span class="fait">Déjà fait</span>{/if}
+        </p>
+        <button type="button" class="nav" onclick={() => suivantVoisin && aller(suivantVoisin)} disabled={!suivantVoisin}>
+          Suivant<Icone nom="suivant" taille={16} />
+        </button>
+      </nav>
+      {#if dejaFait}
+        <div class="revoir" role="status">
+          <p>Tu revois un élément déjà fait{reponseDonnee ? ', avec ta réponse de tout à l’heure' : ''} : une nouvelle réponse sera gardée en entraînement libre, sans compter dans la séance.</p>
+          {#if aReprendre}
+            <Bouton variante="secondaire" petit onclick={() => aReprendre && aller(aReprendre)}>Reprendre où j'en étais</Bouton>
+          {/if}
+        </div>
       {/if}
       {#key cleActivite}
         <JouerActivite
           {element}
-          ctx={{ contexte: 'seance', seanceId: av.id, ...(etape?.type === 'test' ? { test: true } : {}) }}
-          brouillon={av.brouillons?.[cleBrouillon]}
+          ctx={{ contexte: 'seance', seanceId: av.id, ...(etape?.type === 'test' ? { test: true } : {}), ...(dejaFait ? { revoir: true } : {}) }}
+          brouillon={av.brouillons?.[cleBrouillon] ?? reponseDonnee}
           onbrouillon={brouillon}
           ontermine={suivant}
           position={compteCartes ? av.position + 1 : undefined}
           total={compteCartes ? etape?.activites.length : undefined}
           surtitreFiche={etape?.titre.startsWith('Rappel') ? 'Rappel de cours' : 'Fiche'}
-          libelleSuite={av.etape === av.etapes.length - 1 && av.position === etape!.activites.length - 1 ? 'Terminer la séance' : 'Étape suivante'}
+          libelleSuite={dernier ? 'Terminer la séance' : dejaFait ? 'Reprendre la séance' : 'Continuer'}
         />
       {/key}
     {/if}
@@ -330,8 +388,71 @@
     border-radius: 999px;
     padding: 6px 14px;
   }
+  .navigation {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--cible-min);
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--rayon-mini);
+    background: none;
+    color: var(--encre-douce);
+    font-size: var(--taille-petit);
+  }
+  .nav:not(:disabled):hover {
+    color: var(--encre);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .nav:disabled {
+    visibility: hidden;
+  }
+  .nav:focus-visible {
+    outline: 3px solid var(--rouge);
+    outline-offset: 1px;
+  }
   .compteur {
     font-size: var(--taille-petit);
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .fait {
+    color: var(--encre);
+    border: 1px solid var(--ligne);
+    border-radius: 999px;
+    padding: 1px 10px;
+    background: var(--carte);
+  }
+  .revoir {
+    align-self: center;
+    max-width: 760px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 16px;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-moyen);
+    background: var(--carte);
+    font-size: var(--taille-petit);
+  }
+  .revoir p {
+    margin: 0;
+    color: var(--encre-douce);
   }
   .voile {
     position: fixed;

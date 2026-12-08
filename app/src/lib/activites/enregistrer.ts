@@ -13,6 +13,11 @@ export interface ContexteActivite {
   seanceId?: string;
   /** Question du test posé avant la fiche (voir `Tentative.test`). */
   test?: boolean;
+  /**
+   * Élément déjà fait, revu dans la séance : la nouvelle réponse est gardée comme entraînement libre,
+   * hors séance, et une carte n'est pas notée une deuxième fois.
+   */
+  revoir?: boolean;
 }
 
 /** Ce qu'une activité rapporte quand le candidat a terminé. */
@@ -46,8 +51,8 @@ export async function enregistrerIssue(
       activiteId: activite.id,
       notions: activite.notions,
       geste: activite.geste,
-      contexte: ctx.contexte,
-      seanceId: ctx.seanceId,
+      contexte: ctx.revoir ? 'libre' : ctx.contexte,
+      seanceId: ctx.revoir ? undefined : ctx.seanceId,
       resultat: issue.resultat,
       autonomie: issue.autonomie,
       inedit,
@@ -55,7 +60,7 @@ export async function enregistrerIssue(
       reponse: issue.reponse,
       correctionOrigine: issue.correctionOrigine,
       dureeSecondes: issue.dureeSecondes,
-      ...(ctx.test ? { test: true } : {})
+      ...(ctx.test && !ctx.revoir ? { test: true } : {})
     },
     { reviserNotion: activite.type !== 'flashcard' }
   );

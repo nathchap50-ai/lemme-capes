@@ -303,3 +303,54 @@ export function fichesSiBesoin(elements: string[], tentatives: Pick<Tentative, '
   }
   return { gardees, passees };
 }
+
+/* ---------- Navigation libre dans une séance ---------- */
+
+/** Place d'un élément dans une séance : étape, puis position dans l'étape. */
+export interface PlaceSeance {
+  etape: number;
+  position: number;
+}
+
+/** Clé d'un élément de séance (`étape:position`), la même que celle des brouillons. */
+export const cleElement = (p: PlaceSeance): string => `${p.etape}:${p.position}`;
+
+/** Tous les éléments, dans l'ordre de la séance. */
+function places(etapes: { activites: string[] }[]): PlaceSeance[] {
+  return etapes.flatMap((e, etape) => e.activites.map((_, position) => ({ etape, position })));
+}
+
+/** Éléments faits d'une séance commencée avant la navigation libre : tout ce qui précède la place courante. */
+export function faitsAvant(etapes: { activites: string[] }[], courante: PlaceSeance): string[] {
+  return places(etapes)
+    .filter((p) => p.etape < courante.etape || (p.etape === courante.etape && p.position < courante.position))
+    .map(cleElement);
+}
+
+/** Prochain élément à faire après `depuis`, en reprenant au début s'il le faut ; `null` si tout est fait. */
+export function prochainAFaire(etapes: { activites: string[] }[], faits: ReadonlySet<string>, depuis: PlaceSeance): PlaceSeance | null {
+  const toutes = places(etapes);
+  const i = toutes.findIndex((p) => p.etape === depuis.etape && p.position === depuis.position);
+  const ordre = i < 0 ? toutes : [...toutes.slice(i + 1), ...toutes.slice(0, i + 1)];
+  return ordre.find((p) => !faits.has(cleElement(p))) ?? null;
+}
+
+/** Élément voisin (précédent ou suivant), d'une étape à l'autre ; `null` au bord. */
+export function voisin(etapes: { activites: string[] }[], depuis: PlaceSeance, sens: 1 | -1): PlaceSeance | null {
+  const toutes = places(etapes);
+  const i = toutes.findIndex((p) => p.etape === depuis.etape && p.position === depuis.position);
+  return i < 0 ? null : (toutes[i + sens] ?? null);
+}
+
+/** Première place à ouvrir quand on choisit une étape : son premier élément à faire, sinon son premier élément. */
+export function entreeEtape(etapes: { activites: string[] }[], faits: ReadonlySet<string>, etape: number): PlaceSeance {
+  const n = etapes[etape]?.activites.length ?? 0;
+  for (let position = 0; position < n; position++) if (!faits.has(cleElement({ etape, position }))) return { etape, position };
+  return { etape, position: 0 };
+}
+
+/** Une étape est faite quand tous ses éléments le sont. */
+export function etapeFaite(etapes: { activites: string[] }[], faits: ReadonlySet<string>, etape: number): boolean {
+  const e = etapes[etape];
+  return !!e && e.activites.every((_, position) => faits.has(cleElement({ etape, position })));
+}

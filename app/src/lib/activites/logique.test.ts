@@ -7,8 +7,14 @@ import {
   cartesDues,
   choisirARetenter,
   composerSerie,
+  cleElement,
+  entreeEtape,
   erreurApresTentative,
+  etapeFaite,
+  faitsAvant,
   fichesSiBesoin,
+  prochainAFaire,
+  voisin,
   grouperErreurs,
   questionsEnSuspens,
   resultatQcm
@@ -151,5 +157,32 @@ describe('fichesSiBesoin', () => {
   });
   it('ignore les tentatives hors test', () => {
     expect(fichesSiBesoin(['notion:a'], [t('a', 'reussi', false)]).gardees).toEqual(['notion:a']);
+  });
+});
+
+describe('navigation libre dans une séance', () => {
+  const etapes = [{ activites: ['a', 'b'] }, { activites: ['notion:x'] }, { activites: ['c', 'd'] }];
+  it('reprend au prochain élément à faire, en revenant au début s’il le faut', () => {
+    expect(prochainAFaire(etapes, new Set(['0:0']), { etape: 0, position: 0 })).toEqual({ etape: 0, position: 1 });
+    // Saut à la dernière étape : une fois faite, on revient à ce qui reste avant.
+    expect(prochainAFaire(etapes, new Set(['2:0', '2:1']), { etape: 2, position: 1 })).toEqual({ etape: 0, position: 0 });
+    expect(prochainAFaire(etapes, new Set(['0:0', '0:1', '1:0', '2:0', '2:1']), { etape: 0, position: 0 })).toBeNull();
+  });
+  it('passe d’une étape à l’autre avec Précédent et Suivant', () => {
+    expect(voisin(etapes, { etape: 0, position: 1 }, 1)).toEqual({ etape: 1, position: 0 });
+    expect(voisin(etapes, { etape: 1, position: 0 }, -1)).toEqual({ etape: 0, position: 1 });
+    expect(voisin(etapes, { etape: 0, position: 0 }, -1)).toBeNull();
+    expect(voisin(etapes, { etape: 2, position: 1 }, 1)).toBeNull();
+  });
+  it('ouvre une étape à son premier élément à faire, et dit si elle est faite', () => {
+    const faits = new Set(['2:0']);
+    expect(entreeEtape(etapes, faits, 2)).toEqual({ etape: 2, position: 1 });
+    expect(entreeEtape(etapes, new Set(['2:0', '2:1']), 2)).toEqual({ etape: 2, position: 0 });
+    expect(etapeFaite(etapes, faits, 2)).toBe(false);
+    expect(etapeFaite(etapes, new Set(['1:0']), 1)).toBe(true);
+  });
+  it('reprend une séance commencée avant : tout ce qui précède est fait', () => {
+    expect(faitsAvant(etapes, { etape: 2, position: 1 })).toEqual(['0:0', '0:1', '1:0', '2:0']);
+    expect(cleElement({ etape: 1, position: 0 })).toBe('1:0');
   });
 });
