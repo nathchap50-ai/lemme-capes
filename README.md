@@ -8,6 +8,10 @@ Application de bureau en français pour préparer le CAPES externe de mathémati
 
 **État du projet :** en construction. Le cahier des charges est rédigé, la direction de design est choisie (A + B, « le cahier, avec le chemin ») et l'application est en cours de développement dans [app/](app/). Le projet est **open source et non commercial**.
 
+## Télécharger
+
+La dernière version, pour Windows et Mac, est toujours ici : **[https://github.com/nathchap50-ai/lemme-capes/releases/latest](https://github.com/nathchap50-ai/lemme-capes/releases/latest)**. Pour mettre à jour, on installe la nouvelle version par-dessus l'ancienne : les données sont conservées. Installation pas à pas : [GUIDE.md](GUIDE.md).
+
 ## Lancer l'application (développeurs)
 
 Prérequis : [Node.js](https://nodejs.org) 20+ et [Rust](https://rustup.rs) (pour l'application de bureau).
@@ -21,6 +25,14 @@ npm test            # tests
 ```
 
 Les installateurs Mac et Windows sont produits par GitHub Actions ([.github/workflows](.github/workflows/)).
+
+**Publier une version validée** : écrire `notes-de-version/vX.Y.Z.md` (ce qui change, pour la candidate, et comment installer), commiter, puis
+
+```bash
+cd app
+npm run publier -- X.Y.Z      # numéro de version partout, tests, typage, commit et étiquette
+git push origin main vX.Y.Z   # la construction publie la version si les trois installateurs sont prêts
+```
 
 ## Assistant IA
 

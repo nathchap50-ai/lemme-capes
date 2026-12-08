@@ -4,11 +4,15 @@ Ce guide tient en quelques minutes de lecture. L'application se veut assez simpl
 
 ## Installer
 
+Télécharge la dernière version sur **[https://github.com/nathchap50-ai/lemme-capes/releases/latest](https://github.com/nathchap50-ai/lemme-capes/releases/latest)**, dans « Assets » : le fichier `…x64-setup.exe` pour Windows, le `.dmg` pour Mac (`aarch64` pour une puce Apple, `x64` pour un Mac Intel).
+
 **Sur Mac.** Ouvre le fichier `.dmg`, fais glisser Lemme dans le dossier Applications. Au premier lancement, macOS peut indiquer qu'il ne peut pas vérifier le développeur (l'application n'est pas signée par un certificat payant). Dans ce cas : *Réglages Système › Confidentialité et sécurité*, en bas de la page, bouton **Ouvrir quand même**. Ce n'est à faire qu'une fois.
 
 **Sur Windows.** Lance le fichier `.msi` (ou `.exe`). Si Windows affiche « Windows a protégé votre ordinateur », clique sur **Informations complémentaires**, puis **Exécuter quand même**.
 
 L'application fonctionne sans connexion internet. Tes données restent sur ton ordinateur.
+
+**Mettre à jour.** Retourne sur la même page, télécharge la nouvelle version et installe-la par-dessus l'ancienne, sans désinstaller : ton chemin, tes séances et ton carnet sont conservés. Le numéro de ta version est en bas de **Réglages**, avec un lien vers la dernière.
 
 ## La première ouverture
 

@@ -8,6 +8,8 @@
   import ConnexionsAssistant from '$lib/assistant/ConnexionsAssistant.svelte';
   import { app } from '$lib/etat/app.svelte';
   import { formatJourMois } from '$lib/outils/dates';
+  import { ouvrirLien } from '$lib/outils/systeme';
+  import { PAGE_DERNIERE_VERSION, VERSION } from '$lib/outils/version';
   import type { JourSemaine, Reglages } from '$lib/types';
   import Bouton from '$lib/ui/Bouton.svelte';
   import EnTetePage from '$lib/ui/EnTetePage.svelte';
@@ -356,6 +358,12 @@
         <span class="discret petit">Tes choix actuels sont repris ; ton historique est conservé.</span>
       </div>
     </section>
+
+    <p class="version discret petit">
+      Lemme {VERSION} ·
+      <a href={PAGE_DERNIERE_VERSION} onclick={(e) => { e.preventDefault(); ouvrirLien(PAGE_DERNIERE_VERSION); }}>Voir s'il existe une version plus récente</a>
+      (à installer par-dessus : tes données sont conservées)
+    </p>
   </div>
 </div>
 
@@ -531,6 +539,14 @@
   }
   .message.erreur {
     color: var(--rouge);
+  }
+  .version {
+    margin: 8px 0 0;
+  }
+  .version a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--cible-min);
   }
   .refaire {
     display: flex;

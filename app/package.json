@@ -13,7 +13,8 @@
     "tauri": "tauri",
     "test": "vitest run",
     "test:watch": "vitest",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "publier": "node scripts/publier.mjs"
   },
   "license": "MIT",
   "dependencies": {
